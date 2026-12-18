@@ -1,0 +1,559 @@
+import { driveID, listFolder, downloadTrack } from './drive.js'
+import express from 'express'
+import { DatabaseSync } from 'node:sqlite'
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { grade } from './data/keys.js'
+
+import { lessons, evaluateLesson } from './data/grammar.js'
+
+const recordings = JSON.parse(readFileSync('data/listening.json'))
+const scripts = JSON.parse(readFileSync('data/scripts.json'))
+const app = express()
+const root = resolve(process.env.DATA_DIR || '.local')
+mkdirSync(root, { recursive: true, mode: 0o700 })
+const db = new DatabaseSync(root + '/classroom.db')
+db.exec(`
+  PRAGMA journal_mode=WAL;
+  PRAGMA foreign_keys=ON;
+  CREATE TABLE IF NOT EXISTS users(
+    id INTEGER PRIMARY KEY, name TEXT, login TEXT UNIQUE, hash TEXT, role TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user INTEGER REFERENCES users, expires INTEGER);
+  CREATE TABLE IF NOT EXISTS activities(
+    id INTEGER PRIMARY KEY, kind TEXT, title TEXT, test INTEGER, skill TEXT DEFAULT 'all',
+    open INTEGER, deadline INTEGER, minutes INTEGER DEFAULT 0, content TEXT DEFAULT '',
+    pdf TEXT, student INTEGER REFERENCES users
+  );
+  CREATE TABLE IF NOT EXISTS attempts(
+    id INTEGER PRIMARY KEY, user INTEGER REFERENCES users, activity INTEGER REFERENCES activities,
+    skill TEXT, started INTEGER, expires INTEGER, finished INTEGER, answers TEXT DEFAULT '{}',
+    correct INTEGER, total INTEGER, feedback TEXT DEFAULT '', revision INTEGER DEFAULT 0
+  );
+  CREATE UNIQUE INDEX IF NOT EXISTS active ON attempts(user,activity,skill) WHERE finished IS NULL;
+  CREATE TABLE IF NOT EXISTS bookmarks(user INTEGER REFERENCES users, activity INTEGER REFERENCES activities,
+    PRIMARY KEY(user,activity));
+  CREATE TABLE IF NOT EXISTS recordings(attempt INTEGER REFERENCES attempts, part TEXT, type TEXT, path TEXT,
+    PRIMARY KEY(attempt,part));
+`)
+const get = (sql, ...args) => db.prepare(sql).get(...args)
+const all = (sql, ...args) => db.prepare(sql).all(...args)
+const run = (sql, ...args) => db.prepare(sql).run(...args)
+const token = () => randomBytes(24).toString('hex')
+function hash(password, salt = token()) {
+  return salt + ':' + scryptSync(password, salt, 64).toString('hex')
+}
+if (!get("SELECT id FROM users WHERE role='admin'")) {
+  const password = process.env.ADMIN_PASSWORD || randomBytes(15).toString('base64url')
+  if (!process.env.ADMIN_PASSWORD) {
+    writeFileSync(root + '/admin-password.txt', password + '\n', { mode: 0o600 })
+  }
+  run("INSERT INTO users(name,login,hash,role) VALUES('Giáo viên','admin',?,'admin')", hash(password))
+}
+for (let i = 1; i <= 8; i++) {
+  run(
+    "INSERT OR IGNORE INTO activities(id,kind,title,test,open) VALUES(?,'test',?,?,1)",
+    i,
+    'Practice Test ' + i,
+    i,
+  )
+}
+for (const [id, l] of Object.entries(lessons)) {
+  run(
+    "INSERT OR IGNORE INTO activities(id,kind,title,skill,open) VALUES(?,'lesson',?,'Grammar',1)",
+    Number(id),
+    l.title,
+  )
+}
+function check(condition, message, status = 400) {
+  if (!condition) throw Object.assign(new Error(message), { status })
+}
+function session(req, res, user) {
+  const id = token()
+  run('DELETE FROM sessions WHERE token=? OR expires<=?', req.token, Date.now())
+  run('INSERT INTO sessions VALUES (?,?,?)', id, user, Date.now() + 30 * 86400000)
+  res.cookie('keyup', id, {
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 30 * 86400000,
+    secure: req.secure || req.headers['x-forwarded-proto'] === 'https',
+  })
+  req.token = id
+}
+app.disable('x-powered-by')
+app.use(
+  '/api',
+  (req, res, next) => {
+    res.set('Cache-Control', 'no-store')
+    if (req.method !== 'GET') check(req.get('X-KeyUp') === '1', 'Yêu cầu không hợp lệ.', 403)
+    req.token = req.headers.cookie?.match(/(?:^|;\s*)keyup=([a-f0-9]{48})/)?.[1] || ''
+    req.user = get(
+      'SELECT id,name,login,role FROM users JOIN sessions ON users.id=sessions.user WHERE token=? AND expires>?',
+      req.token,
+      Date.now(),
+    )
+    if (!req.user && req.path === '/state') {
+      const id = run("INSERT INTO users(role) VALUES('guest')").lastInsertRowid
+      run('UPDATE users SET name=? WHERE id=?', 'Học sinh ' + id, id)
+      session(req, res, id)
+      req.user = get('SELECT id,name,login,role FROM users WHERE id=?', id)
+    }
+    check(req.user, 'Phiên đã hết hạn. Hãy tải lại trang.', 401)
+    if (req.path.startsWith('/admin/')) check(req.user.role === 'admin', 'Cần tài khoản giáo viên.', 403)
+    next()
+  },
+  express.json({ limit: '350kb' }),
+)
+
+app.post('/api/account', (req, res) => {
+  const { action, password, name } = req.body
+  const login = String(req.body.login || '')
+    .trim()
+    .toLowerCase()
+  if (action === 'logout') {
+    run('DELETE FROM sessions WHERE token=?', req.token)
+    res.clearCookie('keyup').json({})
+    return
+  }
+  check(
+    typeof password === 'string' && password.length >= 6 && password.length <= 128,
+    'Mật khẩu cần từ 6 đến 128 ký tự.',
+  )
+  if (action === 'register') {
+    check(
+      req.user.role === 'guest' && /^[a-z0-9_.@-]{3,80}$/.test(login),
+      'Tên đăng nhập cần từ 3 ký tự, viết liền không dấu.',
+    )
+    check(typeof name === 'string' && name.trim() && name.length <= 60, 'Hãy nhập họ tên.')
+    check(!get('SELECT id FROM users WHERE login=?', login), 'Tên đăng nhập đã được sử dụng.')
+    run(
+      "UPDATE users SET name=?,login=?,hash=?,role='student' WHERE id=?",
+      name.trim(),
+      login,
+      hash(password),
+      req.user.id,
+    )
+    session(req, res, req.user.id)
+  } else {
+    const user = get('SELECT * FROM users WHERE login=?', login)
+    check(
+      user &&
+        timingSafeEqual(Buffer.from(hash(password, user.hash.split(':')[0])), Buffer.from(user.hash)),
+      'Sai tên đăng nhập hoặc mật khẩu.',
+      401,
+    )
+    session(req, res, user.id)
+  }
+  res.json({})
+})
+
+const attemptQuery = `SELECT attempts.*,activities.kind,activities.test,activities.title,activities.open,
+  activities.deadline,users.name,users.login FROM attempts
+  JOIN activities ON activity=activities.id JOIN users ON user=users.id`
+function evaluate(a, answers) {
+  return a.kind === 'lesson' ? evaluateLesson(a.activity, answers) : grade(a.test, a.skill, answers)
+}
+function finalize(a, time) {
+  const result = Object.values(evaluate(a, JSON.parse(a.answers)))
+  run(
+    'UPDATE attempts SET finished=?,correct=?,total=? WHERE id=? AND finished IS NULL',
+    time,
+    result.filter((x) => x.ok).length,
+    result.length,
+    a.id,
+  )
+}
+function expire() {
+  const now = Date.now()
+  for (const a of all(
+    attemptQuery + ' WHERE finished IS NULL AND (expires<=? OR deadline<=?)',
+    now,
+    now,
+  )) {
+    finalize(a, Math.min(a.expires ?? Infinity, a.deadline ?? Infinity))
+  }
+}
+setInterval(expire, 5000).unref()
+function activity(req, id) {
+  const item = get('SELECT * FROM activities WHERE id=?', id)
+  check(
+    item && (!item.student || item.student === req.user.id || req.user.role === 'admin'),
+    'Không tìm thấy bài.',
+    404,
+  )
+  return item
+}
+function available(a) {
+  check(a.open, 'Giáo viên đang đóng bài này.', 403)
+  check(!a.deadline || a.deadline > Date.now(), 'Đã hết hạn nộp bài.', 403)
+}
+function attempt(req, id = req.params.id) {
+  expire()
+  const a = get(attemptQuery + ' WHERE attempts.id=?', id)
+  check(a && (a.user === req.user.id || req.user.role === 'admin'), 'Không tìm thấy bài làm.', 404)
+  return a
+}
+function details(a) {
+  a.book = lessons[a.activity]?.book
+  a.answers = JSON.parse(a.answers)
+  a.recordings = all('SELECT part FROM recordings WHERE attempt=?', a.id).map((x) => x.part)
+  if (a.finished) {
+    a.result = evaluate(a, a.answers)
+    if (a.test)
+      a.scripts = scripts
+        .slice((a.test - 1) * 7, a.test * 7)
+        .map((track, i) =>
+          a.skill === 'all' || a.skill === (i < 5 ? 'Listening' : 'Speaking') ? track : null,
+        )
+  }
+  return { ...a, now: Date.now() }
+}
+app.get('/api/state', (req, res) => {
+  expire()
+  const { id, role } = req.user
+  const admin = role === 'admin'
+  const activities = all(
+    'SELECT * FROM activities WHERE student IS NULL OR student=? OR ? ORDER BY id',
+    id,
+    Number(admin),
+  )
+  const attempts = all(attemptQuery + ' WHERE user=? ORDER BY attempts.id DESC', id)
+  const summarize = ({ answers, ...a }) => ({
+    ...a,
+    answered: Object.values(JSON.parse(answers)).filter(Boolean).length,
+  })
+  res.json({
+    user: req.user,
+    now: Date.now(),
+    activities: activities
+      .map((a) => ({ ...a, lesson: lessons[a.id]?.id, exercises: lessons[a.id]?.book.parts.length }))
+      .map((a) =>
+        admin
+          ? a
+          : {
+              ...a,
+              pdf: !!a.pdf,
+              content: a.open && (!a.deadline || a.deadline > Date.now()) ? a.content : '',
+            },
+      ),
+    saved: all('SELECT activity FROM bookmarks WHERE user=?', id).map((x) => x.activity),
+    attempts: attempts.map(summarize),
+    tracks: readdirSync(root)
+      .filter((f) => /^track-\d+\.mp3$/.test(f))
+      .map((f) => Number(f.slice(6, -4))),
+    roster: admin
+      ? all(
+          "SELECT id,name,login FROM users WHERE role='student' OR (role='guest' AND id IN (SELECT user FROM attempts))",
+        )
+      : [],
+    reports: admin
+      ? all(attemptQuery + " WHERE users.role!='admin' ORDER BY attempts.id DESC").map(summarize)
+      : [],
+  })
+})
+app.post('/api/save/:id', (req, res) => {
+  const a = activity(req, req.params.id)
+  if (req.body.saved) run('INSERT OR IGNORE INTO bookmarks VALUES(?,?)', req.user.id, a.id)
+  else run('DELETE FROM bookmarks WHERE user=? AND activity=?', req.user.id, a.id)
+  res.json({})
+})
+app.post('/api/start/:id', (req, res) => {
+  expire()
+  const a = activity(req, req.params.id)
+  available(a)
+  const skill = a.kind === 'test' ? req.body.skill : a.skill
+  check(
+    lessons[a.id] || (a.test && ['all', 'Reading', 'Listening', 'Writing', 'Speaking'].includes(skill)),
+    'Kỹ năng không hợp lệ.',
+  )
+  if (a.kind === 'homework') {
+    check(req.user.role === 'student', 'Đăng nhập tài khoản học sinh để nhận bài tập.', 403)
+    const old = get('SELECT id FROM attempts WHERE user=? AND activity=?', req.user.id, a.id)
+    if (old) return res.json(details(attempt(req, old.id)))
+  }
+  const now = Date.now()
+  run(
+    'INSERT OR IGNORE INTO attempts(user,activity,skill,started,expires) VALUES(?,?,?,?,?)',
+    req.user.id,
+    a.id,
+    skill,
+    now,
+    a.minutes ? now + a.minutes * 60000 : null,
+  )
+  const row = get(
+    'SELECT id FROM attempts WHERE user=? AND activity=? AND skill=? AND finished IS NULL',
+    req.user.id,
+    a.id,
+    skill,
+  )
+  res.json(details(attempt(req, row.id)))
+})
+app.get('/api/attempt/:id', (req, res) => {
+  const a = attempt(req)
+  if (!a.finished && req.user.role !== 'admin') available(a)
+  res.json(details(a))
+})
+app.post('/api/attempt/:id', (req, res) => {
+  const a = attempt(req)
+  check(a.user === req.user.id, 'Chỉ học sinh được sửa bài.', 403)
+  if (a.finished) return res.json(details(a))
+  available(a)
+  const { answers, revision, submit } = req.body
+  check(revision === a.revision, 'Bài đã thay đổi ở cửa sổ khác. Hãy tải lại trang.', 409)
+  const valid = new Set(Object.keys(lessons[a.activity]?.keys ?? evaluate(a, {})))
+  if (['all', 'Writing'].includes(a.skill)) valid.add('W31').add('W32')
+  if (['all', 'Speaking'].includes(a.skill)) valid.add('S1').add('S2')
+  check(
+    answers &&
+      Object.entries(answers).every(
+        ([id, str]) =>
+          valid.has(id) &&
+          typeof str === 'string' &&
+          str.length <= (/^[WS]/.test(id) ? 4000 : id.startsWith('G') ? 450 : 100),
+      ),
+    'Câu trả lời không hợp lệ.',
+  )
+  a.answers = JSON.stringify(answers)
+  run('UPDATE attempts SET answers=?, revision=revision+1 WHERE id=?', a.answers, a.id)
+  if (submit) {
+    finalize(a, Date.now())
+    return res.json(details(attempt(req)))
+  }
+  res.json({ revision: revision + 1 })
+})
+
+app.post('/api/check/:id/:part', (req, res) => {
+  const a = attempt(req)
+  const n = Number(req.params.part)
+  check(
+    !a.finished &&
+      a.user === req.user.id &&
+      Number.isInteger(n) &&
+      lessons[a.activity]?.book.parts[n - 1],
+    'Bài tập không hợp lệ.',
+  )
+  available(a)
+  check(req.body.revision === a.revision, 'Bài làm đã thay đổi. Hãy tải lại trang.', 409)
+  const results = evaluate(a, JSON.parse(a.answers))
+  res.json(Object.fromEntries(Object.entries(results).filter(([id]) => id.startsWith('G' + n + '_'))))
+})
+app.post('/api/admin/activity', (req, res) => {
+  expire()
+  const { id, title, test, skill, open, deadline, minutes, student, content } = req.body
+  const old = id ? activity(req, id) : null
+  const kind = old?.kind ?? req.body.kind
+  check(old || ['homework', 'lesson'].includes(kind), 'Loại bài không hợp lệ.')
+  check(typeof title === 'string' && title.trim() && title.length <= 120, 'Hãy nhập tên bài.')
+  check(!deadline || (Number.isSafeInteger(deadline) && deadline > 0), 'Hạn nộp không hợp lệ.')
+  const duration = kind === 'homework' ? minutes : 0
+  check(
+    Number.isInteger(duration) && duration >= (kind === 'homework' ? 1 : 0) && duration <= 240,
+    'Thời gian phải từ 1 đến 240 phút.',
+  )
+  if (!old && kind === 'homework') {
+    check(
+      Number.isInteger(test) &&
+        test >= 1 &&
+        test <= 8 &&
+        ['Reading', 'Listening', 'Writing', 'Speaking', 'all'].includes(skill),
+      'Chọn đề và kỹ năng.',
+    )
+    if (student)
+      check(
+        get("SELECT id FROM users WHERE id=? AND role='student'", student),
+        'Học sinh không tồn tại.',
+      )
+  }
+  if (old) {
+    run(
+      'UPDATE activities SET title=?,open=?,deadline=?,minutes=?,content=? WHERE id=?',
+      title.trim(),
+      Number(!!open),
+      deadline || null,
+      duration,
+      content || '',
+      id,
+    )
+    res.json({ id })
+  } else {
+    const hw = kind === 'homework'
+    const row = run(
+      'INSERT INTO activities(title,kind,test,skill,open,deadline,minutes,content,student) VALUES(?,?,?,?,?,?,?,?,?)',
+      title.trim(),
+      kind,
+      hw ? test : null,
+      hw ? skill : 'all',
+      Number(!!open),
+      deadline || null,
+      duration,
+      content || '',
+      hw ? student || null : null,
+    )
+    res.json({ id: row.lastInsertRowid })
+  }
+})
+app.post('/api/admin/feedback/:id', (req, res) => {
+  const a = attempt(req)
+  check(
+    a.finished && typeof req.body.feedback === 'string' && req.body.feedback.length <= 4000,
+    'Nhận xét không hợp lệ.',
+  )
+  run('UPDATE attempts SET feedback=? WHERE id=?', req.body.feedback, a.id)
+  res.json({})
+})
+function writeUpload(path, bytes) {
+  const temp = root + '/' + token()
+  writeFileSync(temp, bytes, { mode: 0o600 })
+  renameSync(temp, root + '/' + path)
+}
+app.get('/api/admin/drive', async (req, res) => {
+  const files = await listFolder()
+  res.json(
+    files.map((file) => ({ ...file, fullTest: recordings.find((t) => t.source === file.id)?.test })),
+  )
+})
+app.post('/api/admin/track/:n', express.raw({ type: 'audio/mpeg', limit: '60mb' }), async (req, res) => {
+  if (req.body?.drive) {
+    const id = driveID(req.body.drive)
+    check(id, 'Hãy chọn tệp hoặc dán liên kết chia sẻ tệp MP3 của Drive.')
+    check(
+      !recordings.some((t) => t.source === id),
+      'MP3 này đã được gắn cho cả đề. Chọn tệp riêng của phần cần thay.',
+    )
+    req.body = await downloadTrack(id)
+  }
+  const n = Number(req.params.n)
+  check(
+    Number.isInteger(n) &&
+      n >= 1 &&
+      n <= 56 &&
+      Buffer.isBuffer(req.body) &&
+      (req.body.toString('ascii', 0, 3) === 'ID3' ||
+        (req.body[0] === 255 && (req.body[1] & 224) === 224)),
+    'Không đọc được MP3. Kiểm tra định dạng và quyền tải tệp.',
+  )
+  const hash = createHash('sha256').update(req.body).digest('hex')
+  check(
+    !recordings.some((t) => t.sha256 === hash),
+    'Bản gốc này đã được gắn cho cả đề. Chọn tệp riêng của phần cần thay.',
+  )
+  writeUpload('track-' + n + '.mp3', req.body)
+  res.json({})
+})
+function streamAudio(res, n) {
+  const file = 'track-' + n + '.mp3'
+  if (existsSync(root + '/' + file)) res.sendFile(file, { root, dotfiles: 'allow' })
+  else if ((n - 1) % 7 < 5) res.sendFile(resolve('data/listening/' + Math.ceil(n / 7) + '.mp3'))
+  else res.sendFile(resolve('data/audio/' + n + '.mp3'))
+}
+app.get('/api/media/:id/:type/:n', (req, res) => {
+  const a = attempt(req)
+  if (!a.finished) available(a)
+  const n = Number(req.params.n)
+  check(a.test && Number.isInteger(n), 'Không tìm thấy nội dung.', 404)
+  if (req.params.type === 'listening') {
+    check(a.test === n && ['all', 'Listening'].includes(a.skill), 'Bản thu không thuộc bài.', 403)
+    res.sendFile(resolve('data/listening/' + n + '.mp3'))
+  } else if (req.params.type === 'audio') {
+    const i = n - (a.test - 1) * 7
+    check(
+      i > 0 && i <= 7 && (a.skill === 'all' || a.skill === (i <= 5 ? 'Listening' : 'Speaking')),
+      'Track không thuộc bài.',
+      403,
+    )
+    streamAudio(res, n)
+  } else {
+    const i = n - a.test * 18
+    const skill = i < 8 ? 'Reading' : i < 10 ? 'Writing' : i < 16 ? 'Listening' : 'Speaking'
+    check(i >= 0 && i <= 16 && (a.skill === 'all' || a.skill === skill), 'Trang không thuộc bài.', 403)
+    res.sendFile(resolve('data/book/' + n + '.webp'))
+  }
+})
+app.get('/api/audio/:n', (req, res) => {
+  check(req.user.role === 'admin', 'Cần tài khoản giáo viên.', 403)
+  const n = Number(req.params.n)
+  check(Number.isInteger(n) && n >= 1 && n <= 56, 'Track không hợp lệ.')
+  streamAudio(res, n)
+})
+app.post(
+  '/api/admin/lesson/:id',
+  express.raw({ type: 'application/pdf', limit: '60mb' }),
+  (req, res) => {
+    const a = activity(req, req.params.id)
+    check(
+      a.kind === 'lesson' && Buffer.isBuffer(req.body) && req.body.toString('ascii', 0, 5) === '%PDF-',
+      'Chọn tài liệu PDF.',
+    )
+    const file = 'lesson-' + a.id + '.pdf'
+    writeUpload(file, req.body)
+    run('UPDATE activities SET pdf=? WHERE id=?', file, a.id)
+    res.json({})
+  },
+)
+app.get('/api/book/:id/:type/:n', (req, res) => {
+  const a = attempt(req)
+  const book = lessons[a.activity]?.book
+  check(book, 'Bài học không tồn tại.', 404)
+  if (!a.finished && req.user.role !== 'admin') available(a)
+  const { type } = req.params
+  const n = Number(req.params.n)
+  check(Number.isInteger(n), 'Số trang không hợp lệ.')
+  if (type === 'key') {
+    check(a.finished && n >= 0 && n < book.keyPages, 'Hãy nộp bài trước khi xem đáp án.', 403)
+    res.sendFile(resolve('data/answers/' + book.id + '-' + n + '.webp'))
+  } else {
+    check(n >= book.theory && n <= book.parts.at(-1).end, 'Không tìm thấy trang.', 404)
+    res.sendFile(resolve('data/grammar/' + (book.volume === 1 ? 'v1-' : '') + n + '.webp'))
+  }
+})
+app.get('/api/lesson/:id', (req, res) => {
+  const a = activity(req, req.params.id)
+  if (req.user.role !== 'admin') available(a)
+  check(a.pdf, 'Chưa có tài liệu.', 404)
+  res.sendFile(a.pdf, { root, dotfiles: 'allow' })
+})
+app.post('/api/voice/:id/:part', express.raw({ type: 'audio/*', limit: '25mb' }), (req, res) => {
+  const a = attempt(req)
+  const { part } = req.params
+  const type = req.get('Content-Type')?.split(';')[0]
+  check(
+    a.user === req.user.id &&
+      !a.finished &&
+      ['all', 'Speaking'].includes(a.skill) &&
+      ['S1', 'S2'].includes(part),
+    'Không thể ghi âm.',
+    403,
+  )
+  available(a)
+  check(
+    Buffer.isBuffer(req.body) &&
+      ['audio/mp4', 'audio/webm', 'audio/mpeg', 'audio/ogg', 'audio/wav'].includes(type),
+    'Định dạng ghi âm không hỗ trợ.',
+  )
+  const file = 'voice-' + a.id + '-' + part
+  writeUpload(file, req.body)
+  run('INSERT OR REPLACE INTO recordings VALUES(?,?,?,?)', a.id, part, type, file)
+  res.json({})
+})
+app.get('/api/voice/:id/:part', (req, res) => {
+  const a = attempt(req)
+  const file = get('SELECT * FROM recordings WHERE attempt=? AND part=?', a.id, req.params.part)
+  check(file, 'Chưa có bản ghi.', 404)
+  res
+    .type(file.type)
+    .set('X-Content-Type-Options', 'nosniff')
+    .sendFile(file.path, { root, dotfiles: 'allow' })
+})
+app.use(express.static('dist'))
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error)
+  if (!error.status) console.error(error)
+  res.status(error.status || 500).json({
+    error:
+      error.status === 413 ? 'Tệp quá lớn.' : error.status ? error.message : 'Không lưu được dữ liệu.',
+  })
+})
+const server = app.listen(Number(process.env.PORT || 3000), '0.0.0.0', () =>
+  console.log('KeyUp đang chạy', server.address().port),
+)

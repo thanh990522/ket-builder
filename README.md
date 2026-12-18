@@ -1,0 +1,69 @@
+# KeyUp
+
+[**Mở KeyUp trên GitHub Pages**](https://thanh990522.github.io/gia-huy/)
+
+## Học trực tuyến trên GitHub Pages
+
+Bản công khai chạy trong trình duyệt, không cần tài khoản. Học liệu, đáp án, lời thoại và tệp nghe có trong kho công khai. Chỉ dùng để luyện tập. Người dùng có thể xem mã nguồn, thay đổi đồng hồ máy và xóa dữ liệu trình duyệt.
+
+- Chọn **Bài học** để học hai quyển English Grammar for KET, hoặc **Luyện đề** để luyện 8 đề Collins không bấm giờ.
+- Chọn **Homework → Tạo bài** để đặt thời lượng và hạn nộp theo giờ Việt Nam. Sao chép liên kết gửi cho học sinh. Liên kết chứa thiết lập của bài, nên tránh dùng tên riêng hoặc thông tin cá nhân. Bấm giờ khi học sinh chọn **Bắt đầu tính giờ**. Mở cùng liên kết sẽ tìm lại lượt làm bài trong trình duyệt này.
+- **Tiến độ** và bản ghi Speaking lưu trong IndexedDB trên thiết bị hiện tại. Xóa dữ liệu trang web hoặc kết thúc phiên ẩn danh có thể làm mất bài. Sau khi nộp hoặc khi xem lại, chọn **Tải kết quả CSV** để gửi thủ công cho giáo viên. CSV gồm câu trả lời và điểm từng câu, không gồm bản ghi. Hãy dùng kênh riêng khi gửi kết quả.
+- Bản công khai không đồng bộ tài khoản, điểm hay thao tác quản trị giữa nhiều thiết bị. Dùng bản máy chủ bên dưới cho lớp học có quản lý tập trung.
+
+### Cập nhật GitHub Pages
+
+GitHub Pages xuất bản từ thư mục gốc của nhánh `main`. Chạy `npm ci`, `npm test` và `npm run build:pages` trước khi đưa các thay đổi lên GitHub. Commit cả `index.html`, `.nojekyll` và `site/` cùng với mã nguồn và học liệu. Các đường dẫn tương đối hỗ trợ cả đường dẫn con `/gia-huy/`. Tránh phục vụ toàn bộ thư mục làm việc bằng máy chủ tĩnh vì có thể để lộ tệp riêng trên máy.
+
+## Bản máy chủ lớp học
+
+Website lớp học A2 Key bằng tiếng Việt. Ứng dụng dùng React, Vite, Express và SQLite trên một máy chủ. Bản thử trong Cloud đã được kiểm tra trên Node.js 24.
+
+### Khởi động máy chủ
+
+Trong thư mục dự án, chạy các lệnh sau.
+
+```sh
+npm ci
+npm run build
+npm test
+npm start
+```
+
+Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` đổi cổng. Dùng `npm run dev` để tạo lại giao diện và khởi động sau khi chỉnh sửa.
+
+### Hướng dẫn giáo viên trên máy chủ
+
+1. Chọn ảnh đại diện → **Quản trị giáo viên**. Dùng tên đăng nhập `admin`. Khi tạo cơ sở dữ liệu mới, ứng dụng lấy mật khẩu từ `ADMIN_PASSWORD` nếu có, hoặc tạo mật khẩu ngẫu nhiên và lưu trong `.local/admin-password.txt` trên máy chủ. Thiết lập biến sau khi đã tạo tài khoản sẽ không thay mật khẩu hiện có.
+2. Trong **Bài học** và **Luyện đề**, dùng nút khóa để đóng hoặc mở. Biểu tượng cài đặt dùng để đổi tên, đặt hạn theo giờ Việt Nam hoặc đính kèm tài liệu cho bài học. Giáo viên cũng có thể thêm PDF và ghi chú vào mục Tài liệu bổ sung.
+3. **Homework** ban đầu trống. Nút **Giao bài** tạo đề tự luyện cho cả lớp hoặc một học sinh đã đăng ký. Chọn một đề Collins hoặc một kỹ năng, thời lượng từ 1 đến 240 phút và hạn nộp tùy chọn. Mỗi học sinh làm một lần. Khi bắt đầu, đồng hồ chạy cả khi đóng trình duyệt. Máy chủ tự nộp bản đã lưu khi hết thời gian hoặc đến hạn, tùy thời điểm nào sớm hơn. Đóng bài ngăn lưu và bắt đầu lượt mới. Thao tác này không tạm dừng đồng hồ. Hạn nộp ở Bài học và Luyện đề cũng tự chốt bài dở dang.
+4. **Học sinh** hiển thị số bài đã nộp, số đề hoàn thành, Homework, tỉ lệ đúng và lịch sử. Chọn học sinh, lọc loại bài, bấm **Xem lại** để xem câu trả lời, nghe bản ghi và gửi nhận xét. Tỉ lệ đúng lấy tổng câu đúng chia tổng câu có chấm tự động ở các lượt nộp, tính cả câu bỏ trống. Bài viết, nói và câu cần diễn đạt tự do được giáo viên nhận xét riêng.
+5. Trong **Audio**, chọn đề và nghe từng phần. Để thay một đoạn riêng, chọn **Tải MP3 lên** hoặc **Chọn từ Drive**. Mỗi MP3 tối đa 60 MB. **Nhập nhiều MP3** cho phép xem và sửa đề xuất ghép theo số track hoặc tên đề, kỹ năng và số phần. Mỗi đề dùng 7 số track liên tiếp, gồm 5 Listening rồi 2 Speaking. Kiểm tra phần thi trước khi lưu. Bản thay được lưu trên máy chủ và sử dụng cho cả lần làm lẫn lần chữa bài.
+
+### Hướng dẫn học sinh trên máy chủ
+
+- Chọn ảnh đại diện → **Tạo tài khoản** để giữ bài đang làm trên thiết bị này, nhận Homework và đăng nhập từ máy khác. Phiên khách gắn với cookie trình duyệt. Đăng nhập vào tài khoản đã có không gộp bài của khách.
+- Vào **Bài học**, dùng nút **Quyển 1** hoặc **Quyển 2** trên đầu trang để chuyển sách. Mỗi quyển nhóm 3 Unit theo chủ đề, giữ số Lesson và Exercise của sách. Bấm một Lesson, đọc từng trang rồi chọn **Practice** ngay trong bài. Tờ đề có thể hiển thị cả bài lân cận trên cùng trang sách. Chọn số Exercise tương ứng với phiếu đang làm.
+- **Kiểm tra** xem đúng sai của riêng Exercise có đáp án tự động và cho phép sửa tiếp. **Nộp bài** chốt toàn bộ Lesson, mở đáp án cuối sách theo đúng Lesson và ghi nhận kết quả. Để tiếp tục sau, chờ trạng thái **Đã lưu** hoặc dùng nút quay lại. Phần đang xem được ghi nhớ trên trình duyệt hiện tại.
+- **Luyện đề** cho phép làm cả đề hoặc từng kỹ năng, không đếm ngược. Tua, phát lại và chọn tốc độ từ 0,5× đến 2×. Sau khi nộp, chọn Listening rồi **Xem trong lời thoại** để đến phần đánh dấu. Với Speaking, dùng micro trên HTTPS hoặc localhost, hoặc tải bản ghi âm tối đa 25 MB.
+- **Tiến độ** lưu bài làm và nhận xét. Học sinh có thể xem lại bài đã nộp sau khi giáo viên đóng bài.
+
+## Học liệu và giới hạn
+
+| Học liệu | Phạm vi |
+| --- | --- |
+| English Grammar for KET 1 | Lesson 1–9, 193 Exercise |
+| English Grammar for KET 2 | Lesson 10–18, 111 Exercise |
+| Collins A2 Key for Schools | 8 đề, 440 câu Reading và Listening tự chấm, 200 đoạn đánh dấu trong lời thoại |
+
+Hai sách ngữ pháp có 2.621 ô trả lời được chấm theo đáp án. Phần còn lại có ô tự luận và đáp án sách để đối chiếu. Cách nhóm Unit do ứng dụng đề xuất. Trang đề là ảnh từ sách. Đáp án nhập lại và lời thoại nhận dạng từ bản quét có thể còn lỗi. Với Test 6 Listening câu 6, ứng dụng chấp nhận cả 6.700 theo đáp án và 7.000 theo lời thoại.
+
+8 MP3 Listening trọn đề từ [thư mục Collins](https://drive.google.com/drive/folders/1d5RvVaGGuXR7UKG3hQB99F9pjvF2yhov) được lưu nguyên bản tại `data/listening`. Bản ghi được phát từ máy chủ với hỗ trợ HTTP Range. ID tệp, mã kiểm tra SHA-256 và mốc thời gian tính bằng giây nằm trong `data/listening.json`. Năm mốc đầu chỉ vị trí bắt đầu từng phần và mốc cuối chỉ thời lượng tệp. Trình phát dùng thanh tua riêng cho từng Part. Khi làm bài, chế độ tự chuyển phần được bật mặc định cho các phần gốc liên tiếp. Khi chữa bài, trình phát dừng cuối phần. Có thể dùng nút Phát lại hoặc thay đổi tốc độ bất cứ lúc nào.
+
+Thư mục Drive không có bản thu Speaking. 16 tệp Speaking trong `data/audio` dùng giọng tổng hợp tiếng Anh Anh tạo từ lời thoại bằng Piper (Alba và Alan), có ghi nhãn riêng trên giao diện. Học sinh không cần kết nối Drive để phát bản nghe có sẵn. Để nhập thêm từ Drive, máy chủ cần có quyền truy cập drive.google.com và drive.usercontent.google.com.
+
+## Vận hành
+
+- Lưu trữ bền vững và bảo mật thư mục `DATA_DIR` (mặc định `.local`). Thư mục chứa SQLite, mật khẩu khởi tạo nếu có, tệp bổ sung và bản ghi của học sinh. Dừng máy chủ trước khi sao chép cả thư mục để sao lưu. Không đưa dữ liệu này vào Git.
+- `npm test` chạy trên dữ liệu tạm. Nếu kiểm tra thủ công, có thể chạy `DATA_DIR=/tmp/keyup-demo PORT=3100 npm start` cho lớp thử riêng.
+- Mã nguồn và học liệu trong thư mục dự án là phần riêng với cấu hình Cloud. Bản nháp cấu hình không tự sao lưu mã nguồn. Trước khi dùng với lớp thật, bố trí máy chủ HTTPS có lưu trữ lâu dài và giới hạn truy cập cho lớp. Bản này cho phép khách dùng bài đang mở và tự đăng ký học sinh. Chỉ phân phối học liệu trong phạm vi được phép.

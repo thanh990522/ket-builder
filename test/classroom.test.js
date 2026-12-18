@@ -1,0 +1,109 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { DatabaseSync } from 'node:sqlite'
+
+test('classroom access, marking, reviews, teacher controls and server deadlines', async (t) => {
+  const dir = mkdtempSync(tmpdir() + '/keyup-')
+  const app = spawn(process.execPath, ['server.js'], {
+    env: { ...process.env, DATA_DIR: dir, ADMIN_PASSWORD: '', PORT: '0' },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  })
+  t.after(() => app.kill())
+  const [ready] = await once(app.stdout, 'data')
+  const url = 'http://127.0.0.1:' + String(ready).trim().split(' ').at(-1) + '/api/'
+  function client() {
+    let cookie = ''
+    return async (path, body, status = 200) => {
+      const headers = { 'X-KeyUp': '1', cookie }
+      if (body) headers['Content-Type'] = body instanceof Blob ? body.type : 'application/json'
+      const res = await fetch(url + path, {
+        method: body ? 'POST' : 'GET',
+        body: body instanceof Blob ? body : JSON.stringify(body),
+        headers,
+      })
+      if (res.headers.has('set-cookie')) cookie = res.headers.get('set-cookie').split(';')[0]
+      assert.equal(res.status, status, path)
+      return res.headers.get('content-type').includes('json') ? res.json() : res.arrayBuffer()
+    }
+  }
+  const admin = client(),
+    s = client(),
+    other = client()
+  for (const request of [admin, s, other]) assert.equal((await request('state')).activities.length, 26)
+  await admin('account', {
+    login: 'admin',
+    password: readFileSync(dir + '/admin-password.txt', 'utf8').trim(),
+  })
+  await s('account', { action: 'register', name: 'A', login: 'student', password: 'studentpass' })
+  await s('admin/activity', {}, 403)
+  const state = await s('state')
+  const test = state.activities[0]
+  await admin('admin/activity', { ...test, open: false })
+  await s('start/1', { skill: 'Reading' }, 403)
+  await admin('admin/activity', { ...test, open: true })
+  const reading = await s('start/1', { skill: 'Reading' })
+  assert.equal(reading.expires, null)
+  assert.equal(reading.result, undefined)
+  assert.equal((await s('start/1', { skill: 'Reading' })).id, reading.id)
+  await other('attempt/' + reading.id, undefined, 404)
+  await s('media/' + reading.id + '/audio/1', undefined, 403)
+  await s('attempt/' + reading.id, { answers: { R1: 'C' }, revision: 0 })
+  await s('attempt/' + reading.id, { answers: {}, revision: 0 }, 409)
+  const a = await s('attempt/' + reading.id, { answers: { R1: 'C' }, revision: 1, submit: true })
+  assert.equal(a.correct, 1)
+  assert.equal(a.total, 30)
+  assert.ok(a.scripts.every((x) => x === null))
+  await admin('admin/feedback/' + a.id, { feedback: 'Tốt' })
+  assert.equal((await s('attempt/' + a.id)).feedback, 'Tốt')
+  const g = await s('start/101', {})
+  assert.equal(g.expires, null)
+  assert.equal(g.book.parts.length, 15)
+  await s('book/' + g.id + '/key/0', undefined, 403)
+  await s('attempt/' + g.id, { revision: 0, answers: { G1_1: 'U' } })
+  const check = await s('check/' + g.id + '/1', { revision: 1 })
+  assert.equal(Object.keys(check).length, 25)
+  assert.ok(check.G1_1.ok)
+  await s('attempt/' + g.id, { revision: 1, answers: { G1_1: 'U' }, submit: true })
+  assert.ok((await s('book/' + g.id + '/key/0')).byteLength > 0)
+  const hw = {
+    kind: 'homework',
+    test: 2,
+    skill: 'Listening',
+    minutes: 1,
+    title: 'HW',
+    student: state.user.id,
+    open: true,
+  }
+  const { id } = await admin('admin/activity', hw)
+  assert.ok(!(await other('state')).activities.some((x) => x.id === id))
+  const h = await s('start/' + id, {})
+  assert.equal(h.expires - h.started, 60000)
+  assert.equal(h.scripts, undefined)
+  await s('attempt/' + h.id, { revision: 0, answers: { L1: 'C' } })
+  const db = new DatabaseSync(dir + '/classroom.db')
+  db.prepare('UPDATE attempts SET expires=? WHERE id=?').run(Date.now() - 1000, h.id)
+  db.close()
+  const auto = await s('start/' + id, {})
+  assert.equal(auto.id, h.id)
+  assert.equal(auto.correct, 1)
+  assert.equal(auto.scripts[0].hints.length, 5)
+  assert.equal(auto.scripts[5], null)
+  await s('media/' + reading.id + '/listening/1', undefined, 403)
+  await s('media/' + h.id + '/listening/1', undefined, 403)
+  const full = await s('media/' + h.id + '/listening/2')
+  assert.equal(full.byteLength, readFileSync('data/listening/2.mp3').length)
+  const audio = new Blob([readFileSync('data/audio/6.mp3')], { type: 'audio/mpeg' })
+  await admin('admin/track/8', audio)
+  assert.equal((await s('media/' + h.id + '/audio/8')).byteLength, audio.size)
+  const speak = await s('start/2', { skill: 'Speaking' })
+  await s('voice/' + speak.id + '/S1', audio)
+  await other('voice/' + speak.id + '/S1', undefined, 404)
+  assert.equal((await admin('voice/' + speak.id + '/S1')).byteLength, audio.size)
+  await admin('admin/activity', { ...state.activities[1], deadline: Date.now() - 10 })
+  assert.ok((await s('attempt/' + speak.id)).finished)
+  assert.equal((await admin('state')).reports.length, 4)
+})
