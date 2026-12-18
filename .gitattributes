@@ -1,0 +1,5 @@
+site/** linguist-generated=true
+index.html linguist-generated=true
+*.webp binary
+*.mp3 binary
+*.woff* binary
