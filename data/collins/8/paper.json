@@ -1,0 +1,368 @@
+{
+  "notices": [
+    {
+      "notice": "Back to school supplies\nBooks, pencils, rulers\nAll half price until Friday 10th.",
+      "prompt": "",
+      "choices": [
+        "You pay less for school things until Friday.",
+        "School things cost less after Friday.",
+        "Students need to bring their things to school on Friday."
+      ]
+    },
+    {
+      "notice": "Join our band!\nCan you sing or play an instrument?\nMeeting in Music Room, lunchtime",
+      "prompt": "",
+      "choices": [
+        "You need to be able to sing to join the band.",
+        "You can find out about joining the band at lunchtime.",
+        "There will be music lessons at lunchtime."
+      ]
+    },
+    {
+      "notice": "School lunch menu: Monday 11th October\n• Salad\n• Chicken, potatoes, vegetables\n• Fruit",
+      "prompt": "",
+      "choices": [
+        "The lunch menu is the same every day.",
+        "This is the food you can eat on this day.",
+        "You can choose only one thing on the menu."
+      ]
+    },
+    {
+      "notice": "Emily,\nI won’t be home in time to take you to photography club. Aunt Jan will collect you at 4. Please be ready.\nMum",
+      "prompt": "Why did Emily's mum write the message?",
+      "choices": [
+        "to check if Emily is at home",
+        "to remind Emily about photography club",
+        "to tell Emily who is taking her to photography club"
+      ]
+    },
+    {
+      "notice": "José,\nWei called. He’s lost the notes he took in maths and he wants to borrow yours. He’s coming here later.\nDad",
+      "prompt": "",
+      "choices": [
+        "José didn’t know that Wei lost his notes.",
+        "José must call Wei about the maths lesson.",
+        "José’s dad wants him to find Wei’s maths notes."
+      ]
+    },
+    {
+      "notice": "To: Louise\nFrom: Hilary\nLouise,\nWasn’t the exam awful?! Let’s meet for pizza on Saturday and talk about it. Lisa says she can come too. Are you free?\nHilary",
+      "prompt": "",
+      "choices": [
+        "Hilary wants to talk to Lisa about the exam.",
+        "Hilary and Louise had the same exam.",
+        "Louise knows that Lisa can meet her and Hilary on Saturday."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "Healthy teens",
+    "names": [
+      "Noor",
+      "Janice",
+      "Chloe"
+    ],
+    "texts": [
+      "Last month my class did a project about health and I learnt some useful information. We should eat at least seven portions of fruit and vegetables a day as well as meat and fish, eggs, milk and cheese. It’s fine to eat things like burgers and pizza sometimes, but too many could make us overweight and feel unwell. Exercise is also important. I took up yoga last week. It’s great for your body and a great way to relax.",
+      "I came across a magazine about keeping healthy while I was waiting at the dentist’s. A healthy diet is important for young people because we are still growing. The right diet keeps both our brain and body strong. Now I try to have food like fruit, vegetables, milk, fish and eggs every day, and I drink lots of water. I don’t exercise a lot but now I know it’s important. I’m going to start exercising regularly from Monday.",
+      "I started eating more healthily last year. I spent too much time playing video games and I didn’t go outside to exercise. I put on weight and started to feel tired. My friend suggested I start walking for half an hour each day. Well, it was a miracle cure! I became fitter and I even started to run. I lost weight, and the exercise gave me more energy. Now I run three times a week, I walk the dog every evening and I eat healthy foods. It’s important to look after yourself!"
+    ],
+    "questions": [
+      "Who started being healthier after reading about something?",
+      "Who has made the biggest change in her life?",
+      "Who learnt about the right food because of something she did at school?",
+      "Who makes sure she exercises a lot every week?",
+      "Who recommends not eating a lot of fast food?",
+      "Who isn’t very active now but knows she should exercise more?",
+      "Who started doing an activity a short time ago that will help her become healthier?"
+    ]
+  },
+  "article": {
+    "title": "Back to school ... and relax!",
+    "author": "by Robbie Nicholson",
+    "paragraphs": [
+      "School seemed easier when you were younger. Now things are different; there is lots more studying and lots of planning for the future. You can soon start feeling stressed, so here are some things you can do to feel more relaxed.",
+      "Plan ahead. Get a wall calendar or personal planner. Mark the dates of tests and exams on it. Note the dates when you have to give in projects, essays and other homework. List any other activities you have, like basketball practice. When your calendar starts to get full, say no to other activities until things calm down.",
+      "Stay ahead. If you feel that you are falling behind with your work and start becoming worried, let your teachers know. Almost all students have problems with something at school, so if you are having difficulty with a subject or a project, ask your teacher for help. If you take a few minutes to deal with the problem right away, you will save time and worry later.",
+      "Take notes. If you take notes and read them before class begins or while you are studying for an exam, you can ask a teacher to explain anything you don’t understand. It can also be helpful to check that you have understood your notes with a friend after class, but make sure your friend really understands the lesson! Learning good note-taking skills in school will also help you do well at university, when good lecture notes are very important if you want to get good marks."
+    ],
+    "questions": [
+      {
+        "prompt": "What does the writer say can be a reason for stress?",
+        "choices": [
+          "not knowing what to do in the future",
+          "having many things to do at school",
+          "feeling unhappy about getting older"
+        ]
+      },
+      {
+        "prompt": "It is a good idea to use a calendar because",
+        "choices": [
+          "it helps you do your homework.",
+          "it helps you save time during the week.",
+          "it stops you from doing too much."
+        ]
+      },
+      {
+        "prompt": "If you are finding lessons difficult,",
+        "choices": [
+          "you shouldn’t try to deal with the problem by yourself.",
+          "you must ask your teachers for extra homework.",
+          "you can study with students who have the same problem."
+        ]
+      },
+      {
+        "prompt": "Students should look at their notes",
+        "choices": [
+          "with a teacher.",
+          "during an exam.",
+          "before class."
+        ]
+      },
+      {
+        "prompt": "Good note-taking skills will help you",
+        "choices": [
+          "get into a good university.",
+          "write good lectures.",
+          "in the future."
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "The Amazon River",
+    "text": "The Amazon River begins in the Andes Mountains and # more than 6,000 kilometres to the Atlantic Ocean. It is the second longest river in the world. Most of the river’s water comes from rain. During the wet #, there is so much water in the river that it is 190 kilometres # near the sea. The river goes mainly # rainforests, not cities. That is why there are no # that go across it. More than half of the river is in Brazil, in the world’s largest rainforest. The Amazon rainforest has the # number of plant and animal species on Earth - more than 40,000 different kinds of plants and about 3,000 kinds of fish - and there are still many more animals and plants for us to discover.",
+    "choices": [
+      [
+        "travels",
+        "moves",
+        "goes"
+      ],
+      [
+        "age",
+        "date",
+        "season"
+      ],
+      [
+        "strong",
+        "wide",
+        "deep"
+      ],
+      [
+        "in",
+        "on",
+        "through"
+      ],
+      [
+        "bridges",
+        "buildings",
+        "corners"
+      ],
+      [
+        "greatest",
+        "best",
+        "least"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Emilia",
+    "to": "Alex",
+    "example": "for",
+    "text": "Hi Alex,\nAre you ready # the camping trip? We have to be # school at 6 a.m. tomorrow morning. Mum told me to take a warm jacket with me because # may be cold. I’m really excited about the trip. It’s # to be a lot of fun. I’ve # been camping before.\nAre you taking your swimming costume? Mrs Smith says we will be near # lake, but I think it will be # cold to go swimming. Oh, and I’ve packed lots of snacks, too!"
+  },
+  "writing": {
+    "intro": "You want to invite your English friend Neil to your house this weekend. Write an email to Neil.",
+    "points": [
+      "invite Neil to your house this weekend",
+      "say what day and time Neil could come",
+      "tell Neil what you can do at your house."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "What time is Derek’s train?",
+      "choices": [
+        "5:05",
+        "5:40",
+        "6:10"
+      ]
+    },
+    {
+      "prompt": "How will they get to the dentist’s office?"
+    },
+    {
+      "prompt": "What does the boy have to buy?"
+    },
+    {
+      "prompt": "What do they need from the supermarket?"
+    },
+    {
+      "prompt": "What does Rachel’s mother suggest?"
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a student giving a talk about the world’s tallest building.",
+    "title": "A problem with the Burj Khalifa, the world’s tallest building",
+    "rows": [
+      [
+        "Height",
+        "800 metres"
+      ],
+      [
+        "Problem",
+        "The windows get #"
+      ],
+      [
+        "Number of people in the team",
+        "#"
+      ],
+      [
+        "Number of windows",
+        "#"
+      ],
+      [
+        "The time the job takes",
+        "# months"
+      ],
+      [
+        "Type of job",
+        "dangerous but #"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear Sam talking to her friend Ivan about joining a gym.",
+    "questions": [
+      {
+        "prompt": "The gym is next to the",
+        "choices": [
+          "park.",
+          "library.",
+          "department store."
+        ]
+      },
+      {
+        "prompt": "Sam says the gym is",
+        "choices": [
+          "not very big.",
+          "often busy.",
+          "not expensive."
+        ]
+      },
+      {
+        "prompt": "Ivan suggests it is better to pay for the gym",
+        "choices": [
+          "every time you go.",
+          "every month.",
+          "once a year."
+        ]
+      },
+      {
+        "prompt": "What else does the gym have?",
+        "choices": [
+          "a café and a juice bar",
+          "a swimming pool and a café",
+          "a juice bar and a swimming pool"
+        ]
+      },
+      {
+        "prompt": "What does Ivan think?",
+        "choices": [
+          "Sam does a lot of sport.",
+          "Sam should join the gym.",
+          "She has a lot of free time."
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear two friends talking about a pair of sunglasses.\nWhat doesn’t the girl like about them?",
+      "choices": [
+        "the shape",
+        "the colour",
+        "the size"
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking about his journey to school this morning.\nHow did he get there?",
+      "choices": [
+        "He walked.",
+        "He came by bus.",
+        "He came by car."
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her friend about a new mobile phone.\nWhy did she buy it?",
+      "choices": [
+        "She needed a better camera.",
+        "Her old phone stopped working.",
+        "It wasn’t expensive."
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking to his friend about an accident.\nWhat happened?",
+      "choices": [
+        "He broke his finger.",
+        "He cut his finger.",
+        "He broke his arm."
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her friend about a party.\nWhat does she need help with?",
+      "choices": [
+        "putting things on the table",
+        "preparing the food",
+        "decorating the place"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Bella talking to a school advisor about different subjects. What does each person suggest that she study at university?",
+    "label": "People",
+    "example": [
+      "Bella",
+      "E"
+    ],
+    "items": [
+      "Dad",
+      "Mum",
+      "brother",
+      "manager",
+      "grandfather"
+    ],
+    "category": "Subjects",
+    "choices": [
+      "art",
+      "mathematics",
+      "teaching",
+      "medicine",
+      "history",
+      "music",
+      "geography",
+      "science"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "Where do you live, Candidate B?",
+      "Candidate B, what kind of music do your friends listen to?",
+      "What kind of music do you often listen to, Candidate B?",
+      "Now, let's talk about your home. Candidate B, what is your favourite room in your home?",
+      "What do you like best about your bedroom, Candidate B?",
+      "Now Candidate B, please tell me about something you don't like about your home."
+    ],
+    [
+      "Do you like these different types of weather? Say why or why not.",
+      "Why do you like cool and windy weather?",
+      "Candidate B, how do you feel about rainy weather?",
+      "And you, Candidate B, which of these types of weather do you like best?",
+      "Now, do you prefer the summer or the winter, Candidate B?",
+      "Why, Candidate B?",
+      "And you, Candidate B? Do you prefer to visit hot countries or cold countries on holiday?"
+    ]
+  ]
+}

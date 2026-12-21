@@ -1,0 +1,368 @@
+{
+  "notices": [
+    {
+      "notice": "John,\nDad’s taken the car to the garage. There’s money for you on the table so you can catch the bus to school.\nLove, Mum",
+      "prompt": "",
+      "choices": [
+        "Dad will drive John to school.",
+        "John will need money to get to school.",
+        "Mum wants John to give the money to Dad."
+      ]
+    },
+    {
+      "notice": "STUDENTS\nSCHOOL TRIP\nYour parents must complete the forms. Please return them by Friday.",
+      "prompt": "",
+      "choices": [
+        "Students can only return the forms on Friday.",
+        "Students’ parents must return the forms.",
+        "Students can’t go on the trip if their parents don’t complete the forms."
+      ]
+    },
+    {
+      "notice": "To: Jason\nFrom: Emma\nJason,\nI have tickets to the music festival.\nIt starts at 10 a.m. but let’s meet at the train station earlier.\nEmma",
+      "prompt": "",
+      "choices": [
+        "Jason will meet Emma before ten o’clock.",
+        "Emma will meet Jason at the station at ten o’clock.",
+        "Jason will buy tickets for the festival before ten o’clock."
+      ]
+    },
+    {
+      "notice": "Badminton coach\n£15 an hour\nBeginners can borrow equipment.\nPlease wear trainers.",
+      "prompt": "",
+      "choices": [
+        "Some people don’t pay for lessons.",
+        "Everyone must wear the right type of shoes.",
+        "Beginners must bring a racket to lessons."
+      ]
+    },
+    {
+      "notice": "Kyle,\nI need a Saturday job. How do I start?\nPlease tell me what to do.\nSam",
+      "prompt": "What should Kyle do?",
+      "choices": [
+        "Give Sam a job.",
+        "Tell Sam about his job.",
+        "Give Sam some advice."
+      ]
+    },
+    {
+      "notice": "Classroom rules\nPlease wear a white coat and safety glasses before entering the science lab.",
+      "prompt": "",
+      "choices": [
+        "Put on the right clothes and then go into the lab.",
+        "Enter the lab and then put on the right clothes.",
+        "Wear your school uniform during science lessons."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "Three teenagers talk about their hobbies",
+    "names": [
+      "Ahmed",
+      "Victor",
+      "Christophe"
+    ],
+    "texts": [
+      "I spend very little of my free time indoors. I take part in marathons and I make videos about running. I have a YouTube channel where I upload them, and I have many followers. I love running and the videos give me a chance to share my training with others. It’s great to read the comments that people leave. They say they are better runners after they watch the videos.",
+      "I don’t remember when I learned to cook. Mum says I started when I was five years old. I watched her as she prepared our meals and I quickly became good at it because I practised my cooking skills every day. At the weekend, I use my free time to learn new recipes. I enjoy cooking for my family, and I put pictures of my meals online. The good thing about being the chef is you don’t have to wash up afterwards. My sister does that!",
+      "My friends enjoy writing blogs in their spare time and my brother loves doing sports outside, but I prefer to make things. I’m a member of the science club at school. Last month, we entered a competition. The school with the best ideas was invited to a science fair in London. And that was my school! We made a 3D-printer. You can make anything you like with it. The judges really liked our printer and we got first prize! We were so happy! Our parents were at the fair and they were very proud of us."
+    ],
+    "questions": [
+      "Who prefers being outside in his free time?",
+      "Who learned a skill from a parent?",
+      "Who does a sport as a hobby?",
+      "Who has a hobby that is different from his friends’ hobbies?",
+      "Who has a hobby that helps others?",
+      "Who won something doing their hobby?",
+      "Who says that people have told him they like what he does?"
+    ]
+  },
+  "article": {
+    "title": "A school for all",
+    "author": "by Karen Green, 13",
+    "paragraphs": [
+      "Most children have lessons in a school building, but there are some parts of the world where students don’t learn in buildings. Their schools are in very unusual places. The Hope Bus in Iraq is one such school.",
+      "After years of war, many Iraqi children couldn’t go to school. They didn’t have books, pens or pencils. A lot of school buildings were damaged or unsafe. Unfortunately, it is expensive to build new schools and it also takes a long time to build them. It is also dangerous and difficult for Iraqi children to travel to school.",
+      "Then, one day, a group of people had an idea. They decided to make a school where all children could learn. If the children couldn’t travel to school, the school would travel to them. So they bought an old bus and gave it a makeover. First, they painted the outside in a bright colour. Then they changed the inside. They took out the bus seats and added 20 desks - enough for 50 students. They also added a TV and a blackboard for the teachers. The bus became a school on wheels.",
+      "Today, the Hope Bus travels around Iraq’s capital city, Baghdad. Children can sit inside and learn in a quiet and safe place. They can learn both English and Arabic and they can make lots of new friends. The team who created the Hope Bus want to make twelve more buses to give all children an education and a better future."
+    ],
+    "questions": [
+      {
+        "prompt": "What does the writer say in the first paragraph?",
+        "choices": [
+          "The Hope Bus is in an unusual part of the world.",
+          "The Hope Bus is different from other schools.",
+          "The Hope Bus is a very strange building."
+        ]
+      },
+      {
+        "prompt": "Many Iraqi children",
+        "choices": [
+          "didn’t have anywhere to learn.",
+          "had safe places to live.",
+          "wanted more modern schools."
+        ]
+      },
+      {
+        "prompt": "What is special about the Hope Bus?",
+        "choices": [
+          "Children can easily travel to it.",
+          "Teachers can get to school quickly.",
+          "The school can travel to the children."
+        ]
+      },
+      {
+        "prompt": "The people who made the Hope Bus changed it by",
+        "choices": [
+          "putting in equipment and giving students somewhere to sit.",
+          "adding many more seats inside the bus.",
+          "giving each student a TV and a blackboard."
+        ]
+      },
+      {
+        "prompt": "What do the people who made the Hope Bus want?",
+        "choices": [
+          "They want more children to use the Hope Bus.",
+          "They want to help more children learn.",
+          "They want schools in Baghdad to make their own buses."
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "Marie Skłodowska Curie",
+    "text": "Marie Skłodowska was born in Poland in 1867. She was very # but because she was a girl she couldn’t go to university in Poland. In 1891, she # to Paris to study physics and mathematics. In 1894, Marie # another scientist, Pierre Curie. They got married and they did a lot of important scientific work together. In 1897, Marie and Pierre’s daughter, Irène, was #. In 1903, Marie and Pierre won the Nobel Prize in Physics. This is one of the most # prizes in the world for science and Marie was the first woman to win one. In 1904, Pierre had a terrible # and died, but Marie carried on working in science, and in 1911 she won a second Nobel prize, this time in chemistry.",
+    "choices": [
+      [
+        "rich",
+        "famous",
+        "clever"
+      ],
+      [
+        "moved",
+        "lived",
+        "left"
+      ],
+      [
+        "met",
+        "knew",
+        "learnt"
+      ],
+      [
+        "grown",
+        "born",
+        "made"
+      ],
+      [
+        "terrible",
+        "modern",
+        "important"
+      ],
+      [
+        "appointment",
+        "ambulance",
+        "accident"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Leon",
+    "to": "Phil",
+    "example": "for",
+    "text": "Hi Phil,\nMy family and I went to Germany # three days in April. We don’t really like beach holidays, so we took a trip to Berlin instead. When we go # holiday, we usually visit lots of museums but we didn’t have time # see everything this time. We went to the Berlin Wall and the Brandenburg Gate. We read # them in a guidebook before we visited them. They # both really interesting.\nWhat kind of holidays # you like - beach holidays # city trips?\nWrite back soon.\nLeon"
+  },
+  "writing": {
+    "intro": "You are going camping with your English friend Alex this weekend. Write an email to Alex.",
+    "points": [
+      "say what time is a good time to meet",
+      "tell him what to bring",
+      "say what activities you can do while camping."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "Who is the girl’s brother?"
+    },
+    {
+      "prompt": "What project did Kim finish for school?"
+    },
+    {
+      "prompt": "What will Mark have for lunch?"
+    },
+    {
+      "prompt": "What time does Sam’s hockey lesson start?",
+      "choices": [
+        "2:00",
+        "2:30",
+        "3:00"
+      ]
+    },
+    {
+      "prompt": "Which building is nearest to them?"
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a boy telling people about his business.",
+    "title": "Henry Divani",
+    "rows": [
+      [
+        "Age",
+        "14"
+      ],
+      [
+        "Started at the age of",
+        "#"
+      ],
+      [
+        "Title of book",
+        "The Adventures of #"
+      ],
+      [
+        "Price",
+        "£9.99 and then £#"
+      ],
+      [
+        "Sold",
+        "10,000 copies in the first month and # in the second month"
+      ],
+      [
+        "Starts writing",
+        "at # every morning"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear Lily talking on the phone to her friend Ethan about an accident.",
+    "questions": [
+      {
+        "prompt": "What happened to Ethan in the accident?",
+        "choices": [
+          "He broke his foot.",
+          "He cut his head.",
+          "He hurt his arm."
+        ]
+      },
+      {
+        "prompt": "How did Ethan go to hospital?",
+        "choices": [
+          "An ambulance took him there.",
+          "He went there by car.",
+          "His neighbour drove him there."
+        ]
+      },
+      {
+        "prompt": "Ethan can’t go to school for",
+        "choices": [
+          "a month.",
+          "a week.",
+          "a few days."
+        ]
+      },
+      {
+        "prompt": "What will Ethan probably do at home?",
+        "choices": [
+          "He will play video games.",
+          "He will watch TV all day.",
+          "He will study and do homework."
+        ]
+      },
+      {
+        "prompt": "Lily offers to",
+        "choices": [
+          "come and see Ethan.",
+          "do Ethan’s homework for him.",
+          "help Ethan with lessons at school."
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear two friends talking about the best way to go home.\nWhich is the shortest way?",
+      "choices": [
+        "across the fields",
+        "over the hill",
+        "around the lake"
+      ]
+    },
+    {
+      "prompt": "You will hear Ivan talking to his friend Megan.\nWhat did Megan do about her problem?",
+      "choices": [
+        "She went swimming.",
+        "She did some special exercises.",
+        "She changed her trainers."
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to a shop assistant.\nWhat can’t she do?",
+      "choices": [
+        "leave one skirt with the shop assistant",
+        "try on more than five skirts",
+        "go into the changing room at this time"
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking to his mother.\nWhat does she want him to do?",
+      "choices": [
+        "start washing his football kit",
+        "stop buying expensive football boots",
+        "take care of his football boots"
+      ]
+    },
+    {
+      "prompt": "You will hear a teacher talking to a student.\nWhy is he talking to her?",
+      "choices": [
+        "to ask her if he can share her work",
+        "to ask her to make a school website",
+        "to ask her to do a project about their town"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Tom and Ivy planning what they would like to do in the school holidays. What activity will they do on each day?",
+    "label": "Days",
+    "example": [
+      "Monday",
+      "E"
+    ],
+    "items": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "category": "Activities",
+    "choices": [
+      "zoo",
+      "castle",
+      "beach",
+      "market",
+      "boat trip",
+      "guided tour",
+      "museum",
+      "shopping"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "And where do you live, Candidate B?",
+      "Candidate B, why do you think young people usually dislike homework?",
+      "Do you think it's important to do your homework, Candidate B?",
+      "Now, let's talk about food. Candidate B, what do you usually have for breakfast?",
+      "What food do you eat at school, Candidate B?",
+      "Now Candidate B, please tell me something about the kind of food you don't like to eat."
+    ],
+    [
+      "Do you like these different types of holiday? Say why or why not.",
+      "Why do you like beach holidays?",
+      "Candidate B, why do you enjoy city breaks?",
+      "And you, Candidate B, which of these holidays do you like the best?",
+      "Thank you. Now, would you prefer to go on holiday with your family or friends, Candidate B?",
+      "Why, Candidate B?",
+      "And you, Candidate B? Do you prefer holidays in your country or holidays in other countries?"
+    ]
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "notices": [
+    {
+      "notice": "SALE!\nBuy a swimming costume and get 50% discount on a pair of sunglasses.",
+      "prompt": "",
+      "choices": [
+        "Everything in the shop is half price.",
+        "If you buy a swimming costume, you will pay half price.",
+        "You could pay less if you buy two things."
+      ]
+    },
+    {
+      "notice": "Hi Ellie\nI’m going to the photography exhibition on Saturday. Do you want to come? You can buy tickets online. Let me know soon!\nTina",
+      "prompt": "",
+      "choices": [
+        "Ellie needs to buy a ticket soon.",
+        "Ellie needs to tell Tina if she can go to the exhibition.",
+        "Tina needs to buy a ticket online for Ellie."
+      ]
+    },
+    {
+      "notice": "To: Sam\nFrom: Mrs Smith\nSam,\nPlease meet me in my office to discuss your project. I’m free at 1 p.m. and after the last lesson.\nMrs Smith",
+      "prompt": "",
+      "choices": [
+        "Sam must talk to Mrs Smith about the lesson.",
+        "Mrs Smith is going to teach Sam at 1 p.m.",
+        "Mrs Smith wants to talk to Sam this afternoon."
+      ]
+    },
+    {
+      "notice": "REPAIRS: BIKES, SKATEBOARDS, SCOOTERS\nOpen Tuesday–Saturday\nClosed Sunday–Monday\nFirst repair: 10% discount",
+      "prompt": "",
+      "choices": [
+        "New customers will pay less the first time they go to the shop.",
+        "Customers can buy bikes for less during the week.",
+        "The shop will repair things on Mondays."
+      ]
+    },
+    {
+      "notice": "Hi Tony,\nI’ve uploaded my festival photos. I’ve shared them on Instagram. The band played really well. Tell me what you think!\nMaria",
+      "prompt": "What should Tony do?",
+      "choices": [
+        "upload his photos from the festival to Instagram",
+        "give Maria his opinion of the photos",
+        "ask Maria to send him the festival photos"
+      ]
+    },
+    {
+      "notice": "WEBSITE-BUILDING CLUB\nThis week’s meeting takes place at 3.30 p.m. in the library, not the computer room.",
+      "prompt": "",
+      "choices": [
+        "The place where the club meets is different this week.",
+        "The club meets in different rooms and at different times every week.",
+        "The club will not meet in the computer room anymore."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "Travel experiences",
+    "names": [
+      "Jenny",
+      "Megan",
+      "Maria"
+    ],
+    "texts": [
+      "My family and I go on holiday to faraway places a lot. I spend hours in airports and on planes, and sometimes I get bored. Last winter we went to Singapore. When we arrived at the airport in Manchester, there was a terrible thunderstorm and our flight was delayed for five hours. Luckily, I had my laptop and my camera with me. I like making videos of our trips, so I kept busy and the time went quickly.",
+      "Last June, I went to the UK to study at a language school. There were people there from all over the world and I made some new friends. One Saturday, we went to a music festival. It was in a field in the countryside. It was a sunny day, so I wore my new sandals. That was a mistake. It started raining at midday and it never stopped. My feet got wet, cold and muddy. However, I enjoyed myself, and the music was brilliant. Next time I’ll wear boots!",
+      "Last summer I went on a school trip to London. On the first day we went sightseeing, but there were a lot of people everywhere because the city is so popular, so we had to queue a lot. We walked all day and my feet were tired by the end of the day. That evening I decided to stay in the hotel to rest. While I was in the hotel, my friends went on an exciting night tour of the city - on a bus!"
+    ],
+    "questions": [
+      "Who went on holiday with her friends?",
+      "Who says that it can be boring to go on long journeys?",
+      "Who made a mistake with her shoes?",
+      "Who did something she enjoys while she was waiting?",
+      "Who had fun even though the weather was bad?",
+      "Who missed an enjoyable experience with her friends?",
+      "Who says they often travel?"
+    ]
+  },
+  "article": {
+    "title": "The first musical instrument",
+    "author": "by Jared Keene, age 12",
+    "paragraphs": [
+      "Music has been an important part of people’s lives for thousands of years. Long before musicians wrote music, people were playing their own instruments and making music.",
+      "Some of the oldest instruments ever found are more than 40,000 years old! They’re flutes, and they come from a cave in the south of Germany. Instruments like flutes are called wind instruments; you play them by blowing air into them with your mouth. The flutes in the cave were long and thin with small holes.",
+      "There were also many paintings on the walls of the cave. They are some of the oldest paintings in the world and they show people in their daily lives. The paintings help us learn about life in the past.",
+      "Scientists believe that thousands of years ago, people sat around fires and played the flutes for entertainment. They shared songs and music together. This helped them to build friendships.",
+      "When scientists found the first flute, they didn’t know what it was because it was broken. One scientist, Maria Malina, thought it might be an instrument, so she put the pieces together. And she was right!",
+      "The flute was made from the bone of a bird’s leg. When people played the flutes, they found that they could play five different notes - five different sounds - just like music today. It’s impossible to know what kind of music people played thousands of years ago, but now we know what one instrument sounded like!"
+    ],
+    "questions": [
+      {
+        "prompt": "What is the text about?",
+        "choices": [
+          "very old cave paintings",
+          "how to make a musical instrument",
+          "a kind of musical instrument"
+        ]
+      },
+      {
+        "prompt": "The flutes in the cave are special because",
+        "choices": [
+          "there aren’t many in the world.",
+          "they come from Germany.",
+          "they are very old."
+        ]
+      },
+      {
+        "prompt": "The paintings in the cave show",
+        "choices": [
+          "how people lived in the past.",
+          "how the flutes were made.",
+          "the kind of songs people sang."
+        ]
+      },
+      {
+        "prompt": "At first, scientists didn’t know the instrument was a flute because",
+        "choices": [
+          "it was in pieces.",
+          "the pieces were from a bird’s leg.",
+          "no one had seen an ancient flute before."
+        ]
+      },
+      {
+        "prompt": "Today we know",
+        "choices": [
+          "the kind of music that people played thousands of years ago.",
+          "the sound that flutes made thousands of years ago.",
+          "that people played only five notes thousands of years ago."
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "Greta Thunberg",
+    "text": "Greta Thunberg was born in Sweden. At 16 years old, she started a group of # people against climate change. Greta was # about the terrible things happening to our planet. She thought people weren’t doing enough to solve them. So, in August 2018, Greta and a group of students had a # in the centre of Stockholm. Greta wanted journalists and people around the world to listen to the group. It was a difficult #! But with the help of social media, people started listening. Then, in December 2018, Greta got her chance to speak at the UN climate meeting in Poland. Many people around the world have become # in her work. Greta knows it isn’t going to be easy to change the world. But she # that we can all make a difference.",
+    "choices": [
+      [
+        "little",
+        "small",
+        "young"
+      ],
+      [
+        "worried",
+        "afraid",
+        "bored"
+      ],
+      [
+        "lesson",
+        "meeting",
+        "appointment"
+      ],
+      [
+        "job",
+        "career",
+        "work"
+      ],
+      [
+        "important",
+        "careful",
+        "interested"
+      ],
+      [
+        "tells",
+        "believes",
+        "guesses"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Prisha",
+    "to": "Cara",
+    "example": "for",
+    "text": "Hi Cara,\nThanks # your email and the photos of your hometown. I enjoy reading # your life in Edinburgh. It’s very different from my life in New Delhi. I was interested to learn that you have the same hobby # me. I love collecting old photos, #. Can # send me one from Scotland? I have photos of Delhi, Tokyo, Hong Kong, New York # London. My favourite is one of the Red Fort in New Delhi. It’s from 1858! What # your favourite photos?\nPlease write soon!\nPrisha"
+  },
+  "writing": {
+    "intro": "You want to go to the cinema on Saturday with your English friend Ben. Write an email to Ben.",
+    "points": [
+      "ask Ben to go to the cinema on Saturday",
+      "say which cinema you want to go to",
+      "say how you will travel there."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "Which is the most popular place?"
+    },
+    {
+      "prompt": "What does John like to do on the bus to school?"
+    },
+    {
+      "prompt": "When does the girl have a geography lesson?",
+      "choices": [
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ]
+    },
+    {
+      "prompt": "When does badminton practice usually start?",
+      "choices": [
+        "4:00",
+        "4:15",
+        "4:30"
+      ]
+    },
+    {
+      "prompt": "What present will they buy?"
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a woman talking to some people about a new library.",
+    "title": "Library Information for Students",
+    "rows": [
+      [
+        "Opening date",
+        "Saturday 5th June"
+      ],
+      [
+        "Usual opening hours",
+        "8 a.m. to #"
+      ],
+      [
+        "Friday summer closing time",
+        "#"
+      ],
+      [
+        "Travel time",
+        "By bus # minutes from city centre"
+      ],
+      [
+        "Bus ticket price",
+        "#"
+      ],
+      [
+        "Office phone number",
+        "#"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear Tom talking to his dad about his birthday party.",
+    "questions": [
+      {
+        "prompt": "How does Tom’s dad feel about the party at first?",
+        "choices": [
+          "He thinks it’s a great idea.",
+          "He’s unsure about the idea.",
+          "He doesn’t think there is any need for it."
+        ]
+      },
+      {
+        "prompt": "How many friends does Tom want to invite?",
+        "choices": [
+          "thirteen",
+          "fourteen",
+          "twenty-five"
+        ]
+      },
+      {
+        "prompt": "Eva’s mother is from",
+        "choices": [
+          "the UK.",
+          "the USA.",
+          "Brazil."
+        ]
+      },
+      {
+        "prompt": "Where was Eva’s party?",
+        "choices": [
+          "at a disco",
+          "at a restaurant",
+          "at home"
+        ]
+      },
+      {
+        "prompt": "Tom’s dad says that they",
+        "choices": [
+          "don’t have to invite all the family.",
+          "have to invite the neighbours.",
+          "have to invite everyone they know."
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear a customer talking to a shop assistant.\nWhy does he want to return the jacket?",
+      "choices": [
+        "There is something wrong with it.",
+        "It isn’t big enough for him.",
+        "It is the wrong colour."
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking about her best friend, Danielle.\nWhat does Danielle look like?",
+      "choices": [
+        "She has long hair and blue eyes.",
+        "She has short hair and green eyes.",
+        "She has dark hair and green eyes."
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her dentist.\nWhy is she unhappy?",
+      "choices": [
+        "She has broken her tooth.",
+        "She has a toothache.",
+        "She has lost a lot of blood."
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking about their plans.\nWhat do they decide to do at the weekend?",
+      "choices": [
+        "go shopping",
+        "watch TV",
+        "go to the beach"
+      ]
+    },
+    {
+      "prompt": "You will hear a mother talking to her son, Harry.\nWhat does Harry’s mum ask him to do?",
+      "choices": [
+        "tidy his bedroom",
+        "throw the rubbish out",
+        "fix his skateboard"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Billy talking to Lucy about a camping trip. What will each person bring to the camp?",
+    "label": "People",
+    "example": [
+      "Lucy",
+      "D"
+    ],
+    "items": [
+      "Mark",
+      "Billy",
+      "Alicia",
+      "Tina",
+      "Emma"
+    ],
+    "category": "Items",
+    "choices": [
+      "knives and forks",
+      "lamp",
+      "tent",
+      "food",
+      "torch",
+      "sleeping bags",
+      "cups",
+      "gas cooker"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "Where do you come from, Candidate B?",
+      "Candidate B, what kind of sports do you do?",
+      "Where do you do sports, Candidate B?",
+      "Now, let's talk about clothes. Candidate B, what kind of clothes do you usually wear?",
+      "How often do you buy new clothes, Candidate B?",
+      "Now Candidate B, please tell me something about the kind of clothes you don't like to wear."
+    ],
+    [
+      "Do you like these different free-time activities? Say why or why not.",
+      "Which activity do you like the best?",
+      "Candidate B, do you think going surfing with friends is dangerous?",
+      "And you, Candidate B, which of these free-time activities do you like doing with your friends?",
+      "Thank you. Now, do you prefer doing free-time activities after school or at the weekend, Candidate B?",
+      "Why is that, Candidate B?",
+      "And you, Candidate B? Do you prefer being active or relaxing at home?",
+      "Why, Candidate B?"
+    ]
+  ]
+}

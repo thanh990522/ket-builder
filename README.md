@@ -6,7 +6,7 @@
 
 Bản công khai chạy trong trình duyệt, không cần tài khoản. Học liệu, đáp án, lời thoại và tệp nghe có trong kho công khai. Chỉ dùng để luyện tập. Người dùng có thể xem mã nguồn, thay đổi đồng hồ máy và xóa dữ liệu trình duyệt.
 
-- Chọn **Bài học** để học English Grammar for KET, hoặc **Luyện đề** để luyện 8 đề Collins không bấm giờ.
+- Chọn **Bài học** để học English Grammar for KET, hoặc [**Luyện đề**](https://thanh990522.github.io/gia-huy/#collins) để luyện 8 đề Collins không bấm giờ.
 - Chọn **Homework → Tạo bài** để đặt thời lượng và hạn nộp theo giờ Việt Nam. Sao chép liên kết gửi cho học sinh. Liên kết chứa thiết lập của bài, nên tránh dùng tên riêng hoặc thông tin cá nhân. Bấm giờ khi học sinh chọn **Bắt đầu tính giờ**. Mở cùng liên kết sẽ tìm lại lượt làm bài trong trình duyệt này.
 - **Tiến độ** và bản ghi Speaking lưu trong IndexedDB trên thiết bị hiện tại. Xóa dữ liệu trang web hoặc kết thúc phiên ẩn danh có thể làm mất bài. Sau khi nộp hoặc khi xem lại, chọn **Tải kết quả CSV** để gửi thủ công cho giáo viên. CSV gồm câu trả lời và điểm từng câu, không gồm bản ghi. Hãy dùng kênh riêng khi gửi kết quả.
 - Bản công khai không đồng bộ tài khoản, điểm hay thao tác quản trị giữa nhiều thiết bị. Dùng bản máy chủ bên dưới cho lớp học có quản lý tập trung.
@@ -61,11 +61,15 @@ Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` 
 | English Grammar for KET | Lesson 1–18, 304 bài tập |
 | Collins A2 Key for Schools | 8 đề, 440 câu Reading và Listening tự chấm, 200 đoạn đánh dấu trong lời thoại |
 
-Giáo trình ngữ pháp có 2.621 ô trả lời được chấm theo đáp án. Phần còn lại có ô tự luận và đáp án sách để đối chiếu. Đề thi Collins dùng trang sách gốc. Phần ngữ pháp sử dụng văn bản. Câu hỏi, đáp án và lời thoại được nhận dạng từ bản quét nên có thể còn lỗi, đặc biệt ở bảng, chỗ trống và các từ gạch chân. Với Test 6 Listening câu 6, ứng dụng chấp nhận cả 6.700 theo đáp án và 7.000 theo lời thoại.
+Giáo trình ngữ pháp có 2.621 ô trả lời được chấm theo đáp án. Phần còn lại có ô tự luận và đáp án sách để đối chiếu.
+
+Học sinh làm đề Collins trực tiếp trên web. Mỗi thư mục `data/collins/<số đề>/` chứa nội dung `paper.json` và các tranh cần thiết cho Listening, Writing và Speaking. Trong văn bản điền từ, mỗi ký tự `#` là một ô trả lời. Ô đầu tiên của email là ví dụ đã điền. Các đáp án vẫn dùng mã câu cố định để giữ tương thích với bài đã lưu.
+
+Câu hỏi, đáp án và lời thoại được nhận dạng từ bản quét nên có thể còn lỗi, đặc biệt ở bảng, chỗ trống và các từ gạch chân. Với Test 6 Listening câu 6, ứng dụng chấp nhận cả 6.700 theo đáp án và 7.000 theo lời thoại.
 
 8 MP3 Listening trọn đề từ [thư mục Collins](https://drive.google.com/drive/folders/1d5RvVaGGuXR7UKG3hQB99F9pjvF2yhov) được lưu nguyên bản tại `data/listening`. Bản ghi được phát từ máy chủ với hỗ trợ HTTP Range. ID tệp, mã kiểm tra SHA-256 và mốc thời gian tính bằng giây nằm trong `data/listening.json`. Năm mốc đầu chỉ vị trí bắt đầu từng phần và mốc cuối chỉ thời lượng tệp. Trình phát dùng thanh tua riêng cho từng Part. Khi làm bài, chế độ tự chuyển phần được bật mặc định cho các phần gốc liên tiếp. Khi chữa bài, trình phát dừng cuối phần. Có thể dùng nút Phát lại hoặc thay đổi tốc độ bất cứ lúc nào.
 
-Thư mục Drive không có bản thu Speaking. 16 tệp Speaking trong `data/audio` dùng giọng tổng hợp tiếng Anh Anh tạo từ lời thoại bằng Piper (Alba và Alan), có ghi nhãn riêng trên giao diện. Học sinh không cần kết nối Drive để phát bản nghe có sẵn. Để nhập thêm từ Drive, máy chủ cần có quyền truy cập drive.google.com và drive.usercontent.google.com.
+Thư mục Drive không có bản thu Speaking. Học sinh đọc câu hỏi dành cho thí sinh B và ghi âm câu trả lời. Bản máy chủ cho phép giáo viên gắn thêm MP3 cho từng phần Speaking. Học sinh không cần kết nối Drive để phát bản nghe có sẵn. Để nhập thêm từ Drive, máy chủ cần có quyền truy cập drive.google.com và drive.usercontent.google.com.
 
 ## Vận hành
 

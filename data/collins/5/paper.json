@@ -1,0 +1,369 @@
+{
+  "notices": [
+    {
+      "notice": "To: Students\nFrom: Mrs Smith\nDear Students,\nThe temperature will be high 30s on Friday, so please bring a hat, sunglasses and some water on the trip.\nRegards,\nMrs Smith",
+      "prompt": "",
+      "choices": [
+        "Mrs Smith hopes the weather will be nice on the trip.",
+        "Mrs Smith thinks it will be too hot to go on the trip.",
+        "Mrs Smith wants students to remember things for the trip."
+      ]
+    },
+    {
+      "notice": "Feeling worried about exams?\nCome and see me at break or lunchtime to chat.\nMrs Brown",
+      "prompt": "",
+      "choices": [
+        "People who chat at lunchtime don’t feel worried.",
+        "Someone is worried and is asking for help.",
+        "There is help for people who need it."
+      ]
+    },
+    {
+      "notice": "WARNING!\nThe lift isn’t working. Please use the stairs next to the library.",
+      "prompt": "",
+      "choices": [
+        "You don’t need to use the lift to go to the library.",
+        "You can only use the lift to go to the library.",
+        "The lift isn’t working in the library."
+      ]
+    },
+    {
+      "notice": "Zoe,\nI left my book beside your computer. Are you at home tomorrow so I can get it? I need it for my homework.\nRiley",
+      "prompt": "",
+      "choices": [
+        "Zoe is asking Riley if he has found her book.",
+        "Riley wants to get his book from Zoe.",
+        "Zoe is asking Riley for help with her homework."
+      ]
+    },
+    {
+      "notice": "Jack,\nCan you send me your address? You told me when I phoned you but I didn’t write it down.\nThanks,\nMatt",
+      "prompt": "What should Jack do?",
+      "choices": [
+        "Give Matt his address by email or text message.",
+        "Phone Matt and tell him his address.",
+        "Write down Matt’s address."
+      ]
+    },
+    {
+      "notice": "A free drink with any meal or snack from our menu all day Wednesday.",
+      "prompt": "",
+      "choices": [
+        "You can only get a drink if you choose a meal from the menu.",
+        "You can get a free drink on any day.",
+        "You have to buy food to get a free drink."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "Unusual food",
+    "names": [
+      "Gemma",
+      "Mary",
+      "Ellie"
+    ],
+    "texts": [
+      "I’m from Cornwall in the UK and we have an unusual dish here: Stargazey pie. It’s made with fish, usually sardines, and we bake them whole in pastry with eggs and potatoes. It’s traditional in a village called Mousehole. There’s a story that long ago, people didn’t have much money, and they were very hungry. A fisherman went out in a storm and caught enough fish for everyone in the village. The pie celebrates this brave fisherman. And the unusual part? The heads of the fish poke out from the pastry, gazing (or ‘looking’ at the stars!",
+      "An unusual type of food where I’m from, in Gloucestershire, is called Stinking Bishop. It’s a type of cheese. It smells bad - like dirty socks! But it’s delicious. When they make the cheese they wash it in juice from pears called Stinking Bishops. The pears get their name from Frederick Bishop, a farmer who grew the pears in the nineteenth century. You can’t buy the cheese in supermarkets. It’s special and you can only find it in a few shops in the UK.",
+      "I’m from Wales and an unusual food here is called Laver bread. It isn’t really bread at all. It’s made from seaweed! To make Laver bread, you boil the seaweed for four hours and then mash it. It’s a bright green colour and you can eat it with many things - with bread, meat, soup and fish. I like eating it in the morning before I go to school!"
+    ],
+    "questions": [
+      "Who thinks the food smells like some clothes?",
+      "Who has the food for breakfast?",
+      "Who says the name of the food doesn’t describe what it is?",
+      "Who talks about a person who helped a lot of people?",
+      "Who says you need a kind of fruit to make the food?",
+      "Who says that you can’t find this food everywhere?",
+      "Who says the food looks very strange?"
+    ]
+  },
+  "article": {
+    "title": "Crossing the English Channel on a flyboard",
+    "author": "by Victoria Hallam",
+    "paragraphs": [
+      "Franky Zapata is an inventor and he is also the first person to cross the English Channel on a flyboard. He flew from Sangatte, near Calais in France at 6.17 a.m. on 4 August 2019 and landed in St Margaret’s Bay in Dover, England. The 35.4-kilometre journey took exactly 22 minutes. Mr Zapata wore a special suit and a backpack. In the backpack there was fuel for the flyboard.",
+      "Mr Zapata travelled up to 170 kilometres per hour during the flight, but it wasn’t easy. He needed to change to a different backpack during the flight because there wasn’t enough fuel in the first backpack. The last time Mr Zapata tried to cross the English Channel he fell into the sea. Luckily, there was a boat waiting for him in the water. This time, three helicopters followed him across the sea.",
+      "‘We made a machine three years ago ... and now we’ve crossed the Channel - it’s crazy,’ he told English journalists before he started crying with happiness.",
+      "Many people like Mr Zapata’s machine. The French government have given him over £1.28 million to help him make more flyboards. So perhaps we will see more people flying on one in the future!"
+    ],
+    "questions": [
+      {
+        "prompt": "How did Mr Zapata cross the Channel?",
+        "choices": [
+          "He swam across it.",
+          "He flew across it.",
+          "He went by boat."
+        ]
+      },
+      {
+        "prompt": "How far did he travel?",
+        "choices": [
+          "170 kilometres",
+          "22 kilometres",
+          "35.4 kilometres"
+        ]
+      },
+      {
+        "prompt": "How did he not run out of fuel?",
+        "choices": [
+          "He used a second backpack.",
+          "A boat was waiting for him in the water.",
+          "He put more fuel in his backpack while he was flying."
+        ]
+      },
+      {
+        "prompt": "How did he feel about crossing the Channel?",
+        "choices": [
+          "He was sad and worried about it.",
+          "He was happy and surprised.",
+          "He was crazy about it."
+        ]
+      },
+      {
+        "prompt": "It is possible that in the future,",
+        "choices": [
+          "we will see more of Mr Zapata’s machines.",
+          "everyone will travel on Mr Zapata’s machines.",
+          "people will not travel by boat anymore."
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "Tim Peake",
+    "text": "Tim Peake was the first British astronaut to live and work in space. The European Space Agency (ESA) # him to become an astronaut in 2009 and it took six years of training before he went into space in 2015. During his training, Tim # a week living underground and 12 days in a laboratory # the sea. He learnt a lot about space and he also learnt to # Russian, the language used by the ESA. Living in space is difficult because there is zero gravity, so Tim had to learn how to stay # while he was floating around. Tim was in space for six #. While he was there he did a spacewalk, and he was also the first astronaut to run a marathon in space!",
+    "choices": [
+      [
+        "agreed",
+        "decided",
+        "chose"
+      ],
+      [
+        "spent",
+        "took",
+        "made"
+      ],
+      [
+        "through",
+        "under",
+        "over"
+      ],
+      [
+        "say",
+        "talk",
+        "speak"
+      ],
+      [
+        "safe",
+        "tired",
+        "hurt"
+      ],
+      [
+        "times",
+        "months",
+        "hours"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Tina",
+    "to": "Sofia",
+    "example": "to",
+    "text": "Dear Sofia,\nI’m going # an art exhibition at the weekend. Do you want to come # me? The exhibition is for young artists in our area. There was an advertisement for a competition on the art gallery’s website and I entered a painting I did at school. # you remember the one of the hills in the countryside at sunset? It won first prize! There will be # small party, too, and a journalist # the local newspaper will be there. # might get my picture in Sunday’s newspaper! Let me know # you can come.\nSpeak soon,\nTina"
+  },
+  "writing": {
+    "intro": "You bought something new, but it has a problem. Write a note about it to your English friend Lily.",
+    "points": [
+      "tell Lily what you bought",
+      "say what the problem is",
+      "ask Lily for advice."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "Where will Helen meet David?"
+    },
+    {
+      "prompt": "What time is the girl’s new dentist’s appointment?",
+      "choices": [
+        "1:30",
+        "2:45",
+        "5:15"
+      ]
+    },
+    {
+      "prompt": "Where can’t the girl take photos?"
+    },
+    {
+      "prompt": "How did Richard get to school today?"
+    },
+    {
+      "prompt": "What will the weather be like this weekend?"
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a chef talking to a group of students about a baking club.",
+    "title": "Baking Club",
+    "rows": [
+      [
+        "Club for",
+        "Children aged 10 to 13"
+      ],
+      [
+        "Teacher",
+        "Mr #"
+      ],
+      [
+        "Class times",
+        "# a.m. to 2.30 p.m."
+      ],
+      [
+        "Small groups of",
+        "# students"
+      ],
+      [
+        "Ingredients needed",
+        "Flour, butter, #, eggs and sugar"
+      ],
+      [
+        "Temperature of oven",
+        "#°C"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear Brian talking to his friend Judy about going to the cinema.",
+    "questions": [
+      {
+        "prompt": "How many people will go to the cinema?",
+        "choices": [
+          "two",
+          "three",
+          "four"
+        ]
+      },
+      {
+        "prompt": "Who doesn’t want to see the action film?",
+        "choices": [
+          "Jack and Sylvia",
+          "Brian and Sylvia",
+          "Judy and Sylvia"
+        ]
+      },
+      {
+        "prompt": "The film about the zoo",
+        "choices": [
+          "has two men in it.",
+          "is very sad.",
+          "is a horror film."
+        ]
+      },
+      {
+        "prompt": "Judy",
+        "choices": [
+          "doesn’t want to dance or sing.",
+          "would like to watch a funny film.",
+          "hates films about animals."
+        ]
+      },
+      {
+        "prompt": "Judy will meet the others",
+        "choices": [
+          "between quarter past three and four.",
+          "before three o’clock.",
+          "after half past two and before three."
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear a girl talking to her friend about her trip.\nHow does she feel now?",
+      "choices": [
+        "tired",
+        "excited",
+        "bored"
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking to a friend on the phone.\nWhy is he excited?",
+      "choices": [
+        "He’s going to a concert.",
+        "He’s having a party.",
+        "He’s going to a party."
+      ]
+    },
+    {
+      "prompt": "You will hear a mother talking to her son.\nWhere do they decide to put the desk?",
+      "choices": [
+        "near the bed",
+        "far from the bookcase",
+        "in front of the window"
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her friend.\nWhat does she need to buy?",
+      "choices": [
+        "a T-shirt",
+        "socks",
+        "trainers"
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her teacher about school clubs.\nWhat is she worried about?",
+      "choices": [
+        "singing in front of people",
+        "playing football",
+        "having too many activities"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Amber talking to Matt about sports. What sport does each person do?",
+    "label": "People",
+    "example": [
+      "Matt",
+      "H"
+    ],
+    "items": [
+      "Amber",
+      "Sue",
+      "Hannah",
+      "Paul",
+      "Jamie"
+    ],
+    "category": "Sport",
+    "choices": [
+      "cycling",
+      "basketball",
+      "swimming",
+      "cricket",
+      "skateboarding",
+      "hockey",
+      "sailing",
+      "badminton"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "Where do you come from, Candidate B?",
+      "Candidate B, what places are popular with young people?",
+      "What places would you like in your neighbourhood that you don't have, Candidate B?",
+      "Now, let's talk about shopping. Candidate B, how often do you go shopping?",
+      "When do you buy new clothes, Candidate B?",
+      "Now Candidate B, please tell me about something you bought recently."
+    ],
+    [
+      "Do you like these different types of homes? Say why or why not.",
+      "Why do you like the house in the mountains?",
+      "Candidate B, would you like to live in an apartment building like this?",
+      "And you, Candidate B, which of these homes do you like the best?",
+      "Thank you. Now, would you prefer to live in a big home or a small home, Candidate B?",
+      "Why, Candidate B?",
+      "And you, Candidate B? Would you prefer to live in a city or in the countryside?",
+      "Why is that, Candidate B?"
+    ]
+  ]
+}

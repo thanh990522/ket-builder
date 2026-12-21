@@ -445,7 +445,7 @@ function streamAudio(res, n) {
   const file = 'track-' + n + '.mp3'
   if (existsSync(root + '/' + file)) res.sendFile(file, { root, dotfiles: 'allow' })
   else if ((n - 1) % 7 < 5) res.sendFile(resolve('data/listening/' + Math.ceil(n / 7) + '.mp3'))
-  else res.sendFile(resolve('data/audio/' + n + '.mp3'))
+  else check(false, 'Chưa có bản thu Speaking.', 404)
 }
 app.get('/api/media/:id/:type/:n', (req, res) => {
   const a = attempt(req)
@@ -464,11 +464,19 @@ app.get('/api/media/:id/:type/:n', (req, res) => {
     )
     streamAudio(res, n)
   } else {
-    const i = n - a.test * 18
-    const skill = i < 8 ? 'Reading' : i < 10 ? 'Writing' : i < 16 ? 'Listening' : 'Speaking'
-    check(i >= 0 && i <= 16 && (a.skill === 'all' || a.skill === skill), 'Trang không thuộc bài.', 403)
-    res.sendFile(resolve('data/book/' + n + '.webp'))
+    check(false, 'Không tìm thấy nội dung.', 404)
   }
+})
+app.get('/api/figure/:id/:file', (req, res) => {
+  const a = attempt(req)
+  if (!a.finished) available(a)
+  const { file } = req.params
+  check(a.test && /^(l([1-9]|1[0-5])|s[1-5]|w[1-3])\.webp$/.test(file), 'Không tìm thấy hình.', 404)
+  const skill = { l: 'Listening', s: 'Speaking', w: 'Writing' }[file[0]]
+  check(a.skill === 'all' || a.skill === skill, 'Hình không thuộc bài.', 403)
+  const path = resolve('data/collins', String(a.test), file)
+  check(existsSync(path), 'Không tìm thấy hình.', 404)
+  res.sendFile(path)
 })
 app.get('/api/audio/:n', (req, res) => {
   check(req.user.role === 'admin', 'Cần tài khoản giáo viên.', 403)
@@ -493,6 +501,18 @@ app.post(
 )
 app.get('/api/material/:id/:name', (req, res) => {
   const a = attempt(req)
+  if (req.params.name === 'collins' && a.test) {
+    if (!a.finished) available(a)
+    const paper = JSON.parse(readFileSync(resolve('data/collins', String(a.test), 'paper.json')))
+    const fields = {
+      Reading: ['notices', 'profiles', 'article', 'cloze', 'email'],
+      Writing: ['writing'],
+      Listening: ['pictures', 'notes', 'conversation', 'shorts', 'match'],
+      Speaking: ['speaking'],
+    }
+    if (a.skill === 'all') return res.json(paper)
+    return res.json(Object.fromEntries(fields[a.skill].map((key) => [key, paper[key]])))
+  }
   const book = lessons[a.activity]?.book
   check(book, 'Bài học không tồn tại.', 404)
   if (!a.finished && req.user.role !== 'admin') available(a)

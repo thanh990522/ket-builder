@@ -1,0 +1,373 @@
+{
+  "notices": [
+    {
+      "notice": "SAILING TRIP\nTo go on the trip, you must be able to swim well.",
+      "prompt": "",
+      "choices": [
+        "The trip is only for good swimmers.",
+        "People on the trip must be good at sailing.",
+        "Swimmers of all levels can go on the trip."
+      ]
+    },
+    {
+      "notice": "Harry,\nI’ve got some ideas for our science project. Can we discuss them tonight? Do you have any free time for a video chat?\nZara",
+      "prompt": "What does Harry need to do?",
+      "choices": [
+        "Give Zara ideas for the project.",
+        "Call Zara tonight.",
+        "Tell Zara if he can talk tonight."
+      ]
+    },
+    {
+      "notice": "The school will stay closed next week on Monday 12th for teacher training.",
+      "prompt": "",
+      "choices": [
+        "The school is closed for a week.",
+        "Only teachers can go to the school on Monday.",
+        "No one can go to the school on Monday."
+      ]
+    },
+    {
+      "notice": "Bird Theatre\nDrama club for 12- to 14-year-olds starts on 10th July",
+      "prompt": "",
+      "choices": [
+        "The drama club is only for people aged 12 and 14.",
+        "Children can watch a play about birds on 10th July.",
+        "The first meeting of the drama club will take place on 10th July."
+      ]
+    },
+    {
+      "notice": "To: Anna\nFrom: Kim\nAnna,\nI made a mistake! My party starts at 8, not 7. Can you bring some drinks and pizza?\nKim",
+      "prompt": "",
+      "choices": [
+        "Anna thinks it is a mistake to have a party.",
+        "Kim needs some things for the party.",
+        "The party will be on a different day and at a different time."
+      ]
+    },
+    {
+      "notice": "FAIR\nBring books and toys you don’t want and sell them at our stall.",
+      "prompt": "",
+      "choices": [
+        "The stall will have new books and toys for sale.",
+        "You can sell anything at the fair.",
+        "People will be able to buy old things from the stall."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "Three teens and their everyday lives",
+    "names": [
+      "Adam",
+      "Kaito",
+      "José"
+    ],
+    "texts": [
+      "I live on a farm in New Zealand. I wake up at six and have a big breakfast: bacon, eggs, orange juice and toast. My mother takes care of the animals on the farm. My father is a teacher and we ride our bikes to school together instead of taking the bus. School starts at eight and finishes at three. Dad and I help Mum on the farm before we have an early dinner. In the evenings, I play video games and then I go to bed.",
+      "I live in a village on the Japanese island of Honshu. I get up at seven and walk to school with my friends. Lessons begin at half past eight and finish at three. After that, I go to an after-school club. I play badminton and table tennis, but you can also do things like folk dancing and baseball. When my parents come home from work, Dad makes dinner and we eat together. Then I study for a few hours before I go to bed.",
+      "I live in Mexico City. I get up at six and catch a bus to school half an hour later. Lessons start at half past seven. We have a break at ten and then we carry on until half past twelve. I get home at quarter to two. After that, I go to the sports centre with my friends to play football. In the evenings I cook dinner for my family. Then I listen to music before bed at nine thirty."
+    ],
+    "questions": [
+      "Who uses public transport to go to school?",
+      "Who describes one of the meals he has every day?",
+      "Who plays two sports?",
+      "Who helps a parent with their work after school?",
+      "Who makes a meal for his family?",
+      "Who does school work in the evening?",
+      "Who has the shortest school day?"
+    ]
+  },
+  "article": {
+    "title": "Summer job: Ideas and help",
+    "author": "by Jake Summers",
+    "paragraphs": [
+      "The school summer holidays are the perfect time of year to get a part-time job. You will have the chance to earn money and get some useful experience. Many businesses like to give jobs to young people because they learn new skills quickly. Not sure which job would be best for you? Here are some ideas to get you started.",
+      "Do you like helping people?",
+      "What about working with the elderly? It’s a really good way of giving something back to your community. You can help old people do simple jobs. For example, they might need someone to help them at the supermarket, use a computer, do the washing up or do the gardening. You can also just sit with them, playing games and keeping them company.",
+      "Can you play cricket, hockey or another sport?",
+      "Do you like teaching people new skills? Then a job as an assistant sports coach would be a brilliant summer job. You could spend all summer in your football boots or hitting a ball on a tennis court!",
+      "Coaching will also give you experience of working with young children, which is great if you want to be a teacher one day.",
+      "Are you interested in technology?",
+      "There are many technology companies that have training programmes for young people where you can learn lots of useful IT skills. You could even see how game designers and engineers create video games. This is great if you want to study IT or other computer-related courses in the future at university."
+    ],
+    "questions": [
+      {
+        "prompt": "When is it a good idea to get a part-time job?",
+        "choices": [
+          "after school",
+          "all year",
+          "during the summer"
+        ]
+      },
+      {
+        "prompt": "You can help elderly people",
+        "choices": [
+          "at work.",
+          "at home.",
+          "at the sports centre."
+        ]
+      },
+      {
+        "prompt": "To be an assistant sports coach,",
+        "choices": [
+          "you have to be brilliant at sport.",
+          "you must learn some new skills.",
+          "you must be able to play a sport."
+        ]
+      },
+      {
+        "prompt": "What job could you do in the future if you like coaching?",
+        "choices": [
+          "a teacher",
+          "a sportsperson",
+          "a sports shop assistant"
+        ]
+      },
+      {
+        "prompt": "What can you learn at a technology company?",
+        "choices": [
+          "how to teach others",
+          "how to make computers",
+          "IT skills"
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "Hadrian’s Wall",
+    "text": "Hadrian’s Wall is an ancient stone wall in the north of England. It is about 120 # long and goes from the Irish Sea in the west, across the country to the North Sea in the east. It was built by the ancient Romans over 2,000 years ago to stop people from the north # the country. It # over fourteen years to build and was the largest structure the Romans ever made. Today, you can see only small parts of the wall. After the Romans left Britain, people used the stones to build castles, churches and other buildings. Then in the 19th #, archaeologists and historians became # in the parts of the wall that were left and tried to # after it.",
+    "choices": [
+      [
+        "litres",
+        "kilometres",
+        "kilogrammes"
+      ],
+      [
+        "travelling",
+        "coming",
+        "entering"
+      ],
+      [
+        "took",
+        "used",
+        "got"
+      ],
+      [
+        "age",
+        "century",
+        "year"
+      ],
+      [
+        "bored",
+        "worried",
+        "interested"
+      ],
+      [
+        "look",
+        "watch",
+        "find"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Alice",
+    "to": "George",
+    "example": "for",
+    "text": "Thank you # your email. It’s really interesting to find out about life in other places. In Singapore, it’s often hot all year round and we have many thunderstorms. It’s usually warm # wet and it doesn’t get cold very often. The weather # windy in spring, from March # May. It also rains a lot! There are about 170 rainy days a year.\nWhat’s the weather like where # live? # it snow a lot in winter? When do you have hot weather during # year?\nWrite back soon,\nAlice"
+  },
+  "writing": {
+    "intro": "You want to join your English friend Jacob’s chess club. Write an email to Jacob.",
+    "points": [
+      "ask Jacob when the members of the chess club meet",
+      "ask how often the members play chess at the club",
+      "say if you have played chess before."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "Where do they think the boy left his phone?"
+    },
+    {
+      "prompt": "How did the family celebrate Lisa’s grandmother’s birthday?"
+    },
+    {
+      "prompt": "Who got the cat off the roof?"
+    },
+    {
+      "prompt": "Which photo won the competition?"
+    },
+    {
+      "prompt": "What time does the film start?",
+      "choices": [
+        "7:00",
+        "7:45",
+        "8:15"
+      ]
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a teacher talking to a group of students about a camping trip.",
+    "title": "School camping trip",
+    "rows": [
+      [
+        "Day",
+        "Saturday"
+      ],
+      [
+        "Departure time",
+        "# in the morning"
+      ],
+      [
+        "Meet",
+        "at the # building"
+      ],
+      [
+        "Days",
+        "Saturday morning until # evening"
+      ],
+      [
+        "Journey time",
+        "# hours"
+      ],
+      [
+        "Items to bring",
+        "A #, a bottle of water, comfortable shoes, sun cream"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear Oscar talking to his friend Emily about going to a concert.",
+    "questions": [
+      {
+        "prompt": "What kind of music will they hear at the concert?",
+        "choices": [
+          "pop and classical",
+          "rock and pop",
+          "rock and classical"
+        ]
+      },
+      {
+        "prompt": "Oscar and Emily will go to the concert hall by",
+        "choices": [
+          "car.",
+          "bus.",
+          "train."
+        ]
+      },
+      {
+        "prompt": "Tom",
+        "choices": [
+          "doesn’t live far from the concert hall.",
+          "is going to the concert hall by bus.",
+          "will take the train or walk."
+        ]
+      },
+      {
+        "prompt": "Oscar says that",
+        "choices": [
+          "Tom will buy the tickets for them.",
+          "there are hundreds of tickets available.",
+          "they must arrive at the concert hall early."
+        ]
+      },
+      {
+        "prompt": "Where does Oscar suggest going after the concert?",
+        "choices": [
+          "somewhere to eat",
+          "to Tom’s house",
+          "shopping in town"
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear a man talking about feeling ill.\nWhat did he do?",
+      "choices": [
+        "He got lots of rest.",
+        "He went to the doctor.",
+        "He took some medicine."
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking to his friend Sue.\nWhat did Sue forget to buy?",
+      "choices": [
+        "meat for the barbecue",
+        "snacks and desserts",
+        "vegetables"
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking about a club.\nWhy is Joseph talking to Katie?",
+      "choices": [
+        "He wants information about the club.",
+        "He’s telling Katie why she should join the club.",
+        "He’s asking for ideas about summer clubs."
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking.\nWhere are they?",
+      "choices": [
+        "at school",
+        "at a department store",
+        "at a post office"
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking.\nWhere will they go first?",
+      "choices": [
+        "to the underground",
+        "to the airport",
+        "to the bus stop"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Matt talking to a friend about different hobbies. Which hobby does each person do?",
+    "label": "People",
+    "example": [
+      "Dylan",
+      "G"
+    ],
+    "items": [
+      "Sam",
+      "Eva",
+      "Kim",
+      "Max",
+      "Ellie"
+    ],
+    "category": "Hobbies",
+    "choices": [
+      "gardening",
+      "playing an instrument",
+      "acting",
+      "camping",
+      "fishing",
+      "listening to music",
+      "photography",
+      "sailing"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "Where do you come from, Candidate B?",
+      "Candidate B, what plans do you have for next summer?",
+      "Would you like to travel when you are older, Candidate B?",
+      "Now, let's talk about friends. Candidate B, how often do you see your friends?",
+      "What do you like doing with your friends, Candidate B?",
+      "Now Candidate B, please tell me something about one of your friends."
+    ],
+    [
+      "Do you like these different types of exercise? Say why or why not.",
+      "Really? Why do you like dancing?",
+      "Candidate B, do you think going to the gym is a fun way to exercise?",
+      "And you, Candidate B, which of these types of exercise do you do most often?",
+      "Now, do you prefer exercising in the week or at the weekend, Candidate B?",
+      "Why, Candidate B?",
+      "And you, Candidate B? Do you prefer exercising with friends or on your own?",
+      "Why is that, Candidate B?"
+    ]
+  ]
+}

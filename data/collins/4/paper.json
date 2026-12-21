@@ -1,0 +1,364 @@
+{
+  "notices": [
+    {
+      "notice": "To: All new students\nFrom: School Office\nPlease complete the form from your teacher with information about yourself and return it to us by Friday.",
+      "prompt": "",
+      "choices": [
+        "You have to return the form to the school office by the end of the week.",
+        "Your teacher will complete a form with information about you.",
+        "You need to return the form to your teacher by Friday."
+      ]
+    },
+    {
+      "notice": "Julia,\nWhat do you need for your cooking lesson? How much sugar and butter? I’m shopping now so tell me what you need.\nMum",
+      "prompt": "What should Julia do?",
+      "choices": [
+        "buy things for her cooking lesson",
+        "tell her mum what she needs for her lesson",
+        "go shopping with her mum for ingredients"
+      ]
+    },
+    {
+      "notice": "Free furniture – desk, computer chair, lamp, shelves.\nPlease take anything you need.\nThank you!",
+      "prompt": "",
+      "choices": [
+        "You must pay for anything you need.",
+        "You don’t need to pay for the furniture.",
+        "You can leave any of your own furniture that you don’t need."
+      ]
+    },
+    {
+      "notice": "No talking outside this room while examinations are taking place 9–11 this morning.",
+      "prompt": "",
+      "choices": [
+        "You mustn’t talk while you are taking an exam.",
+        "You can’t talk in the room between 9 and 11.",
+        "You need to be quiet while you are passing the room."
+      ]
+    },
+    {
+      "notice": "Danger!\nPlease be careful when leaving the building. There is ice on the ground.",
+      "prompt": "",
+      "choices": [
+        "The area outside the building is dangerous.",
+        "The building has ice on the floor.",
+        "The floors in the building are wet."
+      ]
+    },
+    {
+      "notice": "Tom,\nIan isn’t well so he isn’t going to band practice.\nI’ll go if you go, so let me know your plans.\nSamir",
+      "prompt": "",
+      "choices": [
+        "Samir isn’t well so he doesn’t want to go to band practice.",
+        "Samir wants to go to band practice with Tom.",
+        "Samir and Ian won’t go to band practice today."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "Young people and fashion",
+    "names": [
+      "Ruby",
+      "Beth",
+      "Sienna"
+    ],
+    "texts": [
+      "Ruby doesn’t buy lots of clothes from shops in her town centre because she thinks they look too similar. She goes to street markets or second-hand clothes shops to buy clothes. For her, fashion means unusual, older clothes that you can’t find on the high street. She doesn’t like wearing clothes only a few times and then throwing them away. Instead, she likes to buy clothes that you can wear for a long time. She also thinks it is important to know where your clothes are made.",
+      "Beth likes to wear sports clothes, but they are often expensive in shopping centres. She hasn’t got enough money to buy them, so she waits for the sales. She usually buys clothes online because there is a larger variety to choose from and the prices are lower. Beth also likes making videos about her clothes and posting them on social media. She has many followers on YouTube. She wants other young people to learn how they can look good and spend less money.",
+      "Fashion is important to Sienna. But it is also important to her that clothes are good for the environment and that the workers in the factories earn enough money. She doesn’t buy cheap clothes from big shops or shopping centres. She prefers to buy them from small shops on the Internet or in her town. Sienna also enjoys making her own clothes. She wants to be a fashion designer in the future."
+    ],
+    "questions": [
+      "Who doesn’t buy clothes from the Internet?",
+      "Who doesn’t spend a lot of money on clothes?",
+      "Who thinks about the people who make the clothes she buys?",
+      "Who prefers buying clothes at markets?",
+      "Who wants to have a job in fashion one day?",
+      "Who enjoys showing other people her clothes?",
+      "Who thinks people should wear their clothes many times?"
+    ]
+  },
+  "article": {
+    "title": "A full-time job in e-sports",
+    "author": "by Neville Forrester",
+    "paragraphs": [
+      "There are more young people playing video games around the world than ever before. It is a fun hobby and now, for some, it is also a big business. In 2019 over 12,000 fans were in a stadium in London, watching a game. But this wasn’t an ordinary sports game. This was an e-sports game and the prize money for the winners was over £3 million.",
+      "Over the last few years, many people have chosen to change their hobby into a job. They have become full-time gamers and play in big competitions, winning lots of prize money too. They usually practise for ten or more hours a day, five or six days a week.",
+      "As well as playing games, many people like watching them. Video websites like Twitch and YouTube have become popular places to watch games, and in the UK there is a TV channel showing e-sports 24 hours a day. They can be exciting to watch — just like other sports.",
+      "However, many people ask: are e-sports really sports? Are the players athletes? Some say no because e-sports players don’t need to run, jump, throw or move. But others say yes because players need lots of skills to win.",
+      "In China and South Korea, the government classify e-sports as sports, and people will play them in the Asian Games from 2022. They are certainly very popular and it looks like they will be important in the future."
+    ],
+    "questions": [
+      {
+        "prompt": "What did many people watch in London in 2019?",
+        "choices": [
+          "a sports match",
+          "a video game",
+          "an e-sports game"
+        ]
+      },
+      {
+        "prompt": "People who play video games as a job",
+        "choices": [
+          "have become well known.",
+          "practise for many hours.",
+          "don’t make a lot of money."
+        ]
+      },
+      {
+        "prompt": "Where do people watch e-sports games?",
+        "choices": [
+          "always on the Internet",
+          "in different ways",
+          "only on TV"
+        ]
+      },
+      {
+        "prompt": "Some people think that",
+        "choices": [
+          "e-sports keep you active.",
+          "anyone can be an e-sports player.",
+          "e-sports isn’t a sport."
+        ]
+      },
+      {
+        "prompt": "At the Asian Games in 2022,",
+        "choices": [
+          "people will be able to watch e-sports.",
+          "e-sports games will be the most popular events.",
+          "China and Korea will make e-sports real sports."
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "Braille",
+    "text": "All over the world, blind people, who don’t have the ability to see, use a # of writing called Braille. Braille doesn’t use letters; it uses raised dots. There are 63 combinations of dots, and each group of dots stands for a different letter, number, punctuation mark or word. It lets people # by touch - by using their # to feel. Braille is a code, so people can use it to write in different #. It is called Braille because a Frenchman, Louis Braille, invented it. Louis lost his sight when he was #, after an accident. Because he was blind, he went to school at the Royal Institute for Blind Children in France. He was very intelligent and he invented the code at the # of 15.",
+    "choices": [
+      [
+        "plan",
+        "way",
+        "path"
+      ],
+      [
+        "read",
+        "speak",
+        "talk"
+      ],
+      [
+        "toes",
+        "arms",
+        "fingers"
+      ],
+      [
+        "lessons",
+        "languages",
+        "subjects"
+      ],
+      [
+        "new",
+        "early",
+        "young"
+      ],
+      [
+        "time",
+        "age",
+        "number"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Joe",
+    "to": "Luca",
+    "example": "a",
+    "text": "I don’t have # big family. I live with # parents in an apartment. I don’t have # brothers or sisters, but I have two cousins, Emma and Andy. They’re my neighbours, too! They live in # same building as me. Emma is nine and Andy is twelve years old. Emma loves animals and listening # music. Andy is a big fan # football. We spend a # of time together at their house. Their mum, my aunt, is a musician. Their house is full of musical instruments and books. It’s amazing!\nWrite and tell me about your family,\nJoe"
+  },
+  "writing": {
+    "intro": "You are going to a party on Saturday with your English friend, Alex. Write an email to Alex.",
+    "points": [
+      "ask Alex what time he wants to meet",
+      "say what clothes you are going to wear",
+      "say if you are going to bring any food or drink to the party."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "What is Tom’s new Saturday job?"
+    },
+    {
+      "prompt": "What does the girl want for lunch?"
+    },
+    {
+      "prompt": "Where is the boy’s tent?"
+    },
+    {
+      "prompt": "How does Sue usually communicate with Pablo?"
+    },
+    {
+      "prompt": "What did Alex forget to bring to school?"
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a teacher talking to a group of students about a student exchange programme.",
+    "title": "Student exchange programme",
+    "rows": [
+      [
+        "Number of weeks",
+        "Two"
+      ],
+      [
+        "Place",
+        "# in France"
+      ],
+      [
+        "Dates",
+        "In France: # to 10th March. In the UK: 11th to 17th March"
+      ],
+      [
+        "Ages",
+        "# to 13 years old"
+      ],
+      [
+        "Spending money",
+        "£#"
+      ],
+      [
+        "All meals",
+        "with #"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear a girl talking on the phone to a staff member at a train station about a train ticket.",
+    "questions": [
+      {
+        "prompt": "Where is the girl going?",
+        "choices": [
+          "Liverpool",
+          "London",
+          "Crewe"
+        ]
+      },
+      {
+        "prompt": "When does the next train arrive in Crewe?",
+        "choices": [
+          "11.13",
+          "12.01",
+          "15.31"
+        ]
+      },
+      {
+        "prompt": "Where can’t people buy a ticket today?",
+        "choices": [
+          "from the train station",
+          "from a ticket machine",
+          "on the Internet"
+        ]
+      },
+      {
+        "prompt": "How much will the girl pay?",
+        "choices": [
+          "£21.10",
+          "£32.00",
+          "£41.00"
+        ]
+      },
+      {
+        "prompt": "The girl will pay for her ticket",
+        "choices": [
+          "over the phone.",
+          "on the train.",
+          "at the station."
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear a brother and sister talking.\nWhere did the girl leave her glasses?",
+      "choices": [
+        "in her bedroom",
+        "in the kitchen",
+        "in the living room"
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking about reading.\nHow does the girl prefer to read?",
+      "choices": [
+        "books",
+        "articles on her laptop",
+        "e-books"
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking in a café.\nWhat does the boy want to eat?",
+      "choices": [
+        "pasta salad",
+        "a burger and chips",
+        "a chicken sandwich"
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking on the phone.\nWhy is she happy?",
+      "choices": [
+        "She is going on holiday.",
+        "Her cousin is coming to visit her.",
+        "She is going to visit her aunt and uncle."
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking to his friend about his summer job.\nWhere was his job?",
+      "choices": [
+        "a café",
+        "a farm",
+        "a fruit and vegetable market"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Tom talking to his friend Sarah about an international festival at their school. What will each person do for the festival?",
+    "label": "People",
+    "example": [
+      "Max",
+      "B"
+    ],
+    "items": [
+      "Megan",
+      "Ruby",
+      "Tom",
+      "Robert",
+      "Denise"
+    ],
+    "category": "Activity",
+    "choices": [
+      "sport",
+      "music",
+      "competition",
+      "dancing",
+      "food",
+      "exhibition",
+      "drinks",
+      "photography"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "Where do you live, Candidate B?",
+      "Candidate B, what do you like to do at the weekend with your family?",
+      "What do you like to eat when you go out with your family, Candidate B?",
+      "Now, let's talk about holidays. Candidate B, did you do anything interesting on your holiday?",
+      "What do you like doing on holiday, Candidate B?",
+      "Now Candidate B, please tell me something about a place that you enjoyed visiting."
+    ],
+    [
+      "Do you like these different types of entertainment? Say why or why not.",
+      "Why do you think festivals are more fun?",
+      "Candidate B, do you think playing board games is interesting?",
+      "And you, Candidate B, which of these types of entertainment do you like the best?",
+      "Thank you. Now, do you prefer enjoying yourself indoors or outside, Candidate B?",
+      "Why?",
+      "Why, Candidate B?"
+    ]
+  ]
+}

@@ -3,10 +3,11 @@ import {
   ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Eye, EyeOff,
   Lightbulb, Maximize2, Minimize2, NotebookPen, Presentation,
 } from 'lucide-react'
-import { api, date, pages } from './common'
+import { date, pages } from './common'
 import { Supplement } from './Grammar'
 import decks from '../data/decks.json'
 import './lesson.css'
+import useMaterial from './useMaterial'
 
 function Slide({ slide }) {
   const [reveal, setReveal] = useState(false)
@@ -38,34 +39,6 @@ function Slide({ slide }) {
       </div>
     </>
   )
-}
-
-// Only request the answer material in review mode. The classroom server enforces submission.
-function useMaterial(attempt, name, enabled) {
-  const [data, setData] = useState(null)
-  const [error, setError] = useState('')
-  const [reload, setReload] = useState(0)
-  const lesson = attempt.book.id
-  useEffect(() => {
-    if (!enabled || data) return
-    let active = true
-    async function load() {
-      if (!pages) return api('material/' + attempt.id + '/' + name)
-      const res = await fetch('./data/' + name + '/' + lesson + '.json')
-      if (!res.ok) throw new Error('Không tải được nội dung bài học.')
-      return res.json()
-    }
-    setError('')
-    load().then((value) => {
-      if (active) setData(value)
-    }).catch((e) => {
-      if (active) setError(e.message)
-    })
-    return () => { active = false }
-  }, [enabled, name, lesson, attempt.id, reload, data])
-  return [data, error ? (
-    <p role="alert">{error} <button className="link" onClick={() => setReload(reload + 1)}>Thử lại</button></p>
-  ) : <p role="status">Đang tải…</p>]
 }
 
 function Practice({ attempt, part, question, checks, checkExercise, busy, material, loading }) {

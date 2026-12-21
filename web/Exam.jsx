@@ -16,6 +16,7 @@ import {
   BookOpen,
 } from 'lucide-react'
 import { api, pages, icons, Modal, score, date, closed } from './common'
+import CollinsPaper from './CollinsPaper'
 import CollinsPlayer from './CollinsPlayer'
 import { reportCSV } from './sharing'
 import Lesson from './Lesson'
@@ -43,42 +44,39 @@ function partsFor(attempt) {
       })),
     ]
   }
-  const first = 18 + (attempt.test - 1) * 18
   const parts = []
-  function add(skill, num, start, end, pages, options, track) {
+  function add(skill, num, start, end, options, track) {
     if (attempt.skill !== 'all' && attempt.skill !== skill) return
     parts.push({
       skill,
       num,
-      pages: pages.map((n) => first + n),
       ids: sequence(start, end).map((n) => skill[0] + n),
       options: options ? [...options] : null,
       track,
       manual: ['Writing', 'Speaking'].includes(skill),
     })
   }
-  add('Reading', 1, 1, 6, [0, 1], 'ABC')
-  add('Reading', 2, 7, 13, [2, 3], 'ABC')
-  add('Reading', 3, 14, 18, [4, 5], 'ABC')
-  add('Reading', 4, 19, 24, [6], 'ABC')
-  add('Reading', 5, 25, 30, [7])
-  add('Writing', 6, 31, 31, [8])
-  add('Writing', 7, 32, 32, [9])
+  add('Reading', 1, 1, 6, 'ABC')
+  add('Reading', 2, 7, 13, 'ABC')
+  add('Reading', 3, 14, 18, 'ABC')
+  add('Reading', 4, 19, 24, 'ABC')
+  add('Reading', 5, 25, 30)
+  add('Writing', 6, 31, 31)
+  add('Writing', 7, 32, 32)
   for (let i = 1; i <= 5; i++)
     add(
       'Listening',
       i,
       i * 5 - 4,
       i * 5,
-      i === 1 ? [10, 11] : [10 + i],
       i === 2 ? null : i === 5 ? 'ABCDEFGH' : 'ABC',
       i,
     )
-  add('Speaking', 1, 1, 1, [], null, 6)
-  add('Speaking', 2, 2, 2, [16], null, 7)
+  add('Speaking', 1, 1, 1, null, 6)
+  add('Speaking', 2, 2, 2, null, 7)
   return parts
 }
-function AudioPlayer({ n, original, attemptId }) {
+function AudioPlayer({ n, attemptId }) {
   const player = useRef()
   const [speed, setSpeed] = useState(1)
   const [error, setError] = useState(false)
@@ -90,14 +88,14 @@ function AudioPlayer({ n, original, attemptId }) {
     <div className="audio-box">
       <div className="between">
         <strong>Track {n}</strong>
-        <small>{original ? 'Bản thu giáo viên' : 'Giọng tổng hợp'}</small>
+        <small>Bản thu giáo viên</small>
       </div>
       <audio
         ref={player}
         controls
         preload="metadata"
         onError={() => setError(true)}
-        src={pages ? './data/audio/' + n + '.mp3' : '/api/media/' + attemptId + '/audio/' + n}
+        src={'/api/media/' + attemptId + '/audio/' + n}
       />
       {error && <p className="error">Không thể tải bản nghe. Hãy tải lại trang.</p>}
       <div className="between controls">
@@ -258,8 +256,9 @@ function Question({ id, part, prompt, choices, value, change, attempt, checks, f
   const review = !!attempt.finished
   const number = id.split('_')[1] || id.slice(1)
   const essay = /^[WS]/.test(id)
+  const pictures = part.skill === 'Listening' && part.num === 1 && typeof choices?.[0] !== 'string'
   return (
-    <div className={'question ' + (result ? (result.ok ? 'correct' : 'wrong') : '')}>
+    <div id={'item-' + id} className={'question ' + (result ? (result.ok ? 'correct' : 'wrong') : '')}>
       <div className="between">
         <strong>
           {part.skill === 'Speaking' ? 'Phần ' : 'Câu '}
@@ -291,11 +290,13 @@ function Question({ id, part, prompt, choices, value, change, attempt, checks, f
             <button
               disabled={review}
               aria-pressed={value === option}
+              aria-label={pictures ? 'Câu ' + number + ' · Hình ' + option : undefined}
               className={(value === option ? 'chosen ' : '') + (result?.key === option ? 'answer' : '')}
               key={option}
               onClick={() => change(id, value === option ? '' : option)}
             >
-              {option}{choices && <span>{choices[i]}</span>}
+              {attempt.book ? option : <span className="cx-letter">{option}</span>}
+              {choices && <span lang="en">{choices[i]}</span>}
             </button>
           ))}
         </div>
@@ -328,12 +329,6 @@ function Question({ id, part, prompt, choices, value, change, attempt, checks, f
       {result && !result.ok && (
         <small className="correction">
           Đáp án đúng · {result.alternatives?.join(' / ') || result.key}
-        </small>
-      )}
-      {result && id === 'L6' && attempt.test === 6 && (
-        <small>
-          Bản thu và lời thoại ghi 7.000 người. Đáp án in trong sách ghi 6.700. Cả hai đều được tính
-          đúng.
         </small>
       )}
       {result && part.skill === 'Listening' && (
@@ -497,9 +492,6 @@ export default function Exam({ initial, state, leave, fail, start }) {
     }
   }
   const track = part.track ? (attempt.test - 1) * 7 + part.track : null
-  function pageURL(n) {
-    return pages ? './data/book/' + n + '.webp' : '/api/media/' + attempt.id + '/book/' + n
-  }
   function downloadReport() {
     const file = new Blob([reportCSV(attempt, parts)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
@@ -512,9 +504,12 @@ export default function Exam({ initial, state, leave, fail, start }) {
   const script = attempt.scripts?.[part.track - 1]
   function showHint(id) {
     setView('script')
-    requestAnimationFrame(() =>
-      document.getElementById('hint-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
-    )
+    requestAnimationFrame(() => {
+      const hint = document.getElementById('hint-' + id)
+      if (!hint) return
+      hint.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      hint.animate?.([{ background: '#ffb727' }, { background: '#ffed91' }], { duration: 2200 })
+    })
   }
   const nextLesson =
     book && state.activities.find((a) => a.lesson === book.id + 1 && !closed(a, state.now))
@@ -692,61 +687,16 @@ export default function Exam({ initial, state, leave, fail, start }) {
                 )}
               </div>
             </div>
-            <div className="papers">
-              <section className="panel paper">
-                <div className="between paper-head">
-                  <strong>
-                    {part.skill} · {partTitle}
-                    {part.num}
-                  </strong>
-                  {script && (
-                    <button className="link" onClick={() => setView(view === 'script' ? 'page' : 'script')}>
-                      {view === 'script' ? 'Xem đề bài' : 'Xem lời thoại'}
-                    </button>
-                  )}
-                </div>
-                {view === 'script' && script ? (
-                  <Transcript script={script} part={part} />
-                ) : part.pages.length ? (
-                  part.pages.map((n) => (
-                    <img
-                      key={n}
-                      src={pageURL(n)}
-                      alt={part.skill + ' · ' + partTitle + part.num}
-                    />
-                  ))
-                ) : (
-                  <div className="empty">
-                    Nghe giám khảo đặt câu hỏi. Trả lời về bản thân vào khoảng nghỉ của thí sinh B.
-                  </div>
-                )}
-                <div className="between pager">
-                  <button
-                    className="soft"
-                    disabled={index === 0 || recording}
-                    onClick={() => move(index - 1)}
-                  >
-                    <ChevronLeft size={16} />
-                    Trước
-                  </button>
-                  {index < parts.length - 1 ? (
-                    <button className="primary" disabled={recording} onClick={() => move(index + 1)}>
-                      Tiếp theo
-                      <ChevronRight size={16} />
-                    </button>
-                  ) : (
-                    <button
-                      className="primary"
-                      disabled={recording}
-                      onClick={() => (finished ? action() : setConfirm(true))}
-                    >
-                      {finished ? 'Hoàn tất' : 'Nộp bài'}
-                    </button>
-                  )}
-                </div>
-              </section>
-              <aside className="panel sheet">
-                {part.skill === 'Listening' && !state.tracks.includes(track) ? (
+            <CollinsPaper
+              {...{ attempt, part, question, answers, change, showHint, answered }}
+              transcript={script && view === 'script' && <Transcript script={script} part={part} />}
+              toggle={script && (
+                <button className="link" onClick={() => setView(view === 'script' ? 'page' : 'script')}>
+                  {view === 'script' ? 'Ẩn lời thoại' : 'Xem lời thoại'}
+                </button>
+              )}
+              player={
+                part.skill === 'Listening' && !state.tracks.includes(track) ? (
                   <CollinsPlayer
                     key={finished ? 'review' : 'practice'}
                     test={attempt.test}
@@ -756,23 +706,39 @@ export default function Exam({ initial, state, leave, fail, start }) {
                     next={part.num < 5 && !state.tracks.includes(track + 1) ? () => move(index + 1) : null}
                   />
                 ) : (
-                  track && (
+                  track && state.tracks.includes(track) && (
                     <AudioPlayer
                       key={track}
                       n={track}
                       attemptId={attempt.id}
-                      original={state.tracks.includes(track)}
                     />
                   )
-                )}
-                <div className="questions">
-                  <h3>{finished ? 'Chữa bài' : 'Phiếu trả lời'}</h3>
-                  {part.manual && (
-                    <small>{pages ? 'Tự luận, không chấm tự động.' : 'Giáo viên nhận xét phần này.'}</small>
-                  )}
-                  {part.ids.map((id) => question(id))}
-                </div>
-              </aside>
+                )
+              }
+            />
+            <div className="between pager">
+              <button
+                className="soft"
+                disabled={index === 0 || recording}
+                onClick={() => move(index - 1)}
+              >
+                <ChevronLeft size={16} />
+                Trước
+              </button>
+              {index < parts.length - 1 ? (
+                <button className="primary" disabled={recording} onClick={() => move(index + 1)}>
+                  Tiếp theo
+                  <ChevronRight size={16} />
+                </button>
+              ) : (
+                <button
+                  className="primary"
+                  disabled={recording}
+                  onClick={() => (finished ? action() : setConfirm(true))}
+                >
+                  {finished ? 'Hoàn tất' : 'Nộp bài'}
+                </button>
+              )}
             </div>
           </>
         )}

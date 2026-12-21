@@ -233,7 +233,7 @@ function AudioManager({ state, refresh, fail }) {
         </div>
         <small>
           8 đề Listening có bản gốc Collins · {16 - state.tracks.filter((n) => (n - 1) % 7 >= 5).length}{' '}
-          phần Speaking dùng giọng tổng hợp.
+          phần Speaking đang dùng câu hỏi dạng chữ.
         </small>
         {batch && (
           <TrackImport
@@ -276,12 +276,12 @@ function AudioManager({ state, refresh, fail }) {
               <strong>
                 Track {n} · {i < 5 ? 'Listening ' + (i + 1) : 'Speaking ' + (i - 4)}
               </strong>
-              <p>{original ? 'Bản thu giáo viên' : i < 5 ? 'Bản gốc Collins' : 'Giọng tổng hợp'}</p>
+              <p>{original ? 'Bản thu giáo viên' : i < 5 ? 'Bản gốc Collins' : 'Câu hỏi dạng chữ'}</p>
             </div>
             {i < 5 && !original ? (
               <CollinsPlayer admin test={test} part={i + 1} src={'/api/audio/' + n + '?v=' + version} />
             ) : (
-              <audio controls preload="none" src={'/api/audio/' + n + '?v=' + version} />
+              original && <audio controls preload="none" src={'/api/audio/' + n + '?v=' + version} />
             )}
             <button className="link" onClick={() => selectDrive(n)}>
               Chọn từ Drive

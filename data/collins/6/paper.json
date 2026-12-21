@@ -1,0 +1,369 @@
+{
+  "notices": [
+    {
+      "notice": "Did you see an accident outside here on Saturday 23rd March?\nCall 01923 393010",
+      "prompt": "",
+      "choices": [
+        "If you had an accident here, call this number.",
+        "If you saw an accident here on this date, call the number.",
+        "If you have an accident here, call this number."
+      ]
+    },
+    {
+      "notice": "Please don’t leave your swimming things in the changing rooms. Use the lockers.",
+      "prompt": "",
+      "choices": [
+        "You must get dressed in the changing rooms.",
+        "You mustn’t leave the pool without your swimming things.",
+        "You must put your swimming things in a locker."
+      ]
+    },
+    {
+      "notice": "Tom,\nDo you know the WiFi password in the library? I can’t log in with the one I have. I think they’ve changed it.\nSandy",
+      "prompt": "",
+      "choices": [
+        "Tom wants to know if they have changed the WiFi password.",
+        "Tom doesn’t know how to use the Internet.",
+        "Sandy is not sure if Tom knows the WiFi password."
+      ]
+    },
+    {
+      "notice": "Lucia,\nLet’s work on our project on Saturday if you’re free. You can come to my house and you can see my new laptop!\nEmma",
+      "prompt": "Why has Emma written this message?",
+      "choices": [
+        "to offer Lucia help with her project",
+        "to invite Lucia to her house",
+        "to tell Lucia about her new laptop"
+      ]
+    },
+    {
+      "notice": "Swimming team timetable\nTraining starts 5th September.\nCheck what group you’re in with Mr Peters.",
+      "prompt": "",
+      "choices": [
+        "Mr Peters will give you information about the timetable.",
+        "If you want to join the swimming team, speak to Mr Peters.",
+        "Mr Peters can give you information about the swimming team."
+      ]
+    },
+    {
+      "notice": "To all students!\nPlease note that the Study Room will be closed from 18th – 24th May for building work. Please use the library instead.",
+      "prompt": "",
+      "choices": [
+        "The Study Room will be closed for a week, but the library will be open.",
+        "You won’t be able to study at school for a week.",
+        "You can no longer study in the Study Room."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "Safety advice from teens",
+    "names": [
+      "Oliver",
+      "Evan",
+      "Michael"
+    ],
+    "texts": [
+      "Don’t let people make you become someone you aren’t. You may think you understand how the Internet works, but unexpected things can happen on the Internet. Posting photos or information online, even in emails, could become a problem for you in the future. People and friendships can change. And even people you think are your friends can use photos and information against you, especially if they stop being your friend.",
+      "Don’t compare your own life to other people’s lives. People usually post happy photos and stories online, but they don’t often share their boring or unhappy times. Don’t think they have a better life than you do. It is also a good idea not to say unkind things online; you should talk to people in the way that you would want them to talk to you. If someone is horrible to you, try not to get upset. Talk to a parent or teacher who can help.",
+      "Be clever when you use a smartphone. All the tips for keeping safe on a computer are the same for a phone. Be careful who you give your phone number to. Turn off the location setting on your phone so that it can’t show where you are or where you have been. Keep your phone safe with a password. And make sure you know how to log into the iCloud or Android Find my Device so you can find or delete information from a lost or missing phone."
+    ],
+    "questions": [
+      "Who says that you probably don’t get a good idea about a person's life online?",
+      "Who advises you not to let people know where to find you?",
+      "Who says that you shouldn’t share information about yourself online?",
+      "Who suggests that you should be nice to other people online?",
+      "Who recommends asking for help if someone hurts your feelings online?",
+      "Who says that you should be careful online, even with people you like?",
+      "Who suggests a way of stopping people finding information about you on your phone?"
+    ]
+  },
+  "article": {
+    "title": "Feeling the music",
+    "author": "by Kyle Meadows",
+    "paragraphs": [
+      "Evelyn Glennie is one of the world’s most famous musicians. However, she doesn’t hear music like most of us. She feels it through her feet and body. Evelyn is deaf - she cannot hear. She feels the movement of sound through the floor and she can feel the rhythm and beat of the music.",
+      "Evelyn plays percussion instruments like the drums, and she performs solo at concerts around the world. When she was a child, she learned how to play musical instruments such as the harmonica and the piano. Then at the age of eight, she began to lose her hearing, but that didn’t stop her love of music. She continued to play instruments while her hearing got worse, but she found that she could ‘hear’ notes in her feet and body.",
+      "Evelyn decided to learn the drums after she saw a friend playing them. At the age of 16, she started studying at a music college in England and she graduated three years later. At 23, she won her first Grammy award. She is the first person in musical history to have a career as a solo percussion player.",
+      "Evelyn performs and practises with bare feet; she can’t feel the music well if she wears shoes. She also teaches other musicians, and her YouTube videos teach people how to listen. She hopes that people will live better if they learn to listen better. She also collects percussion instruments and has more than 2,000 drums and other instruments. Evelyn now works with orchestras all around the world."
+    ],
+    "questions": [
+      {
+        "prompt": "How is Evelyn different from other musicians?",
+        "choices": [
+          "She doesn’t listen to the same kind of music.",
+          "She doesn’t use her ears to experience music.",
+          "She moves differently from other musicians."
+        ]
+      },
+      {
+        "prompt": "When Evelyn was eight years old,",
+        "choices": [
+          "she stopped listening to music.",
+          "she didn’t play the piano.",
+          "she learnt to do something."
+        ]
+      },
+      {
+        "prompt": "Before Evelyn, no other person with hearing problems",
+        "choices": [
+          "had a career playing percussion music at concerts.",
+          "won an important award for music at the age of 23.",
+          "could go to college to study music."
+        ]
+      },
+      {
+        "prompt": "How does Evelyn practise?",
+        "choices": [
+          "with other musicians",
+          "with other students",
+          "with no shoes on"
+        ]
+      },
+      {
+        "prompt": "Evelyn thinks that",
+        "choices": [
+          "if you listen to music better, your life will also improve.",
+          "collecting musical instruments has made her a better musician.",
+          "her online videos will help people enjoy her music more."
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "Mya-Rose Craig",
+    "text": "Mya-Rose Craig, also # as Birdgirl, is a British bird expert who travels around the world to see rare birds. Her aim is to see 5,400 different # of birds - half of the world’s species. Mya-Rose spends most of her free time # birds. She writes about them on social media and her blog. At the weekend she goes birdwatching. She loves organising weekend nature camps and meeting other young people who are # in nature. She loves nature and wildlife, and she believes that birds are very special. Mya-Rose is right: these amazing animals can fly # the air. Mya-Rose wants # to enjoy nature. She thinks that young people should go outside more and enjoy the wildlife because our planet needs them.",
+    "choices": [
+      [
+        "called",
+        "known",
+        "spoken"
+      ],
+      [
+        "groups",
+        "members",
+        "kinds"
+      ],
+      [
+        "looking for",
+        "looking after",
+        "looking out"
+      ],
+      [
+        "worried",
+        "interested",
+        "excited"
+      ],
+      [
+        "through",
+        "along",
+        "across"
+      ],
+      [
+        "anyone",
+        "someone",
+        "everyone"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Hugo",
+    "to": "Lucia",
+    "example": "be",
+    "text": "What will the temperature # like at the weekend? Do you think it will rain again # will it be sunny? We could go swimming at the outdoor pool # it’s warm enough. I # a piano lesson in the morning, but we could meet in the afternoon. My dad is working # Saturday so I’ll come by bike. Would it be OK if my younger brother comes too? My mum says I have to look after # for a few hours while she # shopping. Let me know what you think.\nSee you soon!"
+  },
+  "writing": {
+    "intro": "Your English friend Ethan is coming to visit you for a few days. Write an email to Ethan.",
+    "points": [
+      "ask Ethan when his flight arrives",
+      "ask what food Ethan likes and dislikes",
+      "say what activities you can do."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "Where did the girl’s father see the notebook?"
+    },
+    {
+      "prompt": "Where did the boy find out about the exhibition?"
+    },
+    {
+      "prompt": "What does Cathy’s brother look like?"
+    },
+    {
+      "prompt": "What would the woman like help with?"
+    },
+    {
+      "prompt": "What time is the girl’s doctor’s appointment?",
+      "choices": [
+        "3:25",
+        "3:45",
+        "4:00"
+      ]
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a teacher talking about a special place.",
+    "title": "Harbin, China – The Ice City",
+    "rows": [
+      [
+        "Season",
+        "Winter"
+      ],
+      [
+        "Number of builders",
+        "#"
+      ],
+      [
+        "Ice from",
+        "A large #"
+      ],
+      [
+        "Average temperature",
+        "# °C below zero"
+      ],
+      [
+        "Number of visitors",
+        "over # million"
+      ],
+      [
+        "Opening date",
+        "# January"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear Cara talking to her friend Tina about a summer holiday.",
+    "questions": [
+      {
+        "prompt": "Which month is Tina able to go on the trip?",
+        "choices": [
+          "June",
+          "July",
+          "August"
+        ]
+      },
+      {
+        "prompt": "Cara learnt about the adventure holiday from",
+        "choices": [
+          "a website.",
+          "school.",
+          "her friend."
+        ]
+      },
+      {
+        "prompt": "What is Cara interested in doing on holiday?",
+        "choices": [
+          "water sports",
+          "climbing",
+          "hiking and cooking"
+        ]
+      },
+      {
+        "prompt": "How much is the trip?",
+        "choices": [
+          "£285",
+          "£270",
+          "£385"
+        ]
+      },
+      {
+        "prompt": "The girls will need to pay extra for",
+        "choices": [
+          "transport.",
+          "accommodation.",
+          "meals."
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear a man talking on the phone.\nWhat is he recommending?",
+      "choices": [
+        "a person",
+        "a place to live",
+        "a college"
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking to a shop assistant.\nWhy is he upset?",
+      "choices": [
+        "His new camera takes bad photos.",
+        "He can’t use his new camera.",
+        "He broke his new camera."
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her friend on the phone.\nWhat does she need to do?",
+      "choices": [
+        "fill in a form",
+        "print a form",
+        "go to the school office"
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking about holidays.\nWhere did Marcus go?",
+      "choices": [
+        "Scotland",
+        "Japan",
+        "Australia"
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking about the weekend.\nWho did the girl visit?",
+      "choices": [
+        "her grandfather",
+        "her cousin",
+        "her aunt"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Emily talking to her friend Duncan about visiting her family in Canada. What gift has Emily’s mum bought for each person?",
+    "label": "People",
+    "example": [
+      "Uncle Zac",
+      "E"
+    ],
+    "items": [
+      "Uncle Jim",
+      "Aunt Maisie",
+      "Simon",
+      "Tamsin",
+      "Granny"
+    ],
+    "category": "Gifts",
+    "choices": [
+      "jewellery",
+      "digital radio",
+      "camera",
+      "handbag",
+      "football shirt",
+      "headphones",
+      "book",
+      "gloves"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "Where do you live, Candidate B?",
+      "Candidate B, what subjects do you enjoy at school?",
+      "Would you like to study in Japan or would you like to study in another country, Candidate B?",
+      "Now, let's talk about television. Candidate B, how often do you watch television?",
+      "What kind of television programmes do you watch, Candidate B?",
+      "Now Candidate B, please tell me about the sort of television programmes that you don't like."
+    ],
+    [
+      "Do you like these different ways to travel? Say why or why not.",
+      "Why do you like to travel by train?",
+      "Candidate B, do you think travelling by plane is exciting?",
+      "And you, Candidate B, which of these ways to travel do you like the best?",
+      "Thank you. Now, do you prefer travelling on your own or with friends, Candidate B?",
+      "Why do you like travelling with other people, Candidate B?",
+      "And you, Candidate B? Do you prefer travelling by bus or by car?",
+      "Why, Candidate B?"
+    ]
+  ]
+}

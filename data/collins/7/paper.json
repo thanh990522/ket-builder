@@ -1,0 +1,365 @@
+{
+  "notices": [
+    {
+      "notice": "Stay healthy!\n• Eat well\n• Exercise often\n• Get lots of sleep",
+      "prompt": "",
+      "choices": [
+        "Find more information about how to stay healthy.",
+        "Follow these rules to live well.",
+        "Help others to stay healthy."
+      ]
+    },
+    {
+      "notice": "Please leave the camping area how you found it.\nTake all rubbish when you leave.",
+      "prompt": "",
+      "choices": [
+        "Put all your rubbish in one area.",
+        "People can’t leave the area if they leave their rubbish there.",
+        "Don’t leave the area and leave your rubbish there."
+      ]
+    },
+    {
+      "notice": "Hi Paul,\nI’m online, booking the concert tickets. Do you want to stand near the stage or have a seat? Let me know!\nBen",
+      "prompt": "What does Paul need to do?",
+      "choices": [
+        "Decide where he would like to be at the concert.",
+        "Buy the concert tickets online.",
+        "Meet Ben near the stage at the concert."
+      ]
+    },
+    {
+      "notice": "To: Kim\nFrom: Sarah\nHi Kim,\nYou left your tennis kit at my house.\nDo you want me to bring it to you at school tomorrow?\nSarah",
+      "prompt": "",
+      "choices": [
+        "Kim forgot to bring her tennis kit to school.",
+        "Sarah wants to know what to do with Kim’s tennis kit.",
+        "Sarah reminds Kim to bring her tennis kit tomorrow."
+      ]
+    },
+    {
+      "notice": "School party\n18th December\n7–10 p.m.\nWrite your name if you can come.",
+      "prompt": "",
+      "choices": [
+        "Students must come to the party.",
+        "Students must say if they are going to the party.",
+        "Students must write about the party."
+      ]
+    },
+    {
+      "notice": "Need help quickly?\nLaptop and mobile phone repair\nCall Ben on 02138 987654",
+      "prompt": "",
+      "choices": [
+        "Ben needs help with his laptop and mobile phone.",
+        "If you need a new laptop, call Ben.",
+        "You can speak to Ben if you have problems with your laptop."
+      ]
+    }
+  ],
+  "profiles": {
+    "title": "International summer camp recommendations",
+    "names": [
+      "Jian",
+      "Daniel",
+      "Ahmed"
+    ],
+    "texts": [
+      "The Summer River Camp in France is fantastic. You can do some exciting activities, like rock climbing and canoeing. At the end of your stay, you take part in a 30-kilometre canoe trip down the river and spend the night at a campsite in the forest. There are tents with camp beds, so you don’t sleep on the hard ground. The camp is also great if you want to speak French better because a lot of kids from the local area go to the camp.",
+      "I went to Survival Camp in Germany last year and it was amazing! The camp is in a national park and it is the best outdoor adventure. You go into the forest and learn how to live there. You learn how to make fires, find food and make a safe and dry place to sleep. At the end of the week, each person gets a medal that shows they are now real survivors who can live in the wild if they have to. It’s fantastic if you like adventures.",
+      "If you want something different, try the Mandarin Camp in China. It’s great if you want to enjoy China’s amazing culture and learn Chinese. The teachers are friendly and make learning fun. There are lots of different activities, for example, calligraphy and cartoon making, and there are trips to local museums. There’s even a trip to the Great Wall of China! You’ll have free time, so you can make friends with the other kids at the camp."
+    ],
+    "questions": [
+      "Who describes a camp that isn’t like usual summer camps?",
+      "Who says the camp offers water sports?",
+      "Who doesn’t talk about language skills?",
+      "Who says the camp gives people something for learning things at the camp?",
+      "Who says the camp offers people a chance to see different parts of the country?",
+      "Who liked a place where he slept?",
+      "Who took part in a long-distance challenge at the camp?"
+    ]
+  },
+  "article": {
+    "title": "Tips to stop feeling tired at school",
+    "author": "by Jane Carew",
+    "paragraphs": [
+      "Sleep is very important. While we are resting, our brain processes what we have done and seen all day, and our body repairs itself. Scientists have found that sleeping is necessary for our physical and mental health. Many people don’t sleep enough, and this isn’t good for us. If we don’t sleep enough, we have less energy and we lose the ability to think clearly.",
+      "A good night’s sleep starts with what you do during the day. It is harder to get to sleep at night if you still have lots of energy, so you should exercise daily. Try going for a walk or a run, and do some sport as often as you can.",
+      "It is hard to sleep when your brain is working. Try not to do your homework at the last minute, don’t exercise late in the day and don’t drink anything with lots of sugar. If you find it difficult to calm down at night, take a cool shower, read or drink a glass of water slowly.",
+      "It can be hard to stick to a routine, but your body will thank you for it: try to go to bed at the same time each night and wake up at the same time each morning.",
+      "Many of us like to relax by playing computer games, going on social media or checking for text messages. These are great ways to relax during the day, but in the hour before you go to bed put your electronic gadgets away. The lights from screens can keep us awake."
+    ],
+    "questions": [
+      {
+        "prompt": "What does the text say about sleep?",
+        "choices": [
+          "It isn’t good for us to sleep for too many hours.",
+          "Sleeping changes how we think and feel.",
+          "If you are not well, you should sleep more."
+        ]
+      },
+      {
+        "prompt": "What can stop you from sleeping at night?",
+        "choices": [
+          "if you haven’t exercised enough that day",
+          "if you walk or run during the day",
+          "if you are a person with lots of energy"
+        ]
+      },
+      {
+        "prompt": "It can be difficult to sleep if",
+        "choices": [
+          "you have a shower before bedtime.",
+          "you drink too much water in the evening.",
+          "you study late at night."
+        ]
+      },
+      {
+        "prompt": "You should try to",
+        "choices": [
+          "sleep the same number of hours each night.",
+          "go to bed only when you are tired.",
+          "go to sleep early and wake up early."
+        ]
+      },
+      {
+        "prompt": "We should not look at our phones",
+        "choices": [
+          "a few hours before bedtime.",
+          "during the day.",
+          "right before bedtime."
+        ]
+      }
+    ]
+  },
+  "cloze": {
+    "title": "Madame Tussauds",
+    "text": "Madame Tussauds is a famous museum in London, where visitors can see lifelike wax statues of famous people. The first Madame Tussauds museum opened over 200 years ago. It was started by Madame Marie Tussauds, who was an art # in France. She made wax masks of # people. Today, the artists who work at Madame Tussauds usually # about four months to make a wax statue. First, they # a lot of photographs of a person because they help them in their work. The artists use a lot of wax to make a statue and the head alone can # about five kilograms. Then they add hair to the statue’s head. This # can take about 140 hours to finish. After that, they paint the statue’s face and, finally, they dress it.",
+    "choices": [
+      [
+        "worker",
+        "person",
+        "teacher"
+      ],
+      [
+        "important",
+        "favourite",
+        "interested"
+      ],
+      [
+        "try",
+        "need",
+        "do"
+      ],
+      [
+        "put",
+        "make",
+        "take"
+      ],
+      [
+        "weigh",
+        "cost",
+        "take"
+      ],
+      [
+        "way",
+        "step",
+        "plan"
+      ]
+    ]
+  },
+  "email": {
+    "sender": "Sofie",
+    "to": "Jade",
+    "example": "but",
+    "text": "Dear Jade,\nI’m really sorry, # I won’t be able to come to your party today. I have a stomachache and I’m # feeling well. I probably caught something from my sister. She was sick yesterday # she didn’t go to school. She was in bed all day. I have # high temperature and I feel tired, too. I’m sad because I was really looking forward to your party! I bought a present # you and I’ll give it to you next week at school # I’m feeling better again. I hope # enjoy the party.\nEat a piece of cake for me!\nSofie"
+  },
+  "writing": {
+    "intro": "You arranged a time to meet your English friend Zoe about the school study club. Write an email to Zoe.",
+    "points": [
+      "tell Zoe what the study club is for",
+      "say when the members of the club meet",
+      "say where in the school the club meets."
+    ]
+  },
+  "pictures": [
+    {
+      "prompt": "Where is the ticket machine?"
+    },
+    {
+      "prompt": "Where are the two friends going?"
+    },
+    {
+      "prompt": "How long will the woman stay at the hotel?"
+    },
+    {
+      "prompt": "Where is the library?"
+    },
+    {
+      "prompt": "What will they buy?"
+    }
+  ],
+  "notes": {
+    "intro": "You will hear a teacher talking to a group of students about a school event.",
+    "title": "Environment action",
+    "rows": [
+      [
+        "Name",
+        "The Great School Clean-up"
+      ],
+      [
+        "Date",
+        "Friday # April"
+      ],
+      [
+        "Cleaning",
+        "The park, the #, the town centre and the forest"
+      ],
+      [
+        "Duration",
+        "# hours"
+      ],
+      [
+        "Wear",
+        "# clothes and shoes, thick gloves"
+      ],
+      [
+        "The school will give",
+        "plastic # and litter pickers"
+      ]
+    ]
+  },
+  "conversation": {
+    "intro": "You will hear Sofia talking to her friend, Oliver, about their school project.",
+    "questions": [
+      {
+        "prompt": "One thing they need to find out is",
+        "choices": [
+          "if any students are learning other languages.",
+          "how well students speak other languages.",
+          "why some students are learning other languages."
+        ]
+      },
+      {
+        "prompt": "Why can’t they speak to everyone in the school?",
+        "choices": [
+          "Not everyone wants to answer questions.",
+          "They don’t know everyone.",
+          "They don’t have enough time."
+        ]
+      },
+      {
+        "prompt": "Oliver suggests that they get information",
+        "choices": [
+          "at the school office.",
+          "in the library.",
+          "from their teacher."
+        ]
+      },
+      {
+        "prompt": "On his first day at the school, Oliver",
+        "choices": [
+          "had to speak another language.",
+          "answered some questions.",
+          "completed a form for everyone in his class."
+        ]
+      },
+      {
+        "prompt": "What does Sofia decide to do?",
+        "choices": [
+          "see Mrs Davis immediately",
+          "arrange to see Mrs Davis",
+          "phone Mrs Davis after class"
+        ]
+      }
+    ]
+  },
+  "shorts": [
+    {
+      "prompt": "You will hear a boy talking on the phone.\nWhat is he planning to do?",
+      "choices": [
+        "go to a sports match",
+        "go to the cinema",
+        "go to a festival"
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her friend about food.\nWhat can’t she eat?",
+      "choices": [
+        "salad",
+        "chicken",
+        "mushrooms"
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking to his friend.\nWhat is he worried about?",
+      "choices": [
+        "finding the place",
+        "his interview",
+        "getting on the bus"
+      ]
+    },
+    {
+      "prompt": "You will hear a girl talking to her friend.\nWhy didn’t she go to the swimming pool?",
+      "choices": [
+        "She wasn’t feeling well.",
+        "She was having dinner.",
+        "She was at the library."
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking about a camping trip.\nWhat did the girl see?",
+      "choices": [
+        "colourful trees",
+        "colourful fields",
+        "colourful flowers"
+      ]
+    }
+  ],
+  "match": {
+    "intro": "You will hear Harry talking to Eleanor about her trip. What was the weather like on each day?",
+    "label": "Days",
+    "example": [
+      "Monday",
+      "F"
+    ],
+    "items": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "category": "Weather",
+    "choices": [
+      "sunny",
+      "stormy",
+      "foggy",
+      "hot",
+      "snowy",
+      "cloudy",
+      "windy",
+      "cold"
+    ]
+  },
+  "speaking": [
+    [
+      "And what's your name, Candidate B?",
+      "Candidate B, how old are you?",
+      "Where do you come from, Candidate B?",
+      "Candidate B, what kinds of hobbies are popular with your friends?",
+      "What hobbies would you like to try, Candidate B?",
+      "Now, let's talk about jobs. Candidate B, what kind of weekend jobs are popular with young people?",
+      "What job would you like to do, Candidate B?",
+      "Now Candidate B, please tell me something about a job you wouldn't want to do."
+    ],
+    [
+      "Do you like these different ways to stay healthy? Say why or why not.",
+      "Why do you think sleep is so important?",
+      "Candidate B, do you think walking is good for you?",
+      "And you, Candidate B, which of these ways to stay healthy do you think is the best?",
+      "Thank you. Now, Candidate B, what kind of food do you think is good for you?",
+      "Which ones do you like, Candidate B?",
+      "And you, Candidate B? Do you like waking up early or late?",
+      "Why is that, Candidate B?"
+    ]
+  ]
+}

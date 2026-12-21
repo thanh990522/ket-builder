@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { lessons, evaluateLesson } from '../data/grammar.js'
 import { grade, solutions } from '../data/keys.js'
 import { driveID, listTracks } from '../drive.js'
@@ -46,7 +46,7 @@ test('book chapters cover all pages and exercises, every question has a correspo
     assert.equal(total, exercises)
   }
 })
-test('8 Collins tests have 440 items, 136 pages, 56 tracks and 200 transcript highlights', () => {
+test('8 Collins tests have 440 graded items, 56 scripts and 200 transcript highlights', () => {
   const scripts = JSON.parse(readFileSync('data/scripts.json'))
   assert.equal(scripts.length, 56)
   for (let n = 1; n <= 8; n++) {
@@ -55,7 +55,6 @@ test('8 Collins tests have 440 items, 136 pages, 56 tracks and 200 transcript hi
     assert.equal(solutions[n - 1].Listening.length, 25)
     for (const [id, value] of Object.entries(grade(n, 'all', {}))) answer[id] = value.key
     assert.equal(Object.values(grade(n, 'all', answer)).filter((x) => x.ok).length, 55)
-    for (let i = 0; i < 17; i++) assert.ok(existsSync('data/book/' + (18 * n + i) + '.webp'))
     for (let i = 0; i < 7; i++) {
       const index = 7 * (n - 1) + i
       const track = scripts[index]
@@ -66,13 +65,72 @@ test('8 Collins tests have 440 items, 136 pages, 56 tracks and 200 transcript hi
         assert.ok(at >= 0)
         cursor = at + hint.length
       }
-      if (i >= 5) assert.ok(existsSync('data/audio/' + (index + 1) + '.mp3'))
     }
   }
   assert.ok(grade(6, 'Listening', { L6: '7000' }).L6.ok)
   assert.ok(grade(6, 'Listening', { L6: '6,700' }).L6.ok)
   assert.ok(grade(1, 'Listening', { L10: '0208769719' }).L10.ok)
 })
+test('native Collins papers cover every task and reference only the illustrations they use', () => {
+  for (let n = 1; n <= 8; n++) {
+    const dir = 'data/collins/' + n + '/'
+    const source = readFileSync(dir + 'paper.json', 'utf8')
+    assert.doesNotMatch(source, /"((answer|solution|script|result|key)s?)"\s*:|\[PAUSE|data\/book/)
+    const paper = JSON.parse(source)
+    const { notices, profiles, article, cloze, email, writing, pictures, notes, conversation,
+      shorts, match, speaking } = paper
+    const images = new Set(['paper.json'])
+    function choices(list, count, size = 3) {
+      assert.equal(list.length, count)
+      for (const row of list) {
+        assert.equal(new Set(row).size, size)
+        assert.equal(row.length, size)
+        assert.ok(row.every((s) => s.trim()))
+      }
+    }
+    choices(notices.map((q) => q.choices), 6)
+    assert.ok(notices.every((item) => item.notice.trim()))
+    assert.equal(profiles.names.length, 3)
+    assert.equal(profiles.texts.length, 3)
+    assert.ok(profiles.texts.every((s) => s.length > 250))
+    assert.equal(profiles.questions.length, 7)
+    assert.ok(profiles.questions.every((s) => s.endsWith('?')))
+    assert.ok(article.title && article.author && article.paragraphs.join(' ').length > 850)
+    for (const section of [article.questions, conversation.questions, shorts]) {
+      choices(section.map((q) => q.choices), 5)
+      assert.ok(section.every((item) => item.prompt.trim()))
+    }
+    assert.equal(cloze.text.split('#').length, 7)
+    choices(cloze.choices, 6)
+    assert.equal(email.text.split('#').length, 8) // Includes the completed example.
+    assert.ok(email.sender && email.to && email.example)
+    assert.ok(writing.intro && writing.points.length === 3)
+    for (let i = 1; i <= 3; i++) images.add('w' + i + '.webp')
+    assert.equal(pictures.length, 5)
+    for (const [i, q] of pictures.entries()) {
+      assert.ok(q.prompt.endsWith('?'))
+      if (q.choices) choices([q.choices], 1)
+      else for (let j = 1; j <= 3; j++) images.add('l' + (i * 3 + j) + '.webp')
+    }
+    assert.ok(notes.intro && notes.title && conversation.intro && match.intro)
+    assert.equal(notes.rows.length, 6)
+    notes.rows.forEach(([label, text], i) => {
+      assert.ok(label)
+      assert.equal(text.split('#').length, i ? 2 : 1)
+    })
+    assert.equal(match.items.length, 5)
+    choices([match.choices], 1, 8)
+    assert.match(match.example[1], /^[A-H]$/)
+    assert.equal(speaking.length, 2)
+    assert.ok(speaking.every((part) => part.length >= 7 && part.every((line) => line.trim())))
+    for (let i = 1; i <= 5; i++) images.add('s' + i + '.webp')
+    assert.deepEqual(new Set(readdirSync(dir)), images)
+    for (const file of images) {
+      if (file.endsWith('.webp')) assert.equal(readFileSync(dir + file).toString('ascii', 8, 12), 'WEBP')
+    }
+  }
+})
+
 test('Drive picker extracts MP3 file IDs, rejecting unrelated URLs', () => {
   const id = '1234abcde_5678'
   assert.equal(driveID('https://drive.google.com/file/d/' + id + '/view'), id)

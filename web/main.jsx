@@ -608,6 +608,10 @@ function App() {
           fail(e)
         }
       }
+      if (location.hash === '#collins') {
+        go('practice')
+        history.replaceState(null, '', location.pathname + location.search)
+      }
       const dashboard = await refresh()
       const link = initial && pages && /^#grammar\/(\d+)\/ly-thuyet$/.exec(location.hash)
       if (link) {
