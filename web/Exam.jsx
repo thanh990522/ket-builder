@@ -411,7 +411,6 @@ export default function Exam({ initial, state, leave, fail, start }) {
     }
   }
   useEffect(() => {
-    if (book) localStorage.setItem('volume', book.volume)
     const questions = document.querySelector('.questions')
     if (questions) questions.scrollTop = 0
   }, [index, finished])

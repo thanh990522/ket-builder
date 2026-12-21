@@ -4,35 +4,26 @@ import {
   BookOpen,
   NotebookPen,
   LibraryBig,
-  Check,
-  ArrowRight,
+  CircleCheck,
   ChevronRight,
   ListFilter,
   LockKeyhole,
   Play,
   FileText,
-  ChevronDown,
 } from 'lucide-react'
 import { closed, date, Modal, Empty } from './common'
-
 import decks from '../data/decks.json'
 
-const units = [
-  ['Danh từ và đại từ', 'Miêu tả và so sánh', 'Giới từ và động từ'],
-  ['Cấu trúc câu', 'Liên từ và mệnh đề', 'Biến đổi câu'],
-]
 const statuses = ['Tất cả', 'Chưa học', 'Đang học', 'Hoàn thành']
 export default function Grammar({ state, review, start }) {
   const [filter, setFilter] = useState(0)
   const [view, setView] = useState()
   const all = state.activities.filter((a) => a.kind === 'lesson')
-  const books = [1, 2].filter((v) => all.some((a) => a.lesson && Math.ceil(a.lesson / 9) === v))
-  const [volume, setVolume] = useState(() => Number(localStorage.getItem('volume')) || books[0])
   const lessons = all
-    .filter((a) => a.lesson && Math.ceil(a.lesson / 9) === volume)
+    .filter((a) => a.lesson)
+    .sort((a, b) => a.lesson - b.lesson)
     .map((a) => {
-      const history = state.attempts.filter((x) => x.activity === a.id)
-      const recent = history[0]
+      const recent = state.attempts.find((x) => x.activity === a.id)
       return {
         ...a,
         recent,
@@ -41,7 +32,8 @@ export default function Grammar({ state, review, start }) {
       }
     })
   const extras = all.filter((a) => !a.lesson)
-  const visible = (a) => !filter || filter === a.status
+  const visible = lessons.filter((a) => !filter || filter === a.status)
+  const completed = lessons.filter((a) => a.status === 3).length
   function open(a) {
     if (a.recent?.finished) review(a.recent.id)
     else start(a.id)
@@ -53,40 +45,18 @@ export default function Grammar({ state, review, start }) {
         <div className="intro">
           <div className="series">
             <BookOpen size={18} />
-            Giáo trình chính <i />{' '}
-            {books.length > 1 ? (
-              <label className="select-book" title="Chọn quyển 1 hoặc 2">
-                Quyển {volume}
-                <ChevronDown size={16} />
-                <select
-                  aria-label="Chọn quyển"
-                  value={volume}
-                  onChange={(e) => {
-                    localStorage.setItem('volume', e.target.value)
-                    setVolume(+e.target.value)
-                    setFilter(0)
-                  }}
-                >
-                  {books.map((v) => (
-                    <option key={v} value={v}>
-                      Quyển {v}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              'Quyển ' + volume
-            )}
+            Giáo trình chính
           </div>
           <h1>English Grammar for KET</h1>
           <div className="meta">
             <span>
-              <Layers3 />3 Units
+              <LibraryBig />
+              {lessons.length} Lessons
             </span>
             <i />
             <span>
-              <LibraryBig />
-              {lessons.length} Lessons
+              <Layers3 />
+              {lessons.reduce((n, a) => n + decks[a.lesson].slides.length, 0)} slide
             </span>
             <i />
             <span>
@@ -97,18 +67,30 @@ export default function Grammar({ state, review, start }) {
         </div>
       </div>
       <div className="between toolbar">
-        <h2>Lộ trình học</h2>
+        <div>
+          <h2>Danh sách bài học</h2>
+          {completed > 0 && <small>Đã hoàn thành {completed}/{lessons.length} bài</small>}
+        </div>
         <div className="filters">
           <div className="tabs">
             {statuses.map((name, i) => (
-              <button onClick={() => setFilter(i)} className={filter === i ? 'active' : ''} key={name}>
+              <button
+                key={name}
+                aria-pressed={filter === i}
+                onClick={() => setFilter(i)}
+                className={filter === i ? 'active' : ''}
+              >
                 {name}
               </button>
             ))}
           </div>
           <label className="mobile-filter">
             <ListFilter size={18} />
-            <select value={filter} onChange={(e) => setFilter(Number(e.target.value))}>
+            <select
+              aria-label="Lọc theo trạng thái"
+              value={filter}
+              onChange={(e) => setFilter(Number(e.target.value))}
+            >
               {statuses.map((x, i) => (
                 <option value={i} key={x}>
                   {x}
@@ -118,87 +100,39 @@ export default function Grammar({ state, review, start }) {
           </label>
         </div>
       </div>
-      {!lessons.some(visible) && <Empty>Chưa có bài học ở trạng thái này.</Empty>}
-      <div className="grid">
-        {units[volume - 1].map((title, i) => {
-          const group = lessons.slice(i * 3, i * 3 + 3)
-          const list = group.filter(visible)
-          const done = group.filter((a) => a.status === 3).length
-          const options = list.filter((a) => !a.locked || a.status === 3)
-          const next =
-            options.find((a) => a.status === 2) || options.find((a) => a.status === 1) || options[0]
-          if (!list.length) return null
-          return (
-            <article key={i} className={'unit panel unit' + i}>
-              <div className="unit-top">
-                <span className="tag">Unit {String(i + 1).padStart(2, '0')}</span>
-                <h3>{title}</h3>
-                <div
-                  className="object"
-                  style={{ backgroundPosition: ['0% 0%', '66.6667% 0%', '100% 0%'][i] }}
-                />
-              </div>
-              <div className="meter">
-                <div>
-                  <i style={{ width: (done * 100) / group.length + '%' }} />
-                </div>
-                <span>
-                  {done}/{group.length} bài
-                </span>
-              </div>
-              <div className="lesson-list">
-                {list.map((a) => (
-                  <button key={a.id} disabled={!!a.locked && a.status !== 3} onClick={() => open(a)}>
-                    <span className={'state s' + a.status}>
-                      {a.status === 3 ? (
-                        <Check size={15} />
-                      ) : a.locked ? (
-                        <LockKeyhole size={13} />
-                      ) : a.status === 2 ? (
-                        <Play size={10} fill="currentColor" />
-                      ) : null}
-                    </span>
-                    <div>
-                      <small>
-                        Lesson {a.lesson} · {decks[a.lesson].slides.length} slide
-                        {a.locked ? ' · ' + a.locked : a.status === 2 ? ' · Đang học' : ''}
-                      </small>
-                      <strong>{a.title}</strong>
-                      {a.deadline && <small>Hạn {date(a.deadline)}</small>}
-                    </div>
-                    <ChevronRight size={18} />
-                  </button>
-                ))}
-              </div>
-              <button className="start" disabled={!next} onClick={() => open(next)}>
-                {!next
-                  ? 'Đã đóng'
-                  : next.status === 3
-                    ? 'Xem lại bài'
-                    : next.status === 2 || done
-                      ? 'Tiếp tục học'
-                      : 'Bắt đầu học'}
-                <ArrowRight size={18} />
-              </button>
-            </article>
-          )
-        })}
-      </div>
-      <div className="volume-nav">
-        <button
-          className="soft"
-          onClick={() => {
-            const other = volume === 1 ? 2 : 1
-            setVolume(other)
-            localStorage.setItem('volume', String(other))
-            setFilter(0)
-            window.scrollTo(0, 0)
-          }}
-        >
-          {volume === 1 ? 'Học tiếp quyển 2' : 'Quay lại quyển 1'}
-          <ArrowRight size={16} />
-        </button>
-      </div>
+      {!visible.length ? (
+        <Empty>Chưa có bài học ở trạng thái này.</Empty>
+      ) : (
+        <ol className="panel lesson-list" aria-label="Danh sách bài học">
+          {visible.map((a) => {
+            const done = a.status === 3
+            const locked = !!a.locked && !done
+            const deck = decks[a.lesson]
+            return (
+              <li key={a.id}>
+                <button disabled={locked} onClick={() => open(a)}>
+                  <span className="lesson-number">Lesson {a.lesson}</span>
+                  <span className="lesson-topic">
+                    <strong>{a.title}</strong>
+                    <small>{deck.title}</small>
+                    {a.deadline && <small>Hạn {date(a.deadline)}</small>}
+                  </span>
+                  <span className="lesson-size">
+                    <span><Layers3 size={16} />{deck.slides.length} slide</span>
+                    <span><NotebookPen size={16} />{a.exercises} bài tập</span>
+                  </span>
+                  <span className={'lesson-status ' + (locked ? 'locked' : 's' + a.status)}>
+                    {done ? <CircleCheck size={16} /> : locked ? <LockKeyhole size={15} /> :
+                      a.status === 2 ? <Play size={13} fill="currentColor" /> : null}
+                    {locked ? a.locked : statuses[a.status]}
+                  </span>
+                  <ChevronRight size={19} />
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      )}
       {!!extras.length && (
         <section className="stack extra">
           <h2>Tài liệu bổ sung</h2>

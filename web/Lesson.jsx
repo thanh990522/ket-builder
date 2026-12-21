@@ -168,7 +168,6 @@ export default function Lesson(props) {
   }, [theory, index, total, confirm, presenting, move])
   const end = index === parts.length - 1
   const nextPractice = index + 1 === total
-  const unit = Math.floor(((book.id - 1) % 9) / 3) + 1
   return (
     <section ref={panel} className={'lesson-deck' + (presenting ? ' presenting' : '')}>
       <div className="deck-inner">
@@ -193,7 +192,7 @@ export default function Lesson(props) {
         </div>
         <div className="deck-heading">
           <div>
-            <div className="eyebrow">Quyển {book.volume} · Unit {unit} · Lesson {book.id} · {deck.title}</div>
+            <div className="eyebrow">Lesson {book.id} · {deck.title}</div>
             <h1 aria-live="polite">{theory ? part.slide.title : 'Exercise ' + part.num}</h1>
           </div>
           {theory && (
