@@ -43,10 +43,16 @@ Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` 
 ### Hướng dẫn học sinh trên máy chủ
 
 - Chọn ảnh đại diện → **Tạo tài khoản** để giữ bài đang làm trên thiết bị này, nhận Homework và đăng nhập từ máy khác. Phiên khách gắn với cookie trình duyệt. Đăng nhập vào tài khoản đã có không gộp bài của khách.
-- Vào **Bài học**, dùng nút **Quyển 1** hoặc **Quyển 2** trên đầu trang để chuyển sách. Mỗi quyển nhóm 3 Unit theo chủ đề, giữ số Lesson và Exercise của sách. Bấm một Lesson, đọc từng trang rồi chọn **Practice** ngay trong bài. Tờ đề có thể hiển thị cả bài lân cận trên cùng trang sách. Chọn số Exercise tương ứng với phiếu đang làm.
-- **Kiểm tra** xem đúng sai của riêng Exercise có đáp án tự động và cho phép sửa tiếp. **Nộp bài** chốt toàn bộ Lesson, mở đáp án cuối sách theo đúng Lesson và ghi nhận kết quả. Để tiếp tục sau, chờ trạng thái **Đã lưu** hoặc dùng nút quay lại. Phần đang xem được ghi nhớ trên trình duyệt hiện tại.
+- Vào **Bài học**, dùng nút **Quyển 1** hoặc **Quyển 2** trên đầu trang để chuyển sách. Mỗi quyển nhóm 3 Unit theo chủ đề, giữ số Lesson và Exercise của sách. Chọn Lesson để xem các slide lý thuyết. Nút **Trình chiếu** mở toàn màn hình. Dùng phím ← và → để chuyển slide hoặc chọn số slide để tìm chủ đề. **Xem đáp án** chỉ bật lời giải cho câu hỏi nhanh. Chọn **Practice** và số Exercise để làm bài ngay trong Lesson.
+- **Kiểm tra** xem đúng sai của riêng Exercise có đáp án tự động và cho phép sửa tiếp. **Nộp bài** chốt toàn bộ Lesson, mở gợi ý đáp án cho các bài tự luận và ghi nhận kết quả. Để tiếp tục sau, chờ trạng thái **Đã lưu** hoặc dùng nút quay lại. Phần đang xem được ghi nhớ trên trình duyệt hiện tại.
 - **Luyện đề** cho phép làm cả đề hoặc từng kỹ năng, không đếm ngược. Tua, phát lại và chọn tốc độ từ 0,5× đến 2×. Sau khi nộp, chọn Listening rồi **Xem trong lời thoại** để đến phần đánh dấu. Với Speaking, dùng micro trên HTTPS hoặc localhost, hoặc tải bản ghi âm tối đa 25 MB.
 - **Tiến độ** lưu bài làm và nhận xét. Học sinh có thể xem lại bài đã nộp sau khi giáo viên đóng bài.
+
+## Slide bài giảng
+
+- [Xem Lesson 1](https://thanh990522.github.io/gia-huy/#grammar/1/ly-thuyet) hoặc [Lesson 10](https://thanh990522.github.io/gia-huy/#grammar/10/ly-thuyet). Thay số Lesson trong liên kết bằng số từ 1 đến 18.
+- Hai quyển có 44 slide với 176 thẻ kiến thức và 44 câu hỏi nhanh. Nội dung được biên soạn lại theo chủ điểm. Sửa tiêu đề, công thức, giải thích, ví dụ, mẹo và câu hỏi trong `data/decks.json`. Dùng dấu sao theo cặp để nhấn mạnh từ trong ví dụ.
+- Từng Lesson có văn bản bài tập trong `data/lessons/<số>.json` và gợi ý tự luận trong `data/solutions/<số>.json`. Thứ tự Exercise và câu khớp mã đáp án trong `data/grammar.js`. Chạy `npm test` để kiểm tra sau khi chỉnh sửa, rồi xây dựng lại bản triển khai.
 
 ## Học liệu và giới hạn
 
@@ -56,7 +62,7 @@ Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` 
 | English Grammar for KET 2 | Lesson 10–18, 111 Exercise |
 | Collins A2 Key for Schools | 8 đề, 440 câu Reading và Listening tự chấm, 200 đoạn đánh dấu trong lời thoại |
 
-Hai sách ngữ pháp có 2.621 ô trả lời được chấm theo đáp án. Phần còn lại có ô tự luận và đáp án sách để đối chiếu. Cách nhóm Unit do ứng dụng đề xuất. Trang đề là ảnh từ sách. Đáp án nhập lại và lời thoại nhận dạng từ bản quét có thể còn lỗi. Với Test 6 Listening câu 6, ứng dụng chấp nhận cả 6.700 theo đáp án và 7.000 theo lời thoại.
+Hai sách ngữ pháp có 2.621 ô trả lời được chấm theo đáp án. Phần còn lại có ô tự luận và đáp án sách để đối chiếu. Cách nhóm Unit do ứng dụng đề xuất. Đề thi Collins dùng trang sách gốc. Phần ngữ pháp sử dụng văn bản. Câu hỏi, đáp án và lời thoại được nhận dạng từ bản quét nên có thể còn lỗi, đặc biệt ở bảng, chỗ trống và các từ gạch chân. Với Test 6 Listening câu 6, ứng dụng chấp nhận cả 6.700 theo đáp án và 7.000 theo lời thoại.
 
 8 MP3 Listening trọn đề từ [thư mục Collins](https://drive.google.com/drive/folders/1d5RvVaGGuXR7UKG3hQB99F9pjvF2yhov) được lưu nguyên bản tại `data/listening`. Bản ghi được phát từ máy chủ với hỗ trợ HTTP Range. ID tệp, mã kiểm tra SHA-256 và mốc thời gian tính bằng giây nằm trong `data/listening.json`. Năm mốc đầu chỉ vị trí bắt đầu từng phần và mốc cuối chỉ thời lượng tệp. Trình phát dùng thanh tua riêng cho từng Part. Khi làm bài, chế độ tự chuyển phần được bật mặc định cho các phần gốc liên tiếp. Khi chữa bài, trình phát dừng cuối phần. Có thể dùng nút Phát lại hoặc thay đổi tốc độ bất cứ lúc nào.
 

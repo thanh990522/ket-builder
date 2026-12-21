@@ -1,0 +1,385 @@
+[
+  {
+    "title": "Classify each noun as countable (C) or uncountable (U).",
+    "compact": true
+  },
+  {
+    "title": "Write the correct plural form of the nouns below.",
+    "questions": [
+      "book",
+      "tooth",
+      "potato",
+      "watch",
+      "man",
+      "bookshelf",
+      "room",
+      "sheep",
+      "baby",
+      "horse",
+      "woman",
+      "day",
+      "wolf",
+      "scarf",
+      "radio",
+      "person",
+      "box",
+      "life",
+      "child",
+      "deer"
+    ],
+    "compact": true
+  },
+  {
+    "title": "Write the plural form of the nouns in brackets.",
+    "questions": [
+      "My mother prepared a lot of ___ for my birthday party. (candy)",
+      "There are some ___ on the table. You can take one. (banana)",
+      "May I borrow your ___? (scissor)",
+      "My sister often asks me to wash ___ after dinner. (dish)",
+      "The ___ in this store are in different sizes and shapes. (watch)",
+      "Give these ___ to the students, please! (pencil)",
+      "Remember to close the ___ before you leave the room. (window)",
+      "We should drink at least four ___ of water every day. (glass)",
+      "I'm very afraid because there are two strange ___ in front of my house. (man)",
+      "February has twenty-eight ___ (day)"
+    ]
+  },
+  {
+    "title": "Write the plural forms of the nouns in brackets.",
+    "questions": [
+      "The ___ (girl) are excited because they got new ___ (toy).",
+      "The ___ (wolf) run when they see the hunter.",
+      "I saw many ___ (buffalo) in the field.",
+      "These are two ___ (way) to go to the train station.",
+      "Anna loves to eat ___ (candy).",
+      "My mother cuts many ___ (mango) for us.",
+      "There are many ___ (glass) on the table.",
+      "I need to take many ___ (bus) to get here.",
+      "She likes to take many ___ (photo) when travelling.",
+      "In a few ___ (year), I will be a teacher.",
+      "My grandfather has many ___ (radio).",
+      "I like to read ___ (story).",
+      "My ___ (key) are in my pocket.",
+      "There are many ___ (country) in Asia.",
+      "The fairy gave me two ___ (wish)."
+    ]
+  },
+  {
+    "title": "Fill in each blank with the correct plural form of a noun given in the box.",
+    "questions": [
+      "I have two ___. Both of them are doctors.",
+      "My mom has prepared a lot of ___ for breakfast.",
+      "Do you know how many ___ there are in Asia?",
+      "I'm so surprised that there are many ___ coming to the concert today.",
+      "This winter is very cold, so my mother bought me two new ___.",
+      "My uncle raises a lot of ___ on his farm.",
+      "My son received many ___ on his birthday.",
+      "Can you buy me some ___ on the way home? I want to make salad.",
+      "This school provides free ___ for all students every day from 7 a.m. to 5 p.m.",
+      "My American friends are not used to using ___ when having meals."
+    ],
+    "bank": [
+      "sandwich",
+      "tomato",
+      "bus",
+      "brother",
+      "toy",
+      "country",
+      "chopstick",
+      "scarf",
+      "person",
+      "sheep"
+    ]
+  },
+  {
+    "title": "Fill in each blank with an uncountable noun given in the box.",
+    "questions": [
+      "How much ___ is there in the room? — Only a desk and a couple of chairs.",
+      "If you eat too much fast ___, you will get fat.",
+      "I need some ___ to make a pizza. Can you get it from the supermarket?",
+      "You should drink at least one litre of ___ every day.",
+      "Would you like some more ___? — No, thanks. I'm full now.",
+      "I want to order a cup of coffee with some ___, please.",
+      "If you are hungry, I will bring you a slice of ___.",
+      "Sorry, we don't have much ___, so we have to leave now.",
+      "Mr. Kim can't buy this car because he doesn't have enough ___.",
+      "Are you cooking anything? There is some ___ coming from the kitchen."
+    ],
+    "bank": [
+      "money",
+      "sugar",
+      "furniture",
+      "cheese",
+      "bread",
+      "smoke",
+      "soup",
+      "food",
+      "time",
+      "water"
+    ]
+  },
+  {
+    "title": "Fill in each blank with the correct form of a noun given in the box.",
+    "questions": [
+      "If you feel hungry, you can take some ___ on the table.",
+      "Have you watched the latest ___ on TV today?",
+      "I can't stand staying here because it's full of ___ everywhere.",
+      "___ is my daughter's best subject at school.",
+      "This library has twenty ___ of books in total.",
+      "Do I have to put ___ on bread before toasting?",
+      "My father always has some milk ___ before going to work.",
+      "I have met a lot of beautiful ___ at the party.",
+      "There is only a seven-kilo hand ___ allowance on most flights.",
+      "I like many kinds of fruit, but I like ___ the most."
+    ],
+    "bank": [
+      "strawberry",
+      "butter",
+      "woman",
+      "luggage",
+      "news",
+      "biscuit",
+      "Mathematics",
+      "shelf",
+      "coffee",
+      "mouse"
+    ]
+  },
+  {
+    "title": "Match each word in A with a word in B to make a compound noun.",
+    "questions": [
+      "recycling",
+      "bus",
+      "flower",
+      "swimming",
+      "life",
+      "hair",
+      "alarm",
+      "mobile",
+      "tooth",
+      "head"
+    ],
+    "compact": true,
+    "bank": [
+      "pot",
+      "brush",
+      "jacket",
+      "bin",
+      "clock",
+      "dryer",
+      "ache",
+      "driver",
+      "phone",
+      "pool"
+    ],
+    "intro": "A. Use the word in each question. B. Choose from the word bank above. Write the whole compound noun."
+  },
+  {
+    "title": "Form compound nouns from box A and box B, then complete the sentences.",
+    "questions": [
+      "___ is a device used in the home for washing clothes.",
+      "Akiko can speak many languages but his ___ is Japanese.",
+      "We were stuck in a ___ for two hours.",
+      "It's convenient for me to go to school because there is a ___ right in front of my house.",
+      "After a five-minute discussion, the teacher called on some students to write their answers on the ___.",
+      "I have painted my ___ pink because it can make me feel happy and relaxed.",
+      "My dad is willing to help my mom with the ___ at weekends.",
+      "You can enjoy a marvellous ___ from this mountain in the early morning.",
+      "When you come to Phu Quoc Island, don't forget to try some ___. I'm sure it won't disappoint you.",
+      "The girl who is singing on the stage is my ___."
+    ],
+    "intro": "A. washing · black · mother · bus · house · sun · traffic · sea · bed · class\nB. mate · rise · machine · stop · food · jam · board · work · room · tongue"
+  },
+  {
+    "title": "Underline the correct answer.",
+    "questions": [
+      "There is a very big table / tables in the living room.",
+      "Would you like to drink some milk / milks?",
+      "Do you wear glass / glasses?",
+      "We have two computer / computers at home.",
+      "I do not really like eating meat / meats.",
+      "It is raining today so remember to bring a raincoat / raincoats with you.",
+      "There was a big party yesterday and we ate a lot of food / foodes.",
+      "The weather / weathers today is very hot.",
+      "Our teacher told us to answer the first three question / questions.",
+      "Would you like some orange juice / juices?",
+      "Jim takes a bus / buses to school every day.",
+      "There are many rose / roses in the garden.",
+      "The fairy gave the girl three wishs / wishes.",
+      "In almost every village in England, there is a church / churches.",
+      "A lot of man / men like playing football."
+    ]
+  },
+  {
+    "title": "Underline the correct answer.",
+    "questions": [
+      "Most girl / girls / girles in my class have long hair.",
+      "The story is about a girl and two wicked wolf / wolfs / wolves.",
+      "Where are the child / children / childs? — They are playing in the playground.",
+      "You should be careful when you climb the stair / stairs / staires.",
+      "People eat raw fish / fishs / fishes in Japan.",
+      "There are so many colourful house / houses / housees on Burano Island.",
+      "I sometimes play chess / chesses / ches with my grandfather when I have free time / times / timess.",
+      "How many bedroom / bedsroom / bedrooms are there in your apartment?",
+      "Excuse me! I want some sugar / sugars / sugares in my tea / teas / teaes.",
+      "We encourage our kid / kids / kides to help with the housework / houseworks / houseworkes."
+    ]
+  },
+  {
+    "title": "Circle the correct answer.",
+    "questions": [
+      "Can you lend me some ___? I want to buy a new comic book.",
+      "I enjoy reading books about different ___ in the world.",
+      "Would you like to have more roast ___?",
+      "We need a pair of ___ to cut these shapes.",
+      "How many ___ does a spider have?",
+      "You don't have much ___ now. Brush your ___ quickly and have breakfast.",
+      "The ___ are playing together in the living room.",
+      "I have picked some ___ in the garden.",
+      "The boy who is wearing ___ is my brother.",
+      "What language do ___ in Singapore speak?",
+      "There isn't much ___ in this area in June.",
+      "There is an indoor ___ in my area, so I usually go there with my friends every weekend.",
+      "Nowadays, students are assigned a lot of ___.",
+      "If you want to open this box, you need a ___.",
+      "The ___ you sent me yesterday was very useful."
+    ],
+    "choices": [
+      [
+        "money",
+        "moneys",
+        "moneyes",
+        "monkey"
+      ],
+      [
+        "country",
+        "countries",
+        "countris",
+        "countrys"
+      ],
+      [
+        "potato",
+        "potatos",
+        "potatoes",
+        "potates"
+      ],
+      [
+        "scissors",
+        "scissores",
+        "scissor",
+        "scissoress"
+      ],
+      [
+        "foot",
+        "foots",
+        "feets",
+        "feet"
+      ],
+      [
+        "time – teeth",
+        "time – tooth",
+        "times – teeth",
+        "times – tooths"
+      ],
+      [
+        "kid",
+        "children",
+        "child",
+        "kides"
+      ],
+      [
+        "strawberrys",
+        "strawberries",
+        "strawberryes",
+        "strawberris"
+      ],
+      [
+        "glasses",
+        "glass",
+        "glasse",
+        "glassis"
+      ],
+      [
+        "person",
+        "persons",
+        "people",
+        "peoples"
+      ],
+      [
+        "rains",
+        "raines",
+        "raining",
+        "rain"
+      ],
+      [
+        "swimming pool",
+        "pool swimming",
+        "swim pool",
+        "pool swim"
+      ],
+      [
+        "homeworks",
+        "housework",
+        "homework",
+        "houseworks"
+      ],
+      [
+        "keys",
+        "keis",
+        "keies",
+        "key"
+      ],
+      [
+        "informations",
+        "information",
+        "informationes",
+        "informa"
+      ]
+    ]
+  },
+  {
+    "title": "Put the following nouns in the plural form and change the form of the verbs if necessary.",
+    "questions": [
+      "The girl is dancing.",
+      "The mouse is under the table.",
+      "The child is in the classroom.",
+      "There is a man at the door.",
+      "I would like a loaf of bread.",
+      "There is a church in my village.",
+      "My tooth is very clean.",
+      "There is a knife in the sink.",
+      "I have bought a watch.",
+      "My sister is drawing a sheep."
+    ]
+  },
+  {
+    "title": "Underline and correct the mistakes in the following sentences.",
+    "questions": [
+      "Lucy has to wash the dishs after dinner.",
+      "Oh no, you put too much salts into the soup.",
+      "My teacher was angry because some students did not do their homeworks.",
+      "It is very dangerous to play with knifes.",
+      "It took me about five to six hour to finish my job.",
+      "My daughter likes cheeses cake very much.",
+      "I asked my teacher for an advice on my career.",
+      "On my way to my hometown, I saw some buffalos.",
+      "There are a lot of sheeps on this farm.",
+      "Mrs. Anna has three child, two boys and one girl."
+    ]
+  },
+  {
+    "title": "Find and correct the mistake in each of the following sentences.",
+    "questions": [
+      "It's sunny outside, so you should wear a hat and a pair of glassessun to protect yourself.",
+      "Ivie has collected many stamps and coin when travelling abroad.",
+      "Is there any oranges juice left? Can I have a glass of it?",
+      "When I go to the cinema, I always have some popcorns while I watch the film.",
+      "Lucia is wearing an expensive coat with a pair of jean.",
+      "Most child love playing computer games in their free time.",
+      "I would like some fried chickens with chips and a bowl of salad.",
+      "Don't forget to apply some cream sun before you go to the beach.",
+      "There are still two sandwichs. Do you want one more?",
+      "I see two strange people in front of my house. Should I call the policemans?"
+    ]
+  }
+]

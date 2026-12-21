@@ -597,7 +597,7 @@ function App() {
     setError(e.message)
   }
   useEffect(() => {
-    async function load() {
+    async function load(initial = false) {
       if (pages && location.hash.startsWith('#homework=')) {
         const hash = location.hash
         try {
@@ -608,10 +608,21 @@ function App() {
           fail(e)
         }
       }
-      await refresh()
+      const dashboard = await refresh()
+      const link = initial && pages && /^#grammar\/(\d+)\/ly-thuyet$/.exec(location.hash)
+      if (link) {
+        const lesson = dashboard.activities.find((a) => a.lesson === Number(link[1]))
+        if (!lesson) return
+        const recent = dashboard.attempts.find((a) => a.activity === lesson.id)
+        const attempt = recent?.finished
+          ? await api('attempt/' + recent.id)
+          : await api('start/' + lesson.id, {})
+        setExam({ ...attempt, openSlides: true })
+        history.replaceState(null, '', location.pathname + location.search)
+      }
     }
     const reload = () => load().catch(fail)
-    reload()
+    load(true).catch(fail)
     if (pages) {
       window.addEventListener('hashchange', reload)
       return () => window.removeEventListener('hashchange', reload)

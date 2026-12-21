@@ -491,6 +491,16 @@ app.post(
     res.json({})
   },
 )
+app.get('/api/material/:id/:name', (req, res) => {
+  const a = attempt(req)
+  const book = lessons[a.activity]?.book
+  check(book, 'Bài học không tồn tại.', 404)
+  if (!a.finished && req.user.role !== 'admin') available(a)
+  const name = req.params.name
+  check(['lessons', 'solutions'].includes(name), 'Không tìm thấy nội dung.', 404)
+  if (name === 'solutions') check(a.finished, 'Hãy nộp bài trước khi xem đáp án.', 403)
+  res.sendFile(resolve('data', name, book.id + '.json'))
+})
 app.get('/api/book/:id/:type/:n', (req, res) => {
   const a = attempt(req)
   const book = lessons[a.activity]?.book

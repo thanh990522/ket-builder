@@ -15,6 +15,8 @@ import {
 } from 'lucide-react'
 import { closed, date, Modal, Empty } from './common'
 
+import decks from '../data/decks.json'
+
 const units = [
   ['Danh từ và đại từ', 'Miêu tả và so sánh', 'Giới từ và động từ'],
   ['Cấu trúc câu', 'Liên từ và mệnh đề', 'Biến đổi câu'],
@@ -158,7 +160,7 @@ export default function Grammar({ state, review, start }) {
                     </span>
                     <div>
                       <small>
-                        Lesson {a.lesson}
+                        Lesson {a.lesson} · {decks[a.lesson].slides.length} slide
                         {a.locked ? ' · ' + a.locked : a.status === 2 ? ' · Đang học' : ''}
                       </small>
                       <strong>{a.title}</strong>

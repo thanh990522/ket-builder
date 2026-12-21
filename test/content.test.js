@@ -120,3 +120,40 @@ test('all 8 original MP3s match the Drive downloads and have 5 timed sections', 
   })
   assert.equal(grade(6, 'Listening', {}).L6.key, '7,000')
 })
+
+test('teaching slides, exercise prompts and review text cover both KET volumes', () => {
+  const decks = JSON.parse(readFileSync('data/decks.json'))
+  assert.equal(Object.keys(decks).length, 18)
+  let total = 0
+  for (const { id, book } of Object.values(lessons)) {
+    const { title, slides } = decks[id]
+    assert.ok(title && slides.length)
+    for (const slide of slides) {
+      assert.equal(slide.cards.length, 4)
+      for (const [name, rule, text, example] of slide.cards) {
+        assert.ok(name && rule && text && example)
+        assert.equal(example.split('*').length % 2, 1, example)
+      }
+      assert.ok(slide.title && slide.question && slide.answer && slide.reason && slide.tip)
+      total++
+    }
+    const tasks = JSON.parse(readFileSync('data/lessons/' + id + '.json'))
+    const reference = JSON.parse(readFileSync('data/solutions/' + id + '.json'))
+    assert.equal(tasks.length, book.parts.length)
+    for (const [i, part] of book.parts.entries()) {
+      const task = tasks[i]
+      const label = 'Lesson ' + id + ', Exercise ' + (i + 1)
+      assert.ok(task.title && (task.passage || task.questions || part.labels), label)
+      if (task.questions) {
+        assert.equal(task.questions.length, part.count, label)
+        assert.ok(task.questions.every(s => s.trim()), label)
+      }
+      if (task.choices) {
+        assert.equal(task.choices.length, part.count)
+        for (const row of task.choices) assert.equal(row.length, part.options.length, label)
+      }
+      assert.equal(!!reference[i + 1], part.manual, label)
+    }
+  }
+  assert.equal(total, 44)
+})

@@ -1,0 +1,219 @@
+.lesson-deck {
+  --deep: #114745;
+  --accent: #007c68;
+  color: var(--deep);
+  padding-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+body:has(.presenting) { overflow: hidden }
+.lesson-deck.presenting {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  padding: 2vh 4vw;
+  background: #f4faf9;
+  font-size: clamp(15px, min(1.32vw, 2.05vh), 26px);
+}
+.presenting .deck-inner { max-width: 88em; margin: auto }
+.deck-tools, .deck-pages, .deck-heading, .quick-check, .teaching-tip, .rules h3, .slide-jump {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.deck-tools, .deck-pages, .deck-heading, .quick-check { justify-content: space-between }
+.switch-mode {
+  display: flex;
+  padding: 4px;
+  gap: 2px;
+  background: #e5efef;
+  border-radius: 14px;
+}
+.switch-mode button {
+  padding: 8px 18px;
+  border-radius: 10px;
+  color: #4a666f;
+}
+.switch-mode [aria-pressed=true] {
+  color: var(--accent);
+  background: white;
+  box-shadow: 0 1px 5px #224e531c;
+}
+.switch-mode span {
+  border-radius: 6px;
+  background: #d4e6e5;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+.switch-mode [aria-pressed=true] span { background: var(--mint) }
+.deck-heading { margin: 1.35em 0 1.1em }
+.eyebrow {
+  font-size: .82em;
+  color: var(--accent);
+  letter-spacing: .12em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.deck-heading h1 {
+  font-size: 2em;
+  line-height: 1.25;
+  margin: .16em 0 0;
+  letter-spacing: -.03em;
+  color: var(--deep);
+}
+.slide-jump {
+  position: relative;
+  white-space: nowrap;
+  padding: .56em .88em;
+  background: white;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid #d6e6e5;
+}
+.slide-jump:focus-within { outline: 2px solid var(--accent) }
+.slide-jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+}
+.rules article, .quick-check, .worksheet .questions, .exercise-text, .instructions {
+  background: white;
+  border: 1px solid #dce9ea;
+  border-radius: 18px;
+  box-shadow: 0 3px 10px #13353904;
+}
+.rules article {
+  padding: 1.1em 1.35em;
+  display: flex;
+  flex-direction: column;
+  gap: .66em;
+}
+.rules h3 {
+  font-size: 1.18em;
+  letter-spacing: -.015em;
+  line-height: 1.32;
+  margin: 0;
+}
+.rules h3 span {
+  flex: none;
+  width: 1.8em;
+  line-height: 1.8;
+  text-align: center;
+  font-size: .92em;
+  background: #dcf6ef;
+  border-radius: .6em;
+  color: var(--accent);
+}
+.formula {
+  font-weight: 600;
+  padding: .5em .8em;
+  color: #765019;
+  background: #fff8e5;
+  border-radius: .6em;
+  border: 1px solid #f9e7ae;
+}
+.rules p { color: #364f61; line-height: 1.55 }
+.rules blockquote {
+  border-left: .2em solid #63cfb0;
+  margin: auto 0 0;
+  padding: 0 .85em;
+  color: #203d4a;
+  font-size: 1.06em;
+}
+.rules blockquote strong, .quick-check strong { color: var(--accent) }
+.teaching-tip {
+  padding: .88em 1.25em;
+  border-radius: 14px;
+  background: #dff6ef;
+  margin: 1em 0;
+  color: #125d52;
+}
+.quick-check { padding: .85em 1.25em; flex-wrap: wrap; font-size: 1.05em }
+.quick-check div { flex: 1 1 55% }
+.quick-check b { color: var(--accent); margin-right: 1em }
+.quick-check p { width: 100%; border-top: 1px solid var(--border); padding-top: .65em }
+.lesson-deck :is(.primary, .soft) { min-height: 2.7em; padding: .65em 1em }
+.lesson-deck .primary { background: var(--accent) }
+.deck-pages { margin: 1.25em 0 }
+.slide-dots { display: flex }
+.slide-dots button { padding: 10px 4px }
+.slide-dots button::before { content: ''; width: .7em; height: .7em; background: #bcd1d3; border-radius: 1em }
+.slide-dots [aria-current]::before { width: 2em; background: var(--accent) }
+.presenting .deck-heading { margin: .7em 0 .8em }
+.presenting .deck-pages {
+  position: sticky;
+  bottom: -2vh;
+  background: #f4faf9;
+  padding: .7em 0;
+  margin: 0;
+}
+.exercise-list { flex-wrap: wrap; margin-bottom: 16px }
+.worksheet { color: var(--ink) }
+.instructions, .exercise-text, .worksheet .questions { padding: 1.35em 1.65em }
+.instructions { margin-bottom: 16px; border-left: 4px solid #29b296 }
+.instructions h3 { margin: 0; color: var(--deep); font-size: 1.2em }
+.instructions p, .references { margin-top: .6em }
+.word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .9em }
+.word-bank span { background: var(--mint); padding: 5px 12px; border-radius: 10px; font-weight: 600 }
+.references summary { cursor: pointer; font-weight: 600; color: var(--accent) }
+.passage, .prompt {
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.with-text { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 16px; align-items: start }
+.with-text .questions, .with-text .exercise-text { position: sticky; top: 92px; overflow: auto; max-height: calc(100dvh - 110px) }
+.worksheet .check-result { margin-top: 14px; color: var(--accent); font-weight: 600 }
+.worksheet .questions > .between { margin-bottom: 10px }
+.worksheet .options { max-width: 440px }
+.worksheet input { max-width: 550px }
+.short-questions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); column-gap: 30px }
+.short-questions .question { border-top: 1px solid var(--border) }
+@media (min-width: 901px) and (max-height: 835px) {
+  .presenting .rules article { gap: .42em; padding: .68em 1em }
+  .presenting .deck-heading { margin: .35em 0 .65em }
+  .presenting .deck-heading h1 { font-size: 1.55em }
+  .presenting .teaching-tip, .presenting .quick-check { padding: .55em .9em }
+  .presenting .teaching-tip { margin: .65em 0 }
+}
+@media (max-width: 850px) {
+  .short-questions { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .with-text { display: block }
+  .with-text .questions { position: static; max-height: none }
+  .with-text .exercise-text { top: 68px; max-height: 34dvh; margin-bottom: 12px; z-index: 1 }
+  .deck-heading h1 { font-size: 1.6em }
+}
+@media (max-width: 680px) {
+  .rules, .short-questions { grid-template-columns: 1fr }
+  .rules article, .exercise-text, .worksheet .questions, .instructions { padding: 1em }
+  .switch-mode button { padding: 8px 9px }
+  .switch-mode svg, .switch-mode span { display: none }
+  .deck-tools { flex-wrap: wrap; gap: 6px; font-size: 13px }
+  .deck-heading { align-items: start; gap: 8px }
+  .deck-heading h1 { font-size: 1.42em }
+  .slide-jump { font-size: 12px; padding: .45em; gap: 4px }
+  .eyebrow { font-size: 10px; letter-spacing: .07em }
+  .quick-check b { display: block; margin-bottom: 6px }
+  .quick-check div { flex-basis: 100% }
+  .deck-pages { gap: 4px; font-size: 13px }
+  .slide-dots button { padding: 10px 3px }
+  .lesson-deck :is(.primary, .soft) { gap: 6px; padding-inline: .7em }
+  .presenting { padding-inline: 12px }
+}
+
+.worksheet .word-choices { max-width: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.word-choices button { height: auto; text-align: left; justify-content: start; min-height: 42px; padding: 9px 14px }
+.word-choices span { font-weight: 500 }
+.prompt strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 600px) {
+  .worksheet .word-choices { grid-template-columns: 1fr }
+}
+
+.worksheet .questions { scroll-margin-top: 90px }
+.rules h3 { color: var(--deep) }
+@media (min-width: 901px) and (min-height: 836px) {
+  .presenting .rules article { padding: .85em 1.1em; gap: .5em }
+  .presenting .deck-heading h1 { font-size: 1.7em }
+  .presenting .teaching-tip { margin: .75em 0 }
+}

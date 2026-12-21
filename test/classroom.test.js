@@ -63,12 +63,18 @@ test('classroom access, marking, reviews, teacher controls and server deadlines'
   assert.equal(g.expires, null)
   assert.equal(g.book.parts.length, 15)
   await s('book/' + g.id + '/key/0', undefined, 403)
+  const lesson = await s('material/' + g.id + '/lessons')
+  assert.equal(lesson.length, 15)
+  assert.equal(lesson[1].questions[0], 'book')
+  await other('material/' + g.id + '/lessons', undefined, 404)
+  await s('material/' + g.id + '/solutions', undefined, 403)
   await s('attempt/' + g.id, { revision: 0, answers: { G1_1: 'U' } })
   const check = await s('check/' + g.id + '/1', { revision: 1 })
   assert.equal(Object.keys(check).length, 25)
   assert.ok(check.G1_1.ok)
   await s('attempt/' + g.id, { revision: 1, answers: { G1_1: 'U' }, submit: true })
   assert.ok((await s('book/' + g.id + '/key/0')).byteLength > 0)
+  assert.match((await s('material/' + g.id + '/solutions'))[13], /The girls are dancing/)
   const hw = {
     kind: 'homework',
     test: 2,
