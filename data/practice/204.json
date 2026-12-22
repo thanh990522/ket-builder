@@ -1,0 +1,44 @@
+[
+  {
+    "no": "Think about it",
+    "page": 98,
+    "instruction": "Complete the sentences about A2 Key Reading and Writing Part 5 with the verbs in the box.",
+    "text": "In A2 Key Reading and Writing Part 5, you have to # a short text or two short texts, and # in the gaps. The texts will usually be emails, letters or notes. If there are two texts, the second will be a response to the first. For example, the first text might be an invitation, and the second text will # that invitation. There are six gaps to fill in, plus an example to # you what to do. There are no words to # from – you have to # of the missing word. You should # only one word in each gap, and you must # the word correctly. Part 5 tests grammar, and the missing words will usually be auxiliary verbs, modal verbs, prepositions, pronouns or determiners.",
+    "options": [
+      "answer",
+      "choose",
+      "fill",
+      "read",
+      "show",
+      "spell",
+      "think",
+      "write"
+    ],
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  }
+]

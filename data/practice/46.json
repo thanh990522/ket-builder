@@ -1,0 +1,86 @@
+[
+  {
+    "no": "1",
+    "page": 46,
+    "instruction": "Complete the sentences with the words in the box.",
+    "options": [
+      "actor",
+      "channel",
+      "exhibition",
+      "fan",
+      "movie",
+      "screen",
+      "stage",
+      "video games"
+    ],
+    "questions": [
+      {
+        "prompt": "If you don’t like the TV programme, change the #"
+      },
+      {
+        "prompt": "My friend is a big # of that group. She goes to all their concerts."
+      },
+      {
+        "prompt": "I love playing # online with my friends."
+      },
+      {
+        "prompt": "I’m going to that photography # at the museum tomorrow."
+      },
+      {
+        "prompt": "Let’s see that film. Your favourite # is in it."
+      },
+      {
+        "prompt": "The # at that new cinema is really big."
+      },
+      {
+        "prompt": "I didn’t have a good seat at the theatre. I was a long way from the #"
+      },
+      {
+        "prompt": "Another word for a film is a #"
+      }
+    ]
+  },
+  {
+    "no": "2",
+    "page": 46,
+    "instruction": "Add the punctuation (question marks, full stops, capital letters and apostrophes) to the sentences.",
+    "strict": true,
+    "long": true,
+    "questions": [
+      {
+        "prompt": "Id like to go to that concert"
+      },
+      {
+        "prompt": "are you going to the party tonight"
+      },
+      {
+        "prompt": "my friend sara is going to be in a show"
+      },
+      {
+        "prompt": "this isnt carlas guitar"
+      },
+      {
+        "prompt": "ive never been to the opera"
+      },
+      {
+        "prompt": "i dont like that artist"
+      },
+      {
+        "prompt": "i think well need to buy a ticket"
+      },
+      {
+        "prompt": "do you know where i live"
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 46,
+    "instruction": "Look at the sentence below. Then try to correct the mistake.",
+    "questions": [
+      {
+        "prompt": "I’m having a day off next week I would like to come to visit you."
+      }
+    ]
+  }
+]

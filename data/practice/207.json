@@ -1,0 +1,43 @@
+[
+  {
+    "no": "Think about it",
+    "page": 99,
+    "instruction": "Match 1–8 with a–h to make sentences about A2 Key Listening Part 1.",
+    "options": [
+      "or a shop assistant and a customer, for example.",
+      "between two people.",
+      "choose one answer for each question, A, B or C.",
+      "five questions.",
+      "three answer options, based on pictures.",
+      "each conversation twice.",
+      "times, prices, days of the week or numbers.",
+      "while you are listening to the conversations."
+    ],
+    "questions": [
+      {
+        "prompt": "In A2 Key Listening Part 1, there are"
+      },
+      {
+        "prompt": "Every question has"
+      },
+      {
+        "prompt": "You have to"
+      },
+      {
+        "prompt": "You will hear a conversation"
+      },
+      {
+        "prompt": "The conversations may be between friends or relatives,"
+      },
+      {
+        "prompt": "You need to listen for important information, such as"
+      },
+      {
+        "prompt": "You will hear"
+      },
+      {
+        "prompt": "You need to choose and write your answers"
+      }
+    ]
+  }
+]

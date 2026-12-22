@@ -1,0 +1,140 @@
+[
+  {
+    "no": "1",
+    "page": 86,
+    "instruction": "Complete the conversation with the words in the box.",
+    "text": "Matt: Hi Maria. I haven’t seen you for ages! Are you going to Peter’s party this #? I think it starts at eight #.\nMaria: No, I have to study tonight because I’ve got an important maths exam #.\nMatt: Oh, OK. Good luck!\nMaria: Thanks. My exams finish next week, so do you want to play tennis on #?\nMatt: I can’t. I’m # Martin to talk about our summer holiday.\nMaria: What time are you meeting him?\nMatt: At a # to ten. He starts work at midday.\nMaria: Why don’t we play tennis in the #? We could meet outside the sports centre at half # four.\nMatt: Great! But can you lend me a racket? Mine is broken.\nMaria: No problem! See you next # and have fun at the party! Do you want me to phone you in the #, after my exam?\nMatt: No! I’ll be sleeping!",
+    "options": [
+      "afternoon",
+      "evening",
+      "meeting",
+      "morning",
+      "o’clock",
+      "past",
+      "quarter",
+      "tomorrow",
+      "Tuesday",
+      "week"
+    ],
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  },
+  {
+    "no": "2 · Prepare",
+    "page": 86,
+    "instruction": "Use the words to make complete questions or sentences. Ask and answer with a partner.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "What / name?"
+      },
+      {
+        "prompt": "Do / work / student?"
+      },
+      {
+        "prompt": "How old ?"
+      },
+      {
+        "prompt": "Where / live?"
+      },
+      {
+        "prompt": "time / you / get up?"
+      },
+      {
+        "prompt": "Where / usually / lunch?"
+      },
+      {
+        "prompt": "When / go / bed?"
+      },
+      {
+        "prompt": "Who / you / eat dinner ?"
+      },
+      {
+        "prompt": "tell / something about / did yesterday."
+      },
+      {
+        "prompt": "Which sports / enjoy playing?"
+      },
+      {
+        "prompt": "Where / you / play sport / your town?"
+      },
+      {
+        "prompt": "Which sports / enjoy watching?"
+      },
+      {
+        "prompt": "Who / you / sport with?"
+      },
+      {
+        "prompt": "tell / something / sport / would like / learn."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 87,
+    "instruction": "Put the words in the correct order to make sentences.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "early / never / get up / I / at / the weekend / ."
+      },
+      {
+        "prompt": "reads / brother / My / comics / always / ."
+      },
+      {
+        "prompt": "often / on / pizza / We / Saturdays / eat / ."
+      },
+      {
+        "prompt": "is / sunny / in / It / the summer / usually / ."
+      },
+      {
+        "prompt": "English / always / classes / I / on Mondays / have / ."
+      },
+      {
+        "prompt": "I / tired / the evening / in / sometimes / am / ."
+      },
+      {
+        "prompt": "at / I / the house / usually / leave / half past eight / ."
+      },
+      {
+        "prompt": "rides / dad / a motorbike / My / sometimes / to work / ."
+      },
+      {
+        "prompt": "the / never / do / cooking / I / at home / ."
+      },
+      {
+        "prompt": "in / I / often / my friends / meet / the evening / ."
+      }
+    ]
+  }
+]

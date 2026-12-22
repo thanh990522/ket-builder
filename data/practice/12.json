@@ -1,0 +1,101 @@
+[
+  {
+    "no": "2a",
+    "page": 13,
+    "instruction": "Put the adverbs in the box in the correct order, from the most frequent (5) to the least frequent (1).",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "questions": [
+      {
+        "prompt": "sometimes"
+      },
+      {
+        "prompt": "never"
+      },
+      {
+        "prompt": "often"
+      },
+      {
+        "prompt": "always"
+      },
+      {
+        "prompt": "usually"
+      }
+    ]
+  },
+  {
+    "no": "2b",
+    "page": 13,
+    "instruction": "Rewrite the sentences with the words or expressions in brackets in the correct place.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "My brother plays tennis. (once a week)"
+      },
+      {
+        "prompt": "Do you have breakfast? (always)"
+      },
+      {
+        "prompt": "I drive to work. (every day)"
+      },
+      {
+        "prompt": "I visit my sister at the weekend. (often)"
+      },
+      {
+        "prompt": "I go to bed before midnight. (never)"
+      },
+      {
+        "prompt": "My family eat dinner at 6 p.m. (usually)"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 13,
+    "instruction": "Write the questions. Then write your answer below using an adverb of frequency.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "time / usually / get up?"
+      },
+      {
+        "prompt": "get up / different / time / at the weekend?"
+      },
+      {
+        "prompt": "what / eat / for breakfast?"
+      },
+      {
+        "prompt": "where / have / lunch?"
+      }
+    ]
+  },
+  {
+    "no": "3 · Your answers",
+    "page": 13,
+    "instruction": "Answer your four questions using an adverb of frequency.",
+    "questions": [
+      {
+        "prompt": "time / usually / get up?",
+        "manual": true
+      },
+      {
+        "prompt": "get up / different / time / at the weekend?",
+        "manual": true
+      },
+      {
+        "prompt": "what / eat / for breakfast?",
+        "manual": true
+      },
+      {
+        "prompt": "where / have / lunch?",
+        "manual": true
+      }
+    ],
+    "useQuestionsFromPrevious": true
+  }
+]

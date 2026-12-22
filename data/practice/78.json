@@ -1,0 +1,192 @@
+[
+  {
+    "no": "1",
+    "page": 78,
+    "instruction": "Look at the picture and complete questions (1–4) with the words in the box. Then write questions (5–8).",
+    "bank": [
+      "that",
+      "these",
+      "this",
+      "those"
+    ],
+    "images": [
+      "78-2.webp"
+    ],
+    "questions": [
+      {
+        "prompt": "What’s # ? It’s milk."
+      },
+      {
+        "prompt": "What’s # ? It’s a cake."
+      },
+      {
+        "prompt": "What are # ? They’re crisps."
+      },
+      {
+        "prompt": "What are # ? They’re biscuits."
+      },
+      {
+        "prompt": "# ? They’re sandwiches."
+      },
+      {
+        "prompt": "# ? It’s cola."
+      },
+      {
+        "prompt": "# ? They’re strawberries."
+      },
+      {
+        "prompt": "# ? It’s water."
+      }
+    ]
+  },
+  {
+    "no": "3a",
+    "page": 79,
+    "instruction": "Write C (countable) or UC (uncountable) next to each word.",
+    "options": [
+      "C",
+      "UC"
+    ],
+    "questions": [
+      {
+        "prompt": "biscuit"
+      },
+      {
+        "prompt": "bread"
+      },
+      {
+        "prompt": "crisp"
+      },
+      {
+        "prompt": "cheese"
+      },
+      {
+        "prompt": "egg"
+      },
+      {
+        "prompt": "grape"
+      },
+      {
+        "prompt": "hamburger"
+      },
+      {
+        "prompt": "meat"
+      },
+      {
+        "prompt": "milk"
+      },
+      {
+        "prompt": "orange"
+      },
+      {
+        "prompt": "pasta"
+      },
+      {
+        "prompt": "salad"
+      },
+      {
+        "prompt": "sandwich"
+      },
+      {
+        "prompt": "sausage"
+      },
+      {
+        "prompt": "sugar"
+      },
+      {
+        "prompt": "water"
+      }
+    ]
+  },
+  {
+    "no": "3b",
+    "page": 79,
+    "instruction": "Choose the correct alternative in each sentence.",
+    "questions": [
+      {
+        "prompt": "There isn’t much hamburgers / cheese in the fridge.",
+        "options": [
+          "hamburgers",
+          "cheese"
+        ]
+      },
+      {
+        "prompt": "There aren’t many oranges / milk in the supermarket.",
+        "options": [
+          "oranges",
+          "milk"
+        ]
+      },
+      {
+        "prompt": "There are a lot of biscuits / sugar in our shopping basket.",
+        "options": [
+          "biscuits",
+          "sugar"
+        ]
+      },
+      {
+        "prompt": "There is a lot of sausages / pasta on my plate!",
+        "options": [
+          "sausages",
+          "pasta"
+        ]
+      },
+      {
+        "prompt": "There are a few apples / sugar in the cupboard.",
+        "options": [
+          "apples",
+          "sugar"
+        ]
+      },
+      {
+        "prompt": "There is a little eggs / bread on the table.",
+        "options": [
+          "eggs",
+          "bread"
+        ]
+      },
+      {
+        "prompt": "There is / are a lot of salad in this sandwich!",
+        "options": [
+          "is",
+          "are"
+        ]
+      },
+      {
+        "prompt": "There isn’t many / much water in the bottle.",
+        "options": [
+          "many",
+          "much"
+        ]
+      },
+      {
+        "prompt": "There are a few / little grapes in the bowl.",
+        "options": [
+          "few",
+          "little"
+        ]
+      },
+      {
+        "prompt": "Are / Is there any crisps in the bag?",
+        "options": [
+          "Are",
+          "Is"
+        ]
+      },
+      {
+        "prompt": "There aren’t many / much sandwiches in the shop.",
+        "options": [
+          "many",
+          "much"
+        ]
+      },
+      {
+        "prompt": "There is a few / little meat in the freezer.",
+        "options": [
+          "few",
+          "little"
+        ]
+      }
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { practices } from '../data/practice'
 import { api, pages } from './common'
 
 // Only request the answer material in review mode. The classroom server enforces submission.
@@ -12,6 +13,15 @@ export default function useMaterial(attempt, name, enabled) {
     let active = true
     async function load() {
       if (!pages) return api('material/' + attempt.id + '/' + name)
+      if (name === 'practice') {
+        const { page, review } = practices[attempt.activity]
+        const files = await Promise.all([page, review].map(async n => {
+          const response = await fetch('./data/practice/' + n + '.json')
+          if (!response.ok) throw new Error('Không tải được bài tập.')
+          return response.json()
+        }))
+        return files.flat()
+      }
       const path = name === 'booster' ? 'booster/' + (-attempt.activity) + '/paper'
         : name === 'collins' ? 'collins/' + attempt.test + '/paper' : name + '/' + lesson
       const res = await fetch('./data/' + path + '.json')

@@ -1,0 +1,78 @@
+[
+  {
+    "no": "1",
+    "page": 18,
+    "instruction": "Match each word in the box to the correct definition.",
+    "options": [
+      "desert",
+      "field",
+      "forest",
+      "island",
+      "lake",
+      "mountains",
+      "plants",
+      "river"
+    ],
+    "questions": [
+      {
+        "prompt": "a large area of water, often in a park"
+      },
+      {
+        "prompt": "a very large area which has lots of trees in it"
+      },
+      {
+        "prompt": "a piece of land with water all around it"
+      },
+      {
+        "prompt": "trees and flowers are examples of these"
+      },
+      {
+        "prompt": "a very dry area where it doesn’t rain much"
+      },
+      {
+        "prompt": "a long area of water that often ends in the sea"
+      },
+      {
+        "prompt": "a farmer grows things or puts his animals here"
+      },
+      {
+        "prompt": "these are very tall and often have snow at the top"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 19,
+    "instruction": "Complete the conversation with phrases from the boxes.",
+    "text": "Adam: Do you live in a town, Ben?\nBen: No, in the countryside. And I love it.\nAdam: # I lived in the countryside when I was a child, but I prefer towns.\nBen: Oh! Why is that?\nAdam: Well, in the countryside you’re so far away from schools, shops and friends’ houses.\nBen: # You get more exercise because you have to walk more!\nAdam: # You spend a lot of time in your car, driving everywhere!\nBen: But the traffic is much worse in towns. Towns are too noisy and busy.\nAdam: # The countryside is boring!\nBen: # You can go walking, cycling, fishing – there are lots of things to do!\nAdam: Yes – I can do them during short visits to the countryside! But I prefer to live in a town.\nBen: # I’m sure the view from my window is better than yours.\nAdam: You’re probably right. It’s true that the countryside is beautiful, but I enjoy being with lots of people.\nBen: And that’s what I hate!\nAdam: Everyone is different, I suppose.\nBen: We certainly are!",
+    "legend": "Ben · a–c    Adam · d–f",
+    "options": [
+      "No, it isn’t.",
+      "Yes, but that’s a good thing.",
+      "Well, I don’t.",
+      "No, you don’t.",
+      "Really? I don’t understand that.",
+      "That’s what I like!"
+    ],
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  }
+]

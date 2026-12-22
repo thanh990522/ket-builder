@@ -1,0 +1,80 @@
+[
+  {
+    "no": "1",
+    "page": 90,
+    "instruction": "Match the questions (1–8) with the answers (a–h).",
+    "options": [
+      "At home, with my family.",
+      "Every day, because I work in an office.",
+      "Some toast and a glass of orange juice.",
+      "Usually around half past eight.",
+      "In the evening, after dinner.",
+      "No, I don’t. I prefer listening to my MP3 player.",
+      "My friends – we usually go to the gym or the swimming pool.",
+      "Yes, I do, because I’m a waitress."
+    ],
+    "questions": [
+      {
+        "prompt": "What time do you leave the house in the morning?"
+      },
+      {
+        "prompt": "Do you wear a uniform for work?"
+      },
+      {
+        "prompt": "When do you watch TV?"
+      },
+      {
+        "prompt": "What did you have for breakfast this morning?"
+      },
+      {
+        "prompt": "Do you listen to the radio?"
+      },
+      {
+        "prompt": "Where do you usually have dinner?"
+      },
+      {
+        "prompt": "How often do you send emails?"
+      },
+      {
+        "prompt": "Who do you play sport with?"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 91,
+    "instruction": "Put the letters in the correct order to make words for months and seasons.",
+    "questions": [
+      {
+        "prompt": "Aguuts"
+      },
+      {
+        "prompt": "tmuanu"
+      },
+      {
+        "prompt": "Dmebeecr"
+      },
+      {
+        "prompt": "Fbreruya"
+      },
+      {
+        "prompt": "Jyaanru"
+      },
+      {
+        "prompt": "yJlu"
+      },
+      {
+        "prompt": "bSempetre"
+      },
+      {
+        "prompt": "sipgrn"
+      },
+      {
+        "prompt": "smuemr"
+      },
+      {
+        "prompt": "rweitn"
+      }
+    ]
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "no": "1a",
+    "page": 94,
+    "instruction": "Put the words in the correct place in the table.",
+    "options": [
+      "A thing",
+      "A person",
+      "A way to travel",
+      "A verb"
+    ],
+    "questions": [
+      {
+        "prompt": "boat"
+      },
+      {
+        "prompt": "bridge"
+      },
+      {
+        "prompt": "bus stop"
+      },
+      {
+        "prompt": "car"
+      },
+      {
+        "prompt": "catch"
+      },
+      {
+        "prompt": "drive"
+      },
+      {
+        "prompt": "driver"
+      },
+      {
+        "prompt": "helicopter"
+      },
+      {
+        "prompt": "passenger"
+      },
+      {
+        "prompt": "roundabout"
+      },
+      {
+        "prompt": "taxi"
+      },
+      {
+        "prompt": "tourist"
+      },
+      {
+        "prompt": "traffic light"
+      },
+      {
+        "prompt": "travel"
+      },
+      {
+        "prompt": "visit"
+      },
+      {
+        "prompt": "visitor"
+      }
+    ]
+  },
+  {
+    "no": "1b",
+    "page": 94,
+    "instruction": "Complete the sentences with a word from Exercise 1a. You do not need to use all the words.",
+    "options": [
+      "boat",
+      "bridge",
+      "bus stop",
+      "car",
+      "catch",
+      "drive",
+      "driver",
+      "helicopter",
+      "passenger",
+      "roundabout",
+      "taxi",
+      "tourist",
+      "traffic light",
+      "travel",
+      "visit",
+      "visitor"
+    ],
+    "questions": [
+      {
+        "prompt": "Lots of visitors to London take a # trip on the River Thames."
+      },
+      {
+        "prompt": "I took a # ride over the Grand Canyon last year – it was fantastic."
+      },
+      {
+        "prompt": "Often, it is faster to # by train than by bus."
+      },
+      {
+        "prompt": "I usually go to work on the bus because there’s a # at the end of my street."
+      },
+      {
+        "prompt": "You have to stop when a # is red."
+      },
+      {
+        "prompt": "In the UK, you can learn to # when you are 17 years old."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 95,
+    "instruction": "Complete the text with the correct words, a, b or c.",
+    "text": "My name’s Joshua and I love travelling. I’ve been to lots of places and I’ve # some amazing people. Actually, last year, I even # a famous actor on the beach in Mexico! This year I’ve already # three countries. In January, I saw my sister in Spain, in March, I # to Italy and I’ve just # home from a holiday with my friends. It was fun but my bag # in the supermarket near our hotel! This summer I # to California with my cousin. We # a motorbike along Highway One and explore San Francisco. I think we # an amazing time!",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "have met",
+          "meet",
+          "met"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "seen",
+          "saw",
+          "see"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "visit",
+          "visited",
+          "visiting"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "go",
+          "gone",
+          "went"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "return",
+          "returned",
+          "returning"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "stole",
+          "has stolen",
+          "was stolen"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "am going",
+          "go",
+          "will go"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "are going to ride",
+          "ride",
+          "’ll ride"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "had",
+          "have",
+          "’ll have"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 95,
+    "instruction": "Look at the sentences below and choose the correct one.",
+    "options": [
+      "Write me a letter to tell me what are you going to do.",
+      "Write me a letter to tell me what you are going to do."
+    ],
+    "questions": [
+      {
+        "prompt": "Choose the correct sentence."
+      }
+    ]
+  }
+]

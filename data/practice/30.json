@@ -1,0 +1,174 @@
+[
+  {
+    "no": "1a",
+    "page": 30,
+    "instruction": "Put the words for sports and games into the correct part of the table.",
+    "options": [
+      "go",
+      "play",
+      "do"
+    ],
+    "questions": [
+      {
+        "prompt": "chess"
+      },
+      {
+        "prompt": "exercise"
+      },
+      {
+        "prompt": "fishing"
+      },
+      {
+        "prompt": "football"
+      },
+      {
+        "prompt": "golf"
+      },
+      {
+        "prompt": "karate"
+      },
+      {
+        "prompt": "skiing"
+      },
+      {
+        "prompt": "swimming"
+      },
+      {
+        "prompt": "tennis"
+      }
+    ]
+  },
+  {
+    "no": "1b",
+    "page": 30,
+    "instruction": "Look at the table. Are there any rules about which verb to use with which nouns? Can you add more words for sports or games to the table?",
+    "questions": [
+      {
+        "prompt": "Explain the rule for go, play and do.",
+        "manual": true
+      },
+      {
+        "prompt": "go +",
+        "manual": true
+      },
+      {
+        "prompt": "play +",
+        "manual": true
+      },
+      {
+        "prompt": "do +",
+        "manual": true
+      }
+    ],
+    "showGroupsFromPrevious": true
+  },
+  {
+    "no": "3a",
+    "page": 31,
+    "instruction": "Complete the sentences with the correct alternatives.",
+    "questions": [
+      {
+        "prompt": "When I # in the park, I saw / was seeing Cristina.",
+        "options": [
+          "cycled",
+          "was cycling"
+        ]
+      },
+      {
+        "prompt": "When I cycled / was cycling in the park, I # Cristina.",
+        "options": [
+          "saw",
+          "was seeing"
+        ]
+      },
+      {
+        "prompt": "I hurt my leg while I # football.",
+        "options": [
+          "played",
+          "was playing"
+        ]
+      },
+      {
+        "prompt": "I # you at 8 o’clock last night, but you didn’t answer. What did you do / were you doing?",
+        "options": [
+          "called",
+          "was calling"
+        ]
+      },
+      {
+        "prompt": "I called / was calling you at 8 o’clock last night, but you didn’t answer. What #?",
+        "options": [
+          "did you do",
+          "were you doing"
+        ]
+      },
+      {
+        "prompt": "We were so late for the match that they # when we arrived.",
+        "options": [
+          "already played",
+          "were already playing"
+        ]
+      },
+      {
+        "prompt": "We # tennis when it started raining, so we stopped / were stopping.",
+        "options": [
+          "played",
+          "were playing"
+        ]
+      },
+      {
+        "prompt": "We played / were playing tennis when it started raining, so we #",
+        "options": [
+          "stopped",
+          "were stopping"
+        ]
+      },
+      {
+        "prompt": "# skiing when you were in Austria?",
+        "options": [
+          "Did you go",
+          "Were you going"
+        ]
+      },
+      {
+        "prompt": "I # to bring my badminton racket, but Fay had two so she lent / was lending me one.",
+        "options": [
+          "forgot",
+          "was forgetting"
+        ]
+      },
+      {
+        "prompt": "I forgot / was forgetting to bring my badminton racket, but Fay had two so she # me one.",
+        "options": [
+          "lent",
+          "was lending"
+        ]
+      },
+      {
+        "prompt": "I # a really interesting man when I fished / was fishing yesterday.",
+        "options": [
+          "met",
+          "was meeting"
+        ]
+      },
+      {
+        "prompt": "I met / was meeting a really interesting man when I # yesterday.",
+        "options": [
+          "fished",
+          "was fishing"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "3b",
+    "page": 31,
+    "instruction": "Write a few sentences about a sport that you like.",
+    "questions": [
+      {
+        "prompt": "",
+        "manual": true
+      }
+    ]
+  }
+]

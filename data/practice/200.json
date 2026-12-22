@@ -1,0 +1,37 @@
+[
+  {
+    "no": "Think about it",
+    "page": 96,
+    "instruction": "Read about A2 Key Reading and Writing Part 1. Are the sentences TRUE or FALSE?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "questions": [
+      {
+        "prompt": "In this part of the exam, I have to match short texts with the correct meaning."
+      },
+      {
+        "prompt": "I need to understand the main message of each short text"
+      },
+      {
+        "prompt": "There are eight short texts in total."
+      },
+      {
+        "prompt": "For each short text, there are two sentences."
+      },
+      {
+        "prompt": "The short texts can be notices, signs, labels, text messages, emails or notes."
+      },
+      {
+        "prompt": "All of the words in the question will be from the Key wordlist."
+      },
+      {
+        "prompt": "For each question, I only need to mark the correct letter on my answer sheet."
+      },
+      {
+        "prompt": "There is an example at the beginning of A2 Key Reading and Writing Part 1."
+      }
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "no": "1",
+    "page": 22,
+    "instruction": "Complete the advice about plane travel. The first letter of each word is given to help you.",
+    "text": "If you are going to travel to a different country, you need to have a p #. When you are packing, try not to put too much in your l #. Try to get to the a # a few hours before your flight, so that you won’t m # it, and so that you get a good s # on the plane. Take something to read, as there may be a d # if the flight is late, or if the weather is bad. During the flight, be polite to other p # and remember to listen to the instructions which the p # and other airline staff give you.",
+    "initial": true,
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 23,
+    "track": 1,
+    "instruction": "Listen to the conversations. Are the sentences TRUE or FALSE?",
+    "questions": [
+      {
+        "prompt": "The woman needs to drive north to get to the airport."
+      },
+      {
+        "prompt": "The man needs to go straight on at the roundabout."
+      },
+      {
+        "prompt": "The restaurant is a long way from the hotel."
+      },
+      {
+        "prompt": "The man knows a faster way to get to the beach."
+      },
+      {
+        "prompt": "The man and the woman need to go south."
+      },
+      {
+        "prompt": "The man and the woman need to turn left to get to the market."
+      },
+      {
+        "prompt": "The hotel is on the road where the man already is."
+      },
+      {
+        "prompt": "The woman needs to turn right immediately."
+      }
+    ],
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 23,
+    "instruction": "Look at the sentence below. Then try to correct the mistake.",
+    "questions": [
+      {
+        "prompt": "I’ve seen my brother yesterday."
+      }
+    ]
+  }
+]

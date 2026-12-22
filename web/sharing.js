@@ -43,7 +43,7 @@ export function reportCSV(attempt, parts) {
     for (const id of part.ids) {
       const result = attempt.result[id]
       const answer = attempt.answers[id] || ''
-      rows.push([part.skill, part.num, id.split('_')[1] || id.slice(1), answer,
+      rows.push([part.skill, part.no || part.num, id.split('_')[1] || id.slice(1), answer,
         result?.alternatives?.join(' / ') || result?.key,
         result ? (result.ok ? 'Đúng' : answer ? 'Sai' : 'Bỏ trống') : 'Tự luận'])
     }

@@ -1,0 +1,115 @@
+[
+  {
+    "no": "1",
+    "page": 32,
+    "instruction": "Match the definitions (1–8) to the musical words (a–h).",
+    "options": [
+      "practice",
+      "opera",
+      "drum",
+      "band",
+      "album",
+      "record",
+      "musician",
+      "keyboard"
+    ],
+    "questions": [
+      {
+        "prompt": "To play this instrument you have to hit it."
+      },
+      {
+        "prompt": "A group of people who play music together."
+      },
+      {
+        "prompt": "A person who plays an instrument."
+      },
+      {
+        "prompt": "Lots of songs together by the same band or artist."
+      },
+      {
+        "prompt": "You need to do this a lot when you learn to play an instrument."
+      },
+      {
+        "prompt": "You touch the black and white parts of this instrument to play it."
+      },
+      {
+        "prompt": "A musical play where people sing the words."
+      },
+      {
+        "prompt": "People do this with their music so that other people can listen to it."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 33,
+    "instruction": "Read the suggestions. Choose the TWO correct answers from a, b or c.",
+    "multi": 2,
+    "questions": [
+      {
+        "prompt": "Why don’t we go to a museum at the weekend?",
+        "options": [
+          "I won’t do that at all.",
+          "I’d prefer to go to a concert.",
+          "OK, that sounds good."
+        ]
+      },
+      {
+        "prompt": "Shall we have dinner together on Friday?",
+        "options": [
+          "I’m busy then, but maybe another day?",
+          "I’m sorry, I’m busy then.",
+          "I don’t think we will, no."
+        ]
+      },
+      {
+        "prompt": "Let’s watch a film.",
+        "options": [
+          "No, we’re not.",
+          "No, let’s do something else.",
+          "No, not just at the moment."
+        ]
+      },
+      {
+        "prompt": "How about going to a concert on Sunday?",
+        "options": [
+          "Yes, I’d love to.",
+          "Yes, that’s right.",
+          "Yes, that’s a great idea."
+        ]
+      },
+      {
+        "prompt": "Why don’t you ask Maya to come to the opera?",
+        "options": [
+          "I don’t think she likes opera.",
+          "Because I don’t like opera.",
+          "I might do that!"
+        ]
+      },
+      {
+        "prompt": "Shall we listen to some music?",
+        "options": [
+          "Maybe later?",
+          "Yeah, lovely!",
+          "We shall not."
+        ]
+      },
+      {
+        "prompt": "I’ll take a photo, shall I?",
+        "options": [
+          "No, don’t worry.",
+          "Yes, you will.",
+          "No, I’ll do it."
+        ]
+      },
+      {
+        "prompt": "Let’s go dancing at the weekend.",
+        "options": [
+          "Sure, why not?",
+          "Yes, let’s do.",
+          "That’s not a bad idea!"
+        ]
+      }
+    ]
+  }
+]

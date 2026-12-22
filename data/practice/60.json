@@ -1,0 +1,180 @@
+[
+  {
+    "no": "1a",
+    "page": 60,
+    "instruction": "Complete the sentences with the words in the box.",
+    "options": [
+      "autumn",
+      "birthday",
+      "century",
+      "clock",
+      "diary",
+      "evening",
+      "weekly",
+      "yesterday"
+    ],
+    "questions": [
+      {
+        "prompt": "Today is Wednesday, so # was Tuesday."
+      },
+      {
+        "prompt": "The big # on the wall in my office says it’s 5:15 p.m."
+      },
+      {
+        "prompt": "If you have a meeting every Monday, it’s a # meeting."
+      },
+      {
+        "prompt": "There are one hundred years in a #"
+      },
+      {
+        "prompt": "The book where people write their appointments is called a #"
+      },
+      {
+        "prompt": "# is the season when the leaves fall from the trees."
+      },
+      {
+        "prompt": "People usually give you presents on your #"
+      },
+      {
+        "prompt": "The time between the afternoon and the night is called the #"
+      }
+    ]
+  },
+  {
+    "no": "1b",
+    "page": 60,
+    "instruction": "Complete the table with the words and phrases in the box.",
+    "options": [
+      "at",
+      "in",
+      "on",
+      "no preposition"
+    ],
+    "questions": [
+      {
+        "prompt": "every day"
+      },
+      {
+        "prompt": "Friday morning"
+      },
+      {
+        "prompt": "half past three"
+      },
+      {
+        "prompt": "January"
+      },
+      {
+        "prompt": "last year"
+      },
+      {
+        "prompt": "Mondays"
+      },
+      {
+        "prompt": "the afternoon"
+      },
+      {
+        "prompt": "the moment"
+      },
+      {
+        "prompt": "the weekend"
+      },
+      {
+        "prompt": "tomorrow"
+      },
+      {
+        "prompt": "2013"
+      },
+      {
+        "prompt": "15th May"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 61,
+    "instruction": "Read the conversation. Choose the best word for each space, a, b or c.",
+    "text": "Mario: Hello Tanya. Where are you # to go on holiday this year?\nTanya: I # going to go to Tenerife in August.\nMario: That sounds fun! Will it be hot?\nTanya: Yes, it #. I’ve bought a new hat and some sunglasses.\nMario: Really? Who # you going to go with?\nTanya: With my friends Lara and Michelle.\nMario: My sister went to Tenerife last year. She said that the beaches are amazing.\nTanya: I know. But we # have a lot of free time to explore the island!\nMario: Why not? What are you going to do?\nTanya: We # going to study Spanish in a language school.\nMario: That sounds fun. Are you going # lessons every day?\nTanya: Yes, we are.\nMario: Do you think you # be in the same class as your friends?\nTanya: No, we # be, because my friends speak better Spanish than me.\nMario: # you send me a postcard?\nTanya: Yes, of course! What’s your address?",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "going",
+          "doing",
+          "will"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "’m",
+          "’s",
+          "’ll"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "going",
+          "is",
+          "will"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "is",
+          "are",
+          "will"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "am",
+          "will",
+          "won’t"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "’m",
+          "’re",
+          "’ll"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "has",
+          "have",
+          "to have"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "are",
+          "will",
+          "is"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "aren’t",
+          "will",
+          "won’t"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "Will",
+          "Going to",
+          "Are"
+        ]
+      }
+    ]
+  }
+]

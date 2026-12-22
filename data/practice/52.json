@@ -1,0 +1,97 @@
+[
+  {
+    "no": "1",
+    "page": 52,
+    "instruction": "Read the descriptions of some words about the weather. For each description, choose the correct word from the box.",
+    "options": [
+      "storm",
+      "clouds",
+      "fog",
+      "rain",
+      "ice",
+      "dry",
+      "sunny"
+    ],
+    "questions": [
+      {
+        "prompt": "These are white, grey or black, and you can see them in the sky."
+      },
+      {
+        "prompt": "When the weather is very cold, water changes to this."
+      },
+      {
+        "prompt": "During one of these, you may hear thunder."
+      },
+      {
+        "prompt": "This is the opposite of wet."
+      },
+      {
+        "prompt": "When you can see the sun in the sky, we say the weather is this."
+      },
+      {
+        "prompt": "In this weather, it’s difficult to see where you are going."
+      },
+      {
+        "prompt": "This is water that falls from the sky."
+      }
+    ]
+  },
+  {
+    "no": "2a",
+    "page": 52,
+    "instruction": "Match the comments about the weather (1–6) to the replies (a–f).",
+    "options": [
+      "Me too. It’s fun to play in.",
+      "Really? Oh, I’ll change my clothes then.",
+      "No. I was asleep.",
+      "But it’s so different today!",
+      "Yes, take your umbrella.",
+      "It’s warm and sunny here, as usual."
+    ],
+    "questions": [
+      {
+        "prompt": "It’s going to be hot today."
+      },
+      {
+        "prompt": "The weather was great at the weekend."
+      },
+      {
+        "prompt": "Do you think it’ll rain later?"
+      },
+      {
+        "prompt": "What’s the weather like where you live?"
+      },
+      {
+        "prompt": "I love the snow!"
+      },
+      {
+        "prompt": "Did you hear the thunderstorm last night?"
+      }
+    ]
+  },
+  {
+    "no": "2b",
+    "page": 52,
+    "instruction": "Write a few sentences about the weather yesterday.",
+    "questions": [
+      {
+        "prompt": "",
+        "manual": true
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 53,
+    "instruction": "Look at the sentences below. Which one is correct?",
+    "options": [
+      "It was a beautiful sun day.",
+      "It was a beautiful sunny day."
+    ],
+    "questions": [
+      {
+        "prompt": "Choose the correct sentence."
+      }
+    ]
+  }
+]

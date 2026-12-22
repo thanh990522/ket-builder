@@ -1,0 +1,125 @@
+[
+  {
+    "no": "1",
+    "page": 70,
+    "instruction": "Complete the sentences with the words in the box. There are some words that you do not need to use.",
+    "options": [
+      "article",
+      "bill",
+      "comics",
+      "diary",
+      "diploma",
+      "form",
+      "magazines",
+      "menu",
+      "newspaper",
+      "passport",
+      "postcard",
+      "project",
+      "textbook",
+      "ticket"
+    ],
+    "questions": [
+      {
+        "prompt": "My little brother loves reading #"
+      },
+      {
+        "prompt": "We haven’t finished all the exercises in our English # yet."
+      },
+      {
+        "prompt": "Great! The # in this restaurant is in English!"
+      },
+      {
+        "prompt": "Lots of people read fashion #"
+      },
+      {
+        "prompt": "I usually read the # on the train in the morning."
+      },
+      {
+        "prompt": "My sister writes in her # every day."
+      },
+      {
+        "prompt": "Sandra, you need to get a new # to travel to New Zealand."
+      },
+      {
+        "prompt": "I always send my parents a # when I’m on holiday."
+      },
+      {
+        "prompt": "You must keep your # for the return journey."
+      },
+      {
+        "prompt": "I read an interesting # about sport on the internet."
+      }
+    ]
+  },
+  {
+    "no": "3a",
+    "page": 71,
+    "instruction": "Match 1–10 with a–j.",
+    "options": [
+      "’m flying to Mallorca tomorrow.",
+      "they’re going to visit the Old Town tomorrow.",
+      "are travelling around the USA this summer.",
+      "coming to visit us in July.",
+      "to go swimming tomorrow.",
+      "going to take a photo of the beach now.",
+      "’s going to take us to the lake after lunch.",
+      "lunch at half past one.",
+      "on a campsite this year.",
+      "to France in August – he’s flying."
+    ],
+    "questions": [
+      {
+        "prompt": "I’m"
+      },
+      {
+        "prompt": "Emily and Vicky"
+      },
+      {
+        "prompt": "We’re going"
+      },
+      {
+        "prompt": "I’m not going to stay"
+      },
+      {
+        "prompt": "Tom"
+      },
+      {
+        "prompt": "My grandmother’s"
+      },
+      {
+        "prompt": "I"
+      },
+      {
+        "prompt": "My brother isn’t driving"
+      },
+      {
+        "prompt": "We’re having"
+      },
+      {
+        "prompt": "My parents love sightseeing so"
+      }
+    ]
+  },
+  {
+    "no": "3b",
+    "page": 71,
+    "instruction": "Write a few sentences about your next holiday.",
+    "questions": [
+      {
+        "prompt": "",
+        "manual": true
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 71,
+    "instruction": "Look at the sentence below. Then try to correct the mistake.",
+    "questions": [
+      {
+        "prompt": "This present gave to me by my old German friend."
+      }
+    ]
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "no": "1",
+    "page": 38,
+    "instruction": "Complete the sentences with the correct alternatives.",
+    "questions": [
+      {
+        "prompt": "I # see him later, but I’m not sure.",
+        "options": [
+          "would",
+          "may"
+        ]
+      },
+      {
+        "prompt": "# you swim a kilometre?",
+        "options": [
+          "May",
+          "Can"
+        ]
+      },
+      {
+        "prompt": "Do you think I # invite him?",
+        "options": [
+          "should",
+          "shall"
+        ]
+      },
+      {
+        "prompt": "I # go to the party if I’m not too tired.",
+        "options": [
+          "would",
+          "might"
+        ]
+      },
+      {
+        "prompt": "# you like to come to dinner tomorrow?",
+        "options": [
+          "Could",
+          "Would"
+        ]
+      },
+      {
+        "prompt": "My brother # walk until he was nearly two!",
+        "options": [
+          "shouldn't",
+          "couldn't"
+        ]
+      },
+      {
+        "prompt": "# I help you get lunch ready?",
+        "options": [
+          "Shall",
+          "Would"
+        ]
+      },
+      {
+        "prompt": "Excuse me – you # smoke in here!",
+        "options": [
+          "mustn't",
+          "might not"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "2a",
+    "page": 38,
+    "instruction": "Complete the conversation with the correct form of the verbs in brackets.",
+    "text": "Gleb: Hi, Jan. I # (not / see) you for ages! What # (you / do) here?\nJan: I # (visit) my sister. She # (live) here for about three months.\nGleb: Oh, great! And # (you / still / study) at college?\nJan: Yes, but not maths. I # (do) business now. What about you?\nGleb: I # (work) in an office at the moment, but I # (want) to go travelling next year.\nJan: Well, good luck with that. It was nice to see you, Gleb!",
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  },
+  {
+    "no": "2b",
+    "page": 38,
+    "instruction": "Write a few sentences about your plans for the weekend.",
+    "questions": [
+      {
+        "prompt": "",
+        "manual": true
+      }
+    ]
+  }
+]

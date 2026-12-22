@@ -1,0 +1,43 @@
+[
+  {
+    "no": "Think about it",
+    "page": 97,
+    "instruction": "Complete the information about A2 Key Reading and Writing Part 4 with the words in the box.",
+    "options": [
+      "six",
+      "gap",
+      "encyclopedia",
+      "all",
+      "vocabulary",
+      "three",
+      "sentence",
+      "topic"
+    ],
+    "questions": [
+      {
+        "prompt": "A2 Key Reading and Writing Part 4 is mostly a test of #, but some grammar may also be tested."
+      },
+      {
+        "prompt": "The text might be information from a news story or from an #"
+      },
+      {
+        "prompt": "You have to choose the correct word for each # in the text."
+      },
+      {
+        "prompt": "For each question, you choose from # possible answers."
+      },
+      {
+        "prompt": "There are # questions to answer altogether."
+      },
+      {
+        "prompt": "It’s a good idea to just read the text first. This gives you an idea of the # and the general meaning of the whole text."
+      },
+      {
+        "prompt": "As you answer each question, read the whole # to help you choose the correct answer."
+      },
+      {
+        "prompt": "# of the words in Part 4 are in the A2 Key wordlist."
+      }
+    ]
+  }
+]

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import tips from '../data/booster/tips.json'
 import corrections from '../data/booster/corrections.json'
+import { practices, practiceId } from '../data/practice'
 import { boosters, topics } from '../data/booster'
 import { closed, date, icons, Empty, score } from './common'
 import './booster.css'
@@ -31,6 +32,7 @@ export function CourseTabs({ course, change }) {
 export default function Booster({ state, start, review, filters, setFilters }) {
   const { query, skill } = filters
   const completed = new Set(state.attempts.filter(a => a.kind === 'booster' && a.finished).map(a => a.activity))
+  const practised = new Set(state.attempts.filter(a => a.kind === 'practice' && a.finished).map(a => a.activity))
   const visible = topics.map((topic, index) => {
     const items = topic.pages.map(p => boosters[-p]).filter(unit => {
       const match = skill === 'all' || unit.skill === skill || (skill === 'Listening' && unit.track)
@@ -49,7 +51,7 @@ export default function Booster({ state, start, review, filters, setFilters }) {
           <h1>A2 Key Exam Booster</h1>
           <div className="meta">
             <span><BookOpen />{topics.length} chủ đề</span><i />
-            <span><NotebookPen />{count} bài</span><i />
+            <span><NotebookPen />{count} bài học</span><i />
             <span><Headphones />17 bản nghe</span>
           </div>
         </div>
@@ -68,7 +70,7 @@ export default function Booster({ state, start, review, filters, setFilters }) {
       </div>
       <div className="between boost-count">
         <h2>{visible.length} chủ đề</h2>
-        <span><CircleCheck size={16} /> Đã hoàn thành {completed.size}/{count} bài</span>
+        <span><CircleCheck size={16} /> Practice {practised.size}/{count} · Exam task {completed.size}/{count}</span>
       </div>
       {!visible.length && <Empty>Không tìm thấy bài phù hợp. <button className="link"
         onClick={() => setFilters({ skill: 'all', query: '' })}>Xóa bộ lọc</button></Empty>}
@@ -84,25 +86,40 @@ export default function Booster({ state, start, review, filters, setFilters }) {
               {items.map(({ id, page, skill: type, num, name, track }) => {
                 const item = state.activities.find(a => a.id === id)
                 if (!item) return null
-                const recent = state.attempts.find(a => a.activity === id)
-                const done = recent?.finished
-                const locked = !done && closed(item, state.now)
                 const Skill = icons[type]
                 return (
-                  <button key={id} data-page={page} disabled={!!locked} className="boost-row"
-                    onClick={() => done ? review(recent.id) : start(id, skill === 'Listening')}>
-                    <span>
-                      <strong>{item.title === boosters[id].title ? name : item.title}</strong>
-                      <small><Skill size={14} />{type} {num}
-                        {track && <> · {type !== 'Listening' && <Headphones size={14} />} Track {track}</>}
-                      </small>
-                      {item.deadline && <small>Hạn {date(item.deadline)}</small>}
-                    </span>
-                    {locked ? <small><LockKeyhole size={14} />{locked}</small> :
-                      done ? <small className="boost-done"><CircleCheck size={15} />{recent.total ? score(recent) : 'Xem lại'}</small> :
-                        recent && <small className="boost-resume">Tiếp tục</small>}
-                    <ChevronRight size={17} />
-                  </button>
+                  <div className="boost-sheet" data-sheet={page} key={page}>
+                    <strong>{item.title === boosters[id].title ? name : item.title}</strong>
+                    <small>
+                      <Skill size={14} />{type} {num} · tr. {page}–{page + 1}
+                      {track && <> · {type !== 'Listening' && <Headphones size={14} />} Track {track}</>}
+                    </small>
+                    <div className="boost-starts">
+                      {[practiceId(page), id].map(key => {
+                        const task = state.activities.find(a => a.id === key)
+                        if (!task) return null
+                        const recent = state.attempts.find(a => a.activity === key)
+                        const done = recent?.finished
+                        const locked = !done && closed(task, state.now)
+                        const drill = practices[key]
+                        return (
+                          <button key={key} data-practice={drill ? page : undefined} data-page={drill ? undefined : page}
+                            className={drill ? 'boost-drill' : 'boost-row'} disabled={!!locked} title={task.title}
+                            onClick={() => done ? review(recent.id) : start(key, !drill && skill === 'Listening')}>
+                            <span>
+                              {drill ? 'Practice' : 'Exam task'}
+                              {locked ? <small><LockKeyhole size={13} />{locked}</small> :
+                                done ? <small className="boost-done"><CircleCheck size={14} />{recent.total ? score(recent) : 'Xem lại'}</small> :
+                                recent ? <small>Tiếp tục</small> : drill ? <small>{drill.parts.length} phần</small> :
+                                <small>{track && type === 'Reading' ? 'Đọc và nghe' : 'Luyện thi'}</small>}
+                              {task.deadline && <small>Hạn {date(task.deadline)}</small>}
+                            </span>
+                            <ChevronRight size={15} />
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
                 )
               })}
             </section>

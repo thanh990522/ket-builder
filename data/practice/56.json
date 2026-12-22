@@ -1,0 +1,81 @@
+[
+  {
+    "no": "1",
+    "page": 56,
+    "instruction": "Complete the sentences with the numbers in the box.",
+    "options": [
+      "eight",
+      "fifteen",
+      "seven",
+      "sixty",
+      "twelve",
+      "twenty-six",
+      "two hundred",
+      "thousand"
+    ],
+    "questions": [
+      {
+        "prompt": "There are # days in a week."
+      },
+      {
+        "prompt": "When it’s 11:45, it is also a quarter to #"
+      },
+      {
+        "prompt": "There are a # metres in a kilometre."
+      },
+      {
+        "prompt": "I’m 24 and my sister is 16. She’s # years younger than me."
+      },
+      {
+        "prompt": "There are # seconds in a minute."
+      },
+      {
+        "prompt": "Paula lives at 16 Brick Lane and her friend lives next door at number #"
+      },
+      {
+        "prompt": "There are # letters in the English alphabet."
+      },
+      {
+        "prompt": "Our house was built in 1793. It’s over # years old."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 57,
+    "instruction": "Read the descriptions and complete the words. The first letter is given to you. There is one space for each letter in the word.",
+    "questions": [
+      {
+        "prompt": "If you haven’t got any cash you will need to pay with this. c _ _ _ _ _ c _ _ _"
+      },
+      {
+        "prompt": "When you buy something the shop assistant will give you this. r _ _ _ _ _ _"
+      },
+      {
+        "prompt": "This is a shop with many floors where you can buy lots of different things. d _ _ _ _ _ _ _ _ _ s _ _ _ _"
+      },
+      {
+        "prompt": "These are people who buy things in a shop. c _ _ _ _ _ _ _ _"
+      },
+      {
+        "prompt": "There are 100 pennies in one of these. p _ _ _ _"
+      },
+      {
+        "prompt": "You can buy food and other things in this shop. s _ _ _ _ _ _ _ _ _ _"
+      },
+      {
+        "prompt": "You might do this before you buy new clothes. t _ _ (them) _ _"
+      },
+      {
+        "prompt": "If you like reading, you might go to this shop. b _ _ _ _ _ _ _"
+      },
+      {
+        "prompt": "Shoppers in the USA spend these. d _ _ _ _ _ _"
+      },
+      {
+        "prompt": "When you are shopping you can ask this person for help. a _ _ _ _ _ _ _ _"
+      }
+    ],
+    "initial": true
+  }
+]

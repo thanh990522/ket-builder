@@ -1,0 +1,160 @@
+[
+  {
+    "no": "1",
+    "page": 66,
+    "instruction": "Match the questions (1–6) to the answers (a–f). Then underline the answer word(s).",
+    "options": [
+      "They are playing for three nights, but my ticket’s for the 25th of September.",
+      "The full price is £15, but my brother works in the computer shop and he gets a discount, so I only paid £12!",
+      "At about 12.00, but I’m meeting Felix at the station at 11:30 and we’re going together.",
+      "No, it wasn’t. It was cloudy, but it didn’t rain!",
+      "Every Friday. Do you want to come next week?",
+      "She lived in London for two years when she was twenty."
+    ],
+    "questions": [
+      {
+        "prompt": "How much did you pay for that video game, Chris?"
+      },
+      {
+        "prompt": "Was it sunny in France last week, Jane?"
+      },
+      {
+        "prompt": "When do you have dance lessons, Alex?"
+      },
+      {
+        "prompt": "What time does the picnic start on Sunday?"
+      },
+      {
+        "prompt": "When are you going to the One Star concert in London?"
+      },
+      {
+        "prompt": "Where did Bella learn English?"
+      }
+    ]
+  },
+  {
+    "no": "1 · Key words",
+    "page": 66,
+    "instruction": "Underline the answer words in each reply by typing them below.",
+    "questions": [
+      {
+        "prompt": "a. They are playing for three nights, but my ticket’s for the 25th of September."
+      },
+      {
+        "prompt": "b. The full price is £15, but my brother works in the computer shop and he gets a discount, so I only paid £12!"
+      },
+      {
+        "prompt": "c. At about 12.00, but I’m meeting Felix at the station at 11:30 and we’re going together."
+      },
+      {
+        "prompt": "d. No, it wasn’t. It was cloudy, but it didn’t rain!"
+      },
+      {
+        "prompt": "e. Every Friday. Do you want to come next week?"
+      },
+      {
+        "prompt": "f. She lived in London for two years when she was twenty."
+      }
+    ]
+  },
+  {
+    "no": "3a",
+    "page": 67,
+    "instruction": "Complete the table with the words in the box.",
+    "options": [
+      "Favourite things",
+      "Hobbies",
+      "Places to go",
+      "Things to do at the weekend"
+    ],
+    "questions": [
+      {
+        "prompt": "the beach"
+      },
+      {
+        "prompt": "a bike"
+      },
+      {
+        "prompt": "a camera"
+      },
+      {
+        "prompt": "the cinema"
+      },
+      {
+        "prompt": "cooking"
+      },
+      {
+        "prompt": "a fishing rod"
+      },
+      {
+        "prompt": "go to a festival"
+      },
+      {
+        "prompt": "go to a restaurant"
+      },
+      {
+        "prompt": "have a barbecue"
+      },
+      {
+        "prompt": "have a picnic"
+      },
+      {
+        "prompt": "a mobile phone"
+      },
+      {
+        "prompt": "a museum"
+      },
+      {
+        "prompt": "painting"
+      },
+      {
+        "prompt": "the park"
+      },
+      {
+        "prompt": "reading"
+      },
+      {
+        "prompt": "taking photos"
+      }
+    ]
+  },
+  {
+    "no": "3b",
+    "page": 67,
+    "instruction": "Answer the questions about yourself.",
+    "questions": [
+      {
+        "prompt": "What do you do in your free time?",
+        "manual": true
+      },
+      {
+        "prompt": "Can you play an instrument?",
+        "manual": true
+      },
+      {
+        "prompt": "What is your favourite thing?",
+        "manual": true
+      },
+      {
+        "prompt": "Where do you usually meet your friends?",
+        "manual": true
+      },
+      {
+        "prompt": "How often do you go to the cinema?",
+        "manual": true
+      },
+      {
+        "prompt": "What did you do yesterday afternoon?",
+        "manual": true
+      },
+      {
+        "prompt": "What are you going to do at the weekend?",
+        "manual": true
+      },
+      {
+        "prompt": "Have you ever been to a music festival?",
+        "manual": true
+      }
+    ]
+  }
+]

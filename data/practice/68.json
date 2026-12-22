@@ -1,0 +1,68 @@
+[
+  {
+    "no": "1",
+    "page": 68,
+    "instruction": "Put the letters in the right order to make words. Then complete the sentences.",
+    "questions": [
+      {
+        "prompt": "I usually # games onto my laptop computer to practise my English. (dwondaol)"
+      },
+      {
+        "prompt": "I use my # to call my friends, take photos and send messages. (emboil npohe)"
+      },
+      {
+        "prompt": "You can find out about lots of things on the #. (ietrentn)"
+      },
+      {
+        "prompt": "I often play # in my spare time. (voied gsmae)"
+      },
+      {
+        "prompt": "My favourite band have got an amazing # with interesting facts and information on it. (wbe pega)"
+      },
+      {
+        "prompt": "My sister loves taking photos with her #. (dtiliga cmraea)"
+      },
+      {
+        "prompt": "Some people spend many hours chatting to friends #. (oinnel)"
+      },
+      {
+        "prompt": "Q is the first letter on most #. (ekybardos)"
+      },
+      {
+        "prompt": "You can use a # to open and close documents on your computer. (mesuo)"
+      },
+      {
+        "prompt": "I send lots of # every day at work. (ealims)"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 69,
+    "instruction": "Rewrite the sentences in the past or present passive.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "Martin Cooper invented the first mobile phone in 1973."
+      },
+      {
+        "prompt": "Lots of people watch videos on the internet."
+      },
+      {
+        "prompt": "My brother didn’t write that email."
+      },
+      {
+        "prompt": "People often read news articles online."
+      },
+      {
+        "prompt": "Tim Berners-Lee created the first website in 1991."
+      },
+      {
+        "prompt": "Young people usually play video games at home."
+      },
+      {
+        "prompt": "The teacher showed the students some useful websites."
+      }
+    ]
+  }
+]

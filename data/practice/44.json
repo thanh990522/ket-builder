@@ -1,0 +1,61 @@
+[
+  {
+    "no": "1",
+    "page": 44,
+    "instruction": "Match the definitions (1–6) with the family words (a–f).",
+    "options": [
+      "grandmother",
+      "cousin",
+      "granddaughter",
+      "father",
+      "nephew",
+      "uncle"
+    ],
+    "questions": [
+      {
+        "prompt": "your mother’s brother"
+      },
+      {
+        "prompt": "your aunt’s son"
+      },
+      {
+        "prompt": "your father’s mother"
+      },
+      {
+        "prompt": "your son’s daughter"
+      },
+      {
+        "prompt": "your sister’s son"
+      },
+      {
+        "prompt": "your grandfather’s son"
+      }
+    ]
+  },
+  {
+    "no": "2",
+    "page": 44,
+    "instruction": "Complete the conversation with the information from the boxes (a–d).",
+    "text": "Librarian: You can join the library, but I need some information first. Can you tell me your full name, please?\nElsa: #\nLibrarian: Thank you. And where do you live, Elsa?\nElsa: #\nLibrarian: That’s fine. Now – what’s your date of birth?\nElsa: #\nLibrarian: OK. And finally, what’s your phone number?\nElsa: #\nLibrarian: Thank you, Elsa. Here’s your card and your book. Now I’ll show you around the library.",
+    "options": [
+      "0648 546824.",
+      "The fifth of October, 2000.",
+      "Elsa Merton. That’s M-E-R-T-O-N.",
+      "116, Greenwood Road."
+    ],
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  }
+]

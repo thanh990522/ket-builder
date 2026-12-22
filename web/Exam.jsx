@@ -17,6 +17,8 @@ import {
 } from 'lucide-react'
 import { api, pages, icons, Modal, score, date, closed } from './common'
 import { boosters, boosterParts } from '../data/booster'
+import { practices } from '../data/practice'
+import TopicPractice from './TopicPractice'
 import { Warmup } from './Booster'
 import CollinsPaper from './CollinsPaper'
 import CollinsPlayer from './CollinsPlayer'
@@ -26,6 +28,7 @@ import decks from '../data/decks.json'
 
 const sequence = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
 function partsFor(attempt) {
+  if (attempt.kind === 'practice') return practices[attempt.activity].parts
   if (attempt.kind === 'booster') return boosterParts(boosters[attempt.activity])
   if (attempt.book) {
     const { book } = attempt
@@ -145,7 +148,7 @@ function Transcript({ script, part }) {
     blocks.push(
       script.text.slice(start, where),
       <mark key={i} id={'hint-' + part.ids[i]}>
-        <b>{part.ids[i].slice(1)}</b> {hint}
+        <b>{part.skill === 'Practice' ? i + 1 : part.ids[i].slice(1)}</b> {hint}
       </mark>,
     )
     start = where + hint.length
@@ -347,6 +350,7 @@ function Question({ id, part, prompt, choices, value, change, attempt, checks, f
 export default function Exam({ initial, state, leave, fail, start }) {
   const [attempt, setAttempt] = useState(initial)
   const unit = boosters[attempt.activity]
+  const practice = practices[attempt.activity]
   const parts = partsFor(attempt)
   const { book, finished } = attempt
   const previousPosition = 'keyup-position-' + attempt.id
@@ -399,7 +403,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
       if (!complete.current) {
         const results = await api('check/' + attempt.id + '/' + part.num, { revision: revision.current })
         setChecks((old) => ({ ...old, ...results }))
-        const sheet = document.querySelector('.questions')
+        const sheet = document.querySelector(practice ? '.tp-sheet' : '.questions')
         sheet?.scrollTo(0, 0)
         if (sheet?.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' })
       }
@@ -500,7 +504,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
     const file = new Blob([reportCSV(attempt, parts)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
-    link.download = 'KET-Builder-' + (unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
+    link.download = 'KET-Builder-' + (practice ? 'Practice-' + practice.page : unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
   }
@@ -517,6 +521,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
   }
   const nextLesson =
     book && state.activities.find((a) => a.lesson === book.id + 1 && !closed(a, state.now))
+  const examTask = practice && state.activities.find(a => a.id === -practice.page && !closed(a, state.now))
   const nextUnit = unit?.topic.pages.slice(unit.topic.pages.indexOf(unit.page) + 1)
     .map(page => state.activities.find(a => a.id === -page))
     .find(a => a && !closed(a, state.now) &&
@@ -580,11 +585,16 @@ export default function Exam({ initial, state, leave, fail, start }) {
               <h3>
                 {teacher ? attempt.name : 'Kết quả'} · {score(attempt)}
               </h3>
-              {(book || unit) && !teacher && (
+              {(book || unit || practice) && !teacher && (
                 <div className="actions">
                   {!closed(item, state.now) && (
                     <button className="soft" onClick={() => start(item.id)}>
                       Học lại
+                    </button>
+                  )}
+                  {examTask && (
+                    <button className="primary" onClick={() => start(examTask.id)}>
+                      Làm Exam task <ArrowRight size={16} />
                     </button>
                   )}
                   {nextUnit && (
@@ -652,7 +662,16 @@ export default function Exam({ initial, state, leave, fail, start }) {
             )}
           </section>
         )}
-        {book ? (
+        {practice ? (
+          <TopicPractice
+            {...{ attempt, parts, index, move, answers, answered, change, checks, checkExercise, busy }}
+            unit={boosters[-practice.page]}
+            player={part.track && <AudioPlayer n={part.track}
+              src={pages ? './data/booster/audio/' + part.track + '.mp3' : '/api/booster/' + attempt.id + '/audio'} />}
+            transcript={part.track && attempt.script && <Transcript script={attempt.script} part={{ ...part, bonus: true }} />}
+            finish={() => (finished ? action() : setConfirm(true))}
+          />
+        ) : book ? (
           <Lesson
             {...{ attempt, item, parts, index, move, question, answered, checks, checkExercise, busy, confirm }}
             finish={() => (finished ? action() : setConfirm(true))}
@@ -764,7 +783,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
       </main>
       {confirm && (
         <Modal
-          title={book ? 'Nộp toàn bộ Lesson ' + book.id + '?' : 'Nộp bài?'}
+          title={practice ? 'Nộp tất cả các phần Practice?' : book ? 'Nộp toàn bộ Lesson ' + book.id + '?' : 'Nộp bài?'}
           close={() => setConfirm(false)}
         >
           <div className="stack">

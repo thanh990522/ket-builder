@@ -1,0 +1,3672 @@
+{
+  "12": [
+    {
+      "keys": [
+        [
+          "2"
+        ],
+        [
+          "1"
+        ],
+        [
+          "3"
+        ],
+        [
+          "5"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "My brother plays tennis once a week.",
+          "Once a week my brother plays tennis."
+        ],
+        [
+          "Do you always have breakfast?"
+        ],
+        [
+          "I drive to work every day.",
+          "Every day I drive to work."
+        ],
+        [
+          "I often visit my sister at the weekend.",
+          "Often I visit my sister at the weekend."
+        ],
+        [
+          "I never go to bed before midnight."
+        ],
+        [
+          "My family usually eats dinner at 6 p.m.",
+          "Usually my family eats dinner at 6 p.m.",
+          "My family usually eat dinner at 6 p.m.",
+          "Usually my family eat dinner at 6 p.m."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "What time do you usually get up?"
+        ],
+        [
+          "Do you get up at a different time at the weekend?"
+        ],
+        [
+          "What do you eat for breakfast?"
+        ],
+        [
+          "Where do you have lunch?"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "14": [
+    {
+      "keys": [
+        [
+          "airport"
+        ],
+        [
+          "stadium"
+        ],
+        [
+          "garage"
+        ],
+        [
+          "office"
+        ],
+        [
+          "playground"
+        ],
+        [
+          "hospital"
+        ],
+        [
+          "college"
+        ],
+        [
+          "factory"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "help"
+        ],
+        [
+          "would",
+          "’d"
+        ],
+        [
+          "near"
+        ],
+        [
+          "turn",
+          "go"
+        ],
+        [
+          "Is"
+        ],
+        [
+          "Does"
+        ],
+        [
+          "sells",
+          "has"
+        ],
+        [
+          "welcome"
+        ]
+      ]
+    }
+  ],
+  "16": [
+    {
+      "keys": [
+        [
+          "post office"
+        ],
+        [
+          "bank"
+        ],
+        [
+          "dentist"
+        ],
+        [
+          "library"
+        ],
+        [
+          "hotel"
+        ],
+        [
+          "chemist"
+        ],
+        [
+          "tourist information"
+        ],
+        [
+          "café"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Library"
+        ],
+        [
+          "Tourist information centre"
+        ],
+        [
+          "Tourist information centre"
+        ],
+        [
+          "Bank"
+        ],
+        [
+          "Library"
+        ],
+        [
+          "Library"
+        ],
+        [
+          "Bank"
+        ],
+        [
+          "Tourist information centre"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "The weather is very beautiful and I often stay on the beach."
+        ]
+      ]
+    }
+  ],
+  "18": [
+    {
+      "keys": [
+        [
+          "lake"
+        ],
+        [
+          "forest"
+        ],
+        [
+          "island"
+        ],
+        [
+          "plants"
+        ],
+        [
+          "desert"
+        ],
+        [
+          "river"
+        ],
+        [
+          "field"
+        ],
+        [
+          "mountains"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Really? I don’t understand that."
+        ],
+        [
+          "Yes, but that’s a good thing."
+        ],
+        [
+          "No, you don’t."
+        ],
+        [
+          "That’s what I like!"
+        ],
+        [
+          "No, it isn’t."
+        ],
+        [
+          "Well, I don’t."
+        ]
+      ]
+    }
+  ],
+  "20": [
+    {
+      "keys": [
+        [
+          "languages"
+        ],
+        [
+          "biology"
+        ],
+        [
+          "chemistry"
+        ],
+        [
+          "physics"
+        ],
+        [
+          "history"
+        ],
+        [
+          "geography"
+        ],
+        [
+          "mathematics"
+        ],
+        [
+          "medicine"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "broke"
+        ],
+        [
+          "know"
+        ],
+        [
+          "rode"
+        ],
+        [
+          "lay"
+        ],
+        [
+          "took"
+        ],
+        [
+          "gave"
+        ],
+        [
+          "see"
+        ],
+        [
+          "go"
+        ]
+      ]
+    }
+  ],
+  "22": [
+    {
+      "keys": [
+        [
+          "passport"
+        ],
+        [
+          "luggage"
+        ],
+        [
+          "airport"
+        ],
+        [
+          "miss"
+        ],
+        [
+          "seat"
+        ],
+        [
+          "delay"
+        ],
+        [
+          "passengers"
+        ],
+        [
+          "pilot"
+        ]
+      ],
+      "initial": true
+    },
+    {
+      "keys": [
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "I saw my brother yesterday."
+        ]
+      ]
+    }
+  ],
+  "24": [
+    {
+      "keys": [
+        [
+          "Who"
+        ],
+        [
+          "How often"
+        ],
+        [
+          "Whose"
+        ],
+        [
+          "Which"
+        ],
+        [
+          "How long"
+        ],
+        [
+          "What"
+        ],
+        [
+          "Where"
+        ],
+        [
+          "When"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Thanks, that’s a lovely idea. + I’m afraid I’m busy then."
+        ]
+      ]
+    }
+  ],
+  "26": [
+    {
+      "keys": [
+        [
+          "I have never been to Japan."
+        ],
+        [
+          "She has worked here for three years."
+        ],
+        [
+          "Have you ever climbed a mountain?"
+        ],
+        [
+          "I have just seen your mum."
+        ],
+        [
+          "Has the film started yet?"
+        ],
+        [
+          "I have already finished my dinner."
+        ],
+        [
+          "We have lived here for two months."
+        ],
+        [
+          "I have always wanted to meet him!"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Saturday",
+          "on Saturday"
+        ],
+        [
+          "no"
+        ],
+        [
+          "yes"
+        ],
+        [
+          "8",
+          "eight",
+          "8 o’clock",
+          "8:00",
+          "eight o’clock",
+          "8.00",
+          "at 8",
+          "at eight",
+          "at 8 o’clock",
+          "at eight o’clock"
+        ],
+        [
+          "no"
+        ],
+        [
+          "burgers"
+        ],
+        [
+          "jeans"
+        ],
+        [
+          "the woman’s laptop",
+          "woman’s laptop",
+          "the woman’s",
+          "woman’s",
+          "hers",
+          "the woman",
+          "the woman’s one",
+          "her laptop"
+        ]
+      ]
+    }
+  ],
+  "28": [
+    {
+      "keys": [
+        [
+          "films"
+        ],
+        [
+          "play"
+        ],
+        [
+          "camera"
+        ],
+        [
+          "cooking"
+        ],
+        [
+          "meal"
+        ],
+        [
+          "museum"
+        ],
+        [
+          "video"
+        ],
+        [
+          "instrument"
+        ]
+      ],
+      "initial": true
+    },
+    {
+      "keys": [
+        [
+          "Put books back in the correct place."
+        ],
+        [
+          "We help people who want to stay in a hotel."
+        ],
+        [
+          "Find out when to catch a bus or train here."
+        ],
+        [
+          "Use coins or notes to buy a map here."
+        ],
+        [
+          "The computer course begins on Monday."
+        ],
+        [
+          "Phone this number if you can’t find your credit card."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "There are lots of things to see here, and I’ve already seen the Statue of Liberty and the American Museum of Natural History."
+        ]
+      ]
+    }
+  ],
+  "30": [
+    {
+      "keys": [
+        [
+          "play"
+        ],
+        [
+          "do"
+        ],
+        [
+          "go"
+        ],
+        [
+          "play"
+        ],
+        [
+          "play"
+        ],
+        [
+          "do"
+        ],
+        [
+          "go"
+        ],
+        [
+          "go"
+        ],
+        [
+          "play"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "sample": "1b Go is used for sports which have a name ending in -ing. Play is used for sports or games where you play against someone or against another team. Do is used for all other sports and games.\nOther examples: cycling climbing horse riding sailing skating skateboarding snowboarding surfing walking windsurfing\nOther examples: badminton baseball basketball cricket hockey rugby table tennis volleyball\nOther examples: jazz dance gymnastics"
+    },
+    {
+      "keys": [
+        [
+          "was cycling"
+        ],
+        [
+          "saw"
+        ],
+        [
+          "was playing"
+        ],
+        [
+          "called"
+        ],
+        [
+          "were you doing"
+        ],
+        [
+          "were already playing"
+        ],
+        [
+          "were playing"
+        ],
+        [
+          "stopped"
+        ],
+        [
+          "Did you go"
+        ],
+        [
+          "forgot"
+        ],
+        [
+          "lent"
+        ],
+        [
+          "met"
+        ],
+        [
+          "was fishing"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null
+      ]
+    }
+  ],
+  "32": [
+    {
+      "keys": [
+        [
+          "drum"
+        ],
+        [
+          "band"
+        ],
+        [
+          "musician"
+        ],
+        [
+          "album"
+        ],
+        [
+          "practice"
+        ],
+        [
+          "keyboard"
+        ],
+        [
+          "opera"
+        ],
+        [
+          "record"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "I’d prefer to go to a concert. + OK, that sounds good."
+        ],
+        [
+          "I’m busy then, but maybe another day? + I’m sorry, I’m busy then."
+        ],
+        [
+          "No, let’s do something else. + No, not just at the moment."
+        ],
+        [
+          "Yes, I’d love to. + Yes, that’s a great idea."
+        ],
+        [
+          "I don’t think she likes opera. + I might do that!"
+        ],
+        [
+          "Maybe later? + Yeah, lovely!"
+        ],
+        [
+          "No, don’t worry. + No, I’ll do it."
+        ],
+        [
+          "Sure, why not? + That’s not a bad idea!"
+        ]
+      ]
+    }
+  ],
+  "34": [
+    {
+      "keys": [
+        [
+          "bigger"
+        ],
+        [
+          "biggest"
+        ],
+        [
+          "worse"
+        ],
+        [
+          "worst"
+        ],
+        [
+          "faster"
+        ],
+        [
+          "fastest"
+        ],
+        [
+          "dirtier"
+        ],
+        [
+          "dirtiest"
+        ],
+        [
+          "more modern"
+        ],
+        [
+          "most modern"
+        ],
+        [
+          "healthier"
+        ],
+        [
+          "healthiest"
+        ],
+        [
+          "more popular"
+        ],
+        [
+          "most popular"
+        ],
+        [
+          "more crowded"
+        ],
+        [
+          "most crowded"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "worse"
+        ],
+        [
+          "dirtier"
+        ],
+        [
+          "most crowded"
+        ],
+        [
+          "healthier"
+        ],
+        [
+          "bigger"
+        ],
+        [
+          "popular"
+        ],
+        [
+          "fastest"
+        ],
+        [
+          "modern"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "3"
+        ],
+        [
+          "4"
+        ],
+        [
+          "1"
+        ],
+        [
+          "5"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "keys": [
+        [
+          "The thing I like most about it is the camera."
+        ]
+      ]
+    }
+  ],
+  "36": [
+    {
+      "keys": [
+        [
+          "take"
+        ],
+        [
+          "walk"
+        ],
+        [
+          "work"
+        ],
+        [
+          "is"
+        ],
+        [
+          "have"
+        ],
+        [
+          "closes"
+        ],
+        [
+          "needs"
+        ],
+        [
+          "want"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "what"
+        ],
+        [
+          "because"
+        ],
+        [
+          "at"
+        ],
+        [
+          "When"
+        ],
+        [
+          "for"
+        ],
+        [
+          "there"
+        ],
+        [
+          "them"
+        ],
+        [
+          "but"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null
+      ]
+    }
+  ],
+  "38": [
+    {
+      "keys": [
+        [
+          "may"
+        ],
+        [
+          "Can"
+        ],
+        [
+          "should"
+        ],
+        [
+          "might"
+        ],
+        [
+          "Would"
+        ],
+        [
+          "couldn't"
+        ],
+        [
+          "Shall"
+        ],
+        [
+          "mustn't"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "haven’t seen",
+          "have not seen"
+        ],
+        [
+          "are you doing"
+        ],
+        [
+          "am visiting",
+          "’m visiting"
+        ],
+        [
+          "has lived",
+          "’s lived"
+        ],
+        [
+          "are you still studying"
+        ],
+        [
+          "am doing",
+          "’m doing"
+        ],
+        [
+          "am working",
+          "’m working"
+        ],
+        [
+          "want"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null
+      ]
+    }
+  ],
+  "40": [
+    {
+      "keys": [
+        [
+          "went"
+        ],
+        [
+          "drove"
+        ],
+        [
+          "was"
+        ],
+        [
+          "saw"
+        ],
+        [
+          "had"
+        ],
+        [
+          "got"
+        ],
+        [
+          "spent"
+        ],
+        [
+          "ate"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Where are you going on holiday this year?"
+        ],
+        [
+          "We need to be at the airport by ten."
+        ],
+        [
+          "Next year I would like to go to Germany.",
+          "I would like to go to Germany next year."
+        ],
+        [
+          "How are you getting to the airport?"
+        ],
+        [
+          "I am going to China with my family."
+        ],
+        [
+          "How long will you stay there?"
+        ],
+        [
+          "We are going to stay in a small hotel."
+        ],
+        [
+          "Are you going travelling by yourself?"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Now I’m writing a postcard to you and then I’m going to have lunch at the new restaurant on the beach."
+        ]
+      ]
+    }
+  ],
+  "42": [
+    {
+      "keys": [
+        [
+          "is"
+        ],
+        [
+          "take"
+        ],
+        [
+          "but"
+        ],
+        [
+          "used"
+        ],
+        [
+          "are"
+        ],
+        [
+          "I’m going"
+        ],
+        [
+          "don’t you come"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Dear"
+        ],
+        [
+          "Hi"
+        ],
+        [
+          "name"
+        ],
+        [
+          "best"
+        ],
+        [
+          "soon"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null
+      ]
+    }
+  ],
+  "44": [
+    {
+      "keys": [
+        [
+          "uncle"
+        ],
+        [
+          "cousin"
+        ],
+        [
+          "grandmother"
+        ],
+        [
+          "granddaughter"
+        ],
+        [
+          "nephew"
+        ],
+        [
+          "father"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Elsa Merton. That’s M-E-R-T-O-N."
+        ],
+        [
+          "116, Greenwood Road."
+        ],
+        [
+          "The fifth of October, 2000."
+        ],
+        [
+          "0648 546824."
+        ]
+      ]
+    }
+  ],
+  "46": [
+    {
+      "keys": [
+        [
+          "channel"
+        ],
+        [
+          "fan"
+        ],
+        [
+          "video games"
+        ],
+        [
+          "exhibition"
+        ],
+        [
+          "actor"
+        ],
+        [
+          "screen"
+        ],
+        [
+          "stage"
+        ],
+        [
+          "movie"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "I’d like to go to that concert."
+        ],
+        [
+          "Are you going to the party tonight?"
+        ],
+        [
+          "My friend Sara is going to be in a show."
+        ],
+        [
+          "This isn’t Carla’s guitar."
+        ],
+        [
+          "I’ve never been to the opera."
+        ],
+        [
+          "I don’t like that artist."
+        ],
+        [
+          "I think we’ll need to buy a ticket."
+        ],
+        [
+          "Do you know where I live?"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "keys": [
+        [
+          "I’m having a day off next week and I would like to come to visit you."
+        ]
+      ]
+    }
+  ],
+  "48": [
+    {
+      "keys": [
+        [
+          "order"
+        ],
+        [
+          "explain"
+        ],
+        [
+          "prepare"
+        ],
+        [
+          "serves"
+        ],
+        [
+          "bill"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "C · Customer"
+        ],
+        [
+          "W · Waiter"
+        ],
+        [
+          "C · Customer"
+        ],
+        [
+          "C · Customer"
+        ],
+        [
+          "W · Waiter"
+        ],
+        [
+          "C · Customer"
+        ],
+        [
+          "W · Waiter"
+        ],
+        [
+          "C · Customer"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    }
+  ],
+  "50": [
+    {
+      "keys": [
+        [
+          "gloves"
+        ],
+        [
+          "scarf"
+        ],
+        [
+          "T-shirt",
+          "T shirt"
+        ],
+        [
+          "jeans"
+        ],
+        [
+          "trainers"
+        ],
+        [
+          "cap"
+        ],
+        [
+          "jacket"
+        ]
+      ],
+      "initial": true
+    },
+    {
+      "keys": [
+        [
+          "yours"
+        ],
+        [
+          "Who"
+        ],
+        [
+          "herself"
+        ],
+        [
+          "someone"
+        ],
+        [
+          "one"
+        ],
+        [
+          "many"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "End of the story"
+        ],
+        [
+          "Beginning of the story"
+        ],
+        [
+          "Middle of the story"
+        ],
+        [
+          "Beginning of the story"
+        ],
+        [
+          "Middle of the story"
+        ],
+        [
+          "End of the story"
+        ],
+        [
+          "Middle of the story"
+        ],
+        [
+          "Beginning of the story"
+        ]
+      ]
+    }
+  ],
+  "52": [
+    {
+      "keys": [
+        [
+          "clouds"
+        ],
+        [
+          "ice"
+        ],
+        [
+          "storm"
+        ],
+        [
+          "dry"
+        ],
+        [
+          "sunny"
+        ],
+        [
+          "fog"
+        ],
+        [
+          "rain"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Really? Oh, I’ll change my clothes then."
+        ],
+        [
+          "But it’s so different today!"
+        ],
+        [
+          "Yes, take your umbrella."
+        ],
+        [
+          "It’s warm and sunny here, as usual."
+        ],
+        [
+          "Me too. It’s fun to play in."
+        ],
+        [
+          "No. I was asleep."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null
+      ]
+    },
+    {
+      "keys": [
+        [
+          "It was a beautiful sunny day."
+        ]
+      ]
+    }
+  ],
+  "54": [
+    {
+      "keys": [
+        [
+          "At 6:15 p.m., outside the cinema."
+        ],
+        [
+          "At twenty to eight, on platform three."
+        ],
+        [
+          "On the 22nd of September."
+        ],
+        [
+          "At 8:30 a.m. every day."
+        ],
+        [
+          "Next Wednesday at 1:15 p.m."
+        ],
+        [
+          "Since 2014."
+        ],
+        [
+          "On Tuesdays, in the sports centre."
+        ],
+        [
+          "It’s ten o’clock."
+        ],
+        [
+          "In 2009. We were in the same class at school."
+        ],
+        [
+          "Saturday. I love the weekend!"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "museum"
+        ],
+        [
+          "theatre"
+        ],
+        [
+          "train station"
+        ],
+        [
+          "hotel"
+        ],
+        [
+          "restaurant"
+        ],
+        [
+          "tourist information centre"
+        ],
+        [
+          "dentist"
+        ],
+        [
+          "sports centre"
+        ],
+        [
+          "cinema"
+        ],
+        [
+          "library"
+        ]
+      ]
+    }
+  ],
+  "56": [
+    {
+      "keys": [
+        [
+          "seven"
+        ],
+        [
+          "twelve"
+        ],
+        [
+          "thousand"
+        ],
+        [
+          "eight"
+        ],
+        [
+          "sixty"
+        ],
+        [
+          "fifteen"
+        ],
+        [
+          "twenty-six"
+        ],
+        [
+          "two hundred"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "credit card"
+        ],
+        [
+          "receipt"
+        ],
+        [
+          "department store"
+        ],
+        [
+          "customers"
+        ],
+        [
+          "pound"
+        ],
+        [
+          "supermarket"
+        ],
+        [
+          "try on",
+          "try them on"
+        ],
+        [
+          "bookshop"
+        ],
+        [
+          "dollars"
+        ],
+        [
+          "assistant"
+        ]
+      ],
+      "initial": true
+    }
+  ],
+  "58": [
+    {
+      "keys": [
+        [
+          "did"
+        ],
+        [
+          "gets up"
+        ],
+        [
+          "Does"
+        ],
+        [
+          "is going to buy"
+        ],
+        [
+          "sent"
+        ],
+        [
+          "Are you going to"
+        ],
+        [
+          "meet"
+        ],
+        [
+          "Was"
+        ],
+        [
+          "I’ll go"
+        ],
+        [
+          "ride"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "school"
+        ],
+        [
+          "toast"
+        ],
+        [
+          "the news"
+        ],
+        [
+          "bike"
+        ],
+        [
+          "nine o’clock"
+        ],
+        [
+          "swims"
+        ],
+        [
+          "eating"
+        ],
+        [
+          "living room"
+        ],
+        [
+          "on the beach"
+        ],
+        [
+          "magazines"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Next week, I’m going to an interesting place near your town."
+        ]
+      ]
+    }
+  ],
+  "60": [
+    {
+      "keys": [
+        [
+          "yesterday"
+        ],
+        [
+          "clock"
+        ],
+        [
+          "weekly"
+        ],
+        [
+          "century"
+        ],
+        [
+          "diary"
+        ],
+        [
+          "autumn"
+        ],
+        [
+          "birthday"
+        ],
+        [
+          "evening"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "no preposition"
+        ],
+        [
+          "on"
+        ],
+        [
+          "at"
+        ],
+        [
+          "in"
+        ],
+        [
+          "no preposition"
+        ],
+        [
+          "on"
+        ],
+        [
+          "in"
+        ],
+        [
+          "at"
+        ],
+        [
+          "at"
+        ],
+        [
+          "no preposition"
+        ],
+        [
+          "in"
+        ],
+        [
+          "on"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "going"
+        ],
+        [
+          "’m"
+        ],
+        [
+          "will"
+        ],
+        [
+          "are"
+        ],
+        [
+          "won’t"
+        ],
+        [
+          "’re"
+        ],
+        [
+          "to have"
+        ],
+        [
+          "will"
+        ],
+        [
+          "won’t"
+        ],
+        [
+          "Will"
+        ]
+      ]
+    }
+  ],
+  "62": [
+    {
+      "keys": [
+        [
+          "tooth"
+        ],
+        [
+          "eyes"
+        ],
+        [
+          "hair"
+        ],
+        [
+          "feet"
+        ],
+        [
+          "brain"
+        ],
+        [
+          "neck"
+        ],
+        [
+          "fingers"
+        ],
+        [
+          "heart"
+        ],
+        [
+          "stomach"
+        ],
+        [
+          "hand"
+        ]
+      ],
+      "initial": true
+    },
+    {
+      "keys": [
+        [
+          "should"
+        ],
+        [
+          "might"
+        ],
+        [
+          "shouldn’t"
+        ],
+        [
+          "should"
+        ],
+        [
+          "should"
+        ],
+        [
+          "should"
+        ],
+        [
+          "shouldn’t"
+        ],
+        [
+          "might"
+        ],
+        [
+          "should"
+        ],
+        [
+          "shouldn’t"
+        ]
+      ]
+    }
+  ],
+  "64": [
+    {
+      "keys": [
+        [
+          "first"
+        ],
+        [
+          "second"
+        ],
+        [
+          "third"
+        ],
+        [
+          "fourth"
+        ],
+        [
+          "fifth"
+        ],
+        [
+          "ninth"
+        ],
+        [
+          "twelfth"
+        ],
+        [
+          "thirteenth"
+        ],
+        [
+          "fourteenth"
+        ],
+        [
+          "twentieth"
+        ],
+        [
+          "twenty-fifth"
+        ],
+        [
+          "thirty-first"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "second"
+        ],
+        [
+          "third"
+        ],
+        [
+          "fifth"
+        ],
+        [
+          "twelfth"
+        ],
+        [
+          "thirty-first"
+        ],
+        [
+          "thirteenth"
+        ],
+        [
+          "twenty-fifth"
+        ],
+        [
+          "ninth"
+        ],
+        [
+          "fourteenth"
+        ],
+        [
+          "fourth"
+        ],
+        [
+          "twentieth"
+        ],
+        [
+          "first"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "At half past seven."
+        ],
+        [
+          "It’s on the 3rd of May."
+        ],
+        [
+          "On Wednesday evenings."
+        ],
+        [
+          "Yes, from seven to eight in the evening."
+        ],
+        [
+          "On the 13th of October."
+        ],
+        [
+          "At a quarter past seven on weekdays."
+        ],
+        [
+          "In the spring, I think."
+        ],
+        [
+          "Yes, it opens at 9 a.m."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "It is very important to me because I am going to New Zealand tomorrow."
+        ]
+      ]
+    }
+  ],
+  "66": [
+    {
+      "keys": [
+        [
+          "The full price is £15, but my brother works in the computer shop and he gets a discount, so I only paid £12!"
+        ],
+        [
+          "No, it wasn’t. It was cloudy, but it didn’t rain!"
+        ],
+        [
+          "Every Friday. Do you want to come next week?"
+        ],
+        [
+          "At about 12.00, but I’m meeting Felix at the station at 11:30 and we’re going together."
+        ],
+        [
+          "They are playing for three nights, but my ticket’s for the 25th of September."
+        ],
+        [
+          "She lived in London for two years when she was twenty."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "the 25th of September",
+          "25th of September",
+          "25th September"
+        ],
+        [
+          "£12",
+          "12"
+        ],
+        [
+          "At about 12.00",
+          "about 12.00",
+          "12.00",
+          "12:00"
+        ],
+        [
+          "No, it wasn’t.",
+          "No",
+          "it wasn’t"
+        ],
+        [
+          "Every Friday."
+        ],
+        [
+          "London"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Places to go"
+        ],
+        [
+          "Favourite things"
+        ],
+        [
+          "Favourite things"
+        ],
+        [
+          "Places to go"
+        ],
+        [
+          "Hobbies"
+        ],
+        [
+          "Favourite things"
+        ],
+        [
+          "Things to do at the weekend"
+        ],
+        [
+          "Things to do at the weekend"
+        ],
+        [
+          "Things to do at the weekend"
+        ],
+        [
+          "Things to do at the weekend"
+        ],
+        [
+          "Favourite things"
+        ],
+        [
+          "Places to go"
+        ],
+        [
+          "Hobbies"
+        ],
+        [
+          "Places to go"
+        ],
+        [
+          "Hobbies"
+        ],
+        [
+          "Hobbies"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sample": "1 I go running and I play computer games. 2 Yes, I can. I can play the piano. 3 My favourite thing is my mobile phone because I can listen to music, take photos and talk to my friends. 4 We usually meet in the café or at the sports centre. 5 I go to the cinema about once a year. 6 I watched a film on TV and played golf with my brother. 7 I’m going to have a barbecue with my friends. 8 Yes, I have. I went to a music festival in July."
+    }
+  ],
+  "68": [
+    {
+      "keys": [
+        [
+          "download"
+        ],
+        [
+          "mobile phone"
+        ],
+        [
+          "internet"
+        ],
+        [
+          "video games"
+        ],
+        [
+          "web page"
+        ],
+        [
+          "digital camera"
+        ],
+        [
+          "online"
+        ],
+        [
+          "keyboards"
+        ],
+        [
+          "mouse"
+        ],
+        [
+          "emails"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "The first mobile phone was invented in 1973 by Martin Cooper.",
+          "The first mobile phone was invented in 1973.",
+          "The first mobile phone was invented by Martin Cooper in 1973."
+        ],
+        [
+          "Videos are watched on the internet by lots of people",
+          "Videos are watched on the internet",
+          "Videos are watched by lots of people on the internet"
+        ],
+        [
+          "That email wasn’t written by my brother.",
+          "That email was not written by my brother."
+        ],
+        [
+          "News articles are often read online by people.",
+          "News articles are often read online.",
+          "News articles are often read by people online."
+        ],
+        [
+          "The first website was created in 1991 by Tim Berners-Lee.",
+          "The first website was created in 1991.",
+          "The first website was created by Tim Berners-Lee in 1991."
+        ],
+        [
+          "Video games are usually played at home by young people.",
+          "Video games are usually played at home.",
+          "Video games are usually played by young people at home."
+        ],
+        [
+          "The students were shown some useful websites by the teacher.",
+          "The students were shown some useful websites.",
+          "Some useful websites were shown to the students by the teacher.",
+          "Some useful websites were shown to the students."
+        ]
+      ]
+    }
+  ],
+  "70": [
+    {
+      "keys": [
+        [
+          "comics"
+        ],
+        [
+          "textbook"
+        ],
+        [
+          "menu"
+        ],
+        [
+          "magazines"
+        ],
+        [
+          "newspaper"
+        ],
+        [
+          "diary"
+        ],
+        [
+          "passport"
+        ],
+        [
+          "postcard"
+        ],
+        [
+          "ticket"
+        ],
+        [
+          "article"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "going to take a photo of the beach now."
+        ],
+        [
+          "are travelling around the USA this summer."
+        ],
+        [
+          "to go swimming tomorrow."
+        ],
+        [
+          "on a campsite this year."
+        ],
+        [
+          "’s going to take us to the lake after lunch."
+        ],
+        [
+          "coming to visit us in July."
+        ],
+        [
+          "’m flying to Mallorca tomorrow."
+        ],
+        [
+          "to France in August – he’s flying."
+        ],
+        [
+          "lunch at half past one."
+        ],
+        [
+          "they’re going to visit the Old Town tomorrow."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null
+      ]
+    },
+    {
+      "keys": [
+        [
+          "This present was given to me by my old German friend."
+        ]
+      ]
+    }
+  ],
+  "72": [
+    {
+      "keys": [
+        [
+          "address"
+        ],
+        [
+          "carpet"
+        ],
+        [
+          "garage"
+        ],
+        [
+          "shower"
+        ],
+        [
+          "blanket"
+        ],
+        [
+          "keys"
+        ],
+        [
+          "floor"
+        ],
+        [
+          "fridge"
+        ],
+        [
+          "armchair"
+        ],
+        [
+          "towel"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Do you live in a flat or a house?",
+          "Do you live in a house or a flat?"
+        ],
+        [
+          "How many bedrooms has it got?"
+        ],
+        [
+          "What colour is your front door?"
+        ],
+        [
+          "Have you got a garden?"
+        ],
+        [
+          "Where do you usually watch TV?"
+        ],
+        [
+          "Have you got an armchair in your bedroom?"
+        ],
+        [
+          "Is there a clock in your living room?"
+        ],
+        [
+          "Do you live in a city?"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "74": [
+    {
+      "keys": [
+        [
+          "boring"
+        ],
+        [
+          "funny"
+        ],
+        [
+          "noisy"
+        ],
+        [
+          "strange"
+        ],
+        [
+          "exciting"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "journalist"
+        ],
+        [
+          "musician"
+        ],
+        [
+          "tour guide"
+        ],
+        [
+          "actor"
+        ],
+        [
+          "photographer"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Call"
+        ],
+        [
+          "Phone"
+        ],
+        [
+          "Look"
+        ],
+        [
+          "Don’t talk"
+        ],
+        [
+          "show"
+        ],
+        [
+          "Send"
+        ],
+        [
+          "fill in"
+        ],
+        [
+          "-",
+          "none",
+          "no imperative",
+          "–"
+        ],
+        [
+          "go"
+        ],
+        [
+          "Meet"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "a hairdresser"
+        ],
+        [
+          "a football club"
+        ],
+        [
+          "a travel agent’s"
+        ],
+        [
+          "a student in a library"
+        ],
+        [
+          "a teacher"
+        ],
+        [
+          "your friend"
+        ],
+        [
+          "a hotel receptionist"
+        ],
+        [
+          "a Cambridge English Speaking examiner"
+        ],
+        [
+          "a parent"
+        ],
+        [
+          "a tourist information office"
+        ]
+      ]
+    }
+  ],
+  "76": [
+    {
+      "keys": [
+        [
+          "must"
+        ],
+        [
+          "mustn’t"
+        ],
+        [
+          "must"
+        ],
+        [
+          "not"
+        ],
+        [
+          "have"
+        ],
+        [
+          "don’t"
+        ],
+        [
+          "have"
+        ],
+        [
+          "to"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "You have to eat lots of fruit and vegetables."
+        ],
+        [
+          "You mustn’t run in the corridors!"
+        ],
+        [
+          "You need to take this medicine for ten days."
+        ],
+        [
+          "You don’t have to help me."
+        ],
+        [
+          "You must turn off your mobile phone in an exam."
+        ],
+        [
+          "You needn’t shout, I can hear you!"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "has"
+        ],
+        [
+          "mustn’t"
+        ],
+        [
+          "must"
+        ],
+        [
+          "needn’t"
+        ],
+        [
+          "doesn’t have"
+        ],
+        [
+          "need"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "You have to bring a book and a pencil case."
+        ]
+      ]
+    }
+  ],
+  "78": [
+    {
+      "keys": [
+        [
+          "this"
+        ],
+        [
+          "that"
+        ],
+        [
+          "these"
+        ],
+        [
+          "those"
+        ],
+        [
+          "What are these?"
+        ],
+        [
+          "What’s that?",
+          "What is that?"
+        ],
+        [
+          "What are those?"
+        ],
+        [
+          "What’s this?",
+          "What is this?"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "C"
+        ],
+        [
+          "UC"
+        ],
+        [
+          "C"
+        ],
+        [
+          "UC"
+        ],
+        [
+          "C"
+        ],
+        [
+          "C"
+        ],
+        [
+          "C"
+        ],
+        [
+          "UC"
+        ],
+        [
+          "UC"
+        ],
+        [
+          "C"
+        ],
+        [
+          "UC"
+        ],
+        [
+          "UC"
+        ],
+        [
+          "C"
+        ],
+        [
+          "C"
+        ],
+        [
+          "UC"
+        ],
+        [
+          "UC"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "cheese"
+        ],
+        [
+          "oranges"
+        ],
+        [
+          "biscuits"
+        ],
+        [
+          "pasta"
+        ],
+        [
+          "apples"
+        ],
+        [
+          "bread"
+        ],
+        [
+          "is"
+        ],
+        [
+          "much"
+        ],
+        [
+          "few"
+        ],
+        [
+          "Are"
+        ],
+        [
+          "many"
+        ],
+        [
+          "little"
+        ]
+      ]
+    }
+  ],
+  "80": [
+    {
+      "keys": [
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Yes, please."
+        ],
+        [
+          "Yes, of course."
+        ],
+        [
+          "No, thanks."
+        ],
+        [
+          "No, it’s OK. I’ll do it."
+        ],
+        [
+          "Yes. Two hamburgers, please."
+        ],
+        [
+          "Yes, of course."
+        ],
+        [
+          "When do you want to travel?"
+        ],
+        [
+          "Yes, can you buy some chicken?"
+        ],
+        [
+          "Yes, are you cold?"
+        ],
+        [
+          "No, thanks."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "82": [
+    {
+      "keys": [
+        [
+          "Australia"
+        ],
+        [
+          "Brazilian"
+        ],
+        [
+          "English"
+        ],
+        [
+          "China"
+        ],
+        [
+          "French"
+        ],
+        [
+          "Mexico"
+        ],
+        [
+          "Italian"
+        ],
+        [
+          "Turkish"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Why don’t we go shopping on Thursday?"
+        ],
+        [
+          "Would you like to go skiing at the weekend?"
+        ],
+        [
+          "Let’s go running on the beach tomorrow morning."
+        ],
+        [
+          "Do you want to play tennis after school?"
+        ],
+        [
+          "Shall we watch a movie later?"
+        ],
+        [
+          "What about going for a walk in the park this afternoon?"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "I like listening to music and watching films."
+        ],
+        [
+          "Did you get many presents?"
+        ]
+      ]
+    }
+  ],
+  "84": [
+    {
+      "keys": [
+        [
+          "Pleased to meet you. I’m Oliver."
+        ],
+        [
+          "Yes, near the sports centre."
+        ],
+        [
+          "Not very often. I prefer watching football on TV."
+        ],
+        [
+          "I usually meet my friends, and we go skateboarding."
+        ],
+        [
+          "I don’t really know. I do my shopping online."
+        ],
+        [
+          "This park because it’s very beautiful."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "What’s your name?",
+          "What is your name?"
+        ],
+        [
+          "How old are you?"
+        ],
+        [
+          "Do you work or are you a student?"
+        ],
+        [
+          "Where are you from?"
+        ],
+        [
+          "Who is your English teacher?"
+        ],
+        [
+          "When did you start learning English?"
+        ],
+        [
+          "How many English lessons do you have every week?"
+        ],
+        [
+          "How much English homework do you get?"
+        ],
+        [
+          "Please tell me something about an English lesson you enjoyed."
+        ],
+        [
+          "What kinds of TV programmes do you like watching?"
+        ],
+        [
+          "Where do you watch TV?"
+        ],
+        [
+          "How often do you watch TV?"
+        ],
+        [
+          "Who do you like watching TV with?"
+        ],
+        [
+          "Please tell me something about your favourite TV programme."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "surname"
+        ],
+        [
+          "wife"
+        ],
+        [
+          "brothers"
+        ],
+        [
+          "aunt"
+        ],
+        [
+          "grandfather"
+        ],
+        [
+          "daughter"
+        ],
+        [
+          "teenagers"
+        ],
+        [
+          "cousins"
+        ],
+        [
+          "neighbours"
+        ],
+        [
+          "parents"
+        ]
+      ],
+      "initial": true
+    }
+  ],
+  "86": [
+    {
+      "keys": [
+        [
+          "evening"
+        ],
+        [
+          "o’clock"
+        ],
+        [
+          "tomorrow"
+        ],
+        [
+          "Tuesday"
+        ],
+        [
+          "meeting"
+        ],
+        [
+          "quarter"
+        ],
+        [
+          "afternoon"
+        ],
+        [
+          "past"
+        ],
+        [
+          "week"
+        ],
+        [
+          "morning"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "What’s your name?",
+          "What is your name?"
+        ],
+        [
+          "Do you work or are you a student?"
+        ],
+        [
+          "How old are you?"
+        ],
+        [
+          "Where do you live?"
+        ],
+        [
+          "What time do you get up?"
+        ],
+        [
+          "Where do you usually eat lunch?",
+          "Where do you usually have lunch?"
+        ],
+        [
+          "When do you go to bed?"
+        ],
+        [
+          "Who do you eat dinner with?"
+        ],
+        [
+          "Please tell me something about what you did yesterday.",
+          "tell me something about what you did yesterday."
+        ],
+        [
+          "Which sports do you enjoy playing?"
+        ],
+        [
+          "Where do you play sport in your town?",
+          "Where can you play sport in your town?"
+        ],
+        [
+          "Which sports do you enjoy watching?"
+        ],
+        [
+          "Who do you play sport with?",
+          "Who do you do sport with?",
+          "Who do you watch sport with?"
+        ],
+        [
+          "Please tell me something about a sport you would like to learn.",
+          "tell me something about a sport you would like to learn."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "I never get up early at the weekend."
+        ],
+        [
+          "My brother always reads comics."
+        ],
+        [
+          "We often eat pizza on Saturdays."
+        ],
+        [
+          "It is usually sunny in the summer."
+        ],
+        [
+          "I always have English classes on Mondays."
+        ],
+        [
+          "I am sometimes tired in the evening."
+        ],
+        [
+          "I usually leave the house at half past eight."
+        ],
+        [
+          "My dad sometimes rides a motorbike to work."
+        ],
+        [
+          "I never do the cooking at home."
+        ],
+        [
+          "I often meet my friends in the evening."
+        ]
+      ]
+    }
+  ],
+  "88": [
+    {
+      "keys": [
+        [
+          "bus station"
+        ],
+        [
+          "disco"
+        ],
+        [
+          "shopping centre"
+        ],
+        [
+          "post office"
+        ],
+        [
+          "beach"
+        ],
+        [
+          "supermarket"
+        ],
+        [
+          "theatre"
+        ],
+        [
+          "park"
+        ],
+        [
+          "library"
+        ],
+        [
+          "hospital"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "your"
+        ],
+        [
+          "How"
+        ],
+        [
+          "Do / are",
+          "do are",
+          "do, are"
+        ],
+        [
+          "do"
+        ],
+        [
+          "Where"
+        ],
+        [
+          "there"
+        ],
+        [
+          "many"
+        ],
+        [
+          "go"
+        ],
+        [
+          "about"
+        ],
+        [
+          "How"
+        ],
+        [
+          "do"
+        ],
+        [
+          "is"
+        ],
+        [
+          "What"
+        ],
+        [
+          "tell"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Yes, I do. I love watching plays."
+        ],
+        [
+          "Never, because it’s very expensive. I like watching films on my computer."
+        ],
+        [
+          "Every day! I swim one kilometre every morning."
+        ],
+        [
+          "We love cooking, so we usually go to the supermarket to get the food and then we make dinner together."
+        ],
+        [
+          "I went to the art gallery. There were a lot of tourists, but I loved the paintings. Dali’s were my favourite."
+        ],
+        [
+          "I sometimes go there to study, but I never borrow books."
+        ],
+        [
+          "Every Saturday! I usually go with my sister and she always buys some new clothes."
+        ],
+        [
+          "Never! I always go to the stadium to watch my favourite team."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "What time can you come?"
+        ]
+      ]
+    }
+  ],
+  "90": [
+    {
+      "keys": [
+        [
+          "Usually around half past eight."
+        ],
+        [
+          "Yes, I do, because I’m a waitress."
+        ],
+        [
+          "In the evening, after dinner."
+        ],
+        [
+          "Some toast and a glass of orange juice."
+        ],
+        [
+          "No, I don’t. I prefer listening to my MP3 player."
+        ],
+        [
+          "At home, with my family."
+        ],
+        [
+          "Every day, because I work in an office."
+        ],
+        [
+          "My friends – we usually go to the gym or the swimming pool."
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "August"
+        ],
+        [
+          "autumn"
+        ],
+        [
+          "December"
+        ],
+        [
+          "February"
+        ],
+        [
+          "January"
+        ],
+        [
+          "July"
+        ],
+        [
+          "September"
+        ],
+        [
+          "spring"
+        ],
+        [
+          "summer"
+        ],
+        [
+          "winter"
+        ]
+      ]
+    }
+  ],
+  "92": [
+    {
+      "keys": [
+        [
+          "throw"
+        ],
+        [
+          "ride"
+        ],
+        [
+          "hit"
+        ],
+        [
+          "practise"
+        ],
+        [
+          "swim"
+        ],
+        [
+          "watch"
+        ],
+        [
+          "cycle"
+        ],
+        [
+          "kick"
+        ],
+        [
+          "win"
+        ],
+        [
+          "go"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Yes, really hard. And also I’m a bit scared of horses. What about skiing?"
+        ],
+        [
+          "And then you could hurt yourself. But it looks exciting, doesn’t it?"
+        ],
+        [
+          "Not really. You have to walk too far. What about you?"
+        ],
+        [
+          "I agree. In my opinion, tennis is easier to learn than golf."
+        ],
+        [
+          "You’re right, especially if you want to become really good at both those sports."
+        ]
+      ]
+    }
+  ],
+  "94": [
+    {
+      "keys": [
+        [
+          "A way to travel"
+        ],
+        [
+          "A thing"
+        ],
+        [
+          "A thing"
+        ],
+        [
+          "A way to travel"
+        ],
+        [
+          "A verb"
+        ],
+        [
+          "A verb"
+        ],
+        [
+          "A person"
+        ],
+        [
+          "A way to travel"
+        ],
+        [
+          "A person"
+        ],
+        [
+          "A thing"
+        ],
+        [
+          "A way to travel"
+        ],
+        [
+          "A person"
+        ],
+        [
+          "A thing"
+        ],
+        [
+          "A verb"
+        ],
+        [
+          "A verb"
+        ],
+        [
+          "A person"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "boat"
+        ],
+        [
+          "helicopter"
+        ],
+        [
+          "travel"
+        ],
+        [
+          "bus stop"
+        ],
+        [
+          "traffic light"
+        ],
+        [
+          "drive"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "met"
+        ],
+        [
+          "saw"
+        ],
+        [
+          "visited"
+        ],
+        [
+          "went"
+        ],
+        [
+          "returned"
+        ],
+        [
+          "was stolen"
+        ],
+        [
+          "am going"
+        ],
+        [
+          "are going to ride"
+        ],
+        [
+          "’ll have"
+        ]
+      ]
+    },
+    {
+      "keys": [
+        [
+          "Write me a letter to tell me what you are going to do."
+        ]
+      ]
+    }
+  ],
+  "200": [
+    {
+      "keys": [
+        [
+          "True"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ]
+      ]
+    }
+  ],
+  "201": [
+    {
+      "keys": [
+        [
+          "not always"
+        ],
+        [
+          "a few"
+        ],
+        [
+          "but you won’t"
+        ],
+        [
+          "seven"
+        ],
+        [
+          "sometimes"
+        ],
+        [
+          "carefully"
+        ],
+        [
+          "it was expensive"
+        ]
+      ]
+    }
+  ],
+  "202": [
+    {
+      "keys": [
+        [
+          "one"
+        ],
+        [
+          "four or five",
+          "4 or 5",
+          "four / five",
+          "4 / 5"
+        ],
+        [
+          "250"
+        ],
+        [
+          "five"
+        ],
+        [
+          "three"
+        ],
+        [
+          "one"
+        ],
+        [
+          "one or two",
+          "1 or 2",
+          "one / two",
+          "1 / 2"
+        ],
+        [
+          "one"
+        ]
+      ]
+    }
+  ],
+  "203": [
+    {
+      "keys": [
+        [
+          "vocabulary"
+        ],
+        [
+          "encyclopedia"
+        ],
+        [
+          "gap"
+        ],
+        [
+          "three"
+        ],
+        [
+          "six"
+        ],
+        [
+          "topic"
+        ],
+        [
+          "sentence"
+        ],
+        [
+          "all"
+        ]
+      ]
+    }
+  ],
+  "204": [
+    {
+      "keys": [
+        [
+          "read"
+        ],
+        [
+          "fill"
+        ],
+        [
+          "answer"
+        ],
+        [
+          "show"
+        ],
+        [
+          "choose"
+        ],
+        [
+          "think"
+        ],
+        [
+          "write"
+        ],
+        [
+          "spell"
+        ]
+      ]
+    }
+  ],
+  "205": [
+    {
+      "keys": [
+        [
+          "It is a writing task."
+        ],
+        [
+          "You need to write an email to a friend."
+        ],
+        [
+          "You will see three short questions or instructions. You need to answer all of them in your email."
+        ],
+        [
+          "You must write 25 words or more."
+        ],
+        [
+          "Yes, but you only need to answer the three questions/instructions to get full marks. Don’t spend too long on Part 6 because you need time for Part 7."
+        ]
+      ]
+    }
+  ],
+  "206": [
+    {
+      "keys": [
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ]
+      ],
+      "sample": "1 False. You have to write a short story. 2 True 3 False. There are three pictures. 4 True 5 False. It doesn’t matter if you make mistakes as long as the examiner can understand your written English. 6 False. You will get full marks by writing about the three pictures using clear English. 7 True 8 True"
+    }
+  ],
+  "207": [
+    {
+      "keys": [
+        [
+          "five questions."
+        ],
+        [
+          "three answer options, based on pictures."
+        ],
+        [
+          "choose one answer for each question, A, B or C."
+        ],
+        [
+          "between two people."
+        ],
+        [
+          "or a shop assistant and a customer, for example."
+        ],
+        [
+          "times, prices, days of the week or numbers."
+        ],
+        [
+          "each conversation twice."
+        ],
+        [
+          "while you are listening to the conversations."
+        ]
+      ]
+    }
+  ],
+  "208": [
+    {
+      "keys": [
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "False"
+        ],
+        [
+          "False"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ],
+        [
+          "True"
+        ]
+      ],
+      "sample": "1 False 2 False. The speakers may have Irish, Australian or American accents too. 3 True 4 False. You need to write a word, number, date or time 5 False. It might be one word, a number, a time or a date. 6 True. But you need to spell simple words correctly. 7 True 8 True. If the speaker gives the name of a person or a place."
+    }
+  ],
+  "209": [
+    {
+      "keys": [
+        [
+          "choosing A, B or C"
+        ],
+        [
+          "one long conversation"
+        ],
+        [
+          "two"
+        ],
+        [
+          "five"
+        ],
+        [
+          "know"
+        ],
+        [
+          "something they are interested in"
+        ],
+        [
+          "one answer"
+        ],
+        [
+          "one point"
+        ]
+      ]
+    }
+  ],
+  "210": [
+    {
+      "keys": [
+        [
+          "five",
+          "5"
+        ],
+        [
+          "one or two",
+          "1 or 2"
+        ],
+        null,
+        null,
+        [
+          "No",
+          "No, it isn’t",
+          "No, not all of it"
+        ],
+        [
+          "on the question paper",
+          "the question paper",
+          "question paper"
+        ]
+      ],
+      "sample": "1 five 2 one or two 3 friends, family, people who don’t know each other 4 main idea or topic 5 No. A few words may not be in the A2 Key wordlist, but you don’t need to understand these. 6 on the question paper"
+    }
+  ],
+  "211": [
+    {
+      "keys": [
+        [
+          "simple"
+        ],
+        [
+          "two"
+        ],
+        [
+          "activities"
+        ],
+        [
+          "daily"
+        ],
+        [
+          "twice"
+        ],
+        [
+          "five"
+        ],
+        [
+          "eight"
+        ],
+        [
+          "question"
+        ],
+        [
+          "end"
+        ],
+        [
+          "answer"
+        ]
+      ]
+    }
+  ],
+  "212": [
+    {
+      "keys": [
+        [
+          "listens"
+        ],
+        [
+          "the examiner"
+        ],
+        [
+          "name"
+        ],
+        [
+          "age"
+        ],
+        [
+          "two"
+        ],
+        [
+          "longer"
+        ]
+      ]
+    }
+  ],
+  "213": [
+    {
+      "keys": [
+        [
+          "The other student."
+        ],
+        [
+          "Between one and two minutes."
+        ],
+        [
+          "The examiner will ask you a question about one of the pictures."
+        ],
+        [
+          "Which (picture) you like best."
+        ],
+        [
+          "Only two."
+        ],
+        [
+          "The same topic as Part 2 Phase 1."
+        ]
+      ]
+    }
+  ]
+}

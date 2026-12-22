@@ -1,0 +1,89 @@
+[
+  {
+    "no": "1",
+    "page": 16,
+    "instruction": "Complete the sentences below with the words from the box.",
+    "options": [
+      "bank",
+      "café",
+      "chemist",
+      "dentist",
+      "hotel",
+      "library",
+      "post office",
+      "tourist information"
+    ],
+    "questions": [
+      {
+        "prompt": "I’m going to the # to buy a stamp."
+      },
+      {
+        "prompt": "Is the # open today? I need to get some cash."
+      },
+      {
+        "prompt": "My tooth hurts. I think I should make an appointment with my #"
+      },
+      {
+        "prompt": "I’m going to the # to borrow a book about insects."
+      },
+      {
+        "prompt": "I’ve got my flight, but I still need to book a room in a # for my holiday."
+      },
+      {
+        "prompt": "Is there a # near here? I need to buy some medicine."
+      },
+      {
+        "prompt": "I booked a tour of the city at the # centre."
+      },
+      {
+        "prompt": "Let’s go to that new #. They make great hot chocolate."
+      }
+    ]
+  },
+  {
+    "no": "2",
+    "page": 16,
+    "instruction": "Read the signs. Put the number in the correct part of the table.",
+    "options": [
+      "Bank",
+      "Tourist information centre",
+      "Library"
+    ],
+    "questions": [
+      {
+        "prompt": "Please try to return books to the correct shelf. Thank you."
+      },
+      {
+        "prompt": "Need to find a room in a hotel? We can book one for you."
+      },
+      {
+        "prompt": "Information about train and bus times at this desk only."
+      },
+      {
+        "prompt": "Need to borrow money today? Speak to a member of staff."
+      },
+      {
+        "prompt": "DVDs £1.50 for one week."
+      },
+      {
+        "prompt": "Computer course for beginners. Starts Monday."
+      },
+      {
+        "prompt": "Lost your credit card? Call this number immediately. 970097 86809"
+      },
+      {
+        "prompt": "Please pay for maps in cash."
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 17,
+    "instruction": "Look at the sentence below. Then try to correct the mistake.",
+    "questions": [
+      {
+        "prompt": "The weather is very beautiful and I stay often on the beach."
+      }
+    ]
+  }
+]

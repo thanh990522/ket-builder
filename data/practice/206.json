@@ -1,0 +1,37 @@
+[
+  {
+    "no": "Think about it",
+    "page": 99,
+    "instruction": "Read about A2 Key Reading and Writing Part 7. Are the sentences TRUE or FALSE?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "questions": [
+      {
+        "prompt": "In this part of the exam, I have to write an article."
+      },
+      {
+        "prompt": "I need to write 35 words or more."
+      },
+      {
+        "prompt": "There are four pictures to look at."
+      },
+      {
+        "prompt": "I must write about the main events of the pictures."
+      },
+      {
+        "prompt": "To get full marks, my spelling, grammar and vocabulary must be perfect."
+      },
+      {
+        "prompt": "If I write 100 words, I will get full marks."
+      },
+      {
+        "prompt": "It’s a good idea to use more than one paragraph and/or linking words."
+      },
+      {
+        "prompt": "I should write my story on a piece of paper before writing the final answer on my answer sheet."
+      }
+    ]
+  }
+]

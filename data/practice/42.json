@@ -1,0 +1,114 @@
+[
+  {
+    "no": "1",
+    "page": 42,
+    "instruction": "Read the email and the reply. Complete the reply with the correct alternatives.",
+    "text": "Dear Ash, The gym # on Station Road. I usually # exercise classes there, # yesterday I # the pool. There # exercise machines too. # there tomorrow. Why # with me? See you soon. Richard",
+    "context": "Dear Richard, I would like to join the gym you go to. Where is it? Which activities does it offer? Can I go there with you soon? Ash",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "is",
+          "am"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "taking",
+          "take"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "but",
+          "so"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "use",
+          "used"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "are",
+          "is"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "I’m going",
+          "I go"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "aren’t you coming",
+          "don’t you come"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "2a",
+    "page": 42,
+    "instruction": "Complete the tips about writing emails with the correct alternatives.",
+    "text": "When you write an email to a friend, start the email with # or #, and then your friend’s #. To finish your message you can write ‘# wishes’ or ‘see you #’.",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "Dear",
+          "Fair"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "Hey",
+          "Hi"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "title",
+          "name"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "best",
+          "good"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "soon",
+          "quickly"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "2b",
+    "page": 42,
+    "instruction": "Write a few sentences about your favourite kind of exercise.",
+    "questions": [
+      {
+        "prompt": "",
+        "manual": true
+      }
+    ]
+  }
+]

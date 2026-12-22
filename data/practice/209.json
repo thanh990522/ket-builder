@@ -1,0 +1,65 @@
+[
+  {
+    "no": "Think about it",
+    "page": 100,
+    "instruction": "Read the sentences about A2 Key Listening Part 3 and choose the correct alternatives.",
+    "questions": [
+      {
+        "prompt": "In A2 Key Listening Part 3, you answer the questions by #",
+        "options": [
+          "choosing A, B or C",
+          "writing a word"
+        ]
+      },
+      {
+        "prompt": "You listen to #",
+        "options": [
+          "one long conversation",
+          "five short conversations"
+        ]
+      },
+      {
+        "prompt": "You listen to # people talking.",
+        "options": [
+          "two",
+          "four"
+        ]
+      },
+      {
+        "prompt": "There are # questions to answer.",
+        "options": [
+          "five",
+          "eight"
+        ]
+      },
+      {
+        "prompt": "The speakers # each other.",
+        "options": [
+          "know",
+          "don’t know"
+        ]
+      },
+      {
+        "prompt": "The speakers talk about #",
+        "options": [
+          "school, university or work",
+          "something they are interested in"
+        ]
+      },
+      {
+        "prompt": "You must choose # for each question.",
+        "options": [
+          "one answer",
+          "two answers"
+        ]
+      },
+      {
+        "prompt": "You are given # for every correct answer.",
+        "options": [
+          "one point",
+          "two points"
+        ]
+      }
+    ]
+  }
+]

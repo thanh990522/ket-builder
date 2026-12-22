@@ -1,0 +1,201 @@
+[
+  {
+    "no": "1a",
+    "page": 64,
+    "instruction": "Match the numbers to the words.",
+    "options": [
+      "fifth",
+      "first",
+      "fourteenth",
+      "fourth",
+      "ninth",
+      "second",
+      "third",
+      "thirteenth",
+      "thirty-first",
+      "twelfth",
+      "twentieth",
+      "twenty-fifth"
+    ],
+    "questions": [
+      {
+        "prompt": "1st"
+      },
+      {
+        "prompt": "2nd"
+      },
+      {
+        "prompt": "3rd"
+      },
+      {
+        "prompt": "4th"
+      },
+      {
+        "prompt": "5th"
+      },
+      {
+        "prompt": "9th"
+      },
+      {
+        "prompt": "12th"
+      },
+      {
+        "prompt": "13th"
+      },
+      {
+        "prompt": "14th"
+      },
+      {
+        "prompt": "20th"
+      },
+      {
+        "prompt": "25th"
+      },
+      {
+        "prompt": "31st"
+      }
+    ]
+  },
+  {
+    "no": "1b",
+    "page": 64,
+    "instruction": "Complete the sentences with the words from Exercise 1a.",
+    "options": [
+      "fifth",
+      "first",
+      "fourteenth",
+      "fourth",
+      "ninth",
+      "second",
+      "third",
+      "thirteenth",
+      "thirty-first",
+      "twelfth",
+      "twentieth",
+      "twenty-fifth"
+    ],
+    "questions": [
+      {
+        "prompt": "The Listening paper is the # part of the exam."
+      },
+      {
+        "prompt": "March is the # month of the year."
+      },
+      {
+        "prompt": "E is the # letter of the alphabet."
+      },
+      {
+        "prompt": "December is the # month of the year."
+      },
+      {
+        "prompt": "Halloween is on the # of October."
+      },
+      {
+        "prompt": "M is the # letter of the alphabet."
+      },
+      {
+        "prompt": "Christmas Day is on the # of December."
+      },
+      {
+        "prompt": "September is the # month of the year."
+      },
+      {
+        "prompt": "Valentine’s Day is on the # of February."
+      },
+      {
+        "prompt": "April is the # month of the year."
+      },
+      {
+        "prompt": "T is the # letter of the alphabet."
+      },
+      {
+        "prompt": "New Year’s Day is on the # of January."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 65,
+    "instruction": "Choose the correct response to each question, a, b or c.",
+    "questions": [
+      {
+        "prompt": "What time does the museum close at the weekend?",
+        "options": [
+          "It opens on Saturdays.",
+          "At half past seven.",
+          "Yes, every week."
+        ]
+      },
+      {
+        "prompt": "When is your birthday?",
+        "options": [
+          "It’s at five o’clock.",
+          "It’s in 1995.",
+          "It’s on the 3rd of May."
+        ]
+      },
+      {
+        "prompt": "When is your favourite programme on TV?",
+        "options": [
+          "On the 6th December.",
+          "On Wednesday evenings.",
+          "I saw it last September."
+        ]
+      },
+      {
+        "prompt": "Do you have swimming lessons on Tuesdays?",
+        "options": [
+          "No, last week.",
+          "On Mondays.",
+          "Yes, from seven to eight in the evening."
+        ]
+      },
+      {
+        "prompt": "When are you going on holiday?",
+        "options": [
+          "On the 13th of October.",
+          "Yesterday, with my parents.",
+          "On Tuesdays from 7 p.m. to 9 p.m."
+        ]
+      },
+      {
+        "prompt": "What time do you get up?",
+        "options": [
+          "In the morning.",
+          "At a quarter past seven on weekdays.",
+          "It’s nine o’clock in the morning."
+        ]
+      },
+      {
+        "prompt": "When will the new video game be on sale?",
+        "options": [
+          "I play it every week.",
+          "Last week. It was great.",
+          "In the spring, I think."
+        ]
+      },
+      {
+        "prompt": "Is the sports centre open on Sundays?",
+        "options": [
+          "Yes, it opens at 9 a.m.",
+          "It’s open every day from Monday to Saturday.",
+          "No, it closes at 5 p.m."
+        ]
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 64,
+    "instruction": "Look at the sentences below and choose the correct one.",
+    "options": [
+      "It is very important to me because I will go to New Zealand tomorrow.",
+      "It is very important to me because I am going to New Zealand tomorrow."
+    ],
+    "questions": [
+      {
+        "prompt": "Choose the correct sentence."
+      }
+    ]
+  }
+]

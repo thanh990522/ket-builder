@@ -1,0 +1,161 @@
+[
+  {
+    "no": "1",
+    "page": 72,
+    "instruction": "Read the sentences. Choose the correct word for each space, a, b or c.",
+    "questions": [
+      {
+        "prompt": "Can you tell me your #, please?",
+        "options": [
+          "address",
+          "apartment",
+          "house"
+        ]
+      },
+      {
+        "prompt": "Many British houses have got # on the floor.",
+        "options": [
+          "carpet",
+          "curtains",
+          "downstairs"
+        ]
+      },
+      {
+        "prompt": "I haven’t got a #, so I have to park my car on the street.",
+        "options": [
+          "gate",
+          "garage",
+          "roof"
+        ]
+      },
+      {
+        "prompt": "Some people sing when they are in the #",
+        "options": [
+          "cupboard",
+          "sink",
+          "shower"
+        ]
+      },
+      {
+        "prompt": "It was cold last night, so I got an extra # from the cupboard.",
+        "options": [
+          "blanket",
+          "pillow",
+          "lamp"
+        ]
+      },
+      {
+        "prompt": "Oh no! I’ve lost my house #. Can you lend me yours, please?",
+        "options": [
+          "doors",
+          "computers",
+          "keys"
+        ]
+      },
+      {
+        "prompt": "My brother lives in a flat on the third # of a building.",
+        "options": [
+          "door",
+          "floor",
+          "room"
+        ]
+      },
+      {
+        "prompt": "I need to go shopping because there isn’t any milk in the #",
+        "options": [
+          "book shelves",
+          "cooker",
+          "fridge"
+        ]
+      },
+      {
+        "prompt": "There’s a comfortable # in my living room.",
+        "options": [
+          "armchair",
+          "bed",
+          "television"
+        ]
+      },
+      {
+        "prompt": "Can you put a clean # in the bathroom, please?",
+        "options": [
+          "clock",
+          "desk",
+          "towel"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 73,
+    "instruction": "Put the words into the correct order to make questions. Then write answers about where you live.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "Do / live / you / house / a / or / in / flat / a / ?"
+      },
+      {
+        "prompt": "it / How / got / bedrooms / many / has / ?"
+      },
+      {
+        "prompt": "What / door / is / your / colour / front / ?"
+      },
+      {
+        "prompt": "you / a / Have / garden / got / ?"
+      },
+      {
+        "prompt": "TV / you / usually / do / Where / watch / ?"
+      },
+      {
+        "prompt": "you / in / got / bedroom / an / Have / armchair / your / ?"
+      },
+      {
+        "prompt": "Is / in / there / a / living / your / room / clock / ?"
+      },
+      {
+        "prompt": "you / Do / city / in / live / a / ?"
+      }
+    ]
+  },
+  {
+    "no": "3 · Your answers",
+    "page": 73,
+    "instruction": "Write answers about where you live.",
+    "questions": [
+      {
+        "prompt": "Do / live / you / house / a / or / in / flat / a / ?",
+        "manual": true
+      },
+      {
+        "prompt": "it / How / got / bedrooms / many / has / ?",
+        "manual": true
+      },
+      {
+        "prompt": "What / door / is / your / colour / front / ?",
+        "manual": true
+      },
+      {
+        "prompt": "you / a / Have / garden / got / ?",
+        "manual": true
+      },
+      {
+        "prompt": "TV / you / usually / do / Where / watch / ?",
+        "manual": true
+      },
+      {
+        "prompt": "you / in / got / bedroom / an / Have / armchair / your / ?",
+        "manual": true
+      },
+      {
+        "prompt": "Is / in / there / a / living / your / room / clock / ?",
+        "manual": true
+      },
+      {
+        "prompt": "you / Do / city / in / live / a / ?",
+        "manual": true
+      }
+    ],
+    "useQuestionsFromPrevious": true
+  }
+]

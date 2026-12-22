@@ -1,0 +1,59 @@
+[
+  {
+    "no": "Think about it",
+    "page": 96,
+    "instruction": "Complete the sentences about A2 Key Reading and Writing Part 2 with the correct alternatives.",
+    "text": "In A2 Key Reading and Writing Part 2, you will be asked to read three short texts. The number of words in each text is # the same. There might be # words in the texts which are not in the Key wordlist, # need to understand these to answer the questions correctly. There are # questions to answer, with three possible answers for each question (A, B or C). The three texts will # be about three people. The words in the questions may be found in all three texts, so you need to read the texts very # before you choose your answer. But sometimes the answers in the texts use different words to the questions, so you need to think about other ways of saying the same thing. For example, ‘it cost a lot of money’ is another way of saying #.",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "always",
+          "not always"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "lots of",
+          "a few"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "but you won’t",
+          "and you will"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "six",
+          "seven"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "always",
+          "sometimes"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "quickly",
+          "carefully"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "it was cheap",
+          "it was expensive"
+        ]
+      }
+    ]
+  }
+]

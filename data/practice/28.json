@@ -1,0 +1,94 @@
+[
+  {
+    "no": "1",
+    "page": 28,
+    "instruction": "Complete these sentences with the correct word. The first letter of each word is given to help you.",
+    "initial": true,
+    "questions": [
+      {
+        "prompt": "A cinema is a place where people go to watch f #"
+      },
+      {
+        "prompt": "If you want to see a p # you can go to a theatre."
+      },
+      {
+        "prompt": "My hobby is photography. I’ve just bought a new c #"
+      },
+      {
+        "prompt": "My younger brother loves c # and he wants to be a chef when he’s older."
+      },
+      {
+        "prompt": "I’m going out for a m # tonight, to my favourite restaurant."
+      },
+      {
+        "prompt": "I’m interested in history. I often go to a m # to look at things from the past."
+      },
+      {
+        "prompt": "My friend spends a lot of time on his computer playing v # games."
+      },
+      {
+        "prompt": "I play the piano. Do you play a musical i # ?"
+      }
+    ]
+  },
+  {
+    "no": "2",
+    "page": 28,
+    "instruction": "Read the sentences in italics. Then choose the correct meaning.",
+    "questions": [
+      {
+        "prompt": "Please try to return books to the correct shelf. Thank you.",
+        "options": [
+          "Put books back in the correct place.",
+          "Bring books back at the correct time."
+        ]
+      },
+      {
+        "prompt": "Need to find a room in a hotel? We can book one for you.",
+        "options": [
+          "We help people who want to work in a hotel.",
+          "We help people who want to stay in a hotel."
+        ]
+      },
+      {
+        "prompt": "Information about bus and train times at this desk only.",
+        "options": [
+          "Buy bus and train tickets here.",
+          "Find out when to catch a bus or train here."
+        ]
+      },
+      {
+        "prompt": "Please pay for maps in cash.",
+        "options": [
+          "Use coins or notes to buy a map here.",
+          "Use a bank card to buy a map here."
+        ]
+      },
+      {
+        "prompt": "Computer course for beginners. Starts Monday.",
+        "options": [
+          "The computer course begins on Monday.",
+          "The computer course finishes on Monday."
+        ]
+      },
+      {
+        "prompt": "Lost your credit card? Call this number immediately: 970097 86809.",
+        "options": [
+          "Phone this number if you can’t find your credit card.",
+          "Phone this number if your credit card isn’t working."
+        ]
+      }
+    ],
+    "italic": true
+  },
+  {
+    "no": "Get it right!",
+    "page": 28,
+    "instruction": "Look at the sentence below. Then try to correct the mistake.",
+    "questions": [
+      {
+        "prompt": "There are lots of things to see here, and I already saw the Statue of Liberty and the American Museum of Natural History."
+      }
+    ]
+  }
+]

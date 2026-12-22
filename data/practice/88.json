@@ -1,0 +1,190 @@
+[
+  {
+    "no": "1",
+    "page": 88,
+    "instruction": "Choose the correct word to complete the conversation, a, b or c.",
+    "questions": [
+      {
+        "prompt": "Have you bought your ticket to York yet? No, but my dad is driving me to the # to get it this afternoon.",
+        "options": [
+          "cinema",
+          "museum",
+          "bus station"
+        ]
+      },
+      {
+        "prompt": "What do you do at the weekends? I love dancing, so I always go to the # on Fridays.",
+        "options": [
+          "supermarket",
+          "disco",
+          "theatre"
+        ]
+      },
+      {
+        "prompt": "Where do you usually meet your friends? We often spend the whole day in the #, but we never buy anything!",
+        "options": [
+          "library",
+          "shopping centre",
+          "park"
+        ]
+      },
+      {
+        "prompt": "Have you finished writing your postcards yet? Yes, and now I need to buy some stamps. Where’s the # ?",
+        "options": [
+          "department store",
+          "museum",
+          "post office"
+        ]
+      },
+      {
+        "prompt": "What are you doing tomorrow afternoon? I’m having a surfing lesson at 3 p.m. with my friend at the #",
+        "options": [
+          "beach",
+          "sports centre",
+          "swimming pool"
+        ]
+      },
+      {
+        "prompt": "How often do you go to the # ? I do my food shopping there every Friday.",
+        "options": [
+          "supermarket",
+          "café",
+          "hotel"
+        ]
+      },
+      {
+        "prompt": "What’s your favourite film? I don’t like films. I prefer watching plays at the #",
+        "options": [
+          "theatre",
+          "school",
+          "gallery"
+        ]
+      },
+      {
+        "prompt": "Where do you do sport? I usually go running in the # every afternoon.",
+        "options": [
+          "swimming pool",
+          "park",
+          "shopping centre"
+        ]
+      },
+      {
+        "prompt": "Do you like reading books? Yes, I do. I borrow books from the # every month.",
+        "options": [
+          "bookshop",
+          "library",
+          "bank"
+        ]
+      },
+      {
+        "prompt": "Please tell me something about your best friend. Her name’s Rosie and she’s a nurse. She works in a #",
+        "options": [
+          "school",
+          "pharmacy",
+          "hospital"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "2 · Prepare",
+    "page": 89,
+    "instruction": "Complete the questions and sentences. Ask and answer with a partner.",
+    "legend": "For question 3, separate the two answers with / .",
+    "questions": [
+      {
+        "prompt": "What’s # name?"
+      },
+      {
+        "prompt": "# old are you?"
+      },
+      {
+        "prompt": "# you work or # you a student?"
+      },
+      {
+        "prompt": "Where # you live?"
+      },
+      {
+        "prompt": "# do you go in your town at the weekends?"
+      },
+      {
+        "prompt": "Is # a swimming pool near your house?"
+      },
+      {
+        "prompt": "How # parks are there in your town?"
+      },
+      {
+        "prompt": "Where do you # shopping?"
+      },
+      {
+        "prompt": "Please tell me something # your favourite place in your town."
+      },
+      {
+        "prompt": "# many bedrooms are there in your home?"
+      },
+      {
+        "prompt": "Who # you live with?"
+      },
+      {
+        "prompt": "Where in your town # your house?"
+      },
+      {
+        "prompt": "# do you like most about your home?"
+      },
+      {
+        "prompt": "Please # me something about your living room."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 89,
+    "instruction": "Match the questions (1–8) with the answers (a–h).",
+    "options": [
+      "Every day! I swim one kilometre every morning.",
+      "Every Saturday! I usually go with my sister and she always buys some new clothes.",
+      "I sometimes go there to study, but I never borrow books.",
+      "I went to the art gallery. There were a lot of tourists, but I loved the paintings. Dali’s were my favourite.",
+      "Never! I always go to the stadium to watch my favourite team.",
+      "Never, because it’s very expensive. I like watching films on my computer.",
+      "We love cooking, so we usually go to the supermarket to get the food and then we make dinner together.",
+      "Yes, I do. I love watching plays."
+    ],
+    "questions": [
+      {
+        "prompt": "Do you like going to the theatre?"
+      },
+      {
+        "prompt": "How often do you go to the cinema?"
+      },
+      {
+        "prompt": "When do you usually do sport?"
+      },
+      {
+        "prompt": "What do you usually do with your friends?"
+      },
+      {
+        "prompt": "Where did you go yesterday afternoon?"
+      },
+      {
+        "prompt": "How often do you go to the library?"
+      },
+      {
+        "prompt": "When do you go shopping?"
+      },
+      {
+        "prompt": "How often do you watch sport on TV?"
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 89,
+    "instruction": "Look at the sentence below. Then try to correct the mistake.",
+    "questions": [
+      {
+        "prompt": "What time you can come?"
+      }
+    ]
+  }
+]

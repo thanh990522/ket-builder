@@ -1,0 +1,80 @@
+[
+  {
+    "no": "1",
+    "page": 92,
+    "instruction": "Complete the sentences with the correct word from the box.",
+    "options": [
+      "cycle",
+      "go",
+      "hit",
+      "kick",
+      "practise",
+      "ride",
+      "swim",
+      "throw",
+      "watch",
+      "win"
+    ],
+    "questions": [
+      {
+        "prompt": "When you play basketball, you catch the ball and # it to the other players."
+      },
+      {
+        "prompt": "Next year, I’m going to learn to # a horse."
+      },
+      {
+        "prompt": "You have to # the ball with a bat when you play cricket."
+      },
+      {
+        "prompt": "If you want to be good at sport, you have to # every day."
+      },
+      {
+        "prompt": "You must be able to # if you want to learn to surf."
+      },
+      {
+        "prompt": "Many people prefer to # sport on TV at the weekend."
+      },
+      {
+        "prompt": "I want to # around the city on my new bike tomorrow."
+      },
+      {
+        "prompt": "You mustn’t # the ball when you play volleyball."
+      },
+      {
+        "prompt": "I love playing tennis, but I never # my matches."
+      },
+      {
+        "prompt": "In the summer, I usually # running on the beach."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 93,
+    "instruction": "Read a conversation between two students. They are discussing five different sports. Use sentences a–e to complete the conversation.",
+    "options": [
+      "Not really. You have to walk too far. What about you?",
+      "And then you could hurt yourself. But it looks exciting, doesn’t it?",
+      "I agree. In my opinion, tennis is easier to learn than golf.",
+      "You’re right, especially if you want to become really good at both those sports.",
+      "Yes, really hard. And also I’m a bit scared of horses. What about skiing?"
+    ],
+    "questions": [
+      {
+        "prompt": "I think learning to ride a horse is very difficult. What do you think?"
+      },
+      {
+        "prompt": "I’ve never tried skiing, but I think it could be dangerous. You might fall over."
+      },
+      {
+        "prompt": "Yes, you’re right. Would you like to learn to play golf?"
+      },
+      {
+        "prompt": "I think golf’s a bit boring. And it’s hard to hit the ball very far when you’re a beginner."
+      },
+      {
+        "prompt": "I’m not sure about that. They’re both hard to learn."
+      }
+    ]
+  }
+]

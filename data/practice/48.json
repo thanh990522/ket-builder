@@ -1,0 +1,110 @@
+[
+  {
+    "no": "1a",
+    "page": 48,
+    "instruction": "Read the sentences about working in a restaurant. Choose the best word (A, B or C) for each space.",
+    "questions": [
+      {
+        "prompt": "The waiter speaks to each customer and writes their # in a notebook.",
+        "options": [
+          "order",
+          "menu",
+          "sign"
+        ]
+      },
+      {
+        "prompt": "Sometimes the waiter needs to # to customers what is in the dishes.",
+        "options": [
+          "understand",
+          "decide",
+          "explain"
+        ]
+      },
+      {
+        "prompt": "The chef tries to # the food as quickly as possible.",
+        "options": [
+          "prepare",
+          "improve",
+          "cover"
+        ]
+      },
+      {
+        "prompt": "When the food is ready, the waiter # it to the customers.",
+        "options": [
+          "leaves",
+          "serves",
+          "puts"
+        ]
+      },
+      {
+        "prompt": "When the customers finish their meal, they ask the waiter for their #",
+        "options": [
+          "price",
+          "bill",
+          "purse"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "1b",
+    "page": 48,
+    "instruction": "Read the phrases below and decide who is speaking. Write W (waiter) or C (customer).",
+    "options": [
+      "W · Waiter",
+      "C · Customer"
+    ],
+    "questions": [
+      {
+        "prompt": "Excuse me, could I have some water, please?"
+      },
+      {
+        "prompt": "That dessert comes with cream or ice cream. Which would you prefer?"
+      },
+      {
+        "prompt": "My food is delicious. Is yours nice too?"
+      },
+      {
+        "prompt": "I think I’m going to have a dessert. They’re really good here."
+      },
+      {
+        "prompt": "Are you ready to order now?"
+      },
+      {
+        "prompt": "Good evening. A table for two, please."
+      },
+      {
+        "prompt": "Shall I take your plates now?"
+      },
+      {
+        "prompt": "I’d like an extra-large cheese and tomato pizza with chips, please."
+      }
+    ]
+  },
+  {
+    "no": "2",
+    "page": 48,
+    "instruction": "Look at the three pictures and read the story. Which picture does each sentence describe?",
+    "images": [
+      "48-1.webp",
+      "48-2.webp",
+      "48-3.webp"
+    ],
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "questions": [
+      {
+        "prompt": "The boys ate everything on the table and when they were finished, they felt really full!"
+      },
+      {
+        "prompt": "It was Johann’s birthday, so he and his friends went to their favourite restaurant."
+      },
+      {
+        "prompt": "They were all very hungry, so they ordered the largest pizzas on the menu."
+      }
+    ]
+  }
+]

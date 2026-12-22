@@ -1,0 +1,76 @@
+[
+  {
+    "no": "1",
+    "page": 40,
+    "instruction": "Complete the text with the correct form of the verbs in brackets.",
+    "text": "Last year, I # (go) on holiday to France. We # (drive) there, which took a long time, but it # (be) good because we # (see) a lot of beautiful countryside on the way. We stayed in a lovely house which # (have) a really big swimming pool. Every day we # (get) up late and # (spend) all day in the sun. We # (eat) fantastic food too. I would like to go to the same place again next year.",
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 41,
+    "instruction": "Put the words in the correct order to make questions and sentences about holiday plans.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "year / you / are / this / where / holiday / on / going / ?"
+      },
+      {
+        "prompt": "to / the / we / be / at / by / airport / ten / need / ."
+      },
+      {
+        "prompt": "year / like / to / next / to / Germany / would / I / go / ."
+      },
+      {
+        "prompt": "airport / are / how / the / you / to / getting / ?"
+      },
+      {
+        "prompt": "to / family / I / China / going / with / am / my / ."
+      },
+      {
+        "prompt": "you / long / will / how / there / stay / ?"
+      },
+      {
+        "prompt": "small / a / we / hotel / to / are / stay / in / going / ."
+      },
+      {
+        "prompt": "by / you / yourself / going / are / travelling / ?"
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 41,
+    "instruction": "Look at the sentence below. Then try to correct the mistake.",
+    "questions": [
+      {
+        "prompt": "Now I write a postcard to you and then I’m going to have lunch at the new restaurant on the beach."
+      }
+    ]
+  }
+]

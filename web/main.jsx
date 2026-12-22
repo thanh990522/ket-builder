@@ -34,6 +34,7 @@ import '@fontsource/be-vietnam-pro/700.css'
 import '@fontsource/be-vietnam-pro/800.css'
 import { api, pages, date, score, skills, icons, Empty, Modal, percent, doneSkills, closed } from './common'
 import Grammar from './Grammar'
+import { practices } from '../data/practice'
 import Booster, { CourseTabs } from './Booster'
 import Exam from './Exam'
 import Admin from './Admin'
@@ -532,7 +533,8 @@ export function Progress({ attempts, review, admin = false }) {
       <div className="grid stats">
         {[
           ['Ngữ pháp', submittedCount('lesson') + '/18'],
-          ['Exam Booster', submittedCount('booster') + '/42'],
+          ['Booster · Practice', submittedCount('practice') + '/42'],
+          ['Booster · Exam task', submittedCount('booster') + '/42'],
           ['Đề luyện đã hoàn thành', complete + '/8'],
           ['Homework đã nộp', submitted.filter((a) => a.kind === 'homework').length],
           ['Tỉ lệ đúng · Câu tự chấm', percent(sum('correct'), sum('total'))],
@@ -548,7 +550,8 @@ export function Progress({ attempts, review, admin = false }) {
         {Object.entries({
           all: 'Tất cả',
           lesson: 'Ngữ pháp',
-          booster: 'Exam Booster',
+          practice: 'Booster · Practice',
+          booster: 'Booster · Exam task',
           test: 'Luyện đề',
           homework: 'Homework',
         }).map(([id, label]) => (
@@ -562,10 +565,10 @@ export function Progress({ attempts, review, admin = false }) {
         <div key={a.id} className="panel row">
           <div>
             <strong>
-              {a.title}{a.kind !== 'booster' && ' · ' + (skills[a.skill] || 'Grammar')}
+              {a.title}{!['booster', 'practice'].includes(a.kind) && ' · ' + (skills[a.skill] || 'Grammar')}
             </strong>
             <p>
-              {a.kind === 'test' ? 'Luyện đề' : a.kind === 'lesson' ? 'Ngữ pháp' : a.kind === 'booster' ? 'Exam Booster' : 'Homework'} ·{' '}
+              {a.kind === 'test' ? 'Luyện đề' : a.kind === 'lesson' ? 'Ngữ pháp' : ['booster', 'practice'].includes(a.kind) ? 'Exam Booster' : 'Homework'} ·{' '}
               {date(a.finished || a.started)}
             </p>
             {a.feedback && <small>Đã có nhận xét</small>}
@@ -672,8 +675,8 @@ function App() {
   async function leave() {
     await refresh()
     setExam(null)
-    if (page === 'grammar' && exam.kind === 'booster') {
-      requestAnimationFrame(() => document.querySelector('[data-page="' + (-exam.activity) + '"]')?.scrollIntoView({ block: 'center' }))
+    if (page === 'grammar' && ['booster', 'practice'].includes(exam.kind)) {
+      requestAnimationFrame(() => document.querySelector('[data-sheet="' + (practices[exam.activity]?.page || -exam.activity) + '"]')?.scrollIntoView({ block: 'center' }))
     } else window.scrollTo(0, 0)
   }
   async function save(t) {

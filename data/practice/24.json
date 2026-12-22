@@ -1,0 +1,50 @@
+[
+  {
+    "no": "1",
+    "page": 24,
+    "instruction": "Complete the questions with the correct question word(s).",
+    "questions": [
+      {
+        "prompt": "# is that, sitting near the door?"
+      },
+      {
+        "prompt": "# do you come here? Once a week?"
+      },
+      {
+        "prompt": "# bag is that, on the chair?"
+      },
+      {
+        "prompt": "# of these songs shall we listen to first?"
+      },
+      {
+        "prompt": "# have you lived here?"
+      },
+      {
+        "prompt": "# do you think we should do?"
+      },
+      {
+        "prompt": "# did you buy that hat? I’d like to get one."
+      },
+      {
+        "prompt": "# will we see you again?"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 25,
+    "instruction": "Pieter asks his friend Sami to come to his house for dinner. Tick (✓) the two polite responses to the question.",
+    "multi": 2,
+    "options": [
+      "No, I can’t.",
+      "Thanks, that’s a lovely idea.",
+      "I’m afraid I’m busy then.",
+      "No, I wouldn’t like to."
+    ],
+    "questions": [
+      {
+        "prompt": "Pieter: Would you like to come to my house for dinner on Sunday, Sami? Sami:"
+      }
+    ]
+  }
+]

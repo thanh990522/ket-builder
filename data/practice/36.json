@@ -1,0 +1,119 @@
+[
+  {
+    "no": "1",
+    "page": 36,
+    "instruction": "Complete the gaps in the text with the correct form of the verbs in the box.",
+    "text": "Every day I wake up at 8 a.m., and # a bus into town. I eat breakfast at a café, and then # to my family’s shop. I # in the shop, helping my father. He # the manager of the shop. We # lunch at about 12:30 p.m. and Dad # the shop at 5 p.m. I like my job, and I know Dad # me, but in the future I # to travel, so I’m saving money to pay for that.",
+    "bank": [
+      "be",
+      "close",
+      "have",
+      "need",
+      "take",
+      "walk",
+      "want",
+      "work"
+    ],
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  },
+  {
+    "no": "3a",
+    "page": 37,
+    "instruction": "Complete Jenni's next email to Clara with the correct alternatives.",
+    "text": "Hi Clara, You asked me # I do every day. Well, I get up early # my first class is # 8 a.m. I drive to the university. # I’m not in class, I usually go to the library to study, and I meet friends # lunch. In the evenings, # are concerts and sometimes parties. I go to some of # with my friends, # I also study a lot. Jenni",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "that",
+          "what"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "because",
+          "so"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "at",
+          "in"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "After",
+          "When"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "with",
+          "for"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "there",
+          "here"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "they",
+          "them"
+        ]
+      },
+      {
+        "prompt": "",
+        "options": [
+          "but",
+          "as"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "3b",
+    "page": 37,
+    "instruction": "Imagine that a friend has asked you what you do each day. Write an email to them about your typical day.",
+    "questions": [
+      {
+        "prompt": "",
+        "manual": true
+      }
+    ]
+  }
+]

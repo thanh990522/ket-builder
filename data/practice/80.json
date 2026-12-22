@@ -1,0 +1,183 @@
+[
+  {
+    "no": "1",
+    "page": 80,
+    "instruction": "Look at the table and read the sentences. Are they TRUE or FALSE?",
+    "table": [
+      [
+        "",
+        "Surfing",
+        "Playing computer games",
+        "Going shopping",
+        "Dancing"
+      ],
+      [
+        "Agatha",
+        "✓✓",
+        "✗",
+        "✓",
+        "✗"
+      ],
+      [
+        "Hugh",
+        "✓✓✓",
+        "✓",
+        "✗",
+        "✓"
+      ],
+      [
+        "Vanessa",
+        "✓",
+        "✓✓",
+        "✗",
+        "✓✓✓"
+      ]
+    ],
+    "options": [
+      "True",
+      "False"
+    ],
+    "questions": [
+      {
+        "prompt": "Agatha likes playing computer games."
+      },
+      {
+        "prompt": "Hugh thinks surfing is more interesting than dancing."
+      },
+      {
+        "prompt": "Vanessa prefers surfing to dancing."
+      },
+      {
+        "prompt": "Agatha enjoys surfing and dancing."
+      },
+      {
+        "prompt": "Hugh’s favourite hobby is playing computer games."
+      },
+      {
+        "prompt": "Vanessa is not interested in going shopping."
+      },
+      {
+        "prompt": "Agatha doesn’t like playing computer games or dancing."
+      },
+      {
+        "prompt": "Hugh thinks playing computer games is boring."
+      },
+      {
+        "prompt": "Agatha prefers going shopping to dancing."
+      },
+      {
+        "prompt": "Hugh and Vanessa don’t enjoy going shopping."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 81,
+    "instruction": "Choose the best response to each question, a, b or c.",
+    "questions": [
+      {
+        "prompt": "Can I help you?",
+        "options": [
+          "Yes, please.",
+          "Pleased to meet you.",
+          "Goodbye."
+        ]
+      },
+      {
+        "prompt": "Could I try this on, please?",
+        "options": [
+          "It’s £10.",
+          "Yes, of course.",
+          "It’s very big."
+        ]
+      },
+      {
+        "prompt": "Would you like me to put the receipt in the bag?",
+        "options": [
+          "No, thanks.",
+          "That’s nice.",
+          "It’s very heavy."
+        ]
+      },
+      {
+        "prompt": "Should I make dinner this evening?",
+        "options": [
+          "No, it’s OK. I’ll do it.",
+          "I don’t like it.",
+          "I’ll have a ham and cheese pizza, please."
+        ]
+      },
+      {
+        "prompt": "Can I take your order?",
+        "options": [
+          "A table for two, please.",
+          "OK, thank you.",
+          "Yes. Two hamburgers, please."
+        ]
+      },
+      {
+        "prompt": "Would you carry this bag for me, please?",
+        "options": [
+          "Yes, please.",
+          "Yes, of course.",
+          "No, I wouldn’t."
+        ]
+      },
+      {
+        "prompt": "Can I have two return tickets to Manchester, please?",
+        "options": [
+          "When do you want to travel?",
+          "That’s fine.",
+          "How much is it?"
+        ]
+      },
+      {
+        "prompt": "Shall I go to the supermarket this afternoon?",
+        "options": [
+          "Yes, I like chicken.",
+          "No, we will have chicken for dinner.",
+          "Yes, can you buy some chicken?"
+        ]
+      },
+      {
+        "prompt": "Could you close the window, please?",
+        "options": [
+          "Yes, are you cold?",
+          "No, I’m cold.",
+          "Yes, I’m sorry."
+        ]
+      },
+      {
+        "prompt": "Would you like a drink?",
+        "options": [
+          "No, I’m not hungry.",
+          "No, thanks.",
+          "Yes, an ice cream please."
+        ]
+      }
+    ]
+  },
+  {
+    "no": "4",
+    "page": 81,
+    "instruction": "Write four sentences about yourself. Use enjoy / favourite / prefer … to / don’t like.",
+    "questions": [
+      {
+        "prompt": "enjoy",
+        "manual": true
+      },
+      {
+        "prompt": "favourite",
+        "manual": true
+      },
+      {
+        "prompt": "prefer # to",
+        "manual": true
+      },
+      {
+        "prompt": "don’t like",
+        "manual": true
+      }
+    ]
+  }
+]

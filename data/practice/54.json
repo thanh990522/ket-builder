@@ -1,0 +1,100 @@
+[
+  {
+    "no": "1",
+    "page": 54,
+    "instruction": "Match the questions (1–10) to the answers (a–j).",
+    "options": [
+      "At 8:30 a.m. every day.",
+      "At 6:15 p.m., outside the cinema.",
+      "At twenty to eight, on platform three.",
+      "In 2009. We were in the same class at school.",
+      "Saturday. I love the weekend!",
+      "Next Wednesday at 1:15 p.m.",
+      "On the 22nd of September.",
+      "On Tuesdays, in the sports centre.",
+      "Since 2014.",
+      "It’s ten o’clock."
+    ],
+    "questions": [
+      {
+        "prompt": "When shall we meet?"
+      },
+      {
+        "prompt": "What time does the next train leave?"
+      },
+      {
+        "prompt": "When is your sister’s birthday?"
+      },
+      {
+        "prompt": "What time does the post office open?"
+      },
+      {
+        "prompt": "When is your doctor’s appointment?"
+      },
+      {
+        "prompt": "How long have you lived in Sydney?"
+      },
+      {
+        "prompt": "When do you play hockey?"
+      },
+      {
+        "prompt": "Excuse me, what’s the time please?"
+      },
+      {
+        "prompt": "When did you meet your best friend?"
+      },
+      {
+        "prompt": "What’s your favourite day of the week?"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 55,
+    "instruction": "Match the words in the box to the sentences and questions.",
+    "options": [
+      "cinema",
+      "dentist",
+      "hotel",
+      "library",
+      "museum",
+      "restaurant",
+      "sports centre",
+      "theatre",
+      "tourist information centre",
+      "train station"
+    ],
+    "questions": [
+      {
+        "prompt": "The paintings were discovered in Italy in 1843."
+      },
+      {
+        "prompt": "Excuse me, what time does the play finish?"
+      },
+      {
+        "prompt": "Can I have a return ticket to Bradford, please?"
+      },
+      {
+        "prompt": "You are in room 321, on the third floor. Here is the key. Enjoy your stay."
+      },
+      {
+        "prompt": "I’ll have a chicken salad, please."
+      },
+      {
+        "prompt": "Would you like a map of the city?"
+      },
+      {
+        "prompt": "Good morning. I’ve got an appointment at 4:30."
+      },
+      {
+        "prompt": "What time does the aerobics class start?"
+      },
+      {
+        "prompt": "Let’s buy tickets for the new James Bond film now!"
+      },
+      {
+        "prompt": "Can I borrow these books, please?"
+      }
+    ]
+  }
+]

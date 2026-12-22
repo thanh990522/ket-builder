@@ -17,16 +17,22 @@
 .boost-topic:nth-child(4n+2) .boost-title > span { color: #3b62a2; background: #e9f1ff }
 .boost-topic:nth-child(4n+3) .boost-title > span { color: #ac551b; background: #fff0db }
 .boost-topic:nth-child(4n) .boost-title > span { color: #7350a6; background: #f1ecff }
-.boost-topic .boost-row {
-  display: flex; justify-content: flex-start; text-align: left; width: 100%; padding: 14px 0;
-  border-top: 1px solid var(--border); gap: 6px; color: var(--muted);
+.boost-sheet { padding: 15px 0; border-top: 1px solid var(--border) }
+.boost-sheet > strong { font-size: 15px; font-weight: 600 }
+.boost-sheet small { display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 12px; margin-top: 4px }
+.boost-starts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px }
+.boost-starts button {
+  display: flex; justify-content: space-between; text-align: left; border-radius: 12px; padding: 10px 12px;
+  border: 1px solid #e4eaf0; gap: 3px; color: #395370; background: #f6f9fc; font-size: 13px;
 }
-.boost-row > span { margin-right: auto }
-.boost-row strong { font-size: 14px; font-weight: 600 }
-.boost-row small { display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 12px; margin-top: 4px }
-.boost-row .boost-done, .boost-row:enabled:hover strong, .boost-row:enabled:hover > svg { color: #007660 }
-.boost-row > small { white-space: nowrap }
-.boost-row .boost-resume { color: #9a540a }
+.boost-starts button.boost-drill { background: #edf9f6; border-color: #cceee4; color: #006f60 }
+.boost-starts button:enabled:hover { border-color: var(--teal); background: #dff7ef }
+.boost-starts small { color: inherit; font-size: 11px; font-weight: 400; margin-top: 2px }
+.boost-starts .boost-done { color: #007660; font-weight: 600 }
+@media (max-width: 390px) {
+  .boost-starts button { padding: 9px 7px }
+  .boost-starts .boost-done svg { display: none }
+}
 .boost-credit { margin-top: 25px; font-size: 12px; color: var(--muted) }
 .boost-credit a { text-decoration: underline }
 .boost-warmup { padding: 0 20px; margin-bottom: 18px }

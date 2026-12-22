@@ -1,0 +1,37 @@
+[
+  {
+    "no": "Think about it",
+    "page": 100,
+    "instruction": "Read the sentences about A2 Key Listening Part 2. Are the answers TRUE or FALSE?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "questions": [
+      {
+        "prompt": "In A2 Key Listening Part 2, you will hear two people talking."
+      },
+      {
+        "prompt": "The speakers will always have a British accent."
+      },
+      {
+        "prompt": "You will complete a message or notes with information."
+      },
+      {
+        "prompt": "You need to choose from A, B or C answers."
+      },
+      {
+        "prompt": "The answer will always be one word."
+      },
+      {
+        "prompt": "You can make spelling mistakes in this part of the exam."
+      },
+      {
+        "prompt": "There are five gaps to complete in a text."
+      },
+      {
+        "prompt": "The speakers might spell some of the difficult words."
+      }
+    ]
+  }
+]

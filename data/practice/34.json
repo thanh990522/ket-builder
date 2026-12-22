@@ -1,0 +1,175 @@
+[
+  {
+    "no": "1a",
+    "page": 34,
+    "instruction": "Complete the table with the comparative and superlative forms of the adjectives.",
+    "questions": [
+      {
+        "prompt": "big · comparative"
+      },
+      {
+        "prompt": "big · superlative"
+      },
+      {
+        "prompt": "bad · comparative"
+      },
+      {
+        "prompt": "bad · superlative"
+      },
+      {
+        "prompt": "fast · comparative"
+      },
+      {
+        "prompt": "fast · superlative"
+      },
+      {
+        "prompt": "dirty · comparative"
+      },
+      {
+        "prompt": "dirty · superlative"
+      },
+      {
+        "prompt": "modern · comparative"
+      },
+      {
+        "prompt": "modern · superlative"
+      },
+      {
+        "prompt": "healthy · comparative"
+      },
+      {
+        "prompt": "healthy · superlative"
+      },
+      {
+        "prompt": "popular · comparative"
+      },
+      {
+        "prompt": "popular · superlative"
+      },
+      {
+        "prompt": "crowded · comparative"
+      },
+      {
+        "prompt": "crowded · superlative"
+      }
+    ]
+  },
+  {
+    "no": "1b",
+    "page": 34,
+    "instruction": "Complete each sentence with a word from Exercise 1a.",
+    "bank": [
+      "big",
+      "bad",
+      "fast",
+      "dirty",
+      "modern",
+      "healthy",
+      "popular",
+      "crowded"
+    ],
+    "questions": [
+      {
+        "prompt": "The traffic is # during the week than at weekends because everyone is going to work."
+      },
+      {
+        "prompt": "Wow! I thought my car needed a wash, but yours is even # than mine!"
+      },
+      {
+        "prompt": "The trains in this city are the # I’ve ever been on. There are so many people on them!"
+      },
+      {
+        "prompt": "I get home later in the evening now that I walk, but it’s # for me than driving."
+      },
+      {
+        "prompt": "There’s a lot of space in this car – it’s # than the one you had before."
+      },
+      {
+        "prompt": "In cities which have a river, boats are quite a # way to get around."
+      },
+      {
+        "prompt": "A hundred years ago, the # car in the world could only travel at 136 km / h."
+      },
+      {
+        "prompt": "We have a lovely # railway station now – much better than the old one."
+      }
+    ]
+  },
+  {
+    "no": "3a",
+    "page": 35,
+    "instruction": "Read the predictions about the future. Look at the underlined phrases and number them 1–5 (1 = most likely to happen, 5 = least likely to happen).",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "questions": [
+      {
+        "prompt": "a *I think* plane journeys will be shorter in the future."
+      },
+      {
+        "prompt": "b *It’s possible that / Maybe* we’ll all have flying cars in the future."
+      },
+      {
+        "prompt": "c *I’m very sure / I’m certain* that our journeys to work will be shorter because trains are getting faster."
+      },
+      {
+        "prompt": "d *I’m not sure if* we’ll still travel by train"
+      },
+      {
+        "prompt": "a hundred years from now."
+      }
+    ]
+  },
+  {
+    "no": "3b",
+    "page": 35,
+    "instruction": "Write five sentences about what you think will happen to transport in the future. Use the phrases from Exercise 3a.",
+    "bank": [
+      "I think",
+      "It’s possible that / Maybe",
+      "I’m very sure / I’m certain",
+      "I’m not sure if",
+      "I’m sure"
+    ],
+    "questions": [
+      {
+        "prompt": "",
+        "manual": true
+      },
+      {
+        "prompt": "",
+        "manual": true
+      },
+      {
+        "prompt": "",
+        "manual": true
+      },
+      {
+        "prompt": "",
+        "manual": true
+      },
+      {
+        "prompt": "",
+        "manual": true
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 35,
+    "instruction": "Look at the sentences below and choose the correct one.",
+    "options": [
+      "The most thing I like about it is the camera.",
+      "The thing I like most about it is the camera."
+    ],
+    "questions": [
+      {
+        "prompt": "Choose the correct sentence."
+      }
+    ]
+  }
+]

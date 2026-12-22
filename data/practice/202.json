@@ -1,0 +1,42 @@
+[
+  {
+    "no": "Think about it",
+    "page": 97,
+    "instruction": "Complete each sentence about A2 Key Reading and Writing Part 3 Sections 1 and 2 with a number from the box.",
+    "bank": [
+      "one (×4)",
+      "two",
+      "three",
+      "four",
+      "five (×2)",
+      "250"
+    ],
+    "legend": "For two gaps, type both numbers with “or” between them.",
+    "questions": [
+      {
+        "prompt": "In A2 Key Reading and Writing Part 3, there is # long text to read."
+      },
+      {
+        "prompt": "The text usually has # or # paragraphs."
+      },
+      {
+        "prompt": "The text could be a newspaper, magazine or online article and it is usually about # words long."
+      },
+      {
+        "prompt": "Opposite the text there are # questions."
+      },
+      {
+        "prompt": "Each question has # possible answers for you to choose from."
+      },
+      {
+        "prompt": "For each question, only # of the possible answers is correct."
+      },
+      {
+        "prompt": "This part tests understanding of main ideas and detailed information. Sometimes a question may test feelings, or there may be # or # questions which test the writer’s opinion."
+      },
+      {
+        "prompt": "Sometimes you will have to answer # question about the whole text (for example, What is the writer doing in this text? / What is the best title for this text?)."
+      }
+    ]
+  }
+]

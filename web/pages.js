@@ -1,5 +1,7 @@
 // Local, single-browser mode for GitHub Pages. No accounts or simulated server authority.
 import { mergeProgress, previousDatabase, readStored } from './progress'
+import { practices, gradePractice, practiceSolutions } from '../data/practice'
+import practiceAnswers from '../data/practice/answers.json'
 import { boosters, gradeBooster } from '../data/booster.js'
 import boosterAnswers from '../data/booster/answers.json'
 import { grade } from '../data/keys.js'
@@ -12,6 +14,9 @@ const catalog = [
   })),
   ...Object.values(lessons).map(({ id, title, book }) => ({
     id: 100 + id, lesson: id, title, kind: 'lesson', skill: 'Grammar', open: true, exercises: book.parts.length,
+  })),
+  ...Object.values(practices).map(({ id, title, skill }) => ({
+    id, title, skill, kind: 'practice', open: true,
   })),
   ...Object.values(boosters).map(({ id, title, skill }) => ({
     id, title, skill, kind: 'booster', open: true,
@@ -80,6 +85,7 @@ async function access(update, voice = false, connectionOverride) {
 }
 
 function mark(a) {
+  if (a.kind === 'practice') return gradePractice(a.activity, a.answers, practiceAnswers)
   if (a.kind === 'booster') return gradeBooster(boosterAnswers[-a.activity], a.answers)
   return a.kind === 'lesson' ? evaluateLesson(a.activity, a.answers) : grade(a.test, a.skill, a.answers)
 }
@@ -114,8 +120,11 @@ function dashboard(data) {
 }
 
 function details(a) {
-  const { script, sample } = a.finished && a.kind === 'booster' ? boosterAnswers[-a.activity] : {}
-  return { ...a, script, sample, book: lessons[a.activity]?.book, now: Date.now(), result: a.finished ? mark(a) : undefined }
+  const practice = practices[a.activity]
+  const { script, sample } = a.finished && a.kind === 'booster' ? boosterAnswers[-a.activity] :
+    a.finished && practice?.track ? { script: boosterAnswers[practice.page].script } : {}
+  const samples = a.finished && a.kind === 'practice' ? practiceSolutions(a.activity, practiceAnswers).map(s => s.sample) : undefined
+  return { ...a, samples, script, sample, book: lessons[a.activity]?.book, now: Date.now(), result: a.finished ? mark(a) : undefined }
 }
 
 function saveTask(data, task) {
@@ -173,7 +182,8 @@ function handle(path, body, data, voice) {
   if (action === 'attempt' && (!body || a.finished)) return { value: details(a) }
   check(body?.revision === a.revision, 'Bài đã thay đổi ở cửa sổ khác. Hãy tải lại trang.')
   if (action === 'check') {
-    return { value: Object.fromEntries(Object.entries(mark(a)).filter(([id]) => id.startsWith('G' + part + '_'))) }
+    const prefix = (a.kind === 'practice' ? 'P' : 'G') + part + '_'
+    return { value: Object.fromEntries(Object.entries(mark(a)).filter(([id]) => id.startsWith(prefix))) }
   }
   check(action === 'attempt', 'Chức năng này cần máy chủ lớp học.')
   a.answers = body.answers

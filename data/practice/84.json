@@ -1,0 +1,126 @@
+[
+  {
+    "no": "1",
+    "page": 84,
+    "instruction": "Complete the conversation with the correct phrases.",
+    "text": "Ben: Hello. My name’s Ben. I’ve just moved to Newville.\nOliver: #\nBen: Hi, Oliver. Do you live in Newville?\nOliver: #\nBen: Oh, really! How often do you play sport there?\nOliver: #\nBen: What do you do at the weekend?\nOliver: #\nBen: Is the shopping centre in Newville good?\nOliver: #\nBen: And what’s your favourite place in Newville?\nOliver: #",
+    "options": [
+      "Football and tennis but I’m not very good.",
+      "I’m fine, thanks. And you?",
+      "I usually meet my friends, and we go skateboarding.",
+      "Not very often. I prefer watching football on TV.",
+      "Pleased to meet you. I’m Oliver.",
+      "This park because it’s very beautiful.",
+      "I don’t really know. I do my shopping online.",
+      "Yes, near the sports centre."
+    ],
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  },
+  {
+    "no": "2 · Prepare",
+    "page": 84,
+    "instruction": "Put the words in the correct order to make questions or sentences. Ask and answer with a partner.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "your / What’s / name / ?"
+      },
+      {
+        "prompt": "old / How / you / are / ?"
+      },
+      {
+        "prompt": "work / Do / are / student / you / a / or / you / ?"
+      },
+      {
+        "prompt": "you / are / Where / from / ?"
+      },
+      {
+        "prompt": "English / your / Who / teacher / is / ?"
+      },
+      {
+        "prompt": "learning / start / English / When / you / did / ?"
+      },
+      {
+        "prompt": "many / lessons / you / do / How / English / week / have / every / ?"
+      },
+      {
+        "prompt": "much / How / do / get / you / homework / English / ?"
+      },
+      {
+        "prompt": "something / lesson / Please / about / English / an / tell / you / me / enjoyed / ."
+      },
+      {
+        "prompt": "kinds / like / do / What / you / of / watching / programmes / TV / ?"
+      },
+      {
+        "prompt": "TV / do / Where / watch / you / ?"
+      },
+      {
+        "prompt": "you / often / do / How / TV / watch / ?"
+      },
+      {
+        "prompt": "watching / Who / you / like / with / TV / do / ?"
+      },
+      {
+        "prompt": "something / programme / Please / favourite / tell / your / me / TV / about / ."
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 85,
+    "instruction": "Complete the sentences with the correct word. The first letter of each word is given to help you.",
+    "questions": [
+      {
+        "prompt": "Bob is your first name and Brown is your s _ _ _ _ _ _ ."
+      },
+      {
+        "prompt": "You are a man. You are married. You have a w _ _ _ ."
+      },
+      {
+        "prompt": "Eric has got a sister but he hasn’t got any b _ _ _ _ _ _ _ ."
+      },
+      {
+        "prompt": "Your mum has got a sister. She’s your a _ _ _ ."
+      },
+      {
+        "prompt": "My father’s father is my g _ _ _ _ _ _ _ _ _ _ ."
+      },
+      {
+        "prompt": "You’ve got a child. She’s a girl. She’s your d _ _ _ _ _ _ _ ."
+      },
+      {
+        "prompt": "I am 15 years old and my brother is 17. We’re both t _ _ _ _ _ _ _ _ ."
+      },
+      {
+        "prompt": "Your uncle’s got two children. They’re your c _ _ _ _ _ _ ."
+      },
+      {
+        "prompt": "The people who live near you are your n _ _ _ _ _ _ _ _ _ ."
+      },
+      {
+        "prompt": "Your mum and dad are your p _ _ _ _ _ _ ."
+      }
+    ],
+    "initial": true
+  }
+]

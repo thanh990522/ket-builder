@@ -1,0 +1,131 @@
+[
+  {
+    "no": "1",
+    "page": 76,
+    "instruction": "Complete the swimming pool rules with the words in the box.",
+    "legend": "have ×2 · must ×2",
+    "options": [
+      "don’t",
+      "have",
+      "must",
+      "mustn’t",
+      "not",
+      "to"
+    ],
+    "questions": [
+      {
+        "prompt": "You # follow these rules."
+      },
+      {
+        "prompt": "You # run."
+      },
+      {
+        "prompt": "You # have a shower before you get into the pools."
+      },
+      {
+        "prompt": "You must # eat or drink in the pools."
+      },
+      {
+        "prompt": "If you can’t swim, you # to stay in the small pool."
+      },
+      {
+        "prompt": "If you have short hair, you # have to wear a swimming hat."
+      },
+      {
+        "prompt": "Children under five years old don’t # to pay."
+      },
+      {
+        "prompt": "Children under eight years old have # be with an adult."
+      }
+    ]
+  },
+  {
+    "no": "3a",
+    "page": 77,
+    "instruction": "Put the words into the correct order to make sentences.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "You / lots / vegetables / to / of / and / eat / fruit / have / ."
+      },
+      {
+        "prompt": "mustn’t / in / run / corridors / You / the / !"
+      },
+      {
+        "prompt": "for / You / to / take / need / this / ten / medicine / days / ."
+      },
+      {
+        "prompt": "have / You / me / don’t / to / help / ."
+      },
+      {
+        "prompt": "your / turn / You / mobile / an / phone / in / exam / off / must / ."
+      },
+      {
+        "prompt": "shout / needn’t / I / You / hear / can / you / !"
+      }
+    ]
+  },
+  {
+    "no": "3b",
+    "page": 77,
+    "instruction": "Read the sentences and choose the correct alternative for each one.",
+    "questions": [
+      {
+        "prompt": "Tom # to wear a suit to work every day.",
+        "options": [
+          "has",
+          "must"
+        ]
+      },
+      {
+        "prompt": "We # touch the animals – they’re dangerous!",
+        "options": [
+          "don’t have to",
+          "mustn’t"
+        ]
+      },
+      {
+        "prompt": "Alice # speak English in the classroom!",
+        "options": [
+          "must",
+          "need"
+        ]
+      },
+      {
+        "prompt": "Dad, you # take me to the cinema – I can get the bus.",
+        "options": [
+          "have to",
+          "needn’t"
+        ]
+      },
+      {
+        "prompt": "Jackie # to go to school on Saturday mornings.",
+        "options": [
+          "doesn’t have",
+          "mustn’t"
+        ]
+      },
+      {
+        "prompt": "You # to call your sister this evening – she’s worried about you!",
+        "options": [
+          "don’t have",
+          "need"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 77,
+    "instruction": "Look at the sentences below and choose the correct one.",
+    "options": [
+      "You must to bring a book and a pencil case.",
+      "You have to bring a book and a pencil case."
+    ],
+    "questions": [
+      {
+        "prompt": "Choose the correct sentence."
+      }
+    ]
+  }
+]

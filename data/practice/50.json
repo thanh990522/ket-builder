@@ -1,0 +1,122 @@
+[
+  {
+    "no": "1a",
+    "page": 50,
+    "instruction": "Read the descriptions of some words for clothes. What is the word for each one? The first letter is given to you. There is one space for each letter in the word.",
+    "questions": [
+      {
+        "prompt": "You wear these on your hands. g _ _ _ _ _"
+      },
+      {
+        "prompt": "You wear this around your neck on a cold day. s _ _ _ _"
+      },
+      {
+        "prompt": "You wear this in summer. It’s cooler than a sweater. T - _ _ _ _ _"
+      },
+      {
+        "prompt": "These are a type of trousers. j _ _ _ _"
+      },
+      {
+        "prompt": "These are shoes you can wear for doing sports. t _ _ _ _ _ _ _"
+      },
+      {
+        "prompt": "You wear this on your head. c _ _"
+      },
+      {
+        "prompt": "You wear this over your shirt, like a coat. j _ _ _ _ _"
+      }
+    ],
+    "initial": true
+  },
+  {
+    "no": "1b",
+    "page": 50,
+    "instruction": "Complete the sentences with the correct alternatives.",
+    "questions": [
+      {
+        "prompt": "Remy, is this scarf #?",
+        "options": [
+          "you",
+          "your",
+          "yours"
+        ]
+      },
+      {
+        "prompt": "# does this jumper belong to?",
+        "options": [
+          "What",
+          "Who",
+          "Which"
+        ]
+      },
+      {
+        "prompt": "My cousin is only two, but she can already dress #",
+        "options": [
+          "herself",
+          "itself",
+          "yourself"
+        ]
+      },
+      {
+        "prompt": "I’ve brought a spare swimming costume because I thought # might forget theirs.",
+        "options": [
+          "someone",
+          "anyone",
+          "no one"
+        ]
+      },
+      {
+        "prompt": "I can’t find my belt. Do you have # I can borrow?",
+        "options": [
+          "this",
+          "one",
+          "it"
+        ]
+      },
+      {
+        "prompt": "I need to buy some ties for work. I don’t have #",
+        "options": [
+          "many",
+          "much",
+          "more"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "2",
+    "page": 50,
+    "instruction": "Look at these words and expressions from a story. Sort the words into three groups.",
+    "options": [
+      "Beginning of the story",
+      "Middle of the story",
+      "End of the story"
+    ],
+    "questions": [
+      {
+        "prompt": "Finally"
+      },
+      {
+        "prompt": "One day"
+      },
+      {
+        "prompt": "Then"
+      },
+      {
+        "prompt": "Last week"
+      },
+      {
+        "prompt": "After that"
+      },
+      {
+        "prompt": "In the end"
+      },
+      {
+        "prompt": "Suddenly"
+      },
+      {
+        "prompt": "On Saturday morning"
+      }
+    ]
+  }
+]

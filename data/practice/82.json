@@ -1,0 +1,73 @@
+[
+  {
+    "no": "1",
+    "page": 82,
+    "instruction": "Complete the table with the correct words.",
+    "legend": "Country · Nationality · Language",
+    "questions": [
+      {
+        "prompt": "# · Australian · English"
+      },
+      {
+        "prompt": "Brazil · # · Portuguese"
+      },
+      {
+        "prompt": "The United Kingdom · British · #"
+      },
+      {
+        "prompt": "# · Chinese · Chinese"
+      },
+      {
+        "prompt": "France · # · French"
+      },
+      {
+        "prompt": "# · Mexican · Spanish"
+      },
+      {
+        "prompt": "Italy · Italian · #"
+      },
+      {
+        "prompt": "Turkey · # · Turkish"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 83,
+    "instruction": "Put the words in the correct order to make suggestions. Use the responses to help you.",
+    "long": true,
+    "questions": [
+      {
+        "prompt": "don’t / Why / we / on / shopping / go / Thursday / ?\n→ No, I don’t like shopping!"
+      },
+      {
+        "prompt": "go / you / like / to / at / skiing / the / Would / weekend / ?\n→ I’d love to, but I have to work."
+      },
+      {
+        "prompt": "beach / running / morning / on / the / Let’s / tomorrow / go /.\n→ Good idea!"
+      },
+      {
+        "prompt": "want / to / Do / play / you / tennis / after / school / ?\n→ No, sorry. I can’t."
+      },
+      {
+        "prompt": "a / we / movie / Shall / watch / later / ?\n→ OK. We can see the new Tom Cruise film."
+      },
+      {
+        "prompt": "walk / going / What / for / a / park / in / afternoon / about / the / this / ?\n→ No, that’s boring, but we could go skateboarding instead!"
+      }
+    ]
+  },
+  {
+    "no": "Get it right!",
+    "page": 83,
+    "instruction": "Look at the sentences below. Then try to correct the mistake in each one.",
+    "questions": [
+      {
+        "prompt": "I like listening to musics and watching films."
+      },
+      {
+        "prompt": "Did you get much presents?"
+      }
+    ]
+  }
+]

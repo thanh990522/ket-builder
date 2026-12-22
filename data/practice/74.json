@@ -1,0 +1,141 @@
+[
+  {
+    "no": "1a",
+    "page": 74,
+    "instruction": "Write the correct adjective in each gap.",
+    "questions": [
+      {
+        "prompt": "The TV programme wasn’t interesting – we all thought it was b _ _ _ _ g"
+      },
+      {
+        "prompt": "The new comedy play is so f _ _ _ y – I laughed all the way through."
+      },
+      {
+        "prompt": "The action film was so n _ _ _ y – I couldn’t hear what the actors were saying."
+      },
+      {
+        "prompt": "There was a story on the news that was really s _ _ _ _ _ e – I didn’t understand it at all."
+      },
+      {
+        "prompt": "I love adventure films because they are so e _ _ _ _ _ _ g, but my brother thinks they are scary."
+      }
+    ],
+    "legend": "Type the whole adjective, including the first and last letters."
+  },
+  {
+    "no": "1b",
+    "page": 74,
+    "instruction": "Read the sentences and put the correct job in each gap.",
+    "options": [
+      "tour guide",
+      "journalist",
+      "photographer",
+      "actor",
+      "musician"
+    ],
+    "questions": [
+      {
+        "prompt": "I write articles for newspapers and magazines. I’m a #"
+      },
+      {
+        "prompt": "I play the guitar in a band. I’m a #"
+      },
+      {
+        "prompt": "I show visitors around my city. I’m a #"
+      },
+      {
+        "prompt": "I’m famous because I’ve acted in many movies. I’m an #"
+      },
+      {
+        "prompt": "I take pictures for news websites. I’m a #"
+      }
+    ]
+  },
+  {
+    "no": "3",
+    "page": 75,
+    "instruction": "Underline the imperatives in the sentences. One of the sentences does not have an imperative. Then match the sentences (1–10) to the people (a–j).",
+    "legend": "Type the imperative. Write – if there is none.",
+    "questions": [
+      {
+        "prompt": "Call us now to make an appointment."
+      },
+      {
+        "prompt": "Phone Peter on 553442 about the next match."
+      },
+      {
+        "prompt": "Look on our webpage for details about the cruise."
+      },
+      {
+        "prompt": "Shhh. Don’t talk!"
+      },
+      {
+        "prompt": "OK, everyone, show me your homework, please."
+      },
+      {
+        "prompt": "Send me a postcard when you’re on holiday!"
+      },
+      {
+        "prompt": "Please fill in this form before we give you your key."
+      },
+      {
+        "prompt": "Thank you. That is the end of the test."
+      },
+      {
+        "prompt": "Paul, go to bed now!"
+      },
+      {
+        "prompt": "Meet the tour guide outside the museum at 9 a.m."
+      }
+    ]
+  },
+  {
+    "no": "3 · Match",
+    "page": 75,
+    "instruction": "Match the sentences (1–10) to the people (a–j).",
+    "options": [
+      "a football club",
+      "a hairdresser",
+      "a parent",
+      "a hotel receptionist",
+      "a teacher",
+      "a travel agent’s",
+      "a tourist information office",
+      "a Cambridge English Speaking examiner",
+      "a student in a library",
+      "your friend"
+    ],
+    "questions": [
+      {
+        "prompt": "Call us now to make an appointment."
+      },
+      {
+        "prompt": "Phone Peter on 553442 about the next match."
+      },
+      {
+        "prompt": "Look on our webpage for details about the cruise."
+      },
+      {
+        "prompt": "Shhh. Don’t talk!"
+      },
+      {
+        "prompt": "OK, everyone, show me your homework, please."
+      },
+      {
+        "prompt": "Send me a postcard when you’re on holiday!"
+      },
+      {
+        "prompt": "Please fill in this form before we give you your key."
+      },
+      {
+        "prompt": "Thank you. That is the end of the test."
+      },
+      {
+        "prompt": "Paul, go to bed now!"
+      },
+      {
+        "prompt": "Meet the tour guide outside the museum at 9 a.m."
+      }
+    ]
+  }
+]

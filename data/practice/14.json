@@ -1,0 +1,105 @@
+[
+  {
+    "no": "1",
+    "page": 14,
+    "instruction": "Read the descriptions. Choose the correct answer, a, b or c.",
+    "questions": [
+      {
+        "prompt": "You go here if you want to catch a plane.",
+        "options": [
+          "station",
+          "airport",
+          "motorway"
+        ]
+      },
+      {
+        "prompt": "People go here to watch sports such as football.",
+        "options": [
+          "roundabout",
+          "theatre",
+          "stadium"
+        ]
+      },
+      {
+        "prompt": "You can park your car in one of these.",
+        "options": [
+          "garage",
+          "lift",
+          "underground"
+        ]
+      },
+      {
+        "prompt": "Businessmen and businesswomen work at desks in this place.",
+        "options": [
+          "elevator",
+          "pharmacy",
+          "office"
+        ]
+      },
+      {
+        "prompt": "Parents take their children here so they can have fun.",
+        "options": [
+          "playground",
+          "market",
+          "car park"
+        ]
+      },
+      {
+        "prompt": "Doctors and nurses work in this place.",
+        "options": [
+          "guesthouse",
+          "hospital",
+          "factory"
+        ]
+      },
+      {
+        "prompt": "You can study lots of different subjects in this place.",
+        "options": [
+          "college",
+          "supermarket",
+          "hotel"
+        ]
+      },
+      {
+        "prompt": "People work in this place and make things such as cars.",
+        "options": [
+          "museum",
+          "cafeteria",
+          "factory"
+        ]
+      }
+    ]
+  },
+  {
+    "no": "2",
+    "page": 14,
+    "instruction": "Complete the conversation with your own words. Put ONE word in each space.",
+    "text": "Receptionist: Good morning. Can I # you?\nNikki: Yes please. I # love to go to a museum. Is there one # this hotel?\nReceptionist: Yes. You can walk to it from here. Just go out of the hotel, # left, walk for about ten minutes, and you will see it on your right.\nNikki: Thank you. # it a big museum?\nReceptionist: Yes, it’s the national museum. It’s very large, and there’s a lot to see there.\nNikki: That’s great. I want to buy some postcards. # the museum have a shop?\nReceptionist: Yes, it has a very nice shop. It # books and gifts – and postcards, of course.\nNikki: Thank you very much for your help.\nReceptionist: You’re # ! Just ask me if you need anything else while you’re staying here.",
+    "questions": [
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      },
+      {
+        "prompt": ""
+      }
+    ]
+  }
+]

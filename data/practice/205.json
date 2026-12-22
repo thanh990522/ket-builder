@@ -1,0 +1,31 @@
+[
+  {
+    "no": "Think about it",
+    "page": 98,
+    "instruction": "Match the questions (1–5) about A2 Key Reading and Writing Part 6 with the answers (a–e).",
+    "options": [
+      "You need to write an email to a friend.",
+      "You must write 25 words or more.",
+      "It is a writing task.",
+      "Yes, but you only need to answer the three questions/instructions to get full marks. Don’t spend too long on Part 6 because you need time for Part 7.",
+      "You will see three short questions or instructions. You need to answer all of them in your email."
+    ],
+    "questions": [
+      {
+        "prompt": "Is A2 Key Reading and Writing Part 6 a reading or writing exercise?"
+      },
+      {
+        "prompt": "What type of message do I need to write?"
+      },
+      {
+        "prompt": "What information do I need to include?"
+      },
+      {
+        "prompt": "How long should my answer be?"
+      },
+      {
+        "prompt": "Can I write more words than the question asks for?"
+      }
+    ]
+  }
+]
