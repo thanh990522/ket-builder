@@ -13,6 +13,14 @@ Bản công khai chạy trong trình duyệt, không cần tài khoản. Học l
 - **Tiến độ** và bản ghi Speaking lưu trong IndexedDB trên thiết bị hiện tại. Xóa dữ liệu trang web hoặc kết thúc phiên ẩn danh có thể làm mất bài. Sau khi nộp hoặc khi xem lại, chọn **Tải kết quả CSV** để gửi thủ công cho giáo viên. CSV gồm tên đã lưu, câu trả lời và điểm từng câu, không gồm bản ghi. Hãy dùng kênh riêng khi gửi kết quả.
 - Bản công khai không đồng bộ tài khoản, điểm hay thao tác quản trị giữa nhiều thiết bị. Dùng bản máy chủ bên dưới cho lớp học có quản lý tập trung.
 
+### [Vocabulary theo chủ đề](https://thanh990522.github.io/ket-builder/#vocabulary)
+
+Chọn **Bài học → Vocabulary**. Trên điện thoại, mở **Chủ đề** để đổi nhóm hoặc tìm bằng tiếng Anh và tiếng Việt có dấu hoặc không dấu. Chạm vào thẻ để xem phiên âm IPA Anh–Anh, loại từ, nghĩa và câu ví dụ. Dùng hai nút mũi tên hoặc phím ← và → để chuyển thẻ. Nút nghe chỉ hiện khi trình duyệt có giọng đọc tiếng Anh Anh.
+
+- **Đánh dấu đã nhớ** lưu kết quả tự đánh giá theo từng hồ sơ và chủ đề. Có thể bỏ dấu, trộn thẻ hoặc chỉ ôn từ chưa nhớ. Khi mở lại, trình duyệt nhớ thẻ đã chọn gần nhất của mỗi người.
+- **Tiến độ → Thẻ từ đã nhớ** thống kê riêng số lượng và phần trăm thẻ đã đánh dấu. Phần này không cộng vào 60 bài Ngữ pháp và Booster. Bản máy chủ cũng hiển thị số thẻ đã nhớ trong phần quản lý học sinh.
+- Danh sách chỉ lấy từ **KET Vocabulary List, UCLES, June 2009, Appendix 3 · Topic Lists**, trang 20–28. Giữ đủ 25 nhóm và 1.049 mục theo chủ đề, kể cả từ lặp. Tách các dạng viết gộp, các tháng và các thứ trong tuần thành tổng cộng 1.100 thẻ. Trong [dữ liệu thẻ](data/vocabulary.json), trường `source` giữ nguyên mục từ trong sách. Lời giải nghĩa, phiên âm, thông tin ngữ pháp bổ sung và ví dụ được soạn cho website.
+
 ### [A2 Key Exam Booster theo chủ đề](https://thanh990522.github.io/ket-builder/#booster)
 
 Chọn **Bài học → Exam Booster · Theo chủ đề**. Dùng **Mọi chủ đề** để chọn thẳng một chủ đề. Bạn có thể lọc tiếp theo kỹ năng hoặc tìm bằng tiếng Anh, tiếng Việt có dấu hoặc không dấu. Có 42 bài học thuộc 21 chủ đề. Mỗi bài có hai nút với tiến độ và điểm riêng.

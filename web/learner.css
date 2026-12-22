@@ -111,6 +111,7 @@
 @media (max-width: 760px) {
   .learner-bar, .learner-summary { grid-template-columns: minmax(0, 1fr) }
   .learner-bar, .learner-summary .panel { padding: 12px 14px }
+  .learner-dialog .learner-form { grid-template-columns: minmax(0, 1fr) }
   .learner-welcome { justify-content: space-between; gap: 6px }
   .learner-welcome strong { font-size: 15px }
   .learner-welcome button { font-size: 12px; gap: 5px }

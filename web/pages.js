@@ -125,6 +125,7 @@ function expire(data) {
 function dashboard(data, learner, list) {
   return {
     now: Date.now(), user: { ...learner, role: 'local' }, learners: list.people, saved: data.saved,
+    known: data.known || [],
     activities: [...catalog, ...data.tasks], tracks: [],
     attempts: data.attempts.map(({ answers, ...a }) => ({
       ...a, ...boosterScore(a, () => mark({ ...a, answers })), answered: Object.values(answers).filter(Boolean).length,
@@ -157,6 +158,13 @@ function handle(path, body, data, voice, learner, list) {
   const now = Date.now()
   if (action === 'state') return { value: dashboard(data, learner, list) }
   if (action === 'learner') return { learners: changeLearner(list, learner.id, body, newId), value: {} }
+  if (action === 'word') {
+    const known = new Set(data.known)
+    if (body.known) known.add(body.card)
+    else known.delete(body.card)
+    data.known = [...known]
+    return { write: true, value: {} }
+  }
   if (action === 'homework') {
     const hash = body.hash ?? new URL(homeworkURL({ ...body, id: newId() }, location.href)).hash
     const task = parseHomework(hash)
@@ -208,6 +216,10 @@ function handle(path, body, data, voice, learner, list) {
 }
 
 export async function request(path, body) {
+  if (path === 'word') {
+    const { validWordChange } = await import('../data/vocabulary.js')
+    check(validWordChange(body), 'Thẻ từ không hợp lệ.')
+  }
   if (path.startsWith('voice/') && !body) {
     const db = await database()
     const [,id,part] = path.split('/')

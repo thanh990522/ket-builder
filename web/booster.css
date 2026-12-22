@@ -166,3 +166,11 @@
   .booster-exam .cx-row > div { max-width: 100% }
   .booster-exam .cx-L5 .cx-row .cx-gap { margin-inline: 0 }
 }
+
+.course-short { display: none }
+@media (max-width: 520px) {
+  .tabs.courses .course-long, .tabs.courses button svg { display: none }
+  .tabs.courses .course-short { display: inline }
+  .tabs.courses { width: 100% }
+  .tabs.courses button { flex: auto; font-size: clamp(10.5px, 3.2vw, 13px); padding-inline: 4px }
+}

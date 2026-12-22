@@ -376,7 +376,7 @@ export default function Admin({ state, review, refresh, fail, Progress }) {
               </select>
             </label>
             <Progress key={id} attempts={attempts} review={review} admin
-              stats={learningProgress(attempts, state.activities, id)} />
+              stats={learningProgress(attempts, state.activities, id, state.roster.find(s => s.id === id)?.wordCount)} />
           </div>
         ) : (
           <Empty>Chưa có học sinh.</Empty>

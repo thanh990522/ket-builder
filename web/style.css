@@ -637,6 +637,7 @@ footer {
   inset: 0;
   background: #0c253161;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   z-index: 8;
   padding: 16px;

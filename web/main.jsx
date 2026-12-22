@@ -45,6 +45,8 @@ import { learningProgress } from './learning'
 import './style.css'
 import './learner.css'
 
+const Vocabulary = React.lazy(() => import('./Vocabulary'))
+
 const navigation = {
   grammar: ['Bài học', BookOpen],
   practice: ['Luyện đề', NotebookPen],
@@ -601,6 +603,11 @@ function App() {
           fail(e)
         }
       }
+      if (location.hash === '#vocabulary') {
+        go('grammar')
+        setCourse('vocabulary')
+        history.replaceState(null, '', location.pathname + location.search)
+      }
       if (location.hash === '#booster') {
         go('grammar')
         setCourse('booster')
@@ -691,7 +698,7 @@ function App() {
     go(s.user.role === 'admin' ? 'admin' : page === 'admin' ? 'practice' : page)
   }
   if (!state) return <div className="empty">{error || 'Đang tải KET Builder…'}</div>
-  const stats = learningProgress(state.attempts, state.activities, state.user.id)
+  const stats = learningProgress(state.attempts, state.activities, state.user.id, state.known?.length)
   return (
     <>
       {exam ? (
@@ -730,7 +737,11 @@ function App() {
             {page === 'grammar' && (
               <>
                 <CourseTabs course={course} change={setCourse} />
-                {course === 'booster'
+                {course === 'vocabulary'
+                  ? <React.Suspense fallback={<p>Đang tải thẻ từ…</p>}>
+                      <Vocabulary state={state} refresh={refresh} />
+                    </React.Suspense>
+                  : course === 'booster'
                   ? <Booster {...{ state, review, filters, setFilters }} start={(id, listen) => open('start/' + id, {}, listen)} />
                   : <Grammar {...{ state, review }} start={(id) => open('start/' + id, {})} />}
               </>

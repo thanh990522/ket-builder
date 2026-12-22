@@ -131,6 +131,7 @@ export function LearningSummary({ stats }) {
         </div>
         <div className="panel">
           <h3>Luyện tập và kết quả</h3>
+          <Metric label="Thẻ từ đã nhớ" stat={stats.words} />
           <Metric label="Đề Collins" stat={stats.tests} />
           <Metric label="Homework đã nộp" stat={stats.homework} />
           <Metric label="Tỉ lệ trả lời đúng" stat={stats.accuracy} />

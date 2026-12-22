@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import {
-  BookOpen, Headphones, Search, NotebookPen, Layers3, ChevronRight, LockKeyhole, CircleCheck,
+  BookOpen, BookA, Headphones, Search, NotebookPen, Layers3, ChevronRight, LockKeyhole, CircleCheck,
   Sun, Building2, BellRing, Leaf, GraduationCap, Plane, MessagesSquare, Smile, Guitar, Trophy,
   Clapperboard, Bus, HeartPulse, Users, Utensils, Shirt, CloudSun, ShoppingBag, CalendarDays,
   Laptop, House, Lightbulb, RotateCw, X, Check,
@@ -22,9 +22,10 @@ const source = 'https://www.cambridge.org/a2keybooster'
 export function CourseTabs({ course, change }) {
   return (
     <div className="tabs courses" aria-label="Chọn giáo trình">
-      {[['grammar', 'Ngữ pháp', BookOpen], ['booster', 'Exam Booster · Theo chủ đề', Layers3]].map(([id, title, Icon]) =>
+      {[['grammar', 'Ngữ pháp', BookOpen], ['booster', 'Exam Booster · Theo chủ đề', Layers3], ['vocabulary', 'Vocabulary', BookA]].map(([id, title, Icon]) =>
         <button key={id} onClick={() => change(id)} className={course === id ? 'active' : ''}
-          aria-pressed={course === id}><Icon size={17} />{title}</button>)}
+          aria-label={title} aria-pressed={course === id}><Icon size={17} /><span className={id === 'booster' ? 'course-long' : ''}>{title}</span>
+          {id === 'booster' && <span className="course-short" aria-hidden="true">Exam Booster</span>}</button>)}
     </div>
   )
 }

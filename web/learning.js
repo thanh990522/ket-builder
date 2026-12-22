@@ -10,7 +10,7 @@ function fraction(count, total) {
 }
 
 // Count a lesson once across retakes. An unfinished retake cannot undo a submission.
-export function learningProgress(attempts, activities, studentId) {
+export function learningProgress(attempts, activities, studentId, wordCount = 0) {
   const assignments = activities.filter(a => a.kind === 'homework' && (!a.student || a.student === studentId))
   const grammar = activities.filter(a => a.kind === 'lesson' && a.lesson)
   const units = activities.filter(a => a.kind === 'booster')
@@ -33,6 +33,8 @@ export function learningProgress(attempts, activities, studentId) {
     booster: fraction(boosterDone, units.length),
     practice: fraction(practiceDone, units.length),
     exam: fraction(completed(units), units.length),
+    // Verified against the full deck in vocabulary.test.js, without loading it on the home page.
+    words: fraction(wordCount, 1100),
     tests: fraction(fullTests.length, tests.length),
     homework: fraction(completed(assignments), assignments.length),
     accuracy: fraction(sum('correct'), sum('total')),

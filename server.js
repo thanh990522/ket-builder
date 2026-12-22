@@ -1,3 +1,4 @@
+import { validWordChange } from './data/vocabulary.js'
 import { driveID, listFolder, downloadTrack } from './drive.js'
 import express from 'express'
 import { DatabaseSync } from 'node:sqlite'
@@ -37,6 +38,9 @@ db.exec(`
     correct INTEGER, total INTEGER, feedback TEXT DEFAULT '', revision INTEGER DEFAULT 0
   );
   CREATE UNIQUE INDEX IF NOT EXISTS active ON attempts(user,activity,skill) WHERE finished IS NULL;
+  CREATE TABLE IF NOT EXISTS known_words(
+    user INTEGER REFERENCES users, card TEXT NOT NULL, PRIMARY KEY(user,card)
+  );
   CREATE TABLE IF NOT EXISTS bookmarks(user INTEGER REFERENCES users, activity INTEGER REFERENCES activities,
     PRIMARY KEY(user,activity));
   CREATE TABLE IF NOT EXISTS recordings(attempt INTEGER REFERENCES attempts, part TEXT, type TEXT, path TEXT,
@@ -278,6 +282,7 @@ app.get('/api/state', (req, res) => {
               content: a.open && (!a.deadline || a.deadline > Date.now()) ? a.content : '',
             },
       ),
+    known: all('SELECT card FROM known_words WHERE user=?', id).map(r => r.card),
     saved: all('SELECT activity FROM bookmarks WHERE user=?', id).map((x) => x.activity),
     attempts: attempts.map(summarize),
     tracks: readdirSync(root)
@@ -285,13 +290,22 @@ app.get('/api/state', (req, res) => {
       .map((f) => Number(f.slice(6, -4))),
     roster: admin
       ? all(
-          "SELECT id,name,login FROM users WHERE role='student' OR (role='guest' AND id IN (SELECT user FROM attempts))",
+          `SELECT id, name, login, (SELECT COUNT(*) FROM known_words WHERE user=users.id) AS wordCount
+           FROM users WHERE role='student' OR (role='guest' AND
+             (id IN (SELECT user FROM attempts) OR id IN (SELECT user FROM known_words)))`,
         )
       : [],
     reports: admin
       ? all(attemptQuery + " WHERE users.role!='admin' ORDER BY attempts.id DESC").map(summarize)
       : [],
   })
+})
+app.post('/api/word', (req, res) => {
+  check(validWordChange(req.body), 'Thẻ từ không hợp lệ.')
+  const { card, known } = req.body
+  if (known) run('INSERT OR IGNORE INTO known_words(user,card) VALUES(?,?)', req.user.id, card)
+  else run('DELETE FROM known_words WHERE user=? AND card=?', req.user.id, card)
+  res.json({})
 })
 app.post('/api/save/:id', (req, res) => {
   const a = activity(req, req.params.id)
