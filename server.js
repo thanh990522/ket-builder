@@ -585,5 +585,5 @@ app.use((error, req, res, next) => {
   })
 })
 const server = app.listen(Number(process.env.PORT || 3000), '0.0.0.0', () =>
-  console.log('KeyUp đang chạy', server.address().port),
+  console.log('KET Builder đang chạy', server.address().port),
 )

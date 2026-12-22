@@ -7,10 +7,10 @@ const task = {
   title: 'Luyện đề 1 & 2 + #3', test: 1, skill: 'Listening', minutes: 25,
   deadline: Date.UTC(2030, 2, 5, 12), kind: 'homework', open: true,
 }
-const base = 'https://example.org/gia-huy/'
+const base = 'https://example.org/ket-builder/'
 test('Pages shares settings only, including UTF-8 titles and UTC deadlines', () => {
   const url = new URL(homeworkURL({ ...task, answers: {L6:'private'}, login:'private' },base+'?x=private#private'))
-  assert.equal(url.pathname, '/gia-huy/')
+  assert.equal(url.pathname, '/ket-builder/')
   assert.equal(url.href.includes('private'), false)
   assert.deepEqual(parseHomework(url.hash), task)
   assert.equal(parseHomework('#lesson'), null)
@@ -35,4 +35,18 @@ test('CSV exports grading and manual answers safely without including recordings
   assert.ok(csv.includes("' +SUM(2,4)"))
   for (const label of ['Đúng','Bỏ trống','Tự luận']) assert.ok(csv.includes(label))
   assert.ok(!csv.includes('private'))
+})
+
+test('renaming the site preserves attempts, recordings, homework and current edits', async () => {
+  const { mergeProgress } = await import('../web/progress.js')
+  const active = { id: 'a', started: 100, answers: { R1: 'B' } }
+  const speech = { id: 'b', started: 200, recordings: ['S1'] }
+  const previous = { tasks: [task], saved: [1, 2], attempts: [{ ...active, answers: {} }, speech] }
+  const current = { tasks: [task], saved: [2, 3], attempts: [active] }
+  mergeProgress(current, previous)
+  mergeProgress(current, previous)
+  assert.deepEqual(current.tasks, [task])
+  assert.deepEqual(current.saved, [2, 3, 1])
+  assert.deepEqual(current.attempts, [speech, active])
+  assert.ok(current.importedPrevious)
 })

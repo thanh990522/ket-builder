@@ -1,19 +1,23 @@
-# KeyUp
+# KET Builder
 
-[**Mở KeyUp trên GitHub Pages**](https://thanh990522.github.io/gia-huy/)
+[**Mở KET Builder trên GitHub Pages**](https://thanh990522.github.io/ket-builder/)
 
 ## Học trực tuyến trên GitHub Pages
 
 Bản công khai chạy trong trình duyệt, không cần tài khoản. Học liệu, đáp án, lời thoại và tệp nghe có trong kho công khai. Chỉ dùng để luyện tập. Người dùng có thể xem mã nguồn, thay đổi đồng hồ máy và xóa dữ liệu trình duyệt.
 
-- Chọn **Bài học** để học English Grammar for KET, hoặc [**Luyện đề**](https://thanh990522.github.io/gia-huy/#collins) để luyện 8 đề Collins không bấm giờ.
+- Chọn **Bài học** để học English Grammar for KET, hoặc [**Luyện đề**](https://thanh990522.github.io/ket-builder/#collins) để luyện 8 đề Collins không bấm giờ.
 - Chọn **Homework → Tạo bài** để đặt thời lượng và hạn nộp theo giờ Việt Nam. Sao chép liên kết gửi cho học sinh. Liên kết chứa thiết lập của bài, nên tránh dùng tên riêng hoặc thông tin cá nhân. Bấm giờ khi học sinh chọn **Bắt đầu tính giờ**. Mở cùng liên kết sẽ tìm lại lượt làm bài trong trình duyệt này.
 - **Tiến độ** và bản ghi Speaking lưu trong IndexedDB trên thiết bị hiện tại. Xóa dữ liệu trang web hoặc kết thúc phiên ẩn danh có thể làm mất bài. Sau khi nộp hoặc khi xem lại, chọn **Tải kết quả CSV** để gửi thủ công cho giáo viên. CSV gồm câu trả lời và điểm từng câu, không gồm bản ghi. Hãy dùng kênh riêng khi gửi kết quả.
 - Bản công khai không đồng bộ tài khoản, điểm hay thao tác quản trị giữa nhiều thiết bị. Dùng bản máy chủ bên dưới cho lớp học có quản lý tập trung.
 
+### Liên kết sau khi đổi tên
+
+Địa chỉ mới là [thanh990522.github.io/ket-builder/](https://thanh990522.github.io/ket-builder/). Với liên kết Homework đã gửi trước đây, thay phần đường dẫn trước dấu `#` bằng địa chỉ mới và giữ nguyên toàn bộ phần từ dấu `#` trở đi. Nếu đã lưu bài trên máy, giáo viên cũng có thể chọn **Homework → Liên kết** để sao chép lại. Học sinh nên mở bằng cùng trình duyệt và hồ sơ đã dùng để làm bài.
+
 ### Cập nhật GitHub Pages
 
-GitHub Pages xuất bản từ thư mục gốc của nhánh `main`. Chạy `npm ci`, `npm test` và `npm run build:pages` trước khi đưa các thay đổi lên GitHub. Commit cả `index.html`, `.nojekyll` và `site/` cùng với mã nguồn và học liệu. Các đường dẫn tương đối hỗ trợ cả đường dẫn con `/gia-huy/`. Tránh phục vụ toàn bộ thư mục làm việc bằng máy chủ tĩnh vì có thể để lộ tệp riêng trên máy.
+GitHub Pages xuất bản từ thư mục gốc của nhánh `main`. Chạy `npm ci`, `npm test` và `npm run build:pages` trước khi đưa các thay đổi lên GitHub. Commit cả `index.html`, `.nojekyll` và `site/` cùng với mã nguồn và học liệu. Các đường dẫn tương đối hỗ trợ cả đường dẫn con `/ket-builder/`. Tránh phục vụ toàn bộ thư mục làm việc bằng máy chủ tĩnh vì có thể để lộ tệp riêng trên máy.
 
 ## Bản máy chủ lớp học
 
@@ -50,7 +54,7 @@ Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` 
 
 ## Slide bài giảng
 
-- [Xem Lesson 1](https://thanh990522.github.io/gia-huy/#grammar/1/ly-thuyet) hoặc [Lesson 10](https://thanh990522.github.io/gia-huy/#grammar/10/ly-thuyet). Thay số Lesson trong liên kết bằng số từ 1 đến 18.
+- [Xem Lesson 1](https://thanh990522.github.io/ket-builder/#grammar/1/ly-thuyet) hoặc [Lesson 10](https://thanh990522.github.io/ket-builder/#grammar/10/ly-thuyet). Thay số Lesson trong liên kết bằng số từ 1 đến 18.
 - Giáo trình có 44 slide với 176 thẻ kiến thức và 44 câu hỏi nhanh. Nội dung được biên soạn lại theo chủ điểm. Sửa tiêu đề, công thức, giải thích, ví dụ, mẹo và câu hỏi trong `data/decks.json`. Dùng dấu sao theo cặp để nhấn mạnh từ trong ví dụ.
 - Từng Lesson có văn bản bài tập trong `data/lessons/<số>.json` và gợi ý tự luận trong `data/solutions/<số>.json`. Thứ tự Exercise và câu khớp mã đáp án trong `data/grammar.js`. Chạy `npm test` để kiểm tra sau khi chỉnh sửa, rồi xây dựng lại bản triển khai.
 
@@ -74,5 +78,5 @@ Thư mục Drive không có bản thu Speaking. Học sinh đọc câu hỏi dà
 ## Vận hành
 
 - Lưu trữ bền vững và bảo mật thư mục `DATA_DIR` (mặc định `.local`). Thư mục chứa SQLite, mật khẩu khởi tạo nếu có, tệp bổ sung và bản ghi của học sinh. Dừng máy chủ trước khi sao chép cả thư mục để sao lưu. Không đưa dữ liệu này vào Git.
-- `npm test` chạy trên dữ liệu tạm. Nếu kiểm tra thủ công, có thể chạy `DATA_DIR=/tmp/keyup-demo PORT=3100 npm start` cho lớp thử riêng.
+- `npm test` chạy trên dữ liệu tạm. Nếu kiểm tra thủ công, có thể chạy `DATA_DIR=/tmp/ket-builder-demo PORT=3100 npm start` cho lớp thử riêng.
 - Mã nguồn và học liệu trong thư mục dự án là phần riêng với cấu hình Cloud. Bản nháp cấu hình không tự sao lưu mã nguồn. Trước khi dùng với lớp thật, bố trí máy chủ HTTPS có lưu trữ lâu dài và giới hạn truy cập cho lớp. Bản này cho phép khách dùng bài đang mở và tự đăng ký học sinh. Chỉ phân phối học liệu trong phạm vi được phép.

@@ -85,7 +85,7 @@ function Header({ page, go, state, account, logout }) {
             <BookOpen size={28} strokeWidth={2.6} />
           </span>
           <span>
-            Key<b>Up</b>
+            KET <b>Builder</b>
           </span>
         </button>
         <nav>
@@ -676,7 +676,7 @@ function App() {
     const s = await refresh()
     go(s.user.role === 'admin' ? 'admin' : page === 'admin' ? 'practice' : page)
   }
-  if (!state) return <div className="empty">{error || 'Đang tải KeyUp…'}</div>
+  if (!state) return <div className="empty">{error || 'Đang tải KET Builder…'}</div>
   return (
     <>
       {exam ? (
@@ -717,7 +717,7 @@ function App() {
             )}
           </main>
           <footer className="wrap between">
-            <span>KeyUp · A2 Key for Schools</span>
+            <span>KET Builder · A2 Key for Schools</span>
             {pages ? <span>Tiến độ lưu trên trình duyệt này</span> :
             <button onClick={() => (state.user.role === 'admin' ? go('admin') : setModal('admin'))}>
               <ShieldCheck size={16} />

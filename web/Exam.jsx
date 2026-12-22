@@ -496,7 +496,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
     const file = new Blob([reportCSV(attempt, parts)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
-    link.download = 'KeyUp-' + (book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
+    link.download = 'KET-Builder-' + (book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
   }

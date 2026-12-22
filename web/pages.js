@@ -1,4 +1,5 @@
 // Local, single-browser mode for GitHub Pages. No accounts or simulated server authority.
+import { mergeProgress, previousDatabase, readStored } from './progress'
 import { grade } from '../data/keys.js'
 import { lessons, evaluateLesson } from '../data/grammar.js'
 import { homeworkURL, parseHomework } from './sharing'
@@ -19,12 +20,30 @@ function check(ok, message) {
 let connection
 function database() {
   if (!connection) connection = new Promise((resolve, reject) => {
-    const request = indexedDB.open('keyup:' + location.pathname, 1)
+    const path = location.pathname.replace(/\/index\.html$/, '/')
+    const request = indexedDB.open('keyup:' + path, 1)
     request.onupgradeneeded = () => {
       request.result.createObjectStore('class')
       request.result.createObjectStore('voice')
     }
-    request.onsuccess = () => resolve(request.result)
+    request.onsuccess = async () => {
+      const db = request.result
+      try {
+        const previous = await previousDatabase()
+        if (previous && !(await readStored(db, 'class', 'learning'))?.importedPrevious) {
+          const data = await readStored(previous, 'class', 'learning')
+          if (data) await access((current) => {
+            // Another tab could have completed the import during the reads above.
+            if (current.importedPrevious) return {}
+            mergeProgress(current, data)
+            return { write: true }
+          }, false, db)
+        }
+        resolve(db)
+      } catch (error) {
+        reject(error)
+      }
+    }
     request.onerror = () => reject(new Error('Hãy cho phép trình duyệt lưu dữ liệu rồi tải lại trang.'))
   })
   return connection
@@ -32,8 +51,8 @@ function database() {
 
 // Changes from tabs on the same device are serialized in a single IndexedDB transaction.
 // Voice files have a separate store so refreshing the dashboard never reads audio into memory.
-async function access(update, voice = false) {
-  const db = await database()
+async function access(update, voice = false, connectionOverride) {
+  const db = connectionOverride || await database()
   return new Promise((resolve,reject) => {
     const tx = db.transaction(voice ? ['class', 'voice'] : ['class'], 'readwrite')
     const store = tx.objectStore('class')
@@ -160,11 +179,11 @@ export async function request(path, body) {
   if (path.startsWith('voice/') && !body) {
     const db = await database()
     const [,id,part] = path.split('/')
-    return new Promise((resolve, reject) => {
-      const read = db.transaction('voice').objectStore('voice').get(id + ':' + part)
-      read.onsuccess = () => resolve(read.result)
-      read.onerror = () => reject(new Error('Không đọc được bản ghi.'))
-    })
+    const key = id + ':' + part
+    const recording = await readStored(db, 'voice', key)
+    if (recording) return recording
+    const previous = await previousDatabase()
+    return previous && readStored(previous, 'voice', key)
   }
   const result = await access((data, voice) => handle(path, body, data, voice), path.startsWith('voice/'))
   if (result?.finished && result.test && ['all', 'Listening', 'Speaking'].includes(result.skill)) {

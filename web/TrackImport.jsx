@@ -17,7 +17,7 @@ export default function TrackImport({ existing, close, refresh }) {
     setReport(
       complete.length
         ? complete.length +
-            ' tệp Listening trọn đề đã có sẵn trong KeyUp. Chỉ nhập thêm các đoạn MP3 riêng nếu cần thay thế.'
+            ' tệp Listening trọn đề đã có sẵn trong KET Builder. Chỉ nhập thêm các đoạn MP3 riêng nếu cần thay thế.'
         : '',
     )
     const eligible = files.filter((f) => !f.fullTest && /\.mp3$/i.test(f.name))

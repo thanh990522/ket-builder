@@ -137,7 +137,8 @@ nav,
   height: 78px;
 }
 .brand {
-  font-size: 28px;
+  white-space: nowrap;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -1.6px;
   gap: 11px;
@@ -1046,7 +1047,8 @@ input:disabled {
     gap: 4px;
   }
   .brand {
-    font-size: 24px;
+    font-size: clamp(19px, 5.6vw, 24px);
+    letter-spacing: -1px;
     gap: 8px;
   }
   .logo,
@@ -1299,9 +1301,10 @@ input:disabled {
     font-size: 13px;
   }
 }
+@media (max-width: 440px) {
+  .user span, .line { display: none }
+}
 @media (max-width: 380px) {
-  .user span,
-  .line,
   .mobile-filter svg {
     display: none;
   }
