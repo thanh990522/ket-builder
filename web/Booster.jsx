@@ -82,7 +82,7 @@ export default function Booster({ state, start, review, filters, setFilters }) {
       </div>
       {!visible.length && <Empty>Không tìm thấy bài phù hợp. <button className="link"
         onClick={() => setFilters({ skill: 'all', query: '' })}>Xóa bộ lọc</button></Empty>}
-      <div className="boost-grid">
+      <div className="boost-list">
         {visible.map(({ title, vi, index, items }) => {
           const Icon = symbols[index]
           return (
@@ -90,6 +90,7 @@ export default function Booster({ state, start, review, filters, setFilters }) {
               <div className="boost-title">
                 <span><Icon size={22} /></span>
                 <div><h3 lang="en">{title}</h3><small>{vi}</small></div>
+                <small className="boost-number">Chủ đề {String(index + 1).padStart(2, '0')}</small>
               </div>
               {items.map(({ id, page, skill: type, num, name, track }) => {
                 const item = state.activities.find(a => a.id === id)

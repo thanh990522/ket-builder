@@ -9,34 +9,43 @@
 .boost-search:focus-within { border-color: var(--teal) }
 .boost-count { margin: 0 0 10px; flex-wrap: wrap }
 .boost-count span { color: #087462; display: flex; align-items: center; gap: 7px; font-size: 13px }
-.boost-grid { columns: 2; column-gap: 16px }
+.boost-list { display: flex; flex-direction: column; gap: 12px }
 .boost-find { display: flex; min-width: 0; width: min(480px, 100%); gap: 8px }
 .boost-find select { min-width: 0; flex: 1; width: 0; padding: 8px 10px; font-size: 14px; text-overflow: ellipsis }
 .booster .hero { min-height: 150px }
 .booster .intro { padding-block: 20px }
 .booster .hero h1 { margin-block: 6px 10px }
 .booster .hero-art { background-size: auto 112%; background-position: right center; mask-image: linear-gradient(90deg,transparent 0%,#000 37%) }
-.boost-topic { padding: 0 15px 3px; break-inside: avoid; margin-bottom: 14px }
-.boost-title { display: flex; gap: 12px; align-items: center; padding: 11px 0 }
-.boost-title > span { padding: 9px; background: var(--mint); border-radius: 14px; color: #06735f }
-.boost-title h3 { font-size: 17px; margin-bottom: 2px }
+.boost-topic { padding: 0 18px 2px }
+.boost-title { display: flex; gap: 10px; align-items: center; padding: 10px 0 }
+.boost-title > span { padding: 7px; background: var(--mint); border-radius: 12px; color: #06735f }
+.boost-title h3 { font-size: 17px }
+.boost-number { margin-left: auto; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums }
 .boost-topic:nth-child(4n+2) .boost-title > span { color: #3b62a2; background: #e9f1ff }
 .boost-topic:nth-child(4n+3) .boost-title > span { color: #ac551b; background: #fff0db }
 .boost-topic:nth-child(4n) .boost-title > span { color: #7350a6; background: #f1ecff }
-.boost-sheet { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) 218px; gap: 8px; padding: 9px 0; border-top: 1px solid var(--border) }
-.boost-info > strong { font-size: 15px; font-weight: 600 }
+.boost-sheet { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) min(55%, 384px); gap: 12px; padding: 7px 0; border-top: 1px solid var(--border) }
+.boost-info > strong { font-size: 15px; font-weight: 600; overflow-wrap: anywhere }
 .boost-sheet small { display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 12px; margin-top: 2px; flex-wrap: wrap }
-.boost-starts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.boost-starts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; container-type: inline-size }
 .boost-starts button {
-  display: flex; justify-content: space-between; text-align: left; border-radius: 12px; padding: 7px 8px;
+  display: flex; align-items: flex-start; justify-content: space-between; text-align: left; border-radius: 12px; padding: 9px 11px; min-height: 40px;
   border: 1px solid #e4eaf0; gap: 3px; color: #395370; background: #f6f9fc; font-size: 13px;
 }
+.boost-starts button > span { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px }
+.boost-starts button > svg { align-self: center }
 .boost-starts button.boost-drill { background: #edf9f6; border-color: #cceee4; color: #006f60 }
 .boost-starts button:enabled:hover { border-color: var(--teal); background: #dff7ef }
 .boost-starts small { color: inherit; font-size: 11px; font-weight: 400; margin-top: 1px }
 .boost-starts .boost-done { color: #007660; font-weight: 600 }
-@media (max-width: 390px) {
-  .boost-starts button { padding: 6px 7px }
+@container (max-width: 383px) {
+  .boost-starts button { padding-inline: 7px; font-size: 12px }
+  .boost-starts button > span { column-gap: 5px }
+  .boost-starts button > svg { width: 13px }
+}
+@container (max-width: 304px) {
+  .boost-starts button { padding-block: 6px }
+  .boost-starts button > span { display: block }
   .boost-starts .boost-done svg { display: none }
 }
 .boost-credit { margin-top: 25px; font-size: 12px; color: var(--muted) }
@@ -61,14 +70,14 @@
 .boost-sample { padding: 18px; border-radius: 12px; margin-top: 15px; background: #f2faf8; line-height: 1.7 }
 @media (max-width: 1070px) {
   .boost-find { flex: 1; min-width: min(100%, 325px) }
-  .boost-grid { columns: 1 }
-  .boost-sheet { grid-template-columns: minmax(0,1fr) min(46%, 320px) }
 }
-@media (min-width: 800px) and (max-width: 1070px) {
-  .boost-grid { columns: 2 }
-  .boost-sheet { grid-template-columns: minmax(0, 1fr); gap: 6px }
-  .boost-starts button > span { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px }
-  .boost-starts button { min-height: 40px }
+@media (min-width: 721px) {
+  .boost-title > div { display: flex; align-items: center; gap: 12px }
+  .boost-title > div small { border-left: 1px solid var(--border); padding-left: 12px }
+}
+@media (min-width: 1000px) {
+  .boost-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px, 43%); align-items: center; gap: 12px }
+  .boost-info small { margin-top: 0; font-size: 13px }
 }
 @media (max-width: 840px) {
   .boost-find { flex-basis: 100% }
@@ -85,9 +94,10 @@
   .boost-toolbar { gap: 7px; margin-block: 10px }
   .boost-find select { font-size: 16px }
   .boost-title { padding-block: 9px }
-  .boost-sheet { grid-template-columns: minmax(0,1fr) 210px }
+  .boost-sheet { grid-template-columns: minmax(0,1fr) 218px; gap: 8px }
   .boost-info > strong { font-size: 14px }
-  .boost-topic { margin-bottom: 10px; padding: 0 12px 3px }
+  .boost-topic { padding: 0 12px 3px }
+  .boost-list { gap: 10px }
   .tabs.courses button, .boost-toolbar .tabs button { padding-inline: 10px; gap: 5px; font-size: 12px }
   .boost-count h2 { font-size: 19px }
   .booster .boost-search input[type=search] { font-size: 16px }
@@ -100,12 +110,8 @@
 }
 @media (max-width: 515px) {
   .boost-sheet { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 8px }
-  .boost-starts button { min-height: 40px; padding: 6px 8px }
-  .boost-starts button > span { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px }
-  .boost-starts button > span small { font-size: 11px }
-  .boost-starts button > svg { width: 13px }
-  .boost-title > span { padding: 7px }
   .boost-title h3 { font-size: 16px }
+  .boost-number { font-size: 11px }
   .boost-count span { font-size: 12px }
 }
 
