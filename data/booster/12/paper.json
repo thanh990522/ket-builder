@@ -1,0 +1,58 @@
+{
+  "notices": [
+    {
+      "notice": "Rainbow Café\nOur popular breakfasts are served all day at excellent prices! Healthy breakfasts also available.",
+      "prompt": "",
+      "choices": [
+        "You can order this meal at any time.",
+        "This café serves only healthy food.",
+        "It’s cheaper to eat here at less busy times."
+      ]
+    },
+    {
+      "notice": "Katie,\nAre you free to go into town tomorrow? I need to get Tamara a birthday present. You always know what she likes.\nSam 7:16 p.m.",
+      "prompt": "Sam is asking Katie",
+      "choices": [
+        "to go into town with Tamara.",
+        "to come to Tamara’s birthday party.",
+        "to help choose a gift for Tamara."
+      ]
+    },
+    {
+      "notice": "Email\nThank you for booking an appointment at Create Hairdressers. Please arrive 10 minutes before your appointment time to discuss what you’d like us to do.",
+      "prompt": "",
+      "choices": [
+        "Customers may only have to wait 10 minutes to get an appointment.",
+        "Customers are asked to get to the hairdressers 10 minutes early.",
+        "Customers who arrive more than 10 minutes late could lose their appointment."
+      ]
+    },
+    {
+      "notice": "Ted,\nI’ve gone to pick up Lucy from her dance class and will make us all a snack when we get back at 8 p.m.\nMum",
+      "prompt": "",
+      "choices": [
+        "Ted’s mum has already eaten this evening.",
+        "Ted’s mum plans to prepare a light meal later.",
+        "Ted’s mum is cooking dinner before Lucy’s dance class."
+      ]
+    },
+    {
+      "notice": "Please check your receipt before leaving the shop and tell the assistant if there is a problem.",
+      "prompt": "",
+      "choices": [
+        "Let the assistant know if you think there’s a mistake on your receipt.",
+        "Keep your receipt because you might need to change something you bought.",
+        "Tell the assistant if you’ve lost the receipt for something you bought."
+      ]
+    },
+    {
+      "notice": "Ken’s Cakeshop\nWe’re closed early today for cleaning. Open again normal times (9 a.m.-6 p.m.) tomorrow (Tuesday).",
+      "prompt": "",
+      "choices": [
+        "The shop plans to change its usual opening times.",
+        "The shop closes earlier on Mondays than Tuesdays.",
+        "The shop will be open as usual from Tuesday."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "notes": {
+    "intro": "You will hear a woman talking about a medical centre.",
+    "title": "Medical centre",
+    "rows": [
+      [
+        "Address",
+        "Park Street"
+      ],
+      [
+        "Centre is next to",
+        "the #"
+      ],
+      [
+        "Doctor’s name",
+        "Dr #"
+      ],
+      [
+        "Doctor speaks",
+        "English and #"
+      ],
+      [
+        "Closes every Tuesday at",
+        "# p.m."
+      ],
+      [
+        "Hospital phone number",
+        "#"
+      ]
+    ]
+  }
+}

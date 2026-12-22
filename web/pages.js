@@ -1,5 +1,7 @@
 // Local, single-browser mode for GitHub Pages. No accounts or simulated server authority.
 import { mergeProgress, previousDatabase, readStored } from './progress'
+import { boosters, gradeBooster } from '../data/booster.js'
+import boosterAnswers from '../data/booster/answers.json'
 import { grade } from '../data/keys.js'
 import { lessons, evaluateLesson } from '../data/grammar.js'
 import { homeworkURL, parseHomework } from './sharing'
@@ -10,6 +12,9 @@ const catalog = [
   })),
   ...Object.values(lessons).map(({ id, title, book }) => ({
     id: 100 + id, lesson: id, title, kind: 'lesson', skill: 'Grammar', open: true, exercises: book.parts.length,
+  })),
+  ...Object.values(boosters).map(({ id, title, skill }) => ({
+    id, title, skill, kind: 'booster', open: true,
   })),
 ]
 const newId = () => crypto.randomUUID().replaceAll('-', '')
@@ -75,6 +80,7 @@ async function access(update, voice = false, connectionOverride) {
 }
 
 function mark(a) {
+  if (a.kind === 'booster') return gradeBooster(boosterAnswers[-a.activity], a.answers)
   return a.kind === 'lesson' ? evaluateLesson(a.activity, a.answers) : grade(a.test, a.skill, a.answers)
 }
 
@@ -108,7 +114,8 @@ function dashboard(data) {
 }
 
 function details(a) {
-  return { ...a, book: lessons[a.activity]?.book, now: Date.now(), result: a.finished ? mark(a) : undefined }
+  const { script, sample } = a.finished && a.kind === 'booster' ? boosterAnswers[-a.activity] : {}
+  return { ...a, script, sample, book: lessons[a.activity]?.book, now: Date.now(), result: a.finished ? mark(a) : undefined }
 }
 
 function saveTask(data, task) {

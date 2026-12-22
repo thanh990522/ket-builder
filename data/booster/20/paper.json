@@ -1,0 +1,24 @@
+{
+  "profiles": {
+    "title": "My three favourite school subjects, by Annabelle Plume",
+    "names": [
+      "Biology",
+      "Geography",
+      "History"
+    ],
+    "texts": [
+      "I love biology because we discuss all kinds of important things. The time passes quickly in class and usually we don’t finish our work before the end of the lesson. Then we have to take it home to do. That’s OK because we download free videos and write notes about what we learn. Sometimes in class we use special equipment to do tests. I really enjoy this activity because we’re allowed to choose who we work with, and my two best friends and I can be together.",
+      "I’ve always loved geography because I’m really interested in different places in the world. We sometimes go into the playground to draw the countryside around the school, but it’s a pity we can’t do trips to places like the beach or the mountains. The teacher gave everyone in the group a textbook to take home, but we had to get our own colouring pens and pay for a software program for drawing maps.",
+      "I didn’t use to enjoy history that much, but now I love watching programmes about the subject in my free time. So far this year, our group has been to two museums, and I think we’ll visit a few other places before the end of the year. At the moment, we’re studying the history of medicine and learning about some very strange medicines and equipment. The teacher gives us information and we have to write lots of notes in our exercise books. If we want, we can draw a few pictures for homework."
+    ],
+    "questions": [
+      "Which subject offers students several trips?",
+      "Which subject includes working in small groups?",
+      "Which subject needs extra equipment that students have to buy?",
+      "Which subject has a lot of homework?",
+      "Which subject has some lessons outdoors?",
+      "Which subject teaches students about something unusual?",
+      "Which subject includes watching videos?"
+    ]
+  }
+}

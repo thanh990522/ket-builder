@@ -1,0 +1,47 @@
+{
+  "conversation": {
+    "intro": "You will hear Lisa talking to her friend Robert about computers.",
+    "questions": [
+      {
+        "prompt": "Where did Lisa buy her laptop?",
+        "choices": [
+          "Bridge Street",
+          "Green Street",
+          "High Street"
+        ]
+      },
+      {
+        "prompt": "The most useful website Robert has seen is",
+        "choices": [
+          "buy-a-computer.com",
+          "parks-computers.com",
+          "new-laptop.com"
+        ]
+      },
+      {
+        "prompt": "Lisa’s new laptop weighs",
+        "choices": [
+          "one kilogramme.",
+          "1.5 kilogrammes.",
+          "two kilogrammes."
+        ]
+      },
+      {
+        "prompt": "How much did Lisa pay for her laptop?",
+        "choices": [
+          "£579",
+          "£699",
+          "£849"
+        ]
+      },
+      {
+        "prompt": "Why will Robert buy a new laptop?",
+        "choices": [
+          "to talk to his brother",
+          "to shop online",
+          "to study"
+        ]
+      }
+    ]
+  }
+}

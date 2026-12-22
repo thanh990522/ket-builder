@@ -1,0 +1,28 @@
+{
+  "match": {
+    "intro": "You will hear Sonia talking to Dan about shopping. What did Sonia buy in each shop?",
+    "example": [
+      "chemist’s",
+      "D"
+    ],
+    "label": "Shops",
+    "items": [
+      "clothes shop",
+      "bookshop",
+      "supermarket",
+      "sports shop",
+      "market"
+    ],
+    "category": "Things",
+    "choices": [
+      "bag",
+      "cake",
+      "flowers",
+      "shampoo",
+      "socks",
+      "towel",
+      "trainers",
+      "trousers"
+    ]
+  }
+}

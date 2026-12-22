@@ -1,0 +1,38 @@
+{
+  "cloze": {
+    "title": "Tennis",
+    "text": "The English name ‘tennis’ comes from the French word ‘tenez’, which means ‘to hold’. When the first game of tennis was played hundreds of years ago, people # their hands to hit the ball. Now, of course, we have rackets #. In the # game of tennis, a player # to get four points to win a game, and six games to win a set. In women’s tennis, a player wins the match by winning two sets. This is # the same in men’s tennis but, in some competitions, men need to win three sets to win a match. If two people play against each other, it is called a singles match. If there are two players on each side, it is # a doubles match.",
+    "choices": [
+      [
+        "gave",
+        "used",
+        "took"
+      ],
+      [
+        "anymore",
+        "else",
+        "instead"
+      ],
+      [
+        "available",
+        "ready",
+        "modern"
+      ],
+      [
+        "has",
+        "should",
+        "must"
+      ],
+      [
+        "especially",
+        "usually",
+        "extremely"
+      ],
+      [
+        "called",
+        "known",
+        "said"
+      ]
+    ]
+  }
+}

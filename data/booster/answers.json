@@ -1,0 +1,928 @@
+{
+  "12": {
+    "keys": {
+      "R1": [
+        "A"
+      ],
+      "R2": [
+        "C"
+      ],
+      "R3": [
+        "B"
+      ],
+      "R4": [
+        "B"
+      ],
+      "R5": [
+        "A"
+      ],
+      "R6": [
+        "C"
+      ]
+    }
+  },
+  "14": {
+    "keys": {
+      "R1": [
+        "B"
+      ],
+      "R2": [
+        "C"
+      ],
+      "R3": [
+        "A"
+      ],
+      "R4": [
+        "C"
+      ],
+      "R5": [
+        "C"
+      ],
+      "R6": [
+        "B"
+      ]
+    }
+  },
+  "16": {
+    "keys": {
+      "R1": [
+        "C"
+      ],
+      "R2": [
+        "B"
+      ],
+      "R3": [
+        "B"
+      ],
+      "R4": [
+        "A"
+      ],
+      "R5": [
+        "C"
+      ],
+      "R6": [
+        "A"
+      ]
+    }
+  },
+  "18": {
+    "keys": {
+      "R1": [
+        "C"
+      ],
+      "R2": [
+        "B"
+      ],
+      "R3": [
+        "A"
+      ],
+      "R4": [
+        "B"
+      ],
+      "R5": [
+        "A"
+      ],
+      "R6": [
+        "C"
+      ],
+      "R7": [
+        "B"
+      ]
+    }
+  },
+  "20": {
+    "keys": {
+      "R1": [
+        "C"
+      ],
+      "R2": [
+        "A"
+      ],
+      "R3": [
+        "B"
+      ],
+      "R4": [
+        "A"
+      ],
+      "R5": [
+        "B"
+      ],
+      "R6": [
+        "C"
+      ],
+      "R7": [
+        "A"
+      ]
+    }
+  },
+  "22": {
+    "keys": {
+      "R1": [
+        "C"
+      ],
+      "R2": [
+        "A"
+      ],
+      "R3": [
+        "C"
+      ],
+      "R4": [
+        "A"
+      ],
+      "R5": [
+        "B"
+      ],
+      "R6": [
+        "A"
+      ],
+      "R7": [
+        "B"
+      ],
+      "L1": [
+        "A"
+      ],
+      "L2": [
+        "B"
+      ],
+      "L3": [
+        "B"
+      ],
+      "L4": [
+        "A"
+      ],
+      "L5": [
+        "B"
+      ],
+      "L6": [
+        "B"
+      ],
+      "L7": [
+        "A"
+      ],
+      "L8": [
+        "A"
+      ]
+    },
+    "script": {
+      "text": "Narrator: 1\nWoman: Which way do I need to drive to get to the airport from here? Is it north or south?\nMan: It’s north of here – about thirty minutes on the motorway.\n\nNarrator: 2\nMan: Which road do I need to take off the roundabout?\nWoman: The first turning – go left.\nMan: Not straight on?\nWoman: No – I’ve already told you!\n\nNarrator: 3\nWoman: Excuse me, are there any restaurants near this hotel?\nMan: Yes, madam. There’s one just across the road.\n\nNarrator: 4\nWoman: If I keep going down here, will I come to the beach?\nMan: Well, yes, but it’s quicker to turn left here and then first right.\n\nNarrator: 5\nMan: Which way do we need to turn?\nWoman: Well, at the moment we’re going south, and we need to go west, so turn right.\n\nNarrator: 6\nWoman: The map shows the market down here on the left, but I can’t see it!\nMan: That’s because you’re looking at the map wrong! It’s actually the other way – behind us!\n\nNarrator: 7\nMan: Excuse me – where’s the George Hotel?\nWoman: Just go along this road to the end and you’ll see it there in front of you.\n\nNarrator: 8\nWoman: Is your road the second on the right?\nMan: Actually, it’s the first. Quick – it’s just here!",
+      "hints": [
+        "It’s north of here",
+        "The first turning – go left.",
+        "There’s one just across the road.",
+        "it’s quicker to turn left here and then first right.",
+        "we need to go west",
+        "It’s actually the other way – behind us!",
+        "Just go along this road to the end and you’ll see it there in front of you.",
+        "it’s the first. Quick – it’s just here!"
+      ]
+    }
+  },
+  "24": {
+    "keys": {
+      "R1": [
+        "B"
+      ],
+      "R2": [
+        "A"
+      ],
+      "R3": [
+        "B"
+      ],
+      "R4": [
+        "C"
+      ],
+      "R5": [
+        "C"
+      ]
+    }
+  },
+  "26": {
+    "keys": {
+      "R1": [
+        "B"
+      ],
+      "R2": [
+        "A"
+      ],
+      "R3": [
+        "C"
+      ],
+      "R4": [
+        "B"
+      ],
+      "R5": [
+        "C"
+      ],
+      "L1": [
+        "Saturday",
+        "on Saturday"
+      ],
+      "L2": [
+        "no"
+      ],
+      "L3": [
+        "yes"
+      ],
+      "L4": [
+        "8",
+        "eight",
+        "8 o’clock",
+        "8:00",
+        "eight o’clock",
+        "8.00",
+        "at 8",
+        "at eight",
+        "at 8 o’clock",
+        "at eight o’clock"
+      ],
+      "L5": [
+        "no"
+      ],
+      "L6": [
+        "burgers"
+      ],
+      "L7": [
+        "jeans"
+      ],
+      "L8": [
+        "the woman’s laptop",
+        "woman’s laptop",
+        "the woman’s",
+        "woman’s",
+        "hers",
+        "the woman",
+        "the woman’s one",
+        "her laptop"
+      ]
+    },
+    "script": {
+      "text": "Narrator: 1\nMan: Shall we go shopping on Friday or Saturday?\nWoman: Saturday’s better. I’m meeting a friend on Friday.\n\nNarrator: 2\nWoman: I really like travelling by train.\nMan: Train? Oh no, I prefer driving!\n\nNarrator: 3\nWoman: Are you pleased with your new phone?\nMan: Sure. It’s much better than the old one!\n\nNarrator: 4\nMan: We need to leave at 8 o’clock.\nWoman: Maybe we should go earlier – at 7.30.\nMan: I’m sure eight is fine.\nWoman: Oh, OK then.\n\nNarrator: 5\nWoman: That film was terrible!\nMan: Oh. I really enjoyed it!\n\nNarrator: 6\nMan: Shall we get some pizza?\nWoman: I prefer burgers to pizza.\nMan: OK then. I’ll have the same.\n\nNarrator: 7\nMan: I don’t know if I should wear a suit for the party.\nWoman: I don’t think anyone else will wear a suit. Just go in jeans!\nMan: Yeah, you’re probably right.\n\nNarrator: 8\nWoman: Is that a new laptop?\nMan: Yes. But it’s not as good as yours!",
+      "hints": [
+        "Saturday’s better.",
+        "Oh no, I prefer driving!",
+        "Sure. It’s much better than the old one!",
+        "I’m sure eight is fine.",
+        "That film was terrible!",
+        "I prefer burgers to pizza.",
+        "Just go in jeans!",
+        "it’s not as good as yours!"
+      ]
+    }
+  },
+  "28": {
+    "keys": {
+      "R1": [
+        "B"
+      ],
+      "R2": [
+        "A"
+      ],
+      "R3": [
+        "C"
+      ],
+      "R4": [
+        "A"
+      ],
+      "R5": [
+        "B"
+      ]
+    }
+  },
+  "30": {
+    "keys": {
+      "R1": [
+        "B"
+      ],
+      "R2": [
+        "C"
+      ],
+      "R3": [
+        "C"
+      ],
+      "R4": [
+        "A"
+      ],
+      "R5": [
+        "B"
+      ],
+      "R6": [
+        "A"
+      ]
+    }
+  },
+  "32": {
+    "keys": {
+      "R1": [
+        "C"
+      ],
+      "R2": [
+        "A"
+      ],
+      "R3": [
+        "B"
+      ],
+      "R4": [
+        "B"
+      ],
+      "R5": [
+        "C"
+      ],
+      "R6": [
+        "C"
+      ]
+    }
+  },
+  "34": {
+    "keys": {
+      "R1": [
+        "A"
+      ],
+      "R2": [
+        "B"
+      ],
+      "R3": [
+        "C"
+      ],
+      "R4": [
+        "B"
+      ],
+      "R5": [
+        "C"
+      ],
+      "R6": [
+        "A"
+      ]
+    }
+  },
+  "36": {
+    "keys": {
+      "R1": [
+        "what"
+      ],
+      "R2": [
+        "do"
+      ],
+      "R3": [
+        "because",
+        "as",
+        "since"
+      ],
+      "R4": [
+        "to"
+      ],
+      "R5": [
+        "will",
+        "’ll",
+        "can"
+      ],
+      "R6": [
+        "this",
+        "the"
+      ]
+    }
+  },
+  "38": {
+    "keys": {
+      "R1": [
+        "to"
+      ],
+      "R2": [
+        "me",
+        "us"
+      ],
+      "R3": [
+        "a"
+      ],
+      "R4": [
+        "for"
+      ],
+      "R5": [
+        "is"
+      ],
+      "R6": [
+        "what"
+      ]
+    }
+  },
+  "40": {
+    "keys": {
+      "R1": [
+        "to"
+      ],
+      "R2": [
+        "lots",
+        "plenty",
+        "loads"
+      ],
+      "R3": [
+        "which",
+        "that"
+      ],
+      "R4": [
+        "one",
+        "a"
+      ],
+      "R5": [
+        "the"
+      ],
+      "R6": [
+        "if",
+        "whether"
+      ]
+    }
+  },
+  "42": {
+    "keys": {},
+    "sample": "Dear Jo, I want to go running with you tomorrow. Is that OK? What time do you go running? I know a nice park where we can go. I can show you. Best wishes, (student’s name)"
+  },
+  "44": {
+    "keys": {},
+    "sample": "Dear Maxi, Why don’t you stay with me? Men usually wear suits to weddings, and women wear dresses. They’re buying a new house, so anything for the house is fine for a present. Best wishes, (student’s name)"
+  },
+  "46": {
+    "keys": {},
+    "sample": "Dear Charlie, I’m sorry, but I can’t go to the cinema with you tomorrow because I have to study. I can go on Saturday. Are you free then? See you soon, (student’s name)"
+  },
+  "48": {
+    "keys": {},
+    "sample": "Maria and her friend Tamsin were walking along the street. It was a hot day and they were feeling very tired. Suddenly they saw a new café. ‘Shall we go in?’ said Maria to her friend. ‘Yes, please,’ said Tamsin. They both ordered ice creams. When the waitress brought their ice-creams, the girls were so happy."
+  },
+  "50": {
+    "keys": {},
+    "sample": "One day Katie and her mum went shopping in town. Katie was looking for a new T-shirt but couldn’t find anything she liked. Then her mum showed her another T-shirt, which she loved. That evening, Katie wore her new T-shirt to a party with her friends."
+  },
+  "52": {
+    "keys": {},
+    "sample": "One Sunday Jamie and his family went to the beach. It was a lovely sunny day and they were enjoying a picnic. Suddenly it started raining, so they picked up all their things and ran to the car. In the end, they had to eat their picnic in the car. They were very wet, but they were laughing."
+  },
+  "54": {
+    "keys": {
+      "L1": [
+        "B"
+      ],
+      "L2": [
+        "A"
+      ],
+      "L3": [
+        "C"
+      ],
+      "L4": [
+        "B"
+      ],
+      "L5": [
+        "A"
+      ]
+    },
+    "script": {
+      "text": "Narrator: 1 Where is the post office?\nMan: Excuse me, is there a post office near here?\nWoman: Yes. There’s a big post office on School Street. There’s a fantastic little café next to it. You can take bus number 12 from outside the bank.\nMan: Can I walk to the post office?\nWoman: Yes. You have to walk through the park and turn left after the museum.\n\nNarrator: 2 What does the man order?\nWaitress: Good evening. Welcome to The Little Italy Restaurant. Here’s the menu. Would you like some garlic bread to start?\nMan: No, thanks. Actually, can I order now? I’d like a pizza, please.\nWaitress: OK and what would you like to drink?\nMan: Water’s fine, but could I have some salad too, please?\n\nNarrator: 3 How much does the man spend?\nMan: Hello. Can I have two tickets for the new Pixar film which starts at 8:30, please?\nWoman: Yes, of course. Are you students? Student tickets are £5.75 and you get a free drink too.\nMan: I am, but my sister isn’t.\nWoman: OK that’s £13.25 please. Adult tickets are £7.50 at the weekend.\n\nNarrator: 4 Where are the girls going today?\nGirl: Hi Maya. What shall we do this afternoon? Why don’t we go to the beach?\nMaya: No! It’s really cold, so we can’t go swimming.\nGirl: We could go to the museum instead. Jamie said it was fantastic.\nMaya: OK. Then we can swim at the sports centre tomorrow.\n\nNarrator: 5 When is the woman going to the dentist?\nMan: Good morning. Birch Street Dentists.\nWoman: Hi. Can I make an appointment to see the dentist in the afternoon, please?\nMan: OK. I can give you an appointment at three o’clock on the 14th of March or, if you want to come in the morning she can see you at 10 a.m. on Thursday the 12th.\nWoman: Oh. I’m going on holiday on the 13th. So can I have the morning one, please?\nMan: OK. See you next Thursday.",
+      "hints": [
+        "There’s a fantastic little café next to it.",
+        "I’d like a pizza, please.\nWaitress: OK and what would you like to drink?\nMan: Water’s fine, but could I have some salad too, please?",
+        "that’s £13.25 please.",
+        "We could go to the museum instead.",
+        "10 a.m. on Thursday the 12th."
+      ]
+    }
+  },
+  "56": {
+    "keys": {
+      "L1": [
+        "B"
+      ],
+      "L2": [
+        "B"
+      ],
+      "L3": [
+        "B"
+      ],
+      "L4": [
+        "A"
+      ],
+      "L5": [
+        "C"
+      ]
+    },
+    "script": {
+      "text": "Narrator: 1 Which bus goes to the supermarket?\nMan: Sandra, do you know which bus goes to the supermarket? Is it number 23?\nSandra: I don’t know. I’ll have a look on their website … Well, it says you need to catch bus 33 and it takes 13 minutes. The next one is at 4:30.\nMan: Great. It’s twenty past now. If I hurry, I’ll catch it!\nSandra: OK. Bye!\n\nNarrator: 2 What time does the shop close?\nMan: Oh no! We haven’t got any milk! Tom, can you go to the shop, please?\nTom: Yes, but it’s half past five now. What time does it close?\nMan: At six on Saturday but it’s a 15-minute walk, so you’ll have to go now.\nTom: Right. I’ll put my shoes on! Shall I buy some more bread too?\n\nNarrator: 3 Which T-shirt does the woman buy?\nMan: Look at these T-shirts, Joanne. Do you like them?\nJoanne: The white one’s nice and the black one is OK too, but I don’t like the grey one.\nMan: Really? I love the grey one and it only costs ten pounds. But I like the black one too. How much is it?\nJoanne: Only eight pounds! I’ll get that one! It’s the cheapest!\n\nNarrator: 4 What time does the bookshop close on Saturday?\nMan 1: Good morning. Is the bookshop open at the weekend?\nMan 2: It is on Saturdays, but we’re closed on Sundays.\nMan 1: Are you open all day on Saturday?\nMan 2: Yes, but we don’t open until ten. On weekdays it’s 9:30, but we close at eight every night.\n\nNarrator: 5 What did the man buy?\nWoman: Have you been shopping, Graham?\nGraham: Yes. I went to the shopping centre with Nicola. She bought a new mobile phone. Her old phone was stolen last week on the beach.\nWoman: What did you buy?\nGraham: I only bought a computer magazine! I wanted to buy a camera for my holiday, but they were too expensive.",
+      "hints": [
+        "catch bus 33",
+        "At six on Saturday",
+        "I like the black one too. How much is it?\nJoanne: Only eight pounds! I’ll get that one!",
+        "we close at eight every night.",
+        "I only bought a computer magazine!"
+      ]
+    }
+  },
+  "58": {
+    "keys": {
+      "L1": [
+        "A"
+      ],
+      "L2": [
+        "A"
+      ],
+      "L3": [
+        "C"
+      ],
+      "L4": [
+        "B"
+      ],
+      "L5": [
+        "B"
+      ]
+    },
+    "script": {
+      "text": "Narrator: 1 What is the boy’s favourite subject?\nGirl: Harry, can you help me to study for my maths test, please?\nHarry: Of course, but I need to finish my geography homework first.\nGirl: Thanks. I’ve got to do a chemistry project too! I don’t like chemistry.\nHarry: Really? I love it. It’s my favourite subject.\n\nNarrator: 2 Where does the girl put the dictionary?\nTeacher: OK. Everyone put your books in your bag or under your desks. We’re going to do a vocabulary test.\nGirl: Shall I put this dictionary on the bookshelf? It’s not mine – it belongs to the school.\nTeacher: No, can you leave it on that table near the door, please?\nGirl: OK.\n\nNarrator: 3 What does the boy lend the girl?\nBoy: Hi Josie. Have you got your English book today?\nJosie: Yes, I have. I put it in my bag last night and I’ve got my pencil case too … but I’ve left my ruler at home!\nBoy: Oh Josie! You always forget something! Do you want to borrow mine?\nJosie: Yes, please. I need it for the maths test today.\n\nNarrator: 4 What time does the TV programme start?\nMum: There’s a programme on TV tomorrow that might be useful for your history project, Melissa.\nMelissa: Really? What time is it on? I’ve got volleyball practice at 5:45 and the coach told us not to be late!\nMum: It’s on channel 10 at five thirty. It’s only half an hour long.\nMelissa: I’ll probably watch it online later.\n\nNarrator: 5 Where does the medical student have lessons?\nWoman: Hello, Patrick. Are you enjoying your university course?\nPatrick: Yes, I am. Medicine is very interesting and I love living in the city. And there’s a fantastic library near my flat. I usually study there at the weekends because I have a lot of exams!\nWoman: Do you have lessons in the hospital?\nPatrick: No, we spend a lot of time there every week, but all of our classes are in the main university building with the other students.",
+      "hints": [
+        "I don’t like chemistry.\nHarry: Really? I love it. It’s my favourite subject.",
+        "leave it on that table near the door",
+        "I’ve left my ruler at home!",
+        "at five thirty",
+        "all of our classes are in the main university building"
+      ]
+    }
+  },
+  "60": {
+    "keys": {
+      "L1": [
+        "8",
+        "eight"
+      ],
+      "L2": [
+        "August",
+        "Aug"
+      ],
+      "L3": [
+        "475",
+        "£475",
+        "475 pounds"
+      ],
+      "L4": [
+        "towels"
+      ],
+      "L5": [
+        "2150699"
+      ]
+    },
+    "script": {
+      "text": "For each question, write the correct answer in the gap. Write one word or a number or a date or a time. Look at questions 1 to 5 now. You have 10 seconds. You will hear a woman talking about renting a boat for a holiday.\nWoman: Thank you for calling Riverboat Holidays. This is the information line for booking our boat called Moonlight. This boat can be booked by groups of different sizes. The smallest group is two people and the largest is eight people. There are three bedrooms and a large sofa that two people can sleep on. The boat can be booked for holidays from 1st June to 31st August, but this summer it’s only available in August. June and July are already booked. If you book a holiday on the boat, we ask you to pay £150 straightaway, and the rest of the money four weeks before your holiday. You’ll pay £475 altogether for one week. People often ask if they need to bring sheets and blankets, but these are already on the beds. However, there are no towels on the boat, so you will need to bring these. If you’d like to book the boat, please visit our website – www.riverboatholidays.com – or call us on 2150699. We’re open seven days a week.",
+      "hints": [
+        "the largest is eight people",
+        "it’s only available in August",
+        "You’ll pay £475 altogether for one week.",
+        "there are no towels on the boat, so you will need to bring these.",
+        "call us on 2150699"
+      ]
+    }
+  },
+  "62": {
+    "keys": {
+      "L1": [
+        "library"
+      ],
+      "L2": [
+        "Moore"
+      ],
+      "L3": [
+        "Spanish"
+      ],
+      "L4": [
+        "5",
+        "five"
+      ],
+      "L5": [
+        "467402"
+      ]
+    },
+    "script": {
+      "text": "For each question, write the correct answer in the gap. Write one word or a number or a date or a time. Look at questions 1 to 5 now. You have 10 seconds. You will hear a woman talking about a medical centre.\nWoman: If you’ve just moved to the town, it’s a good idea to get a doctor as soon as possible. We are the largest medical centre and you’ll find us in Park Street. That’s in the centre of town, opposite the post office and beside the library. People who are new to the centre will see Dr Moore – that’s M-double-O-R-E. She’s from England, but she’s lived in other countries and can speak Spanish too. The medical centre is open weekdays from 8 a.m. to 6 p.m., but on Mondays we open later, at 8.30 a.m., and Fridays we shut at 5.30 p.m. On Tuesdays we close at 5 p.m. for staff training. We’ll always try to see you the same day you call us. If you have a problem when the medical centre isn’t open, then you’ll need to call the hospital on 467402. They’ll give you advice or tell you if you need to go to hospital immediately.",
+      "hints": [
+        "beside the library",
+        "Dr Moore – that’s M-double-O-R-E",
+        "can speak Spanish too",
+        "On Tuesdays we close at 5 p.m.",
+        "call the hospital on 467402"
+      ]
+    }
+  },
+  "64": {
+    "keys": {
+      "L1": [
+        "Wednesdays"
+      ],
+      "L2": [
+        "75",
+        "£75",
+        "75 pounds"
+      ],
+      "L3": [
+        "August"
+      ],
+      "L4": [
+        "9 pm",
+        "9 p.m.",
+        "nine pm",
+        "21.00",
+        "21:00",
+        "9",
+        "nine",
+        "nine p.m.",
+        "9pm",
+        "9.00 pm",
+        "9:00 pm"
+      ],
+      "L5": [
+        "Bracknell"
+      ]
+    },
+    "script": {
+      "text": "For each question, write the correct answer in the gap. Write one word or a number or a date or a time. Look at questions 1 to 5 now. You have 10 seconds. You will hear a teacher talking about photography lessons.\nJoe: I’m Joe and I’m a teacher on the photography course. Photography is a very popular subject, so we offer these courses three times a year. The next course starts on the third of October and finishes in the second week of December. All lessons are in the evenings. In the new year, the classes will be on Thursdays, but the first course, starting in October, is on Wednesdays. Classes start at 6.30 p.m. and finish at 8.30. What else? The price of the course is £75, and you’ll need your own camera, and you’ll probably need to spend about £20 on buying photo paper. If you want to book a place on the evening course, the college is open in July and September, but it’s not open at all in August. The college office is open from 9.30 a.m. to 12.45 p.m., and 5.30 p.m. to 9 p.m. The college address is 59 Bracknell Street – that’s B-R-A-C-K-N-E-double L. We’re very near the park, and we have a large car park.",
+      "hints": [
+        "starting in October, is on Wednesdays",
+        "The price of the course is £75",
+        "it’s not open at all in August",
+        "5.30 p.m. to 9 p.m.",
+        "59 Bracknell Street"
+      ]
+    }
+  },
+  "66": {
+    "keys": {
+      "L1": [
+        "B"
+      ],
+      "L2": [
+        "A"
+      ],
+      "L3": [
+        "C"
+      ],
+      "L4": [
+        "B"
+      ],
+      "L5": [
+        "B"
+      ]
+    },
+    "script": {
+      "text": "For each question, choose the correct answer. Look at questions 1–5 now. You have twenty seconds. You will hear Jack talking to his friend Martin about music.\nJack: Hi Martin. Have you heard the new ‘Sunny Days’ song? I love it.\nMartin: Me too, Jack. I’m learning to play it on my guitar.\nJack: I’d love to play the guitar.\nMartin: You should learn! I go to classes with Steve from football. We’re in the same class. Our teacher, Peter, is fantastic! He used to play with the group Harry’s Band.\nJack: Wow! Is there a class on Friday?\nMartin: I don’t know. I go on Tuesdays now, but next term I’m changing to Thursdays.\nJack: How often do you practise?\nMartin: During the week, an hour or two, and on Saturdays three hours with my band. We’re called The Red Chillies!\nJack: Cool.\nMartin: Actually, we’re playing in the music festival on Saturday. Do you want to come?\nJack: I’d like to see you play, but what’s the festival like?\nMartin: Really great. There aren’t too many people, the bands are all local like mine, and tickets aren’t too expensive.\nJack: Then I’ll come. And I’ll bring my camera.\nMartin: Great. I have to get there at 6:15, and we play at 7:45.\nJack: Why don’t I come at seven and take photos before you go on stage?\nMartin: Perfect.",
+      "hints": [
+        "Our teacher, Peter, is fantastic!",
+        "I go on Tuesdays now",
+        "on Saturdays three hours with my band",
+        "the bands are all local like mine",
+        "Why don’t I come at seven"
+      ]
+    }
+  },
+  "68": {
+    "keys": {
+      "L1": [
+        "A"
+      ],
+      "L2": [
+        "A"
+      ],
+      "L3": [
+        "B"
+      ],
+      "L4": [
+        "B"
+      ],
+      "L5": [
+        "C"
+      ]
+    },
+    "script": {
+      "text": "For each question, choose the correct answer. Look at questions 1–5 now. You have twenty seconds. You will hear Lisa talking to her friend Robert about computers.\nRobert: Hi Lisa. How are you?\nLisa: Great. I’ve just got a new laptop.\nRobert: Where did you buy it?\nLisa: In town. I went to the shop on the High Street, and I also looked in a new one on Green Street but they were very expensive, so I bought it in the little shop on Bridge Street.\nRobert: I’ve only looked at websites. Parks-computers.com didn’t give much information. The same was true for new-laptop.com, but buy-a-computer.com was great … Is your new laptop heavy?\nLisa: It’s one and a half kilogrammes, but my old one was three kilogrammes. The best ones these days are only one kilogramme!\nRobert: And was it expensive?\nLisa: Well, the one I really wanted cost £849! I didn’t get it. The shop assistant showed me one for £579, but it didn’t have enough memory. I spent £699 in the end … What do you need a laptop for?\nRobert: I want to use it at university every day. And I’m going to help my brother improve the website for his camera shop.\nLisa: That sounds interesting!",
+      "hints": [
+        "I bought it in the little shop on Bridge Street",
+        "buy-a-computer.com was great",
+        "It’s one and a half kilogrammes",
+        "I spent £699 in the end",
+        "I want to use it at university every day."
+      ]
+    }
+  },
+  "70": {
+    "keys": {
+      "L1": [
+        "C"
+      ],
+      "L2": [
+        "C"
+      ],
+      "L3": [
+        "A"
+      ],
+      "L4": [
+        "B"
+      ],
+      "L5": [
+        "C"
+      ]
+    },
+    "script": {
+      "text": "Look at questions 1–5 now. You have twenty seconds. You will hear James talking to his friend Susan about his holiday.\nSusan: Are you excited about your holiday, James?\nJames: Yes!\nSusan: How long are you away for?\nJames: Three weeks. Some friends are going to stay at my house for two weeks. And my cousin will be there for the final week. I’ll be home on the 30th.\nSusan: Where exactly are you going?\nJames: Miami and Paris. There are flights to France from Manchester every day, so I’m spending a few days exploring Paris before flying to Miami.\nSusan: Amazing!\nJames: Have you ever been to the USA, Susan?\nSusan: Not yet. I went to Mexico when I was younger, and I went skiing in Canada in January, but I’d like to visit the USA next year. How long’s the flight to Miami?\nJames: Eight and a half hours, which is OK. But I never sleep on planes, so I’m sure I will just want to go to bed when I arrive.\nSusan: Shall I meet you at the airport when you get back?\nJames: Yes, please. I arrive at 5:35 in the afternoon.\nSusan: The arrivals hall will be really busy then. And it’ll be hard to find a space in the car park. I’ll pick you up in the bus station, by the exit.\nJames: I know where you mean. Great, thanks.",
+      "hints": [
+        "Three weeks.",
+        "exploring Paris before flying to Miami.",
+        "I went skiing in Canada in January",
+        "I never sleep on planes",
+        "I’ll pick you up in the bus station"
+      ]
+    }
+  },
+  "72": {
+    "keys": {
+      "L1": [
+        "B"
+      ],
+      "L2": [
+        "B"
+      ],
+      "L3": [
+        "C"
+      ],
+      "L4": [
+        "A"
+      ],
+      "L5": [
+        "A"
+      ]
+    },
+    "script": {
+      "text": "For each question, choose the correct answer. 1 You will hear two friends talking about the man’s new apartment. What did he buy for his new apartment?\nWoman: I like your new apartment, Pete. Have you bought many things for it?\nPete: My parents gave me some of their old furniture, including shelves to put my books on. The sofa isn’t very comfortable so I got myself that armchair – it was only £50 in a sale. The curtains were here already. I really like them.\nWoman: They’re very nice.\nPete: Thanks!\n\nNarrator: 2 You will hear a boy leaving a message for his mother. Where is the cake?\nMatt: Mum, it’s Matt. If you get home before me and think I’ve eaten all that chocolate cake you left on the table, don’t worry – I haven’t! It was really hot in the kitchen because the oven was on, so I put it somewhere cool – the second shelf of the fridge, by the bowl of salad.\n\nNarrator: 3 You will hear a woman talking to her daughter Jodie. Where is Jodie’s grandfather now?\nMum: Jodie, where’s your grandfather? I thought he was in the living room watching TV, but he’s not.\nJodie: He was just outside, Mum, putting new plants in the ground.\nMum: I can’t see him through the window.\nJodie: He said he wanted to fix the broken light on your car too. Maybe he’s doing that now. That’s why you can’t see him outside.\n\nNarrator: 4 You will hear a woman talking about her office at home. What will the woman move?\nWoman: I work from home and use a bedroom as an office. I’ve just bought some new furniture for it, so I have something to put my computer and all my papers on. But it’s in a dark corner so I’m going to get that small light from on top of the cupboard and put it next to me. That’ll help.\n\nNarrator: 5 You will hear a man and a woman talking at home. What is broken?\nWoman: Oh no. We’re going to be late for the restaurant. And the radio just said the traffic’s bad in town.\nMan: Don’t worry. We can still be early. I’ve only just watched the six o’clock news.\nWoman: But look at the time on the wall.\nMan: Oh, that stopped working yesterday. I forgot to put a new battery in. Sorry!",
+      "hints": [
+        "I got myself that armchair",
+        "the second shelf of the fridge",
+        "fix the broken light on your car",
+        "I’m going to get that small light",
+        "look at the time on the wall.\nMan: Oh, that stopped working yesterday."
+      ]
+    }
+  },
+  "74": {
+    "keys": {
+      "L1": [
+        "B"
+      ],
+      "L2": [
+        "C"
+      ],
+      "L3": [
+        "C"
+      ],
+      "L4": [
+        "A"
+      ],
+      "L5": [
+        "A"
+      ]
+    },
+    "script": {
+      "text": "For each question, choose the correct answer. 1 You will hear two friends talking about going to the theatre. How will the woman travel to the theatre?\nMan: Do you need a lift to the theatre? I can pick you up at seven.\nWoman: Thanks, but I have a meeting at five. I’ll stay in town to get supper and then walk to the theatre.\nMan: Then I’ll come into town by bus.\nWoman: We can share a taxi back after the play. Your house is on my way home.\nMan: OK.\n\nNarrator: 2 You will hear a boy talking about a book he has just read. What did he think about the book?\nBoy: I usually prefer watching films to reading books, and I love comedies. But I have just read Last Chances. Normally, it takes me ages to finish a book but I only started this one three nights ago. As soon as I read the first page, I couldn’t put it down – I just had to find out what happened next.\n\nNarrator: 3 You will hear two friends agreeing where to meet before a concert. Where will they meet?\nGirl: Shall we meet by the ticket office at the concert hall?\nBoy: There’ll be so many people there. I might miss you. Why don’t we wait for each other where you go in. If we stand by the doors, we’ll definitely see each other.\nGirl: Good idea.\nBoy: Hopefully there’ll be time to buy a coffee before the concert starts.\n\nNarrator: 4 You will hear a woman describing her job. What is her job?\nWoman: I’ve lived in this city all my life, and know lots about its history. I work for a travel company and we get visitors from around the world. I go with the coach to pick them up from the airport and take them on sightseeing trips every day. I stay with them till the coach drops them at the hotel.\n\nNarrator: 5 You will hear a teacher talking to her class. What does she want the class to do?\nTeacher: OK everyone, please put your pens down and look at page 27 in your art history books. Have a look at the pictures on that page, and then discuss the answers to the questions that I’ve put on the board. Please work with the person next to you.",
+      "hints": [
+        "walk to the theatre",
+        "I couldn’t put it down",
+        "If we stand by the doors",
+        "take them on sightseeing trips",
+        "look at page 27 in your art history books"
+      ]
+    }
+  },
+  "76": {
+    "keys": {
+      "L1": [
+        "B"
+      ],
+      "L2": [
+        "C"
+      ],
+      "L3": [
+        "A"
+      ],
+      "L4": [
+        "C"
+      ],
+      "L5": [
+        "B"
+      ]
+    },
+    "script": {
+      "text": "For each question, choose the correct answer. 1 You will hear a girl telling her uncle about school. What is her favourite subject?\nSteph: Hi Uncle Jamie.\nUncle: Hi Steph, how’s school these days?\nSteph: Well, science lessons have got really hard, so I’m losing interest in them. But art classes are the opposite. They give me a chance to relax, and are the best part of my week. I really like my history teacher, but I’m not so interested in this term’s topic.\nUncle: I see!\n\nNarrator: 2 You will hear a teacher talking to students. What is different about today’s science club?\nTeacher: Could I have everyone’s attention, please? If you’re going to the Year 9 science club in the chemistry lab at lunchtime today, I just want to let you know that Mrs Wilson is ill, so I’ll be running the session today. See you at midday then.\n\nNarrator: 3 You will hear Jim telling his friend why he can’t play hockey. What has Jim hurt?\nGirl: Hi Jim. I thought you had sport now?\nJim: I do, but I can’t play hockey.\nGirl: Have you still got a problem with your leg?\nJim: That’s ok now. I cut my fingers when I was helping my grandad in his garden, and now it’s too painful to hold my hockey stick. I can’t even put my hockey boots on.\nGirl: Oh.\n\nNarrator: 4 You will hear two friends talking at school. What has the girl forgotten to bring to school?\nGirl: Ben, can you lend me something to write with today?\nBen: Sure, but you normally have loads of pens.\nGirl: I emptied my school bag last night when I was looking for my purse. I forgot to put my case back in.\nBen: Have you forgotten to bring money today too?\nGirl: No, I put that back in my bag after I found it.\n\nNarrator: 5 You will hear a teacher talking to her class about a visit yesterday. Where did they visit?\nTeacher: Good morning, class. I hope you enjoyed the trip yesterday. This morning in biology, we’re going to use the computers to find out more information about the kinds of monkeys we enjoyed seeing yesterday afternoon and make posters about them. You can include any pictures you drew while you were watching them.",
+      "hints": [
+        "art classes are the opposite. They give me a chance to relax, and are the best part of my week.",
+        "Mrs Wilson is ill, so I’ll be running the session today",
+        "I cut my fingers",
+        "I forgot to put my case back in.",
+        "the kinds of monkeys we enjoyed seeing yesterday afternoon"
+      ]
+    }
+  },
+  "78": {
+    "keys": {
+      "L1": [
+        "F"
+      ],
+      "L2": [
+        "C"
+      ],
+      "L3": [
+        "B"
+      ],
+      "L4": [
+        "A"
+      ],
+      "L5": [
+        "D"
+      ]
+    },
+    "script": {
+      "text": "For each question, choose the correct answer. Look at questions 1–5 now. You have fifteen seconds. You will hear Sarah talking to Mike about a picnic. What will each person bring to the picnic?\nSarah: Hi, Mike. It’s Sarah. I’m phoning you about the food and drink for Samantha’s birthday picnic on Saturday.\nMike: Hi, Sarah. That’s good. What shall I bring?\nSarah: Well, I’m going to make some sandwiches. Why don’t you bring some crisps?\nMike: Maybe I could bring some ice cream instead? Everyone likes it and I think it’s going to be very hot this weekend.\nSarah: Good idea! Can you bring chocolate? It’s my favourite!\nMike: Sure. How many people are coming?\nSarah: There are going to be eight of us, including Sam. Margaret has already made some cakes. They’re amazing – they look like little hamburgers!\nMike: Cool! Sam loves hamburgers.\nSarah: John wanted to make some biscuits but he’s been really busy this week so I think he’s going to buy some.\nMike: Wow! We aren’t going to be hungry! Is Phil coming?\nSarah: No. He’s going to a pizza restaurant with his volleyball team.\nMike: What about Andrea?\nSarah: Yes. She’s going to bring some fruit from her dad’s garden. He’s got lots of apple trees.\nMike: Excellent! I think her dad grows strawberries too.\nSarah: Yes, but she told me that they’ve already eaten them all!\nMike: Oh no! Is anyone bringing drinks?\nSarah: Well, we can get some water from the café in the park and I think Eric is bringing some cola from his mum’s shop.\nMike: Cool! Shall I bring my MP3 player so we can listen to music?\nSarah: Good idea. It’s going to be great!\nMike: Yes! See you on Saturday.",
+      "hints": [
+        "Maybe I could bring some ice cream instead?",
+        "Margaret has already made some cakes.",
+        "John wanted to make some biscuits",
+        "He’s got lots of apple trees.",
+        "Eric is bringing some cola"
+      ]
+    }
+  },
+  "80": {
+    "keys": {
+      "L1": [
+        "G"
+      ],
+      "L2": [
+        "B"
+      ],
+      "L3": [
+        "A"
+      ],
+      "L4": [
+        "E"
+      ],
+      "L5": [
+        "C"
+      ]
+    },
+    "script": {
+      "text": "Dan: Hello, Sonia. How are you?\nSonia: Tired! I’ve just been to the shopping centre.\nDan: You have a lot of bags! Let me help you. What did you buy?\nSonia: Lots of things! First of all, I went to the chemist’s and bought some more of the shampoo that I like. Then I went to Fashion World.\nDan: Of course! Your favourite shop. What clothes did you buy today?\nSonia: Actually, I bought these trainers. I want to wear them with the black trousers that I bought last week.\nDan: Very nice!\nSonia: Then I went to the bookshop. I had a drink and I bought some cake. I wanted to buy a diary for my holiday, but I forgot!\nDan: Oh dear. Did you buy anything else for your holiday?\nSonia: Yes. I went to the supermarket to look for a towel for the beach, but I didn’t buy one. I bought this bag instead. Do you like it?\nDan: Yes, it’s cool! Did you remember to buy something for your dad’s birthday?\nSonia: Yes, I did. I bought him a present from the sports shop. He really likes football socks, so I bought him five pairs!\nDan: Wow! Did you buy anything from the market for dinner tomorrow?\nSonia: No, I didn’t. But I bought some flowers for Mum; she loves the pink ones that they sell there. I’ll buy some fish tomorrow morning.\nDan: You’ve had a busy day!\nSonia: I know. My feet hurt and I’ve spent lots of money, but I’ve had a great time!",
+      "hints": [
+        "I bought these trainers",
+        "I had a drink and I bought some cake",
+        "I bought this bag instead",
+        "He really likes football socks, so I bought him five pairs!",
+        "I bought some flowers for Mum"
+      ]
+    }
+  },
+  "82": {
+    "keys": {
+      "L1": [
+        "H"
+      ],
+      "L2": [
+        "F"
+      ],
+      "L3": [
+        "G"
+      ],
+      "L4": [
+        "D"
+      ],
+      "L5": [
+        "A"
+      ]
+    },
+    "script": {
+      "text": "For each question, choose the correct answer. Look at questions 1–5 now. You have fifteen seconds. You will hear Tanya talking to a friend about a sports camp. Which sport did each person try?\nEric: Hi, Tanya. Did you have good time at the sports camp in Wales last weekend?\nTanya: Yes, thank you. I went with all my friends and there were university students from other countries too. We had a fantastic time!\nEric: Really? What sports did you try?\nTanya: I went climbing! It was fun, but I wasn’t very good.\nEric: What about Chris? He loves water sports. Did he go sailing again?\nTanya: No, this year he learnt to windsurf, but it wasn’t very windy so he didn’t enjoy it.\nEric: And what about Gina? What sport did she play?\nTanya: Well, she went to the pool every morning before breakfast. The teacher was fantastic and her swimming really improved. Next year she’s going to play water polo!\nEric: That’s great news! And what did Tom do?\nTanya: He wanted to play golf, but the teacher was ill so he had tennis lessons instead. There were lots of people on the courts so he had fun!\nEric: Did Emma go to the camp? She doesn’t like sports.\nTanya: That’s true, but she loves animals. She went horse riding on the beach every day. Her horse was called Thunder. He was beautiful and he ran really fast!\nEric: And did Harry play football?\nTanya: No. Football is his favourite sport, but this time he played basketball. He entered a competition with his team and they won first prize!\nEric: He’s very good at sport. He always wins competitions.\nTanya: Yes, but he didn’t win the competition on Sunday afternoon!\nEric: Why not?\nTanya: We were all very tired, so we left the camp before lunch. He didn’t play!",
+      "hints": [
+        "he learnt to windsurf",
+        "her swimming really improved",
+        "he had tennis lessons instead",
+        "She went horse riding",
+        "this time he played basketball"
+      ]
+    }
+  },
+  "84": {
+    "keys": {}
+  },
+  "86": {
+    "keys": {}
+  },
+  "88": {
+    "keys": {}
+  },
+  "90": {
+    "keys": {}
+  },
+  "92": {
+    "keys": {}
+  },
+  "94": {
+    "keys": {}
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "notices": [
+    {
+      "notice": "Leave shoes, bags and towels in changing rooms\nThere’s no space beside the pool",
+      "prompt": "",
+      "choices": [
+        "The changing rooms are now in a different place.",
+        "Swimmers can’t take their stuff into the pool area.",
+        "Don’t forget your shoes, bags and towels before you go."
+      ]
+    },
+    {
+      "notice": "GUESTS\nPlease give room keys to receptionist before leaving hotel if you are checking out or returning later.",
+      "prompt": "",
+      "choices": [
+        "Guests should only return room keys on the last day of their visit.",
+        "If there’s no-one at reception, guests should keep their room keys with them.",
+        "The hotel looks after the room keys when guests go out for the day."
+      ]
+    },
+    {
+      "notice": "The sports centre phoned to say students can help in reception this summer. Can you meet the manager next Monday at 2 p.m. in the café?",
+      "prompt": "",
+      "choices": [
+        "The sports centre manager is looking for students to do reception work.",
+        "There are summer jobs in the sports centre café starting from next week.",
+        "The sports centre has holiday jobs for students to work as sports coaches."
+      ]
+    },
+    {
+      "notice": "Please use stairs as lift not working\nFor customers with children, nearest lift 20 metres",
+      "prompt": "",
+      "choices": [
+        "There are no lifts working at the moment.",
+        "This lift is only for people with children.",
+        "Customers should take the stairs or another lift."
+      ]
+    },
+    {
+      "notice": "Visitor Notice\nPlease do not make or take phone calls in the hospital building",
+      "prompt": "",
+      "choices": [
+        "Visitors’ phones won’t work inside the hospital building.",
+        "Visitors should speak to hospital staff if they need to use a phone.",
+        "Visitors mustn’t use their phones anywhere inside the hospital."
+      ]
+    },
+    {
+      "notice": "Door on this floor for staff only\nExit for museum visitors on first floor",
+      "prompt": "What does this notice say?",
+      "choices": [
+        "The way out of the museum is on this floor.",
+        "Visitors should use a different door to leave the museum.",
+        "Ask a member of staff to show you where to leave the museum."
+      ]
+    }
+  ]
+}

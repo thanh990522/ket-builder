@@ -1,0 +1,44 @@
+{
+  "shorts": [
+    {
+      "prompt": "You will hear a girl telling her uncle about school. What is her favourite subject?",
+      "choices": [
+        "history",
+        "art",
+        "science"
+      ]
+    },
+    {
+      "prompt": "You will hear a teacher talking to students. What is different about today’s science club?",
+      "choices": [
+        "the time",
+        "the room",
+        "the teacher"
+      ]
+    },
+    {
+      "prompt": "You will hear Jim telling his friend why he can’t play hockey. What has Jim hurt?",
+      "choices": [
+        "his hand",
+        "his leg",
+        "his foot"
+      ]
+    },
+    {
+      "prompt": "You will hear two friends talking at school. What has the girl forgotten to bring to school?",
+      "choices": [
+        "her bag",
+        "her purse",
+        "her pencil case"
+      ]
+    },
+    {
+      "prompt": "You will hear a teacher talking to her class about a visit yesterday. Where did they visit?",
+      "choices": [
+        "an art gallery",
+        "an animal park",
+        "a science museum"
+      ]
+    }
+  ]
+}

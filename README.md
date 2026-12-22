@@ -11,6 +11,14 @@ Bản công khai chạy trong trình duyệt, không cần tài khoản. Học l
 - **Tiến độ** và bản ghi Speaking lưu trong IndexedDB trên thiết bị hiện tại. Xóa dữ liệu trang web hoặc kết thúc phiên ẩn danh có thể làm mất bài. Sau khi nộp hoặc khi xem lại, chọn **Tải kết quả CSV** để gửi thủ công cho giáo viên. CSV gồm câu trả lời và điểm từng câu, không gồm bản ghi. Hãy dùng kênh riêng khi gửi kết quả.
 - Bản công khai không đồng bộ tài khoản, điểm hay thao tác quản trị giữa nhiều thiết bị. Dùng bản máy chủ bên dưới cho lớp học có quản lý tập trung.
 
+### [A2 Key Exam Booster theo chủ đề](https://thanh990522.github.io/ket-builder/#booster)
+
+Chọn **Bài học → Exam Booster · Theo chủ đề**. Lọc theo kỹ năng hoặc tìm tên chủ đề bằng tiếng Anh, tiếng Việt có dấu hoặc không dấu. Phần này gồm 42 hoạt động Exam task từ 42 worksheet của ấn bản 2020, nhóm thành 21 chủ đề. Các bài dùng văn bản trực tiếp và 69 hình minh họa. Mỗi bài có phần khởi động tự kiểm tra, thẻ từ vựng, bài sửa lỗi và Exam tips. Phần khởi động được biên soạn và chọn lọc, chưa bao gồm mọi bài tập phụ trong sách.
+
+- 181 câu tự chấm gồm 90 câu Reading, 75 câu Listening và 16 câu nghe bổ trợ. Các bài trang 22 và 26 có hai phần Reading và Listening, nộp chung. Sáu bài Writing có bài mẫu sau khi nộp. Sáu bài Speaking hỗ trợ thu âm.
+- [Cambridge University Press & Cambridge Assessment](https://www.cambridge.org/a2keybooster) phát hành Classroom Audio cho ấn bản thứ hai dưới dạng tệp ZIP. [Danh mục audio](data/booster/audio/manifest.json) ghi nguồn, thời lượng và mã kiểm tra từng tệp. Các tệp MP3 được tách nguyên vẹn để phát trực tiếp từ website. Track 00 là thông báo bản quyền. Track 01–02 đi kèm bài đọc, Track 03–17 dành cho 15 bài Listening.
+- Mỗi bài dùng số trang bắt đầu làm mã tham chiếu. Trên máy chủ, giáo viên mở **Quản trị → Exam Booster** để đặt hạn và đóng hoặc mở từng bài. Các lượt học tự do không có đồng hồ đếm ngược.
+
 ### Liên kết sau khi đổi tên
 
 Địa chỉ mới là [thanh990522.github.io/ket-builder/](https://thanh990522.github.io/ket-builder/). Với liên kết Homework đã gửi trước đây, thay phần đường dẫn trước dấu `#` bằng địa chỉ mới và giữ nguyên toàn bộ phần từ dấu `#` trở đi. Nếu đã lưu bài trên máy, giáo viên cũng có thể chọn **Homework → Liên kết** để sao chép lại. Học sinh nên mở bằng cùng trình duyệt và hồ sơ đã dùng để làm bài.

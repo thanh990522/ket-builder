@@ -1,0 +1,47 @@
+{
+  "conversation": {
+    "intro": "You will hear James talking to his friend Susan about his holiday.",
+    "questions": [
+      {
+        "prompt": "How long is James’s holiday?",
+        "choices": [
+          "one week",
+          "two weeks",
+          "three weeks"
+        ]
+      },
+      {
+        "prompt": "Where is James flying to first?",
+        "choices": [
+          "Manchester",
+          "Miami",
+          "Paris"
+        ]
+      },
+      {
+        "prompt": "Where did Susan go in January?",
+        "choices": [
+          "Canada",
+          "Mexico",
+          "the USA"
+        ]
+      },
+      {
+        "prompt": "How does James feel about the flight to Miami?",
+        "choices": [
+          "It will be too long.",
+          "He will feel tired after it.",
+          "He will use the time to sleep."
+        ]
+      },
+      {
+        "prompt": "Where at the airport will Susan meet James?",
+        "choices": [
+          "in the car park",
+          "in the arrivals hall",
+          "in the bus station"
+        ]
+      }
+    ]
+  }
+}

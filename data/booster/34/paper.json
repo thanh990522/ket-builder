@@ -1,0 +1,38 @@
+{
+  "cloze": {
+    "title": "Better ways to travel",
+    "text": "Millions of us use our cars every day to get to work, college or school. Travelling by car is fast and comfortable, but not # for the world around us. So what should we do? One possibility is to # car journeys. If you have neighbours who need to travel to the same # as you, why not go together in one car? Two or three people travelling together is a more intelligent idea than two or three cars # the same journey with only one person in each car. Of course, cars are not the only way to travel. It’s usually possible to travel by bus, tram or train, # in a town or city. And if your journey is short, what about walking or going by bike? You’ll get fit and # money too!",
+    "choices": [
+      [
+        "good",
+        "well",
+        "better"
+      ],
+      [
+        "add",
+        "share",
+        "join"
+      ],
+      [
+        "trip",
+        "map",
+        "place"
+      ],
+      [
+        "bringing",
+        "making",
+        "getting"
+      ],
+      [
+        "absolutely",
+        "really",
+        "especially"
+      ],
+      [
+        "save",
+        "hold",
+        "keep"
+      ]
+    ]
+  }
+}

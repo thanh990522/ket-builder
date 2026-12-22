@@ -1,0 +1,68 @@
+.tabs.courses { margin-bottom: 20px }
+.boost-toolbar { flex-wrap: wrap; margin: 25px 0; gap: 12px }
+.boost-search {
+  display: flex; align-items: center; gap: 10px; border-radius: 13px; padding: 0 15px;
+  background: white; border: 1px solid var(--border); color: var(--muted); min-width: min(100%, 300px);
+}
+.booster .boost-search input[type=search] { border: 0; padding: 11px 0; font-size: 14px; color: var(--ink); min-width: 0 }
+.boost-search input:focus { outline: none }
+.boost-search:focus-within { border-color: var(--teal) }
+.boost-count { margin: 0 0 16px; flex-wrap: wrap }
+.boost-count span { color: #087462; display: flex; align-items: center; gap: 7px; font-size: 13px }
+.boost-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start }
+.boost-topic { padding: 0 18px 5px }
+.boost-title { display: flex; gap: 12px; align-items: center; padding: 20px 0 17px }
+.boost-title > span { padding: 12px; background: var(--mint); border-radius: 14px; color: #06735f }
+.boost-title h3 { font-size: 17px; margin-bottom: 2px }
+.boost-topic:nth-child(4n+2) .boost-title > span { color: #3b62a2; background: #e9f1ff }
+.boost-topic:nth-child(4n+3) .boost-title > span { color: #ac551b; background: #fff0db }
+.boost-topic:nth-child(4n) .boost-title > span { color: #7350a6; background: #f1ecff }
+.boost-topic .boost-row {
+  display: flex; justify-content: flex-start; text-align: left; width: 100%; padding: 14px 0;
+  border-top: 1px solid var(--border); gap: 6px; color: var(--muted);
+}
+.boost-row > span { margin-right: auto }
+.boost-row strong { font-size: 14px; font-weight: 600 }
+.boost-row small { display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 12px; margin-top: 4px }
+.boost-row .boost-done, .boost-row:enabled:hover strong, .boost-row:enabled:hover > svg { color: #007660 }
+.boost-row > small { white-space: nowrap }
+.boost-row .boost-resume { color: #9a540a }
+.boost-credit { margin-top: 25px; font-size: 12px; color: var(--muted) }
+.boost-credit a { text-decoration: underline }
+.boost-warmup { padding: 0 20px; margin-bottom: 18px }
+.boost-warmup summary {
+  display: flex; align-items: center; gap: 9px; padding: 15px 0; cursor: pointer; font-weight: 600;
+  color: #006f61; list-style: none;
+}
+.boost-warmup summary::-webkit-details-marker { display: none }
+.boost-warmup summary svg:last-child { margin-left: auto }
+.boost-warmup[open] summary svg:last-child { transform: rotate(90deg) }
+.boost-exercise { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; padding: 4px 0 20px }
+.boost-exercise p { margin: 8px 0; line-height: 1.6 }
+.boost-exercise .actions { flex-wrap: wrap; gap: 10px }
+.boost-exercise ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.6 }
+.boost-exercise .soft.hit { color: white; background: #007663 }
+.boost-exercise .soft.miss { color: #9d3920; background: #ffede8 }
+.boost-words { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px }
+.boost-words button { border: 1px solid #d8e5ed; border-radius: 11px; padding: 12px 8px; background: #f5f9fc }
+.boost-words button[aria-pressed=true] { background: var(--mint); color: #056c5e }
+.boost-sample { padding: 18px; border-radius: 12px; margin-top: 15px; background: #f2faf8; line-height: 1.7 }
+@media (max-width: 1080px) {
+  .boost-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width: 840px) {
+  .boost-search { width: 100% }
+  .boost-toolbar .tabs { order: 2 }
+}
+@media (max-width: 720px) {
+  .boost-grid, .boost-exercise { grid-template-columns: minmax(0,1fr) }
+  .tabs.courses button, .boost-toolbar .tabs button { padding-inline: 10px; gap: 5px; font-size: 12px }
+  .boost-count h2 { font-size: 19px }
+  .booster .boost-search input[type=search] { font-size: 16px }
+  .boost-warmup { padding-inline: 14px }
+}
+@media (max-width: 400px) {
+  .tabs.courses button svg { display: none }
+  .tabs.courses button { padding-inline: 7px }
+  .boost-toolbar .tabs button { padding-inline: 6px; font-size: 11px }
+}

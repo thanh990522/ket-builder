@@ -1,0 +1,47 @@
+{
+  "conversation": {
+    "intro": "You will hear Jack talking to his friend Martin about music.",
+    "questions": [
+      {
+        "prompt": "What is the name of Martin’s music teacher?",
+        "choices": [
+          "Harry",
+          "Peter",
+          "Steve"
+        ]
+      },
+      {
+        "prompt": "Martin has music lessons on",
+        "choices": [
+          "Tuesdays.",
+          "Thursdays.",
+          "Saturdays."
+        ]
+      },
+      {
+        "prompt": "How long does Martin practise at the weekend?",
+        "choices": [
+          "1 hour",
+          "2 hours",
+          "3 hours"
+        ]
+      },
+      {
+        "prompt": "Martin likes the music festival because",
+        "choices": [
+          "tickets are free.",
+          "the bands are local.",
+          "there are lots of people there."
+        ]
+      },
+      {
+        "prompt": "Jack will arrive at the music festival",
+        "choices": [
+          "at 6:15.",
+          "at 7:00.",
+          "at 7:45."
+        ]
+      }
+    ]
+  }
+}

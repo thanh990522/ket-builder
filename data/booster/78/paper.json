@@ -1,0 +1,28 @@
+{
+  "match": {
+    "intro": "You will hear Sarah talking to Mike about a picnic. What will each person bring to the picnic?",
+    "example": [
+      "Sarah",
+      "G"
+    ],
+    "label": "People",
+    "items": [
+      "Mike",
+      "Margaret",
+      "John",
+      "Andrea",
+      "Eric"
+    ],
+    "category": "Food and drink",
+    "choices": [
+      "apples",
+      "biscuits",
+      "cakes",
+      "cola",
+      "hamburgers",
+      "ice cream",
+      "sandwiches",
+      "strawberries"
+    ]
+  }
+}

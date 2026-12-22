@@ -34,6 +34,7 @@ import '@fontsource/be-vietnam-pro/700.css'
 import '@fontsource/be-vietnam-pro/800.css'
 import { api, pages, date, score, skills, icons, Empty, Modal, percent, doneSkills, closed } from './common'
 import Grammar from './Grammar'
+import Booster, { CourseTabs } from './Booster'
 import Exam from './Exam'
 import Admin from './Admin'
 import ShareHomework from './ShareHomework'
@@ -518,7 +519,7 @@ export function Progress({ attempts, review, admin = false }) {
   const [type, setType] = useState('all')
   const visible = attempts.filter((a) => type === 'all' || a.kind === type)
   const submitted = attempts.filter((a) => a.finished)
-  const lessonCount = new Set(submitted.filter((a) => a.kind === 'lesson').map((a) => a.activity)).size
+  const submittedCount = kind => new Set(submitted.filter(a => a.kind === kind).map(a => a.activity)).size
   const sum = (key) => submitted.reduce((n, a) => n + a[key], 0)
   const complete = Array.from(
     { length: 8 },
@@ -530,7 +531,8 @@ export function Progress({ attempts, review, admin = false }) {
       {pages && <p>Tiến độ lưu trong trình duyệt này. Chọn Xem lại để tải bảng kết quả từng bài.</p>}
       <div className="grid stats">
         {[
-          ['Bài học đã nộp', lessonCount + '/18'],
+          ['Ngữ pháp', submittedCount('lesson') + '/18'],
+          ['Exam Booster', submittedCount('booster') + '/42'],
           ['Đề luyện đã hoàn thành', complete + '/8'],
           ['Homework đã nộp', submitted.filter((a) => a.kind === 'homework').length],
           ['Tỉ lệ đúng · Câu tự chấm', percent(sum('correct'), sum('total'))],
@@ -545,7 +547,8 @@ export function Progress({ attempts, review, admin = false }) {
       <div className="tabs">
         {Object.entries({
           all: 'Tất cả',
-          lesson: 'Bài học',
+          lesson: 'Ngữ pháp',
+          booster: 'Exam Booster',
           test: 'Luyện đề',
           homework: 'Homework',
         }).map(([id, label]) => (
@@ -559,10 +562,10 @@ export function Progress({ attempts, review, admin = false }) {
         <div key={a.id} className="panel row">
           <div>
             <strong>
-              {a.title} · {skills[a.skill] || 'Grammar'}
+              {a.title}{a.kind !== 'booster' && ' · ' + (skills[a.skill] || 'Grammar')}
             </strong>
             <p>
-              {a.kind === 'test' ? 'Luyện đề' : a.kind === 'lesson' ? 'Bài học' : 'Homework'} ·{' '}
+              {a.kind === 'test' ? 'Luyện đề' : a.kind === 'lesson' ? 'Ngữ pháp' : a.kind === 'booster' ? 'Exam Booster' : 'Homework'} ·{' '}
               {date(a.finished || a.started)}
             </p>
             {a.feedback && <small>Đã có nhận xét</small>}
@@ -582,6 +585,8 @@ export function Progress({ attempts, review, admin = false }) {
 function App() {
   const [state, setState] = useState()
   const linked = useRef()
+  const [course, setCourse] = useState('grammar')
+  const [filters, setFilters] = useState({ skill: 'all', query: '' })
   const [page, setPage] = useState('grammar')
   const [modal, setModal] = useState('')
   const [choice, setChoice] = useState()
@@ -607,6 +612,11 @@ function App() {
         } catch (e) {
           fail(e)
         }
+      }
+      if (location.hash === '#booster') {
+        go('grammar')
+        setCourse('booster')
+        history.replaceState(null, '', location.pathname + location.search)
       }
       if (location.hash === '#collins') {
         go('practice')
@@ -643,13 +653,13 @@ function App() {
     setModal('')
     window.scrollTo(0, 0)
   }
-  async function open(path, body) {
+  async function open(path, body, listen = false) {
     if (busy) return
     setBusy(true)
     try {
       const a = await api(path, body)
       setChoice(null)
-      setExam(a)
+      setExam(listen ? { ...a, openListening: true } : a)
       window.scrollTo(0, 0)
     } catch (e) {
       fail(e)
@@ -662,7 +672,9 @@ function App() {
   async function leave() {
     await refresh()
     setExam(null)
-    window.scrollTo(0, 0)
+    if (page === 'grammar' && exam.kind === 'booster') {
+      requestAnimationFrame(() => document.querySelector('[data-page="' + (-exam.activity) + '"]')?.scrollIntoView({ block: 'center' }))
+    } else window.scrollTo(0, 0)
   }
   async function save(t) {
     try {
@@ -709,7 +721,12 @@ function App() {
               <Homework {...{ state, review, refresh }} choose={setChoice} account={setModal} />
             )}
             {page === 'grammar' && (
-              <Grammar {...{ state, review }} start={(id) => open('start/' + id, {})} />
+              <>
+                <CourseTabs course={course} change={setCourse} />
+                {course === 'booster'
+                  ? <Booster {...{ state, review, filters, setFilters }} start={(id, listen) => open('start/' + id, {}, listen)} />
+                  : <Grammar {...{ state, review }} start={(id) => open('start/' + id, {})} />}
+              </>
             )}
             {page === 'progress' && <Progress attempts={state.attempts} review={review} />}
             {page === 'admin' && state.user.role === 'admin' && (

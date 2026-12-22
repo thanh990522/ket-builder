@@ -1,0 +1,32 @@
+{
+  "notes": {
+    "intro": "You will hear a teacher talking about photography lessons.",
+    "title": "Photography course",
+    "rows": [
+      [
+        "Start",
+        "3rd October"
+      ],
+      [
+        "Day of course during October",
+        "#"
+      ],
+      [
+        "Cost",
+        "£ #"
+      ],
+      [
+        "Month when college is closed",
+        "#"
+      ],
+      [
+        "College office closes in the evening at",
+        "#"
+      ],
+      [
+        "Address",
+        "59 # Street"
+      ]
+    ]
+  }
+}

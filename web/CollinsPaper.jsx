@@ -130,6 +130,7 @@ function Figures({ sources, label, zoom }) {
 function Listening({ paper, part, attempt, question, gap, figure, zoom }) {
   const { ids, num } = part
   const { notes, pictures, conversation, shorts, match } = paper
+  if (part.bonus) return paper.bonus.map(({ prompt, choices }, i) => question(ids[i], prompt, choices))
   if (num === 1) return pictures.map(({ prompt, choices }, i) => {
     const sources = [1, 2, 3].map((k) => figure('l' + (3 * i + k)))
     return (
@@ -205,7 +206,7 @@ function Composition({ paper, part, attempt, question, figure, zoom }) {
       ) : writing ? (
         <article className="cx-article" lang="en">
           <p>{paper.writing.intro}</p>
-          <strong>In your {attempt.test === 5 ? 'note' : 'email'}</strong>
+          {!!paper.writing.points.length && attempt.kind !== 'booster' && <strong>In your {attempt.test === 5 ? 'note' : 'email'}</strong>}
           <ul>{paper.writing.points.map((point) => <li key={point}>{point}</li>)}</ul>
         </article>
       ) : (
@@ -216,22 +217,25 @@ function Composition({ paper, part, attempt, question, figure, zoom }) {
       )}
       <div>
         {question(part.ids[0])}
+        {attempt.sample && <div className="boost-sample"><strong>Bài viết tham khảo</strong><p lang="en">{attempt.sample}</p></div>}
         <small>{pages ? 'Phần tự luận không chấm tự động.' : 'Giáo viên nhận xét phần này.'}</small>
       </div>
     </div>
   )
 }
 
-export default function CollinsPaper({ attempt, part, question, answers, change, showHint, answered, transcript, toggle, player }) {
-  const [paper, loading] = useMaterial(attempt, 'collins', true)
+export default function CollinsPaper({ unit, attempt, part, question, answers, change, showHint, answered, transcript, toggle, player }) {
+  const [paper, loading] = useMaterial(attempt, unit ? 'booster' : 'collins', true)
   const [expanded, setExpanded] = useState(null)
   if (!paper) return loading
   const { ids, skill, num } = part
   const type = skill[0] + num
   const range = ids.length > 1
     ? 'Questions ' + ids[0].slice(1) + '–' + ids.at(-1).slice(1)
-    : skill === 'Writing' ? 'Question ' + ids[0].slice(1) : 'Candidate B'
-  const base = pages ? './data/collins/' + attempt.test + '/' : '/api/figure/' + attempt.id + '/'
+    : skill === 'Writing' ? 'Question ' + ids[0].slice(1) : unit ? (num === 1 ? 'Interview' : 'Discussion') : 'Candidate B'
+  const base = pages
+    ? (unit ? './data/booster/' + unit.page : './data/collins/' + attempt.test) + '/'
+    : '/api/figure/' + attempt.id + '/'
   const props = {
     paper, part, question, attempt,
     figure: (name) => base + name + '.webp',
@@ -249,7 +253,9 @@ export default function CollinsPaper({ attempt, part, question, answers, change,
       <section className={'panel cx-paper cx-' + type} key={type}>
         <div className="cx-heading">
           <div>
-            <span>{skill} · Part {num}</span>
+            <span>{part.bonus ? 'Listening · Bổ trợ' : skill + ' · Part ' + num}
+              {unit && ' · Exam Booster · tr. ' + unit.page + '–' + (unit.page + 1)}
+            </span>
             <h2 lang="en">{range}</h2>
           </div>
           {toggle}
@@ -272,7 +278,10 @@ export default function CollinsPaper({ attempt, part, question, answers, change,
           )}
         </div>
         <p className="cx-instructions" lang="en">
-          {instruction[type] || 'For each question, choose the correct answer.'}
+          {part.bonus ? (part.options ? 'Listen to the conversations. Are the sentences true or false?'
+            : 'Listen to the conversations and answer the questions.') :
+            unit && skill === 'Speaking' ? (num === 1 ? 'Answer the questions about yourself.' : 'Discuss the pictures and answer the questions.') :
+            instruction[type] || 'For each question, choose the correct answer.'}
         </p>
         <div className="cx-body">
           {skill === 'Reading' ? <Reading {...props} /> :

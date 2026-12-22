@@ -1,0 +1,32 @@
+{
+  "notes": {
+    "intro": "You will hear a woman talking about renting a boat for a holiday.",
+    "title": "Riverboat Holidays",
+    "rows": [
+      [
+        "Name of boat",
+        "Moonlight"
+      ],
+      [
+        "Boat is for",
+        "between two and # people"
+      ],
+      [
+        "Dates available this year",
+        "1st–31st #"
+      ],
+      [
+        "Total cost",
+        "£ # per week"
+      ],
+      [
+        "Must bring",
+        "#"
+      ],
+      [
+        "Phone number to book",
+        "#"
+      ]
+    ]
+  }
+}

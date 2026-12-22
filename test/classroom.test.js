@@ -33,7 +33,7 @@ test('classroom access, marking, reviews, teacher controls and server deadlines'
   const admin = client(),
     s = client(),
     other = client()
-  for (const request of [admin, s, other]) assert.equal((await request('state')).activities.length, 26)
+  for (const request of [admin, s, other]) assert.equal((await request('state')).activities.length, 68)
   await admin('account', {
     login: 'admin',
     password: readFileSync(dir + '/admin-password.txt', 'utf8').trim(),
@@ -127,4 +127,31 @@ test('classroom access, marking, reviews, teacher controls and server deadlines'
   await admin('admin/activity', { ...state.activities[1], deadline: Date.now() - 10 })
   assert.ok((await s('attempt/' + speak.id)).finished)
   assert.equal((await admin('state')).reports.length, 4)
+
+  const unit = state.activities.find(a => a.id === -22)
+  await admin('admin/activity', { ...unit, open: false })
+  await s('start/-22', {}, 403)
+  await admin('admin/activity', { ...unit, open: true })
+  const travel = await s('start/-22', {})
+  assert.equal(travel.expires, null)
+  assert.equal(travel.script, undefined)
+  const paper = await s('material/' + travel.id + '/booster')
+  assert.equal(paper.bonus.length, 8)
+  await other('booster/' + travel.id + '/audio', undefined, 404)
+  assert.ok((await s('booster/' + travel.id + '/audio')).byteLength > 100000)
+  await s('attempt/' + travel.id, { answers: { L9: 'B' }, revision: 0 }, 400)
+  const marked = await s('attempt/' + travel.id, { answers: { R1: 'C', L2: 'B' }, revision: 0, submit: true })
+  assert.equal(marked.total, 15)
+  assert.equal(marked.correct, 2)
+  assert.equal(marked.script.hints.length, 8)
+  assert.equal((await admin('attempt/' + travel.id)).result.R1.ok, true)
+  const boosterListening = await s('start/-54', {})
+  assert.ok((await s('figure/' + boosterListening.id + '/l15.webp')).byteLength)
+  await admin('admin/activity', { ...state.activities.find(a => a.id === -54), deadline: Date.now() - 10 })
+  assert.equal((await s('attempt/' + boosterListening.id)).total, 5)
+  const essay = await s('start/-42', {})
+  assert.equal(essay.sample, undefined)
+  const essayResult = await s('attempt/' + essay.id, { answers: { W31: 'Hello!' }, revision: 0, submit: true })
+  assert.ok(essayResult.sample.startsWith('Dear Jo'))
+  assert.equal(essayResult.total, 0)
 })

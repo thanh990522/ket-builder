@@ -1351,7 +1351,7 @@ input:disabled {
 }
 @media (min-width: 971px) {
   .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 .batch-tracks {

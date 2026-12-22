@@ -1,0 +1,82 @@
+{
+  "profiles": {
+    "title": "My last holiday",
+    "names": [
+      "Max",
+      "Felipe",
+      "Nikhil"
+    ],
+    "texts": [
+      "I went on holiday with my friends. The flight was fine, but it took two hours by bus to get to the hotel – I didn’t enjoy that! The hotel was noisy and the staff weren’t friendly, but it didn’t matter because we spent all our time on the beach, a short walk away. We tried lots of new dishes in the restaurants in the town. It was hard to sleep with such high temperatures, but we had a fantastic time, and the best thing was, we spent almost nothing once we arrived!",
+      "The drive to our hotel from the airport was along lovely country roads. The hotel my wife and I stayed in was quite expensive. The people who worked there were wonderful, but I wasn’t so sure about the hotel restaurant – the desserts were fine, but the main courses weren’t very good. It was cloudy and rainy most days, but it didn’t matter at all because we went to walk in the countryside, not to lie on a beach.",
+      "My family and I drove across the USA last year. We stayed in lots of different hotels. I don’t know how much we spent because my parents paid. There was a lot of driving, but my dad enjoyed that. The weather was fantastic, and I couldn’t believe the differences in what people ate from place to place. It was good to be with the family, because there was always someone to talk to, or to do things with."
+    ],
+    "questions": [
+      "Who was surprised about the variety of food on holiday?",
+      "Who thought that part of their journey was too long?",
+      "Who liked travelling with a group of people?",
+      "Who was happy with the cost of their holiday?",
+      "Who thought the hotel staff were good?",
+      "Who says that the weather was a problem at times?",
+      "Who was unhappy with some of the food they ate?"
+    ]
+  },
+  "bonus": [
+    {
+      "prompt": "The woman needs to drive north to get to the airport.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "prompt": "The man needs to go straight on at the roundabout.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "prompt": "The restaurant is a long way from the hotel.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "prompt": "The man knows a faster way to get to the beach.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "prompt": "The man and the woman need to go south.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "prompt": "The man and the woman need to turn left to get to the market.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "prompt": "The hotel is on the road where the man already is.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "prompt": "The woman needs to turn right immediately.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    }
+  ]
+}

@@ -16,6 +16,8 @@ import {
   BookOpen,
 } from 'lucide-react'
 import { api, pages, icons, Modal, score, date, closed } from './common'
+import { boosters, boosterParts } from '../data/booster'
+import { Warmup } from './Booster'
 import CollinsPaper from './CollinsPaper'
 import CollinsPlayer from './CollinsPlayer'
 import { reportCSV } from './sharing'
@@ -24,6 +26,7 @@ import decks from '../data/decks.json'
 
 const sequence = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
 function partsFor(attempt) {
+  if (attempt.kind === 'booster') return boosterParts(boosters[attempt.activity])
   if (attempt.book) {
     const { book } = attempt
     return [
@@ -76,7 +79,7 @@ function partsFor(attempt) {
   add('Speaking', 2, 2, 2, null, 7)
   return parts
 }
-function AudioPlayer({ n, attemptId }) {
+function AudioPlayer({ n, attemptId, src }) {
   const player = useRef()
   const [speed, setSpeed] = useState(1)
   const [error, setError] = useState(false)
@@ -88,14 +91,14 @@ function AudioPlayer({ n, attemptId }) {
     <div className="audio-box">
       <div className="between">
         <strong>Track {n}</strong>
-        <small>Bản thu giáo viên</small>
+        <small>{src ? 'Cambridge · Exam Booster' : 'Bản thu giáo viên'}</small>
       </div>
       <audio
         ref={player}
         controls
         preload="metadata"
         onError={() => setError(true)}
-        src={'/api/media/' + attemptId + '/audio/' + n}
+        src={src || '/api/media/' + attemptId + '/audio/' + n}
       />
       {error && <p className="error">Không thể tải bản nghe. Hãy tải lại trang.</p>}
       <div className="between controls">
@@ -149,7 +152,7 @@ function Transcript({ script, part }) {
   })
   return (
     <article className="transcript">
-      <h3>{part.skill === 'Speaking' ? 'Hội thoại mẫu' : 'Lời thoại · Listening Part ' + part.num}</h3>
+      <h3>{part.bonus ? 'Lời thoại · Track ' + part.track : part.skill === 'Speaking' ? 'Hội thoại mẫu' : 'Lời thoại · Listening Part ' + part.num}</h3>
       {blocks}
       {script.text.slice(start)}
     </article>
@@ -343,13 +346,14 @@ function Question({ id, part, prompt, choices, value, change, attempt, checks, f
 
 export default function Exam({ initial, state, leave, fail, start }) {
   const [attempt, setAttempt] = useState(initial)
+  const unit = boosters[attempt.activity]
   const parts = partsFor(attempt)
   const { book, finished } = attempt
   const previousPosition = 'keyup-position-' + attempt.id
   const position = book ? 'keyup-slide-' + attempt.id : previousPosition
   const [index, setIndex] = useState(() => {
     if (book && initial.openSlides) return 0
-    if (finished) return Math.max(0, parts.findIndex((p) => p.track || p.skill === 'Practice'))
+    if (finished || initial.openListening) return Math.max(0, parts.findIndex((p) => p.track || p.skill === 'Practice'))
     let saved = Number(localStorage.getItem(position))
     if (book && localStorage.getItem(position) === null) {
       // Preserve the current exercise when upgrading from the page-based reader.
@@ -491,17 +495,17 @@ export default function Exam({ initial, state, leave, fail, start }) {
       setBusy(false)
     }
   }
-  const track = part.track ? (attempt.test - 1) * 7 + part.track : null
+  const track = unit ? part.track : part.track ? (attempt.test - 1) * 7 + part.track : null
   function downloadReport() {
     const file = new Blob([reportCSV(attempt, parts)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
-    link.download = 'KET-Builder-' + (book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
+    link.download = 'KET-Builder-' + (unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
   }
   const time = [Math.floor(seconds / 60), seconds % 60].map((n) => String(n).padStart(2, '0')).join(':')
-  const script = attempt.scripts?.[part.track - 1]
+  const script = unit ? part.track && attempt.script : attempt.scripts?.[part.track - 1]
   function showHint(id) {
     setView('script')
     requestAnimationFrame(() => {
@@ -513,6 +517,10 @@ export default function Exam({ initial, state, leave, fail, start }) {
   }
   const nextLesson =
     book && state.activities.find((a) => a.lesson === book.id + 1 && !closed(a, state.now))
+  const nextUnit = unit?.topic.pages.slice(unit.topic.pages.indexOf(unit.page) + 1)
+    .map(page => state.activities.find(a => a.id === -page))
+    .find(a => a && !closed(a, state.now) &&
+      !state.attempts.some(x => x.activity === a.id && x.finished))
   const partTitle = 'Part '
   function question(id, prompt, choices) {
     return (
@@ -572,11 +580,17 @@ export default function Exam({ initial, state, leave, fail, start }) {
               <h3>
                 {teacher ? attempt.name : 'Kết quả'} · {score(attempt)}
               </h3>
-              {book && !teacher && (
+              {(book || unit) && !teacher && (
                 <div className="actions">
                   {!closed(item, state.now) && (
                     <button className="soft" onClick={() => start(item.id)}>
                       Học lại
+                    </button>
+                  )}
+                  {nextUnit && (
+                    <button className="primary" onClick={() => start(nextUnit.id)}>
+                      {nextUnit.skill} {boosters[nextUnit.id].num}
+                      <ArrowRight size={16} />
                     </button>
                   )}
                   {nextLesson && (
@@ -645,7 +659,8 @@ export default function Exam({ initial, state, leave, fail, start }) {
           />
         ) : (
           <>
-            <div className="exam-nav">
+            {unit && !finished && <Warmup unit={unit} />}
+            {(!unit || parts.length > 1) && <div className="exam-nav">
               <div className="tabs">
                 {keys.map((s) => {
                   const Icon = icons[s] || BookOpen
@@ -657,12 +672,12 @@ export default function Exam({ initial, state, leave, fail, start }) {
                       onClick={() => move(parts.findIndex((p) => p.skill === s))}
                     >
                       <Icon size={17} />
-                      {s}
+                      {s}{unit && (s === 'Listening' ? ' · Track ' + unit.track : ' · Part ' + unit.num)}
                     </button>
                   )
                 })}
               </div>
-              <div className="steps">
+              {!unit && <div className="steps">
                 <small>{partTitle}</small>
                 {parts.map((p, i) =>
                   p.skill !== part.skill ? null : (
@@ -685,10 +700,10 @@ export default function Exam({ initial, state, leave, fail, start }) {
                     </button>
                   ),
                 )}
-              </div>
-            </div>
+              </div>}
+            </div>}
             <CollinsPaper
-              {...{ attempt, part, question, answers, change, showHint, answered }}
+              {...{ unit, attempt, part, question, answers, change, showHint, answered }}
               transcript={script && view === 'script' && <Transcript script={script} part={part} />}
               toggle={script && (
                 <button className="link" onClick={() => setView(view === 'script' ? 'page' : 'script')}>
@@ -696,7 +711,10 @@ export default function Exam({ initial, state, leave, fail, start }) {
                 </button>
               )}
               player={
-                part.skill === 'Listening' && !state.tracks.includes(track) ? (
+                unit ? track && (
+                  <AudioPlayer n={track} key={track}
+                    src={pages ? './data/booster/audio/' + track + '.mp3' : '/api/booster/' + attempt.id + '/audio'} />
+                ) : part.skill === 'Listening' && !state.tracks.includes(track) ? (
                   <CollinsPlayer
                     key={finished ? 'review' : 'practice'}
                     test={attempt.test}
@@ -719,6 +737,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
             <div className="between pager">
               <button
                 className="soft"
+                style={unit && !index ? { visibility: 'hidden' } : undefined}
                 disabled={index === 0 || recording}
                 onClick={() => move(index - 1)}
               >
@@ -727,7 +746,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
               </button>
               {index < parts.length - 1 ? (
                 <button className="primary" disabled={recording} onClick={() => move(index + 1)}>
-                  Tiếp theo
+                  {unit ? 'Làm bài nghe' : 'Tiếp theo'}
                   <ChevronRight size={16} />
                 </button>
               ) : (
@@ -750,6 +769,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
         >
           <div className="stack">
             <p>
+              {unit && parts.length > 1 && <strong>Bài này gồm cả Reading và Listening. </strong>}
               Bạn đã trả lời {count}/{ids.length} câu.{' '}
               {count < ids.length ? 'Câu bỏ trống ở phần chấm tự động sẽ tính sai.' : ''}{' '}
               {attempt.kind === 'homework' ? 'Bạn chỉ được nộp một lần.' : ''}

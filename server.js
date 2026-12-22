@@ -4,10 +4,12 @@ import { DatabaseSync } from 'node:sqlite'
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { boosters, boosterParts, gradeBooster } from './data/booster.js'
 import { grade } from './data/keys.js'
 
 import { lessons, evaluateLesson } from './data/grammar.js'
 
+const boosterAnswers = JSON.parse(readFileSync('data/booster/answers.json'))
 const recordings = JSON.parse(readFileSync('data/listening.json'))
 const scripts = JSON.parse(readFileSync('data/scripts.json'))
 const app = express()
@@ -64,6 +66,12 @@ for (const [id, l] of Object.entries(lessons)) {
     "INSERT OR IGNORE INTO activities(id,kind,title,skill,open) VALUES(?,'lesson',?,'Grammar',1)",
     Number(id),
     l.title,
+  )
+}
+for (const { id, title, skill } of Object.values(boosters)) {
+  run(
+    "INSERT OR IGNORE INTO activities(id,kind,title,skill,open) VALUES(?,'booster',?,?,1)",
+    id, title, skill,
   )
 }
 function check(condition, message, status = 400) {
@@ -152,6 +160,7 @@ const attemptQuery = `SELECT attempts.*,activities.kind,activities.test,activiti
   activities.deadline,users.name,users.login FROM attempts
   JOIN activities ON activity=activities.id JOIN users ON user=users.id`
 function evaluate(a, answers) {
+  if (a.kind === 'booster') return gradeBooster(boosterAnswers[-a.activity], answers)
   return a.kind === 'lesson' ? evaluateLesson(a.activity, answers) : grade(a.test, a.skill, answers)
 }
 function finalize(a, time) {
@@ -200,6 +209,10 @@ function details(a) {
   a.recordings = all('SELECT part FROM recordings WHERE attempt=?', a.id).map((x) => x.part)
   if (a.finished) {
     a.result = evaluate(a, a.answers)
+    if (a.kind === 'booster') {
+      const { script, sample } = boosterAnswers[-a.activity]
+      Object.assign(a, { script, sample })
+    }
     if (a.test)
       a.scripts = scripts
         .slice((a.test - 1) * 7, a.test * 7)
@@ -214,7 +227,7 @@ app.get('/api/state', (req, res) => {
   const { id, role } = req.user
   const admin = role === 'admin'
   const activities = all(
-    'SELECT * FROM activities WHERE student IS NULL OR student=? OR ? ORDER BY id',
+    'SELECT * FROM activities WHERE student IS NULL OR student=? OR ? ORDER BY id < 0, abs(id)',
     id,
     Number(admin),
   )
@@ -264,7 +277,7 @@ app.post('/api/start/:id', (req, res) => {
   available(a)
   const skill = a.kind === 'test' ? req.body.skill : a.skill
   check(
-    lessons[a.id] || (a.test && ['all', 'Reading', 'Listening', 'Writing', 'Speaking'].includes(skill)),
+    lessons[a.id] || boosters[a.id] || (a.test && ['all', 'Reading', 'Listening', 'Writing', 'Speaking'].includes(skill)),
     'Kỹ năng không hợp lệ.',
   )
   if (a.kind === 'homework') {
@@ -301,9 +314,10 @@ app.post('/api/attempt/:id', (req, res) => {
   available(a)
   const { answers, revision, submit } = req.body
   check(revision === a.revision, 'Bài đã thay đổi ở cửa sổ khác. Hãy tải lại trang.', 409)
-  const valid = new Set(Object.keys(lessons[a.activity]?.keys ?? evaluate(a, {})))
-  if (['all', 'Writing'].includes(a.skill)) valid.add('W31').add('W32')
-  if (['all', 'Speaking'].includes(a.skill)) valid.add('S1').add('S2')
+  const unit = boosters[a.activity]
+  const valid = new Set(unit ? boosterParts(unit).flatMap(p => p.ids) : Object.keys(lessons[a.activity]?.keys ?? evaluate(a, {})))
+  if (!unit && ['all', 'Writing'].includes(a.skill)) valid.add('W31').add('W32')
+  if (!unit && ['all', 'Speaking'].includes(a.skill)) valid.add('S1').add('S2')
   check(
     answers &&
       Object.entries(answers).every(
@@ -467,14 +481,22 @@ app.get('/api/media/:id/:type/:n', (req, res) => {
     check(false, 'Không tìm thấy nội dung.', 404)
   }
 })
+app.get('/api/booster/:id/audio', (req, res) => {
+  const a = attempt(req)
+  if (!a.finished) available(a)
+  const track = boosters[a.activity]?.track
+  check(track, 'Bài này không có bản nghe.', 404)
+  res.sendFile(resolve('data/booster/audio', track + '.mp3'))
+})
 app.get('/api/figure/:id/:file', (req, res) => {
   const a = attempt(req)
   if (!a.finished) available(a)
   const { file } = req.params
-  check(a.test && /^(l([1-9]|1[0-5])|s[1-5]|w[1-3])\.webp$/.test(file), 'Không tìm thấy hình.', 404)
+  const page = boosters[a.activity]?.page
+  check((a.test || page) && /^(l([1-9]|1[0-5])|s[1-5]|w[1-3])\.webp$/.test(file), 'Không tìm thấy hình.', 404)
   const skill = { l: 'Listening', s: 'Speaking', w: 'Writing' }[file[0]]
   check(a.skill === 'all' || a.skill === skill, 'Hình không thuộc bài.', 403)
-  const path = resolve('data/collins', String(a.test), file)
+  const path = page ? resolve('data/booster', String(page), file) : resolve('data/collins', String(a.test), file)
   check(existsSync(path), 'Không tìm thấy hình.', 404)
   res.sendFile(path)
 })
@@ -501,6 +523,10 @@ app.post(
 )
 app.get('/api/material/:id/:name', (req, res) => {
   const a = attempt(req)
+  if (req.params.name === 'booster' && boosters[a.activity]) {
+    if (!a.finished) available(a)
+    return res.sendFile(resolve('data/booster', String(-a.activity), 'paper.json'))
+  }
   if (req.params.name === 'collins' && a.test) {
     if (!a.finished) available(a)
     const paper = JSON.parse(readFileSync(resolve('data/collins', String(a.test), 'paper.json')))
@@ -551,7 +577,8 @@ app.post('/api/voice/:id/:part', express.raw({ type: 'audio/*', limit: '25mb' })
     a.user === req.user.id &&
       !a.finished &&
       ['all', 'Speaking'].includes(a.skill) &&
-      ['S1', 'S2'].includes(part),
+      ['S1', 'S2'].includes(part) &&
+      (a.kind !== 'booster' || part === 'S' + boosters[a.activity].num),
     'Không thể ghi âm.',
     403,
   )

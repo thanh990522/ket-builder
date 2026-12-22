@@ -1,0 +1,44 @@
+{
+  "shorts": [
+    {
+      "prompt": "You will hear two friends talking about the man’s new apartment. What did he buy for his new apartment?",
+      "choices": [
+        "bookshelves",
+        "an armchair",
+        "curtains"
+      ]
+    },
+    {
+      "prompt": "You will hear a boy leaving a message for his mother. Where is the cake?",
+      "choices": [
+        "on the table",
+        "in the fridge",
+        "on the cooker"
+      ]
+    },
+    {
+      "prompt": "You will hear a woman talking to her daughter Jodie. Where is Jodie’s grandfather now?",
+      "choices": [
+        "in the garden",
+        "in the living room",
+        "in the garage"
+      ]
+    },
+    {
+      "prompt": "You will hear a woman talking about her office at home. What will the woman move?",
+      "choices": [
+        "a lamp",
+        "a desk",
+        "a cupboard"
+      ]
+    },
+    {
+      "prompt": "You will hear a man and a woman talking at home. What is broken?",
+      "choices": [
+        "a clock",
+        "a radio",
+        "a television"
+      ]
+    }
+  ]
+}

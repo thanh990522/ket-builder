@@ -1,0 +1,44 @@
+{
+  "shorts": [
+    {
+      "prompt": "You will hear two friends talking about going to the theatre. How will the woman travel to the theatre?",
+      "choices": [
+        "by car",
+        "on foot",
+        "in a taxi"
+      ]
+    },
+    {
+      "prompt": "You will hear a boy talking about a book he has just read. What did he think about the book?",
+      "choices": [
+        "It was funny.",
+        "It was strange.",
+        "It was exciting."
+      ]
+    },
+    {
+      "prompt": "You will hear two friends agreeing where to meet before a concert. Where will they meet?",
+      "choices": [
+        "at the café",
+        "at the ticket office",
+        "at the entrance"
+      ]
+    },
+    {
+      "prompt": "You will hear a woman describing her job. What is her job?",
+      "choices": [
+        "tour guide",
+        "coach driver",
+        "hotel receptionist"
+      ]
+    },
+    {
+      "prompt": "You will hear a teacher talking to her class. What does she want the class to do?",
+      "choices": [
+        "read something",
+        "draw something",
+        "write something"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "match": {
+    "intro": "You will hear Tanya talking to a friend about a sports camp. Which sport did each person try?",
+    "example": [
+      "Tanya",
+      "B"
+    ],
+    "label": "People",
+    "items": [
+      "Chris",
+      "Gina",
+      "Tom",
+      "Emma",
+      "Harry"
+    ],
+    "category": "Sports",
+    "choices": [
+      "basketball",
+      "climbing",
+      "golf",
+      "horse riding",
+      "sailing",
+      "swimming",
+      "tennis",
+      "windsurfing"
+    ]
+  }
+}

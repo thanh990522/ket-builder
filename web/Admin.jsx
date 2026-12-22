@@ -6,6 +6,7 @@ import { api, skills, Modal, Empty, Deadline } from './common'
 
 const sections = {
   lesson: 'Bài học',
+  booster: 'Exam Booster',
   test: 'Luyện đề',
   homework: 'Homework',
   students: 'Học sinh',
@@ -378,7 +379,7 @@ export default function Admin({ state, review, refresh, fail, Progress }) {
         )
       ) : (
         <>
-          {section !== 'test' && (
+          {!['test', 'booster'].includes(section) && (
             <div className="between">
               <h3>
                 {items.length} {section === 'lesson' ? 'bài học' : 'bài đã tạo'}

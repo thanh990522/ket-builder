@@ -1,0 +1,80 @@
+{
+  "article": {
+    "title": "Zack, age 14",
+    "paragraphs": [
+      "My name’s Zack and I’m 14. This summer my dad and I travelled to Tanzania to climb Mount Kilimanjaro, Africa’s highest mountain. My dad and I have climbed many mountains in Scotland since I was little, but, at 5,895 metres, Kilimanjaro was higher than anything I’d done before. Planning the trip took months, including a few weeks training in the mountains of Switzerland.",
+      "Over 20,000 people climb Kilimanjaro every year. Some do it because the countryside is very interesting, going from rainforest to snow at the top. Our reason was that you can get to the top without ropes and special climbing kit. There are also few storms on the mountain, but we only learnt that later.",
+      "Some UK travel companies only take people older than fifteen up Kilimanjaro. I thought this was strange because the youngest person to climb it was only seven. But a company in Tanzania with experience of climbing with kids allowed us to book their trip.",
+      "Climbing above 4,000 metres can be difficult because some people get terrible headaches. I was fine, but others in our group were sick, including Dad, so I had to look after him as we got near the top. The other problem was he lost his gloves. His hands got so cold, he couldn’t feel them. This was dangerous, so I gave him my socks to keep his hands warm.",
+      "It took us six days altogether and it was my best experience ever. I’d do it again tomorrow."
+    ],
+    "questions": [
+      {
+        "prompt": "Where did Zack and his dad practise before climbing Kilimanjaro?",
+        "choices": [
+          "Scotland",
+          "Switzerland",
+          "Tanzania"
+        ]
+      },
+      {
+        "prompt": "Why did Zack and his dad want to climb Kilimanjaro?",
+        "choices": [
+          "Not much equipment is needed.",
+          "The countryside is beautiful.",
+          "There aren’t storms on the mountain."
+        ]
+      },
+      {
+        "prompt": "What problem was there with booking the trip?",
+        "choices": [
+          "Not many UK companies offer climbing holidays.",
+          "It was hard to book with Tanzanian travel companies.",
+          "Some travel companies thought Zack wasn’t old enough."
+        ]
+      },
+      {
+        "prompt": "What does Zack say about some of the other people in their group?",
+        "choices": [
+          "They were surprised by how cold it was.",
+          "They became ill as they climbed the mountain.",
+          "They weren’t wearing the right clothes for climbing."
+        ]
+      },
+      {
+        "prompt": "What is the best title for this article?",
+        "choices": [
+          "A difficult trip for me",
+          "My dad’s first big climb",
+          "Helping my dad on the mountain"
+        ]
+      }
+    ]
+  },
+  "bonus": [
+    {
+      "prompt": "When will they go shopping?"
+    },
+    {
+      "prompt": "Do the speakers agree with each other?"
+    },
+    {
+      "prompt": "Does the man like his new phone?"
+    },
+    {
+      "prompt": "What time will they leave?"
+    },
+    {
+      "prompt": "Did the woman like the film?"
+    },
+    {
+      "prompt": "What do they decide to eat?"
+    },
+    {
+      "prompt": "What will the man wear?"
+    },
+    {
+      "prompt": "Does the man prefer his laptop or the woman’s laptop?"
+    }
+  ]
+}

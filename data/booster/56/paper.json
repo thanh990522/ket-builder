@@ -1,0 +1,19 @@
+{
+  "pictures": [
+    {
+      "prompt": "Which bus goes to the supermarket?"
+    },
+    {
+      "prompt": "What time does the shop close?"
+    },
+    {
+      "prompt": "Which T-shirt does the woman buy?"
+    },
+    {
+      "prompt": "What time does the bookshop close on Saturday?"
+    },
+    {
+      "prompt": "What did the man buy?"
+    }
+  ]
+}

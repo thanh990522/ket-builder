@@ -12,7 +12,8 @@ export default function useMaterial(attempt, name, enabled) {
     let active = true
     async function load() {
       if (!pages) return api('material/' + attempt.id + '/' + name)
-      const path = name === 'collins' ? 'collins/' + attempt.test + '/paper' : name + '/' + lesson
+      const path = name === 'booster' ? 'booster/' + (-attempt.activity) + '/paper'
+        : name === 'collins' ? 'collins/' + attempt.test + '/paper' : name + '/' + lesson
       const res = await fetch('./data/' + path + '.json')
       if (!res.ok) throw new Error('Không tải được nội dung bài học.')
       return res.json()
@@ -24,7 +25,7 @@ export default function useMaterial(attempt, name, enabled) {
       if (active) setError(e.message)
     })
     return () => { active = false }
-  }, [enabled, name, lesson, attempt.test, attempt.id, reload, data])
+  }, [enabled, name, lesson, attempt.test, attempt.activity, attempt.id, reload, data])
   return [data, error ? (
     <p role="alert">{error} <button className="link" onClick={() => setReload(reload + 1)}>Thử lại</button></p>
   ) : <p role="status">Đang tải…</p>]

@@ -1,0 +1,58 @@
+{
+  "notices": [
+    {
+      "notice": "MOTORWAY CAFÉ\nPlease pay for hot drinks at cash desk, collect receipt and give it to serving staff, who will prepare your drink immediately.",
+      "prompt": "",
+      "choices": [
+        "If you’re only buying hot drinks, please pay in cash.",
+        "The waiters will tell you how much to pay for your hot drinks.",
+        "Collect your hot drinks after you have paid for them."
+      ]
+    },
+    {
+      "notice": "DENTIST\nAsk the receptionist for our price list. Appointments sometimes available on the day.",
+      "prompt": "What does this notice say?",
+      "choices": [
+        "There are still some appointments available for today.",
+        "The dentist may see you if you haven’t booked an appointment.",
+        "When you book an appointment, we can’t tell you how much it will cost."
+      ]
+    },
+    {
+      "notice": "TOURIST OFFICE\nFree guidebooks and maps – ask inside. Tours can also be booked here.",
+      "prompt": "",
+      "choices": [
+        "Buy a guidebook from the tourist office.",
+        "Collect a map from the tourist office.",
+        "Tours leave from the tourist office."
+      ]
+    },
+    {
+      "notice": "To: All students\nPlease return all books before the summer holiday. Speak to me if you think you have lost any books.\nMrs Deeks, School Library",
+      "prompt": "",
+      "choices": [
+        "See Mrs Deeks if you can’t find the books you borrowed.",
+        "Tell Mrs Deeks if you plan to keep your library books until next term.",
+        "Speak to Mrs Deeks if you don’t know what to read during the holiday."
+      ]
+    },
+    {
+      "notice": "City Theatre\nWe cannot change your seats after you have booked tickets.",
+      "prompt": "What can’t theatre customers do?",
+      "choices": [
+        "choose where they sit before they book",
+        "get their money back on tickets",
+        "ask for different seats after they’ve paid"
+      ]
+    },
+    {
+      "notice": "James,\nThe new shopping centre’s really big. You could spend the whole day there and not see all the shops. Let’s meet there next Saturday.\nDan 7:16 p.m.",
+      "prompt": "",
+      "choices": [
+        "Dan doesn’t think they’ll visit every shop in the shopping centre on Saturday.",
+        "Dan doesn’t think James will like the size of the shopping centre.",
+        "Dan doesn’t know how to get to the shopping centre."
+      ]
+    }
+  ]
+}

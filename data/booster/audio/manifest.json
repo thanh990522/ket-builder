@@ -1,0 +1,114 @@
+{
+  "source": "https://www.cambridge.org/a2keybooster",
+  "archive": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/files/5515/7000/4635/Cambridge_English_Exam_Boosters_A2_Key_and_Key_for_Schools_Booster_2nd_Edition_Classroom_Audio.zip",
+  "tracks": {
+    "0": {
+      "name": "Track 00 - Copyright.mp3",
+      "sha256": "00ff9a9053e2092d2fbd38ed536dcd404a7adccf9ddd1ae05afa5b29ad3bf1e4",
+      "size": 308612,
+      "seconds": 19.3
+    },
+    "1": {
+      "name": "Track 01.mp3",
+      "sha256": "ec6f02c232d62727289360b8499a3f8394ecc95811d5ce3c17aa47b9915b1bab",
+      "size": 2096708,
+      "seconds": 131.0
+    },
+    "2": {
+      "name": "Track 02.mp3",
+      "sha256": "96533fc8443699042ef96fd104440bec289e89b5b64f2022a1078b08fbfbf0e8",
+      "size": 1740173,
+      "seconds": 108.8
+    },
+    "3": {
+      "name": "Track 03.mp3",
+      "sha256": "53711cd7cd0c0407c58561326a7969b5f4d4a46ca50926d15cd51588e23a5fe5",
+      "size": 5436461,
+      "seconds": 339.8
+    },
+    "4": {
+      "name": "Track 04.mp3",
+      "sha256": "b3d50fcaec0538735dc948ecad4e97659b6c62f894d2668853f1e30077762be0",
+      "size": 5285924,
+      "seconds": 330.4
+    },
+    "5": {
+      "name": "Track 05.mp3",
+      "sha256": "a37b75a24cf740664e6a7bc7de9e387af64c25bb51b4fd7abe9cfe061656d435",
+      "size": 5380583,
+      "seconds": 336.3
+    },
+    "6": {
+      "name": "Track 06.mp3",
+      "sha256": "271719a77853347634fe1b68039baaab48c2bd69b5a4d0310ff7de32415a390a",
+      "size": 3685895,
+      "seconds": 230.4
+    },
+    "7": {
+      "name": "Track 07.mp3",
+      "sha256": "5fbbff6a75401890ca2e919ae580ce2d639195c03fa791560e82e1dbd2a330d8",
+      "size": 3314348,
+      "seconds": 207.1
+    },
+    "8": {
+      "name": "Track 08.mp3",
+      "sha256": "92e00c899bf2325b37eed685cdc035d4f74ff3f40c920522a37b8a69d175f264",
+      "size": 4170866,
+      "seconds": 260.7
+    },
+    "9": {
+      "name": "Track 09.mp3",
+      "sha256": "6b9305d836c8648a5fce35faa73bf5e11fac8cfc56f6d229bc2f00ec3497e97d",
+      "size": 3889808,
+      "seconds": 243.1
+    },
+    "10": {
+      "name": "Track 10.mp3",
+      "sha256": "a5984204fcfa5050568e676f711c481346f1958c6cfb2bb2e322adcc97c7560e",
+      "size": 3523265,
+      "seconds": 220.2
+    },
+    "11": {
+      "name": "Track 11.mp3",
+      "sha256": "999473864959ea79c7460d3ec4c66795f917e883aa86b380f520821794f114d6",
+      "size": 3640859,
+      "seconds": 227.6
+    },
+    "12": {
+      "name": "Track 12.mp3",
+      "sha256": "a5da96c8256049bf393ee85bbec2ef858411071ca3856f6f350275a849f26b75",
+      "size": 6239186,
+      "seconds": 389.9
+    },
+    "13": {
+      "name": "Track 13.mp3",
+      "sha256": "37e2363dda0e3b10739a4c9577023412cec2b07cecf7b10a19a4b63c61ad2826",
+      "size": 5742956,
+      "seconds": 358.9
+    },
+    "14": {
+      "name": "Track 14.mp3",
+      "sha256": "be0cb95f8b65618e36c779095f3ea50b3a6e3962fed125c4fbb2eeacf9913c7e",
+      "size": 6000662,
+      "seconds": 375.0
+    },
+    "15": {
+      "name": "Track 15.mp3",
+      "sha256": "0ac2a4679b10fefb317533208771dafd2b87f02efcaeee43e391e3e89ec667d2",
+      "size": 4089968,
+      "seconds": 255.6
+    },
+    "16": {
+      "name": "Track 16.mp3",
+      "sha256": "2f098dfa2a3e34e7aadf103b5435f178a298078bf2cae03bfb34f83847dbbbfd",
+      "size": 3856448,
+      "seconds": 241.0
+    },
+    "17": {
+      "name": "Track 17.mp3",
+      "sha256": "902b2117da6942f2c5cebbbc9b1f64864bf6e4992dc5d6b27f1ca7150d4e6795",
+      "size": 4302221,
+      "seconds": 268.9
+    }
+  }
+}

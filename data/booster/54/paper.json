@@ -1,0 +1,19 @@
+{
+  "pictures": [
+    {
+      "prompt": "Where is the post office?"
+    },
+    {
+      "prompt": "What does the man order?"
+    },
+    {
+      "prompt": "How much does the man spend?"
+    },
+    {
+      "prompt": "Where are the girls going today?"
+    },
+    {
+      "prompt": "When is the woman going to the dentist?"
+    }
+  ]
+}

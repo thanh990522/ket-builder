@@ -1,0 +1,19 @@
+{
+  "pictures": [
+    {
+      "prompt": "What is the boy’s favourite subject?"
+    },
+    {
+      "prompt": "Where does the girl put the dictionary?"
+    },
+    {
+      "prompt": "What does the boy lend the girl?"
+    },
+    {
+      "prompt": "What time does the TV programme start?"
+    },
+    {
+      "prompt": "Where does the medical student have lessons?"
+    }
+  ]
+}

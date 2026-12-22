@@ -1,0 +1,54 @@
+{
+  "article": {
+    "title": "13-year-old Alessandra talks about her favourite chatroom, Teen-Age",
+    "paragraphs": [
+      "I joined a chatroom called Teen-Age last month. A classmate read about it in a magazine and told me all about it. She said it’s a really great way to make friends with people in other countries. And she was right!",
+      "Everyone on the chatroom is a teenager. We share information about home life, music and films. Friends that I chat to often ask me about school life in Britain. One friend in Spain sometimes asks me to write the words of English songs for her. My favourite thing is finding out how to prepare food people eat in different countries.",
+      "Some of my friends on Teen-Age live on the other side of the world, so when I chat to them at lunchtime, it’s nearly midnight where they are. My parents like it that I have international friends, but they get upset if I’m chatting to people all evening. They always want me to finish my homework first.",
+      "Chatting to people online is different from chatting to people at school. Some people at school aren’t very friendly and don’t want to talk much, but everyone I’ve met on Teen-Age is really nice. It’s easy to talk about problems with them and they usually give good advice.",
+      "Many of my schoolfriends have joined several chatrooms, but I won’t ever do that. I like the online friends I have now, so I’ll keep using Teen-Age. If I have friends in different chatrooms, it’ll be too hard to chat to them all."
+    ],
+    "questions": [
+      {
+        "prompt": "How did Alessandra find out about the chatroom?",
+        "choices": [
+          "from a magazine",
+          "from someone at school",
+          "from a friend in another country"
+        ]
+      },
+      {
+        "prompt": "What does Alessandra like doing best on the chatroom?",
+        "choices": [
+          "learning new dishes",
+          "talking about music and films",
+          "finding out about schools around the world"
+        ]
+      },
+      {
+        "prompt": "What does Alessandra say about her parents?",
+        "choices": [
+          "They worry that she is chatting online while she is at school.",
+          "They think schoolwork is more important than chatting online.",
+          "They don’t understand why she goes on the chatroom every day."
+        ]
+      },
+      {
+        "prompt": "What does Alessandra say about chatting to people online?",
+        "choices": [
+          "She never tells them about problems.",
+          "She gives them advice when they need it.",
+          "She thinks they are very kind."
+        ]
+      },
+      {
+        "prompt": "Alessandra thinks that in the future she will",
+        "choices": [
+          "try other chatrooms.",
+          "stop using all chatrooms.",
+          "continue to use Teen-Age."
+        ]
+      }
+    ]
+  }
+}
