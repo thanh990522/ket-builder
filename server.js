@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 import { practices, gradePractice, practiceSolutions } from './data/practice.js'
 import { boosters, boosterParts, gradeBooster, boosterScore } from './data/booster.js'
 import { grade } from './data/keys.js'
+import { learnerName } from './data/learner.js'
 
 import { lessons, evaluateLesson } from './data/grammar.js'
 
@@ -118,6 +119,18 @@ app.use(
   },
   express.json({ limit: '350kb' }),
 )
+
+app.post('/api/learner', (req, res) => {
+  check(req.user.role !== 'admin' && req.body?.action === 'rename', 'Chỉ người học được đổi tên của mình.', 403)
+  let name
+  try {
+    name = learnerName(req.body.name)
+  } catch (err) {
+    return res.status(400).json({ error: err.message })
+  }
+  run('UPDATE users SET name=? WHERE id=?', name, req.user.id)
+  res.json({})
+})
 
 app.post('/api/account', (req, res) => {
   const { action, password, name } = req.body

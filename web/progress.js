@@ -1,3 +1,5 @@
+import { learnerName } from '../data/learner.js'
+
 // The GitHub Pages repository was renamed on the same origin. Keep the former
 // database intact, including the voice blobs, which can be read on demand.
 export function mergeProgress(current, previous) {
@@ -35,4 +37,29 @@ export function previousDatabase() {
     request.onerror = () => reject(request.error)
   })
   return previousConnection
+}
+
+// The original profile keeps the historical key, including any imported attempts.
+export const learningKey = id => id === 1 ? 'learning' : 'learning:' + id
+
+export function learnerList(stored) {
+  return stored || { active: 1, people: [{ id: 1, name: '' }] }
+}
+
+export function changeLearner(list, current, { action, name, id }, createId) {
+  if (action === 'switch') {
+    if (!list.people.some(person => person.id === id)) throw new Error('Không tìm thấy hồ sơ.')
+    return { ...list, active: id }
+  }
+  if (!['rename', 'add'].includes(action)) throw new Error('Thao tác không hợp lệ.')
+  const next = learnerName(name)
+  const creating = action === 'add'
+  if (list.people.some(p => (creating || p.id !== current) &&
+      p.name.toLocaleLowerCase('vi') === next.toLocaleLowerCase('vi'))) {
+    throw new Error('Tên này đã có trên trình duyệt. Hãy chọn hồ sơ đó hoặc nhập tên khác.')
+  }
+  const active = creating ? createId() : current
+  const person = { id: active, name: next }
+  const people = creating ? [...list.people, person] : list.people.map(p => p.id === active ? person : p)
+  return { active, people }
 }

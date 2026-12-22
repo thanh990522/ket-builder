@@ -38,9 +38,18 @@ test('classroom access, marking, reviews, teacher controls and server deadlines'
     login: 'admin',
     password: readFileSync(dir + '/admin-password.txt', 'utf8').trim(),
   })
+  const guest = (await s('state')).user
+  await s('learner', { action: 'rename', name: '  Quỳnh   Anh ' })
+  assert.equal((await s('state')).user.name, 'Quỳnh Anh')
+  await s('learner', { action: 'rename', name: '  ' }, 400)
+  await s('learner', { action: 'switch', id: 1 }, 403)
+  await admin('learner', { action: 'rename', name: 'Admin' }, 403)
   await s('account', { action: 'register', name: 'A', login: 'student', password: 'studentpass' })
   await s('admin/activity', {}, 403)
   const state = await s('state')
+  assert.equal(state.user.id, guest.id)
+  await s('learner', { action: 'rename', name: 'An' })
+  assert.equal((await admin('state')).roster.find(p => p.id === guest.id).name, 'An')
   const test = state.activities[0]
   await admin('admin/activity', { ...test, open: false })
   await s('start/1', { skill: 'Reading' }, 403)

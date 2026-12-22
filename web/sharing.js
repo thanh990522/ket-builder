@@ -34,6 +34,7 @@ export function reportCSV(attempt, parts) {
     return '"' + text.replaceAll('"', '""') + '"'
   }
   const rows = [
+    ...(attempt.name ? [['Người học', attempt.name]] : []),
     ['Bài', attempt.title],
     ['Nộp lúc (giờ Việt Nam)', new Date(attempt.finished).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })],
     ['Số câu đúng', attempt.correct, 'Tổng câu tự chấm', attempt.total],

@@ -507,7 +507,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
   }
   const track = unit ? part.track : part.track ? (attempt.test - 1) * 7 + part.track : null
   function downloadReport() {
-    const file = new Blob([reportCSV(attempt, parts)], { type: 'text/csv;charset=utf-8' })
+    const file = new Blob([reportCSV({ ...attempt, name: pages ? state.user.name : attempt.name }, parts)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
     link.download = 'KET-Builder-' + (practice ? 'Practice-' + practice.page : unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'

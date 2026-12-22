@@ -1,5 +1,5 @@
 // Local, single-browser mode for GitHub Pages. No accounts or simulated server authority.
-import { mergeProgress, previousDatabase, readStored } from './progress'
+import { mergeProgress, previousDatabase, readStored, learnerList, changeLearner, learningKey } from './progress'
 import { practices, gradePractice, practiceSolutions } from '../data/practice'
 import practiceAnswers from '../data/practice/answers.json'
 import { boosters, gradeBooster, boosterScore } from '../data/booster.js'
@@ -27,6 +27,8 @@ function check(ok, message) {
   if (!ok) throw new Error(message)
 }
 
+// Pin this tab to its learner. The last chosen profile is the default in new tabs.
+let activeId = 1
 let connection
 function database() {
   if (!connection) connection = new Promise((resolve, reject) => {
@@ -49,6 +51,7 @@ function database() {
             return { write: true }
           }, false, db)
         }
+        activeId = learnerList(await readStored(db, 'class', 'learners')).active
         resolve(db)
       } catch (error) {
         reject(error)
@@ -66,21 +69,31 @@ async function access(update, voice = false, connectionOverride) {
   return new Promise((resolve,reject) => {
     const tx = db.transaction(voice ? ['class', 'voice'] : ['class'], 'readwrite')
     const store = tx.objectStore('class')
-    const read = store.get('learning')
+    const id = connectionOverride ? 1 : activeId
+    const key = learningKey(id)
+    const roster = store.get('learners')
+    const read = store.get(key)
     let result
     read.onsuccess = () => {
       try {
         const data = read.result || { tasks: [], saved: [], attempts: [] }
         const changed = expire(data)
-        result = update(data, voice ? tx.objectStore('voice') : null)
-        if (changed || result.write) store.put(data, 'learning')
+        const list = learnerList(roster.result)
+        const learner = list.people.find(p => p.id === id)
+        check(learner, 'Hãy tải lại trang để chọn hồ sơ.')
+        result = update(data, voice ? tx.objectStore('voice') : null, learner, list)
+        if (changed || result.write) store.put(data, key)
+        if (result.learners) store.put(result.learners, 'learners')
       } catch (error) {
         tx.abort()
         reject(error)
       }
     }
     tx.onabort = () => reject(new Error('Không thể lưu vào trình duyệt. Kiểm tra dung lượng trống.'))
-    tx.oncomplete = () => resolve(result.value)
+    tx.oncomplete = () => {
+      if (result.learners) activeId = result.learners.active
+      resolve(result.value)
+    }
   })
 }
 
@@ -109,9 +122,9 @@ function expire(data) {
   return changed
 }
 
-function dashboard(data) {
+function dashboard(data, learner, list) {
   return {
-    now: Date.now(), user: { id: 1, name: 'Tự học', role: 'local' }, saved: data.saved,
+    now: Date.now(), user: { ...learner, role: 'local' }, learners: list.people, saved: data.saved,
     activities: [...catalog, ...data.tasks], tracks: [],
     attempts: data.attempts.map(({ answers, ...a }) => ({
       ...a, ...boosterScore(a, () => mark({ ...a, answers })), answered: Object.values(answers).filter(Boolean).length,
@@ -139,10 +152,11 @@ function saveTask(data, task) {
   return true
 }
 
-function handle(path, body, data, voice) {
+function handle(path, body, data, voice, learner, list) {
   const [action, key, part] = path.split('/')
   const now = Date.now()
-  if (action === 'state') return { value: dashboard(data) }
+  if (action === 'state') return { value: dashboard(data, learner, list) }
+  if (action === 'learner') return { learners: changeLearner(list, learner.id, body, newId), value: {} }
   if (action === 'homework') {
     const hash = body.hash ?? new URL(homeworkURL({ ...body, id: newId() }, location.href)).hash
     const task = parseHomework(hash)
@@ -165,7 +179,7 @@ function handle(path, body, data, voice) {
     if (current) return { value: details(current) }
     check(!deadline || deadline > now, 'Đã hết hạn nộp bài.')
     const a = {
-      id: newId(), activity: id, user: 1, kind, title, test, skill, deadline, started: now,
+      id: newId(), activity: id, user: learner.id, kind, title, test, skill, deadline, started: now,
       expires: minutes ? now + minutes * 60000 : null, revision: 0, answers: {}, recordings: [],
     }
     data.attempts.unshift(a)
@@ -197,13 +211,15 @@ export async function request(path, body) {
   if (path.startsWith('voice/') && !body) {
     const db = await database()
     const [,id,part] = path.split('/')
+    const owns = await access(data => ({ value: data.attempts.some(a => a.id === id && a.recordings.includes(part)) }))
+    check(owns, 'Không tìm thấy bản ghi trong hồ sơ này.')
     const key = id + ':' + part
     const recording = await readStored(db, 'voice', key)
     if (recording) return recording
     const previous = await previousDatabase()
     return previous && readStored(previous, 'voice', key)
   }
-  const result = await access((data, voice) => handle(path, body, data, voice), path.startsWith('voice/'))
+  const result = await access((...args) => handle(path, body, ...args), path.startsWith('voice/'))
   if (result?.finished && result.test && ['all', 'Listening', 'Speaking'].includes(result.skill)) {
     const {default: scripts} = await import('../data/scripts.json')
     result.scripts = scripts.slice((result.test - 1) * 7, result.test * 7)

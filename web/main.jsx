@@ -16,6 +16,7 @@ import {
   GraduationCap,
   LogOut,
   LogIn,
+  UserRound,
   ShieldCheck,
   LayoutGrid,
   ListFilter,
@@ -32,14 +33,17 @@ import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import '@fontsource/be-vietnam-pro/700.css'
 import '@fontsource/be-vietnam-pro/800.css'
-import { api, pages, date, score, skills, icons, Empty, Modal, percent, doneSkills, closed } from './common'
+import { api, pages, date, score, skills, icons, Empty, Modal, doneSkills, closed } from './common'
 import Grammar from './Grammar'
 import { practices } from '../data/practice'
 import Booster, { CourseTabs } from './Booster'
 import Exam from './Exam'
 import Admin from './Admin'
 import ShareHomework from './ShareHomework'
+import { LearnerBar, LearnerDialog, LearningSummary, Overall, displayName } from './Learner'
+import { learningProgress } from './learning'
 import './style.css'
+import './learner.css'
 
 const navigation = {
   grammar: ['Bài học', BookOpen],
@@ -114,12 +118,15 @@ function Header({ page, go, state, account, logout }) {
             onClick={() => setMenu(menu === 'user' ? '' : 'user')}
           >
             <img src={pages ? './site/avatar.webp' : '/avatar.webp'} alt="" />
-            <span>{user.role === 'guest' ? 'Học sinh' : user.name}</span>
+            <span>{displayName(user) || 'Nhập tên'}</span>
             <ChevronDown size={16} />
           </button>
           {menu === 'user' && (
             <div className="pop panel">
-              <strong>{user.name}</strong>
+              <strong>{displayName(user) || 'Tự học'}</strong>
+              {!admin && <button onClick={() => action(() => account('learner'))}>
+                <UserRound />Hồ sơ học tập
+              </button>}
               {pages ? (
                 <>
                   <small>Bài làm và bản ghi chỉ lưu trong trình duyệt này. Xóa dữ liệu trang web sẽ xóa tiến độ.</small>
@@ -176,7 +183,7 @@ function Header({ page, go, state, account, logout }) {
   )
 }
 
-function Auth({ mode, set, finish }) {
+function Auth({ mode, set, finish, name }) {
   const register = mode === 'register',
     teacher = mode === 'admin'
   const [error, setError] = useState('')
@@ -200,7 +207,7 @@ function Auth({ mode, set, finish }) {
             <p>Lưu tiến độ hiện tại và nhận bài tập từ giáo viên.</p>
             <label>
               Họ và tên
-              <input name="name" required maxLength={60} />
+              <input name="name" required maxLength={60} defaultValue={name} />
             </label>
           </>
         )}
@@ -516,35 +523,13 @@ function Homework({ state, choose, account, review, refresh }) {
   )
 }
 
-export function Progress({ attempts, review, admin = false }) {
+export function Progress({ attempts, review, stats, admin = false }) {
   const [type, setType] = useState('all')
   const visible = attempts.filter((a) => type === 'all' || a.kind === type)
-  const submitted = attempts.filter((a) => a.finished)
-  const submittedCount = kind => new Set(submitted.filter(a => a.kind === kind).map(a => a.activity)).size
-  const sum = (key) => submitted.reduce((n, a) => n + a[key], 0)
-  const complete = Array.from(
-    { length: 8 },
-    (_, i) => doneSkills(submitted.filter((a) => a.test === i + 1 && a.kind === 'test')).size,
-  ).filter((n) => n === 4).length
   return (
     <section className="stack">
-      {!admin && <h2>Tiến độ học tập</h2>}
-      {pages && <p>Tiến độ lưu trong trình duyệt này. Chọn Xem lại để tải bảng kết quả từng bài.</p>}
-      <div className="grid stats">
-        {[
-          ['Ngữ pháp', submittedCount('lesson') + '/18'],
-          ['Booster · Practice', submittedCount('practice') + '/42'],
-          ['Booster · Exam task', submittedCount('booster') + '/42'],
-          ['Đề luyện đã hoàn thành', complete + '/8'],
-          ['Homework đã nộp', submitted.filter((a) => a.kind === 'homework').length],
-          ['Tỉ lệ đúng · Câu tự chấm', percent(sum('correct'), sum('total'))],
-        ].map(([label, n]) => (
-          <div className="panel topic" key={label}>
-            <small>{label}</small>
-            <h2>{n}</h2>
-          </div>
-        ))}
-      </div>
+      {admin ? <Overall stats={stats} /> : <h2>Tiến độ học tập</h2>}
+      <LearningSummary stats={stats} />
       <h3>Lịch sử làm bài</h3>
       <div className="tabs">
         {Object.entries({
@@ -621,6 +606,10 @@ function App() {
         setCourse('booster')
         history.replaceState(null, '', location.pathname + location.search)
       }
+      if (location.hash === '#progress') {
+        go('progress')
+        history.replaceState(null, '', location.pathname + location.search)
+      }
       if (location.hash === '#collins') {
         go('practice')
         history.replaceState(null, '', location.pathname + location.search)
@@ -687,11 +676,22 @@ function App() {
       fail(e)
     }
   }
+  async function changeLearner(change) {
+    await api('learner', change)
+    if (change.action !== 'rename') {
+      linked.current = undefined
+      setFilters({ skill: 'all', query: '' })
+      setChoice(null)
+    }
+    await refresh()
+    setModal('')
+  }
   const account = async () => {
     const s = await refresh()
     go(s.user.role === 'admin' ? 'admin' : page === 'admin' ? 'practice' : page)
   }
   if (!state) return <div className="empty">{error || 'Đang tải KET Builder…'}</div>
+  const stats = learningProgress(state.attempts, state.activities, state.user.id)
   return (
     <>
       {exam ? (
@@ -718,7 +718,11 @@ function App() {
               }
             }}
           />
-          <main className="wrap">
+          <main className="wrap" key={state.user.id}>
+            {state.user.role !== 'admin' && (
+              <LearnerBar user={state.user} stats={stats} change={changeLearner}
+                manage={() => setModal('learner')} details={page !== 'progress' ? () => go('progress') : null} />
+            )}
             {page === 'practice' && <Practice {...{ state, review, save }} choose={setChoice} />}
             {page === 'homework' && (
               <Homework {...{ state, review, refresh }} choose={setChoice} account={setModal} />
@@ -731,7 +735,7 @@ function App() {
                   : <Grammar {...{ state, review }} start={(id) => open('start/' + id, {})} />}
               </>
             )}
-            {page === 'progress' && <Progress attempts={state.attempts} review={review} />}
+            {page === 'progress' && <Progress attempts={state.attempts} stats={stats} review={review} />}
             {page === 'admin' && state.user.role === 'admin' && (
               <Admin {...{ state, review, refresh, fail, Progress }} />
             )}
@@ -744,7 +748,9 @@ function App() {
               Quản trị giáo viên
             </button>}
           </footer>
-          {modal && <Auth key={modal} mode={modal} set={setModal} finish={account} />}
+          {modal === 'learner' ? (
+            <LearnerDialog state={state} change={changeLearner} close={() => setModal('')} />
+          ) : modal && <Auth key={modal} mode={modal} set={setModal} finish={account} name={displayName(state.user)} />}
           {choice && (
             <Choose
               test={choice}

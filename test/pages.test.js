@@ -9,7 +9,7 @@ const task = {
 }
 const base = 'https://example.org/ket-builder/'
 test('Pages shares settings only, including UTF-8 titles and UTC deadlines', () => {
-  const url = new URL(homeworkURL({ ...task, answers: {L6:'private'}, login:'private' },base+'?x=private#private'))
+  const url = new URL(homeworkURL({ ...task, name:'private', answers: {L6:'private'}, login:'private' },base+'?x=private#private'))
   assert.equal(url.pathname, '/ket-builder/')
   assert.equal(url.href.includes('private'), false)
   assert.deepEqual(parseHomework(url.hash), task)
@@ -26,11 +26,12 @@ test('Pages rejects invalid assignment links before saving or starting a timer',
 })
 test('CSV exports grading and manual answers safely without including recordings', () => {
   const csv = reportCSV({
-    title:'=100+200', finished: 1, correct:1,total:2, recordings:['private'],
+    name:'=Học sinh', title:'=100+200', finished: 1, correct:1,total:2, recordings:['private'],
     answers:{ L1:'B', W31:' +SUM(2,4)"' },
     result:{ L1:{ok:true,key:'B'},L2:{ok:false,key:'A'} },
   },[{skill:'Listening',num:1,ids:['L1','L2']},{skill:'Writing',num:6,ids:['W31']}])
   assert.ok(csv.startsWith('\uFEFF'))
+  assert.ok(csv.includes("Người học") && csv.includes("'=Học sinh"))
   assert.ok(csv.includes("'=100+200"))
   assert.ok(csv.includes("' +SUM(2,4)"))
   for (const label of ['Đúng','Bỏ trống','Tự luận']) assert.ok(csv.includes(label))

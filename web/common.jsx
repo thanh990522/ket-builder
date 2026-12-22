@@ -28,12 +28,7 @@ export const date = (value) =>
       })
     : 'Không giới hạn'
 export const percent = (correct, total) => (total ? Math.round((correct * 100) / total) + '%' : '—')
-export const doneSkills = (attempts) =>
-  new Set(
-    attempts
-      .filter((a) => a.finished)
-      .flatMap((a) => (a.skill === 'all' ? Object.keys(skills).slice(1) : a.skill)),
-  )
+export { doneSkills } from './learning'
 export const score = (a) =>
   a.total
     ? a.correct + '/' + a.total + ' · ' + percent(a.correct, a.total)

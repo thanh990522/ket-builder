@@ -1,3 +1,4 @@
+import { learningProgress } from './learning'
 import CollinsPlayer from './CollinsPlayer'
 import TrackImport from './TrackImport'
 import React, { useState } from 'react'
@@ -325,6 +326,7 @@ export default function Admin({ state, review, refresh, fail, Progress }) {
   const [student, choose] = useState(() => Number(sessionStorage.getItem('student')))
   const id = state.roster.find((s) => s.id === student)?.id || state.roster[0]?.id
   const items = state.activities.filter((a) => a.kind === section)
+  const attempts = state.reports.filter(r => r.user === id)
   const set = (s) => {
     sessionStorage.setItem('admin-section', s)
     select(s)
@@ -373,7 +375,8 @@ export default function Admin({ state, review, refresh, fail, Progress }) {
                 ))}
               </select>
             </label>
-            <Progress attempts={state.reports.filter((r) => r.user === id)} review={review} admin />
+            <Progress key={id} attempts={attempts} review={review} admin
+              stats={learningProgress(attempts, state.activities, id)} />
           </div>
         ) : (
           <Empty>Chưa có học sinh.</Empty>

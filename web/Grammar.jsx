@@ -19,6 +19,7 @@ export default function Grammar({ state, review, start }) {
   const [filter, setFilter] = useState(0)
   const [view, setView] = useState()
   const all = state.activities.filter((a) => a.kind === 'lesson')
+  const submitted = new Set(state.attempts.filter(a => a.finished).map(a => a.activity))
   const lessons = all
     .filter((a) => a.lesson)
     .sort((a, b) => a.lesson - b.lesson)
@@ -33,7 +34,7 @@ export default function Grammar({ state, review, start }) {
     })
   const extras = all.filter((a) => !a.lesson)
   const visible = lessons.filter((a) => !filter || filter === a.status)
-  const completed = lessons.filter((a) => a.status === 3).length
+  const completed = lessons.filter(a => submitted.has(a.id)).length
   function open(a) {
     if (a.recent?.finished) review(a.recent.id)
     else start(a.id)
