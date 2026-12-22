@@ -131,15 +131,25 @@ export function boosterParts(unit) {
   return parts
 }
 
-function normalize(text) {
+export function normalizeBoosterAnswer(text) {
   const value = text.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '')
   if (/^\d[\d -]{5,}$/.test(value)) return value.replace(/[ -]/g, '')
   return value.replace(/^£\s+/, '£')
+    .replace(/(\d)\.00(?=\s*(?:[ap]\.?m)?$)/, '$1:00')
+    .replace(/(\d|five|nine|eight)\s*([ap])\.?\s*m$/, '$1 $2m')
 }
 export function gradeBooster({ keys }, answers) {
   return Object.fromEntries(Object.entries(keys).map(([id, alternatives]) => {
-    const value = normalize(answers[id] || '')
-    const ok = alternatives.some(option => normalize(option) === value)
+    const value = normalizeBoosterAnswer(answers[id] || '')
+    const ok = alternatives.some(option => normalizeBoosterAnswer(option) === value)
     return [id, { key: alternatives[0], ok, alternatives }]
   }))
+}
+
+// Reuse the current marking rules for reviews and totals, including submissions
+// made before a spelling or time variant was added. Leave stored attempts intact.
+export function boosterScore(attempt, evaluate) {
+  if (!attempt.finished || !['booster', 'practice'].includes(attempt.kind)) return {}
+  const results = Object.values(attempt.result || evaluate(attempt))
+  return { correct: results.filter(entry => entry.ok).length, total: results.length }
 }

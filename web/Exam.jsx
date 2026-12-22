@@ -403,9 +403,15 @@ export default function Exam({ initial, state, leave, fail, start }) {
       if (!complete.current) {
         const results = await api('check/' + attempt.id + '/' + part.num, { revision: revision.current })
         setChecks((old) => ({ ...old, ...results }))
-        const sheet = document.querySelector(practice ? '.tp-sheet' : '.questions')
-        sheet?.scrollTo(0, 0)
-        if (sheet?.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' })
+        if (practice) {
+          const firstMiss = part.ids.find(id => results[id]?.ok === false)
+          if (firstMiss) requestAnimationFrame(() =>
+            document.getElementById('item-' + firstMiss)?.scrollIntoView({ block: 'center' }))
+        } else {
+          const sheet = document.querySelector('.questions')
+          sheet?.scrollTo(0, 0)
+          if (sheet?.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' })
+        }
       }
     } catch (e) {
       fail(e)
@@ -538,7 +544,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
     )
   }
   return (
-    <div className="exam">
+    <div className={'exam' + (practice || unit ? ' booster-exam' : '')}>
       <header>
         <div className="wrap between exam-head">
           <button

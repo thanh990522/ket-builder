@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { BookOpen, Check, ChevronLeft, ChevronRight, CircleCheck, Maximize2, X } from 'lucide-react'
+import { BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, Maximize2, X } from 'lucide-react'
 import { Modal, pages } from './common'
 import useMaterial from './useMaterial'
 import './practice.css'
@@ -33,7 +33,9 @@ function Field({ question, number, id, value, section, result, finished, change 
   const inline = !!section.text
   const selected = value.split(' + ')
   const sharedList = showList(section.options)
-  const picker = options && !section.multi && (inline || sharedList)
+  const picker = options && !section.multi && (inline || sharedList || section.category)
+  const compact = !inline && !question.manual && !section.long && section.no !== 'Get it right!' &&
+    (section.category || (question.prompt.length <= 31 && (picker || !options || options.join('').length <= 11)))
   const input = {
     value, disabled: finished, 'aria-label': 'Câu ' + number,
     onChange: e => change(id, e.target.value),
@@ -45,7 +47,7 @@ function Field({ question, number, id, value, section, result, finished, change 
   }
   const Tag = inline ? 'span' : 'div'
   return (
-    <Tag id={'item-' + id} className={'tp-item ' + (inline ? 'tp-inline ' : '') +
+    <Tag id={'item-' + id} className={'tp-item ' + (inline ? 'tp-inline ' : compact ? 'tp-compact ' : '') +
       (result ? result.ok ? 'tp-ok' : 'tp-error' : '')}>
       <span className="tp-number">{number}</span>
       {!inline && question.prompt && (
@@ -56,15 +58,20 @@ function Field({ question, number, id, value, section, result, finished, change 
       {question.manual ? (
         <div className="tp-written">
           <textarea {...input} maxLength={4000} rows={3} placeholder="Viết câu trả lời của em…" />
-          <small>{pages ? 'Tự luận · Không tự chấm' : 'Tự luận · Giáo viên nhận xét'}</small>
         </div>
       ) : picker ? (
-        <select {...input}>
-          <option value="">Chọn…</option>
-          {options.map((option, i) => (
-            <option key={option} value={option}>{sharedList ? letter(i) + ' · ' : ''}{option}</option>
-          ))}
-        </select>
+        <span className="tp-picker">
+          <span lang={value ? 'en' : 'vi'} aria-hidden="true">
+            {value && sharedList && letter(options.indexOf(value)) + ' · '}{value || 'Chọn…'}
+          </span>
+          {!finished && <ChevronDown size={15} />}
+          <select {...input}>
+            <option value="">Chọn…</option>
+            {options.map((option, i) => (
+              <option key={option} value={option}>{sharedList ? letter(i) + ' · ' : ''}{option}</option>
+            ))}
+          </select>
+        </span>
       ) : options ? (
         <div className="tp-options">
           {options.map(option => (
@@ -105,6 +112,9 @@ export default function TopicPractice({ attempt, unit, parts, index, move, answe
   const results = done ? attempt.result : checks
   const { text, options, bank, context, images, legend, table } = section
   const manual = part.manual?.length === part.count
+  const paired = section.questions.length >= 4 && !section.long && !section.track &&
+    !section.multi && section.questions.every(q => q.prompt.length < 95 &&
+      (q.options || options || []).every(option => option.length < 45))
   const checked = part.ids.filter(id => results[id])
   const sample = attempt.samples?.[index]
   function field(q, i) {
@@ -141,6 +151,7 @@ export default function TopicPractice({ attempt, unit, parts, index, move, answe
             <small>{part.ids.filter(answered).length}/{part.count} câu</small>
           </div>
           <p lang="en">{section.instruction}</p>
+          {!!part.manual?.length && <small>{pages ? 'Tự luận · Không tự chấm' : 'Tự luận · Giáo viên nhận xét'}</small>}
           {section.initial && <small>Nhập cả từ hoặc phần còn thiếu sau chữ cái gợi ý.</small>}
           {section.multi && <small>Chọn {section.multi} đáp án cho mỗi câu. Bấm lại để bỏ chọn.</small>}
           {section.strict && <small>Chú ý chữ hoa, dấu câu và dấu nháy đơn.</small>}
@@ -163,15 +174,18 @@ export default function TopicPractice({ attempt, unit, parts, index, move, answe
           ))}
         </div>}
         {showList(options) && (
-          <div className="tp-list" lang="en">
-            {options.map((word, i) => <span key={word}><b>{letter(i)}</b> {word}</span>)}
-          </div>
+          <details className="tp-wordlist" open>
+            <summary>{options.length} lựa chọn</summary>
+            <div className="tp-list" lang="en">
+              {options.map((word, i) => <span key={word}><b>{letter(i)}</b> {word}</span>)}
+            </div>
+          </details>
         )}
         {text ? (
           <div className="tp-passage" lang="en">{text.split('#').map((piece, i) => (
             <React.Fragment key={i}>{i > 0 && field(section.questions[i - 1], i - 1)}{piece}</React.Fragment>
           ))}</div>
-        ) : <div className="tp-rows">{section.questions.map(field)}</div>}
+        ) : <div className={'tp-rows' + (paired ? ' tp-paired' : '')}>{section.questions.map(field)}</div>}
         {sample && <aside className="tp-context"><strong>Gợi ý từ sách</strong><p lang="en">{sample}</p></aside>}
         <div className="between tp-check">
           <span role="status">

@@ -104,84 +104,84 @@
     "instruction": "Choose the correct alternative in each sentence.",
     "questions": [
       {
-        "prompt": "There isn’t much hamburgers / cheese in the fridge.",
+        "prompt": "There isn’t much # in the fridge.",
         "options": [
           "hamburgers",
           "cheese"
         ]
       },
       {
-        "prompt": "There aren’t many oranges / milk in the supermarket.",
+        "prompt": "There aren’t many # in the supermarket.",
         "options": [
           "oranges",
           "milk"
         ]
       },
       {
-        "prompt": "There are a lot of biscuits / sugar in our shopping basket.",
+        "prompt": "There are a lot of # in our shopping basket.",
         "options": [
           "biscuits",
           "sugar"
         ]
       },
       {
-        "prompt": "There is a lot of sausages / pasta on my plate!",
+        "prompt": "There is a lot of # on my plate!",
         "options": [
           "sausages",
           "pasta"
         ]
       },
       {
-        "prompt": "There are a few apples / sugar in the cupboard.",
+        "prompt": "There are a few # in the cupboard.",
         "options": [
           "apples",
           "sugar"
         ]
       },
       {
-        "prompt": "There is a little eggs / bread on the table.",
+        "prompt": "There is a little # on the table.",
         "options": [
           "eggs",
           "bread"
         ]
       },
       {
-        "prompt": "There is / are a lot of salad in this sandwich!",
+        "prompt": "There # a lot of salad in this sandwich!",
         "options": [
           "is",
           "are"
         ]
       },
       {
-        "prompt": "There isn’t many / much water in the bottle.",
+        "prompt": "There isn’t # water in the bottle.",
         "options": [
           "many",
           "much"
         ]
       },
       {
-        "prompt": "There are a few / little grapes in the bowl.",
+        "prompt": "There are a # grapes in the bowl.",
         "options": [
           "few",
           "little"
         ]
       },
       {
-        "prompt": "Are / Is there any crisps in the bag?",
+        "prompt": "# there any crisps in the bag?",
         "options": [
           "Are",
           "Is"
         ]
       },
       {
-        "prompt": "There aren’t many / much sandwiches in the shop.",
+        "prompt": "There aren’t # sandwiches in the shop.",
         "options": [
           "many",
           "much"
         ]
       },
       {
-        "prompt": "There is a few / little meat in the freezer.",
+        "prompt": "There is a # meat in the freezer.",
         "options": [
           "few",
           "little"

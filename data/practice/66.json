@@ -116,7 +116,8 @@
       {
         "prompt": "taking photos"
       }
-    ]
+    ],
+    "category": true
   },
   {
     "no": "3b",

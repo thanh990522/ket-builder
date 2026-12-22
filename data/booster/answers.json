@@ -233,7 +233,10 @@
         "at 8",
         "at eight",
         "at 8 o’clock",
-        "at eight o’clock"
+        "at eight o’clock",
+        "at 8:00",
+        "8 oclock",
+        "eight oclock"
       ],
       "L5": [
         "no"
@@ -588,7 +591,11 @@
       ],
       "L4": [
         "5",
-        "five"
+        "five",
+        "5:00",
+        "5 pm",
+        "five pm",
+        "17:00"
       ],
       "L5": [
         "467402"
@@ -608,7 +615,8 @@
   "64": {
     "keys": {
       "L1": [
-        "Wednesdays"
+        "Wednesdays",
+        "Wednesday"
       ],
       "L2": [
         "75",
@@ -616,7 +624,8 @@
         "75 pounds"
       ],
       "L3": [
-        "August"
+        "August",
+        "Aug"
       ],
       "L4": [
         "9 pm",

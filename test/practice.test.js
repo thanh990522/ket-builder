@@ -143,3 +143,53 @@ test('both supplementary recordings match existing tracks, questions, keys and s
     }
   }
 })
+
+test('printed predictions on p. 35 and the order of paired gaps on pp. 31 and 63', () => {
+  const practice = page => JSON.parse(readFileSync('data/practice/' + page + '.json'))
+  const predictions = practice(34)[2].questions.map(q => q.prompt)
+  assert.deepEqual(predictions.map(row => row[0]), [...'abcde'])
+  assert.ok(predictions.every(s => s.includes('*') && s.endsWith('.')))
+  assert.match(predictions[3], /by train a hundred years from now/)
+  assert.match(predictions[4], /won’t use petrol in our cars for much longer/)
+  assert.equal(answers[34][2].keys.flat().join(''), '34152')
+  for (const [page, group, expected] of [
+    [30, 2, ['was cycling','saw','was playing','called','were you doing','were already playing',
+      'were playing','stopped','Did you go','forgot','lent','met','was fishing']],
+    [62, 1, ['should','might','shouldn’t','should','should','should','shouldn’t','might','should','shouldn’t']],
+  ]) {
+    const { text } = practice(page)[group]
+    assert.equal(text.split('\n').filter(s => s.includes('#')).length, 8)
+    assert.equal(text.split('#').length - 1, expected.length)
+    assert.deepEqual(answers[page][group].keys.flat(), expected)
+  }
+})
+
+test('practice accepts complete words, supplied letters and natural spelling variants', () => {
+  const correct = (page, qid, answer) => gradePractice(practiceId(page), { [qid]: answer }, answers)[qid].ok
+  assert.ok(correct(56, 'P2_1', 'redit ard'))
+  assert.ok(correct(56, 'P2_3', 'department store'))
+  assert.ok(correct(74, 'P1_1', 'orin'))
+  assert.ok(!correct(74, 'P1_1', 'borin'))
+  assert.ok(correct(40, 'P2_3', "Next year I'd like to go to Germany."))
+  assert.ok(correct(26, 'P2_4', 'at 8.00'))
+  assert.ok(!correct(26, 'P2_4', '7:30'))
+  assert.ok(!correct(46, 'P2_1', 'I would like to go to that concert.'))
+})
+
+test('a distractor alone cannot score, including questions that require two selections', () => {
+  for (const { id, page, review } of Object.values(practices)) {
+    const worksheets = [page, review].flatMap(number =>
+      JSON.parse(readFileSync('data/practice/' + number + '.json')))
+    const wrong = {}
+    for (const [i, section] of worksheets.entries()) {
+      const solution = [...answers[page], ...answers[review]][i]
+      section.questions.forEach((q, j) => {
+        const options = q.options || section.options
+        if (options) {
+          wrong['P' + (i + 1) + '_' + (j + 1)] = options.find(v => !solution.keys[j].includes(v))
+        }
+      })
+    }
+    assert.ok(Object.values(gradePractice(id, wrong, answers)).every(x => !x.ok), 'p. ' + page)
+  }
+})

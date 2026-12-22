@@ -43,75 +43,76 @@
     "instruction": "Read the conversations. Choose the correct modal verb.",
     "questions": [
       {
-        "prompt": "I’ve got toothache.\n→ You # go to the dentist!",
+        "prompt": "",
         "options": [
           "might",
           "should"
         ]
       },
       {
-        "prompt": "Chris has fallen off his motorbike and now his arm hurts.\n→ It # be broken so he might not / shouldn’t move.",
+        "prompt": "",
         "options": [
           "might",
           "should"
         ]
       },
       {
-        "prompt": "Chris has fallen off his motorbike and now his arm hurts.\n→ It might / should be broken so he # move.",
+        "prompt": "",
         "options": [
           "might not",
           "shouldn’t"
         ]
       },
       {
-        "prompt": "Emma fell over when she was running and has hurt her ankle.\n→ I think she # put a bandage on it.",
+        "prompt": "",
         "options": [
           "might",
           "should"
         ]
       },
       {
-        "prompt": "I’ve got a headache.\n→ You # lie down in your bedroom and take this medicine.",
+        "prompt": "",
         "options": [
           "might",
           "should"
         ]
       },
       {
-        "prompt": "Can you help me? I’ve cut my hand on a rock.\n→ There is a lot of blood so you # see a doctor.",
+        "prompt": "",
         "options": [
           "might",
           "should"
         ]
       },
       {
-        "prompt": "Lucy is very hot.\n→ She # go to school today because she might / should have a temperature.",
+        "prompt": "",
         "options": [
           "might not",
           "shouldn’t"
         ]
       },
       {
-        "prompt": "Lucy is very hot.\n→ She might not / shouldn’t go to school today because she # have a temperature.",
+        "prompt": "",
         "options": [
           "might",
           "should"
         ]
       },
       {
-        "prompt": "I’m really tired and I don’t feel well.\n→ You # go to bed. You will feel better tomorrow.",
+        "prompt": "",
         "options": [
           "might",
           "should"
         ]
       },
       {
-        "prompt": "Mum, I feel sick. My stomach hurts.\n→ You # eat any more sweets, Jeremy. And take some medicine.",
+        "prompt": "",
         "options": [
           "might not",
           "shouldn’t"
         ]
       }
-    ]
+    ],
+    "text": "I’ve got toothache.\n→ You # go to the dentist!\nChris has fallen off his motorbike and now his arm hurts.\n→ It # be broken so he # move.\nEmma fell over when she was running and has hurt her ankle.\n→ I think she # put a bandage on it.\nI’ve got a headache.\n→ You # lie down in your bedroom and take this medicine.\nCan you help me? I’ve cut my hand on a rock.\n→ There is a lot of blood so you # see a doctor.\nLucy is very hot.\n→ She # go to school today because she # have a temperature.\nI’m really tired and I don’t feel well.\n→ You # go to bed. You will feel better tomorrow.\nMum, I feel sick. My stomach hurts.\n→ You # eat any more sweets, Jeremy. And take some medicine."
   }
 ]

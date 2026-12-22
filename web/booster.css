@@ -1,43 +1,49 @@
-.tabs.courses { margin-bottom: 20px }
-.boost-toolbar { flex-wrap: wrap; margin: 25px 0; gap: 12px }
+.tabs.courses { margin-bottom: 14px }
+.boost-toolbar { flex-wrap: wrap; margin: 14px 0; gap: 12px }
 .boost-search {
-  display: flex; align-items: center; gap: 10px; border-radius: 13px; padding: 0 15px;
-  background: white; border: 1px solid var(--border); color: var(--muted); min-width: min(100%, 300px);
+  display: flex; align-items: center; gap: 10px; border-radius: 13px;
+  background: white; border: 1px solid var(--border); color: var(--muted); min-width: 0; flex: 1; padding-inline: 11px;
 }
-.booster .boost-search input[type=search] { border: 0; padding: 11px 0; font-size: 14px; color: var(--ink); min-width: 0 }
+.booster .boost-search input[type=search] { border: 0; padding: 9px 0; font-size: 14px; color: var(--ink); min-width: 0 }
 .boost-search input:focus { outline: none }
 .boost-search:focus-within { border-color: var(--teal) }
-.boost-count { margin: 0 0 16px; flex-wrap: wrap }
+.boost-count { margin: 0 0 10px; flex-wrap: wrap }
 .boost-count span { color: #087462; display: flex; align-items: center; gap: 7px; font-size: 13px }
-.boost-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start }
-.boost-topic { padding: 0 18px 5px }
-.boost-title { display: flex; gap: 12px; align-items: center; padding: 20px 0 17px }
-.boost-title > span { padding: 12px; background: var(--mint); border-radius: 14px; color: #06735f }
+.boost-grid { columns: 2; column-gap: 16px }
+.boost-find { display: flex; min-width: 0; width: min(480px, 100%); gap: 8px }
+.boost-find select { min-width: 0; flex: 1; width: 0; padding: 8px 10px; font-size: 14px; text-overflow: ellipsis }
+.booster .hero { min-height: 150px }
+.booster .intro { padding-block: 20px }
+.booster .hero h1 { margin-block: 6px 10px }
+.booster .hero-art { background-size: auto 112%; background-position: right center; mask-image: linear-gradient(90deg,transparent 0%,#000 37%) }
+.boost-topic { padding: 0 15px 3px; break-inside: avoid; margin-bottom: 14px }
+.boost-title { display: flex; gap: 12px; align-items: center; padding: 11px 0 }
+.boost-title > span { padding: 9px; background: var(--mint); border-radius: 14px; color: #06735f }
 .boost-title h3 { font-size: 17px; margin-bottom: 2px }
 .boost-topic:nth-child(4n+2) .boost-title > span { color: #3b62a2; background: #e9f1ff }
 .boost-topic:nth-child(4n+3) .boost-title > span { color: #ac551b; background: #fff0db }
 .boost-topic:nth-child(4n) .boost-title > span { color: #7350a6; background: #f1ecff }
-.boost-sheet { padding: 15px 0; border-top: 1px solid var(--border) }
-.boost-sheet > strong { font-size: 15px; font-weight: 600 }
-.boost-sheet small { display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 12px; margin-top: 4px }
-.boost-starts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px }
+.boost-sheet { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) 218px; gap: 8px; padding: 9px 0; border-top: 1px solid var(--border) }
+.boost-info > strong { font-size: 15px; font-weight: 600 }
+.boost-sheet small { display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 12px; margin-top: 2px; flex-wrap: wrap }
+.boost-starts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
 .boost-starts button {
-  display: flex; justify-content: space-between; text-align: left; border-radius: 12px; padding: 10px 12px;
+  display: flex; justify-content: space-between; text-align: left; border-radius: 12px; padding: 7px 8px;
   border: 1px solid #e4eaf0; gap: 3px; color: #395370; background: #f6f9fc; font-size: 13px;
 }
 .boost-starts button.boost-drill { background: #edf9f6; border-color: #cceee4; color: #006f60 }
 .boost-starts button:enabled:hover { border-color: var(--teal); background: #dff7ef }
-.boost-starts small { color: inherit; font-size: 11px; font-weight: 400; margin-top: 2px }
+.boost-starts small { color: inherit; font-size: 11px; font-weight: 400; margin-top: 1px }
 .boost-starts .boost-done { color: #007660; font-weight: 600 }
 @media (max-width: 390px) {
-  .boost-starts button { padding: 9px 7px }
+  .boost-starts button { padding: 6px 7px }
   .boost-starts .boost-done svg { display: none }
 }
 .boost-credit { margin-top: 25px; font-size: 12px; color: var(--muted) }
 .boost-credit a { text-decoration: underline }
-.boost-warmup { padding: 0 20px; margin-bottom: 18px }
+.boost-warmup { padding: 0 20px; margin-bottom: 10px }
 .boost-warmup summary {
-  display: flex; align-items: center; gap: 9px; padding: 15px 0; cursor: pointer; font-weight: 600;
+  display: flex; align-items: center; gap: 9px; padding: 10px 0; cursor: pointer; font-weight: 600;
   color: #006f61; list-style: none;
 }
 .boost-warmup summary::-webkit-details-marker { display: none }
@@ -53,15 +59,35 @@
 .boost-words button { border: 1px solid #d8e5ed; border-radius: 11px; padding: 12px 8px; background: #f5f9fc }
 .boost-words button[aria-pressed=true] { background: var(--mint); color: #056c5e }
 .boost-sample { padding: 18px; border-radius: 12px; margin-top: 15px; background: #f2faf8; line-height: 1.7 }
-@media (max-width: 1080px) {
-  .boost-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+@media (max-width: 1070px) {
+  .boost-find { flex: 1; min-width: min(100%, 325px) }
+  .boost-grid { columns: 1 }
+  .boost-sheet { grid-template-columns: minmax(0,1fr) min(46%, 320px) }
+}
+@media (min-width: 800px) and (max-width: 1070px) {
+  .boost-grid { columns: 2 }
+  .boost-sheet { grid-template-columns: minmax(0, 1fr); gap: 6px }
+  .boost-starts button > span { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px }
+  .boost-starts button { min-height: 40px }
 }
 @media (max-width: 840px) {
-  .boost-search { width: 100% }
+  .boost-find { flex-basis: 100% }
   .boost-toolbar .tabs { order: 2 }
 }
 @media (max-width: 720px) {
-  .boost-grid, .boost-exercise { grid-template-columns: minmax(0,1fr) }
+  .boost-exercise { grid-template-columns: minmax(0,1fr) }
+  .booster .hero { min-height: 120px }
+  .booster .hero-art { background-size: auto 90%; background-position: 55% center; mask-image: linear-gradient(90deg, transparent, #000 25%) }
+  .booster .series { display: none }
+  .booster .intro { padding-block: 13px }
+  .booster .hero h1 { margin-top: 0; font-size: 22px }
+  .booster .meta { gap: 3px 10px }
+  .boost-toolbar { gap: 7px; margin-block: 10px }
+  .boost-find select { font-size: 16px }
+  .boost-title { padding-block: 9px }
+  .boost-sheet { grid-template-columns: minmax(0,1fr) 210px }
+  .boost-info > strong { font-size: 14px }
+  .boost-topic { margin-bottom: 10px; padding: 0 12px 3px }
   .tabs.courses button, .boost-toolbar .tabs button { padding-inline: 10px; gap: 5px; font-size: 12px }
   .boost-count h2 { font-size: 19px }
   .booster .boost-search input[type=search] { font-size: 16px }
@@ -71,4 +97,72 @@
   .tabs.courses button svg { display: none }
   .tabs.courses button { padding-inline: 7px }
   .boost-toolbar .tabs button { padding-inline: 6px; font-size: 11px }
+}
+@media (max-width: 515px) {
+  .boost-sheet { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 8px }
+  .boost-starts button { min-height: 40px; padding: 6px 8px }
+  .boost-starts button > span { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px }
+  .boost-starts button > span small { font-size: 11px }
+  .boost-starts button > svg { width: 13px }
+  .boost-title > span { padding: 7px }
+  .boost-title h3 { font-size: 16px }
+  .boost-count span { font-size: 12px }
+}
+
+/* Keep these adjustments local to Exam Booster. */
+.booster-exam .exam-head { height: 62px }
+.booster-exam main { padding-block: 12px 22px }
+.booster-exam .pager { padding-block: 12px }
+.booster-exam .exam-nav { margin-bottom: 10px }
+.booster-exam .cx-layout { --pad: clamp(12px, 1.75vw, 22px); gap: 14px }
+.booster-exam .cx-heading { gap: 8px; padding-block: 14px 6px }
+.booster-exam .cx-heading h2 { font-size: 20px; margin-top: 2px }
+.booster-exam .cx-instructions { padding-bottom: 10px }
+.booster-exam .cx-body { padding-block: 3px 10px }
+.booster-exam .cx-body .question { padding-block: 11px; gap: 7px }
+.booster-exam .cx-body .prompt, .booster-exam .cx-body .cx-intro { line-height: 1.5 }
+.booster-exam .cx-body .cx-intro { margin-block: 8px 4px }
+.booster-exam .cx-body .word-choices { gap: 6px }
+.booster-exam .cx-body .word-choices button { padding: 7px 10px; gap: 8px; line-height: 1.45 }
+.booster-exam .cx-body .cx-letter { width: 25px; height: 25px }
+.booster-exam .cx-body .cx-notice { padding: 12px 14px; line-height: 1.55 }
+.booster-exam .cx-body .cx-article, .booster-exam .cx-body .cx-speak { padding: 14px 16px; margin-block: 10px; line-height: 1.6 }
+.booster-exam .cx-body .cx-article p { line-height: 1.65; margin-top: 7px }
+.booster-exam .cx-body .cx-article section { margin-top: 12px }
+.booster-exam .cx-body .cx-fill { line-height: 2; margin-block: 10px }
+.booster-exam .cx-body .cx-row { line-height: 1.5; padding-block: 8px }
+.booster-exam .cx-notes, .booster-exam .cx-bank { margin-top: 10px }
+.booster-exam .cx-bank { padding: 12px }
+.booster-exam .cx-bank > div { gap: 6px; margin-top: 6px }
+.booster-exam .cx-picture { padding-bottom: 9px }
+.booster-exam .cx-tools, .booster-exam .cx-speak + div { top: 72px }
+.booster-exam .cx-tools .audio-box { padding: 10px; gap: 6px }
+.booster-exam .cx-tools audio { height: 42px }
+.booster-exam .cx-tools .controls { flex-wrap: wrap }
+.booster-exam .cx-LBonus .word-choices { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.booster-exam .cx-manual li { margin-bottom: 6px }
+.boost-phases ol { margin-block: 6px 14px }
+.boost-phases strong { color: #007564 }
+@media (min-width: 741px) {
+  .booster-exam .cx-article, .booster-exam .cx-speak { top: 72px; max-height: calc(100dvh - 84px) }
+  .booster-exam .cx-L1 .word-choices button { padding: 5px; gap: 4px }
+  .booster-exam .cx-L1 .word-choices img { max-height: 145px; object-fit: contain }
+  .booster-exam .cx-L3 .word-choices, .booster-exam .cx-L4 .word-choices { display: flex }
+  .booster-exam :is(.cx-L3,.cx-L4) .word-choices button { flex: 1 1 145px }
+}
+@media (max-width: 740px) {
+  .booster-exam .exam-head { height: 58px }
+  .booster-exam .cx-heading { padding-top: 10px }
+  .booster-exam .cx-heading h2 { font-size: 18px }
+  .booster-exam .cx-layout { gap: 8px }
+  .booster-exam .cx-paper .cx-instructions { font-size: 14px }
+  .booster-exam .cx-body .cx-notice { margin-block: 10px 0; padding: 9px 11px }
+  .booster-exam .cx-body .word-choices button { padding: 6px 8px; min-height: 40px }
+  .booster-exam .cx-picture .word-choices button { padding: 4px; gap: 3px }
+  .booster-exam .cx-body .cx-article { padding: 12px }
+  .booster-exam .cx-tools { top: 64px }
+  .booster-exam .cx-L2 .cx-row, .booster-exam .cx-L5 .cx-row { display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: space-between }
+  .booster-exam .cx-row strong { margin: 0 }
+  .booster-exam .cx-row > div { max-width: 100% }
+  .booster-exam .cx-L5 .cx-row .cx-gap { margin-inline: 0 }
 }

@@ -13,10 +13,11 @@ Bản công khai chạy trong trình duyệt, không cần tài khoản. Học l
 
 ### [A2 Key Exam Booster theo chủ đề](https://thanh990522.github.io/ket-builder/#booster)
 
-Chọn **Bài học → Exam Booster · Theo chủ đề**. Lọc theo kỹ năng hoặc tìm tên chủ đề bằng tiếng Anh, tiếng Việt có dấu hoặc không dấu. Có 42 bài học thuộc 21 chủ đề. Mỗi bài có hai nút với tiến độ và điểm riêng.
+Chọn **Bài học → Exam Booster · Theo chủ đề**. Dùng **Mọi chủ đề** để chọn thẳng một chủ đề. Bạn có thể lọc tiếp theo kỹ năng hoặc tìm bằng tiếng Anh, tiếng Việt có dấu hoặc không dấu. Có 42 bài học thuộc 21 chủ đề. Mỗi bài có hai nút với tiến độ và điểm riêng.
 
-- **Practice** gồm 125 phần luyện từ trang 12–95 và 14 phần ôn “Think about it” từ trang 96–103. Có 996 ô trả lời khác nhau, gồm 955 ô tự chấm và 41 ô tự luận. Học sinh có thể kiểm tra từng phần, lưu nháp, xem lại và chuyển sang Exam task sau khi nộp. [Bảng đối chiếu theo trang và chủ đề](data/practice/coverage.md) ghi chi tiết cách đếm và những phần dùng chung.
+- **Practice** gồm 125 phần luyện từ trang 12–95 và 14 phần ôn “Think about it” từ trang 96–103. Có 996 ô trả lời khác nhau, gồm 955 ô tự chấm và 41 ô tự luận. Học sinh có thể kiểm tra từng phần, lưu nháp, xem lại và chuyển sang Exam task sau khi nộp. Khi kiểm tra, trang cuộn đến câu sai đầu tiên. Nhấn tiêu đề danh sách lựa chọn để thu gọn hoặc mở lại. [Bảng đối chiếu theo trang và chủ đề](data/practice/coverage.md) ghi chi tiết cách đếm và những phần dùng chung.
 - **Exam task** có 181 câu tự chấm gồm 90 câu Reading, 75 câu Listening và 16 câu nghe bổ trợ. Sáu bài Writing có bài mẫu sau khi nộp. Sáu bài Speaking hỗ trợ thu âm. Mở **Khởi động** để xem thẻ từ vựng, bài sửa lỗi và Exam tips.
+- Điểm hiển thị trong bài, tiến độ và báo cáo dùng cùng quy tắc chấm hiện tại, kể cả khi bổ sung cách viết hợp lệ cho câu trả lời cũ. Nội dung đã nộp được giữ nguyên.
 - Có thể nghe Track 1 và 2 khi làm bài 3 ở trang 23 và 27 trong Practice. Sau khi nộp, chọn **Xem trong lời thoại** để tìm đoạn được tô sáng. Hai bài nghe này vẫn nằm trong Exam task của bài đọc tương ứng để giữ cách tính điểm cũ.
 - [Cambridge University Press & Cambridge Assessment](https://www.cambridge.org/a2keybooster) phát hành Classroom Audio cho ấn bản thứ hai dưới dạng tệp ZIP. [Danh mục audio](data/booster/audio/manifest.json) ghi nguồn, thời lượng và mã kiểm tra từng tệp. Các tệp MP3 được tách nguyên vẹn để phát trực tiếp từ website. Track 00 là thông báo bản quyền. Track 01–02 đi kèm bài đọc, Track 03–17 dành cho 15 bài Listening.
 - Mỗi bài dùng số trang bắt đầu làm mã tham chiếu. Trên máy chủ, giáo viên mở **Quản trị → Booster Practice** hoặc **Quản trị → Exam Booster** để đặt hạn và đóng hoặc mở riêng từng bài. Các lượt học tự do không có đồng hồ đếm ngược.

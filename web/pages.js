@@ -2,7 +2,7 @@
 import { mergeProgress, previousDatabase, readStored } from './progress'
 import { practices, gradePractice, practiceSolutions } from '../data/practice'
 import practiceAnswers from '../data/practice/answers.json'
-import { boosters, gradeBooster } from '../data/booster.js'
+import { boosters, gradeBooster, boosterScore } from '../data/booster.js'
 import boosterAnswers from '../data/booster/answers.json'
 import { grade } from '../data/keys.js'
 import { lessons, evaluateLesson } from '../data/grammar.js'
@@ -114,7 +114,7 @@ function dashboard(data) {
     now: Date.now(), user: { id: 1, name: 'Tự học', role: 'local' }, saved: data.saved,
     activities: [...catalog, ...data.tasks], tracks: [],
     attempts: data.attempts.map(({ answers, ...a }) => ({
-      ...a, answered: Object.values(answers).filter(Boolean).length,
+      ...a, ...boosterScore(a, () => mark({ ...a, answers })), answered: Object.values(answers).filter(Boolean).length,
     })),
   }
 }
@@ -124,7 +124,8 @@ function details(a) {
   const { script, sample } = a.finished && a.kind === 'booster' ? boosterAnswers[-a.activity] :
     a.finished && practice?.track ? { script: boosterAnswers[practice.page].script } : {}
   const samples = a.finished && a.kind === 'practice' ? practiceSolutions(a.activity, practiceAnswers).map(s => s.sample) : undefined
-  return { ...a, samples, script, sample, book: lessons[a.activity]?.book, now: Date.now(), result: a.finished ? mark(a) : undefined }
+  const result = a.finished ? mark(a) : undefined
+  return { ...a, ...boosterScore({ ...a, result }, mark), samples, script, sample, book: lessons[a.activity]?.book, now: Date.now(), result }
 }
 
 function saveTask(data, task) {

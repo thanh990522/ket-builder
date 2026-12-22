@@ -8,6 +8,16 @@ Trong [Bài học → Exam Booster](https://thanh990522.github.io/ket-builder/#b
 - Bản web sửa một số lỗi đánh máy. Trang 98 ghi “ten gaps” ở phần ôn Reading and Writing Part 5. Bản web dùng “six gaps” theo bảng thông tin thi và ba đề ở trang 36–41.
 - Các trang hướng dẫn, ví dụ minh họa đã trích từ bài học, danh sách từ theo chủ đề ở trang 104–112, đáp án và lời thoại không được tính thành bài tập mới.
 
+## Đối chiếu với bản in
+
+- Trang 31 bài 3a có tám câu với 13 chỗ chọn. Trang 63 bài 3 có tám hội thoại với 10 chỗ chọn. Những câu có hai chỗ trống được trình bày liền nhau.
+- Trang 35 bài 3a gồm năm dự đoán a–e. Câu d kết thúc bằng “a hundred years from now”. Câu e nói về xăng. Phần sửa này giữ nguyên thứ tự ô nhập và đáp án. Nếu đã làm câu e trước khi sửa, hãy chọn **Học lại** để làm với câu hỏi đầy đủ.
+- Trang 90–95, Speaking Part 2 có hai giai đoạn. Phần thảo luận tranh gợi ý 1–2 phút, không tự bấm giờ.
+- Sách đánh dấu Track 1–17 lần lượt ở trang 23, 27, 54, 56, 58, 60, 62, 65, 66, 68, 70, 72, 75, 76, 78, 80 và 82. Track 00 là thông báo bản quyền. [Danh mục bản nghe](../booster/audio/manifest.json).
+- Đáp án của sách nằm ở trang 113–131. Bản web chấp nhận thêm một số cách viết tương đương, ví dụ 9 p.m. và 9:00 pm. Bài viết hoa và dấu câu trang 46 vẫn yêu cầu đúng dấu và chữ hoa.
+
+## Danh sách bài
+
 | Trang | Chủ đề | Bài học | Dạng | Các phần Practice (số ô) | Ô tự luận trong bài | Think about it (số ô) |
 | --- | --- | --- | --- | --- | ---: | --- |
 | [12–13](12.json) | Daily life | Thói quen hằng ngày | Reading 1 | 2a (5), 2b (6), 3 (4), 3 · Your answers (4) | 4 | [tr. 96](200.json) (8) |

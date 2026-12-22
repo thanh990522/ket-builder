@@ -5,7 +5,7 @@ import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypt
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { practices, gradePractice, practiceSolutions } from './data/practice.js'
-import { boosters, boosterParts, gradeBooster } from './data/booster.js'
+import { boosters, boosterParts, gradeBooster, boosterScore } from './data/booster.js'
 import { grade } from './data/keys.js'
 
 import { lessons, evaluateLesson } from './data/grammar.js'
@@ -231,7 +231,7 @@ function details(a) {
           a.skill === 'all' || a.skill === (i < 5 ? 'Listening' : 'Speaking') ? track : null,
         )
   }
-  return { ...a, now: Date.now() }
+  return { ...a, ...boosterScore(a, evaluate), now: Date.now() }
 }
 app.get('/api/state', (req, res) => {
   expire()
@@ -243,10 +243,14 @@ app.get('/api/state', (req, res) => {
     Number(admin),
   )
   const attempts = all(attemptQuery + ' WHERE user=? ORDER BY attempts.id DESC', id)
-  const summarize = ({ answers, ...a }) => ({
-    ...a,
-    answered: Object.values(JSON.parse(answers)).filter(Boolean).length,
-  })
+  const summarize = ({ answers, ...a }) => {
+    const parsed = JSON.parse(answers)
+    return {
+      ...a,
+      ...boosterScore(a, () => evaluate(a, parsed)),
+      answered: Object.values(parsed).filter(Boolean).length,
+    }
+  }
   res.json({
     user: req.user,
     now: Date.now(),

@@ -68,97 +68,98 @@
     "instruction": "Complete the sentences with the correct alternatives.",
     "questions": [
       {
-        "prompt": "When I # in the park, I saw / was seeing Cristina.",
+        "prompt": "",
         "options": [
           "cycled",
           "was cycling"
         ]
       },
       {
-        "prompt": "When I cycled / was cycling in the park, I # Cristina.",
+        "prompt": "",
         "options": [
           "saw",
           "was seeing"
         ]
       },
       {
-        "prompt": "I hurt my leg while I # football.",
+        "prompt": "",
         "options": [
           "played",
           "was playing"
         ]
       },
       {
-        "prompt": "I # you at 8 o’clock last night, but you didn’t answer. What did you do / were you doing?",
+        "prompt": "",
         "options": [
           "called",
           "was calling"
         ]
       },
       {
-        "prompt": "I called / was calling you at 8 o’clock last night, but you didn’t answer. What #?",
+        "prompt": "",
         "options": [
           "did you do",
           "were you doing"
         ]
       },
       {
-        "prompt": "We were so late for the match that they # when we arrived.",
+        "prompt": "",
         "options": [
           "already played",
           "were already playing"
         ]
       },
       {
-        "prompt": "We # tennis when it started raining, so we stopped / were stopping.",
+        "prompt": "",
         "options": [
           "played",
           "were playing"
         ]
       },
       {
-        "prompt": "We played / were playing tennis when it started raining, so we #",
+        "prompt": "",
         "options": [
           "stopped",
           "were stopping"
         ]
       },
       {
-        "prompt": "# skiing when you were in Austria?",
+        "prompt": "",
         "options": [
           "Did you go",
           "Were you going"
         ]
       },
       {
-        "prompt": "I # to bring my badminton racket, but Fay had two so she lent / was lending me one.",
+        "prompt": "",
         "options": [
           "forgot",
           "was forgetting"
         ]
       },
       {
-        "prompt": "I forgot / was forgetting to bring my badminton racket, but Fay had two so she # me one.",
+        "prompt": "",
         "options": [
           "lent",
           "was lending"
         ]
       },
       {
-        "prompt": "I # a really interesting man when I fished / was fishing yesterday.",
+        "prompt": "",
         "options": [
           "met",
           "was meeting"
         ]
       },
       {
-        "prompt": "I met / was meeting a really interesting man when I # yesterday.",
+        "prompt": "",
         "options": [
           "fished",
           "was fishing"
         ]
       }
-    ]
+    ],
+    "text": "When I # in the park, I # Cristina.\nI hurt my leg while I # football.\nI # you at 8 o’clock last night, but you didn’t answer. What #?\nWe were so late for the match that they # when we arrived.\nWe # tennis when it started raining, so we #.\n# skiing when you were in Austria?\nI # to bring my badminton racket, but Fay had two so she # me one.\nI # a really interesting man when I # yesterday."
   },
   {
     "no": "3b",

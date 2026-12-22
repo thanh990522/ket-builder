@@ -30,7 +30,7 @@ export function CourseTabs({ course, change }) {
 }
 
 export default function Booster({ state, start, review, filters, setFilters }) {
-  const { query, skill } = filters
+  const { query, skill, topicIndex = 'all' } = filters
   const completed = new Set(state.attempts.filter(a => a.kind === 'booster' && a.finished).map(a => a.activity))
   const practised = new Set(state.attempts.filter(a => a.kind === 'practice' && a.finished).map(a => a.activity))
   const visible = topics.map((topic, index) => {
@@ -40,7 +40,7 @@ export default function Booster({ state, start, review, filters, setFilters }) {
         .includes(simplify(query.trim()))
     })
     return { ...topic, index, items }
-  }).filter(t => t.items.length)
+  }).filter(t => t.items.length && (topicIndex === 'all' || String(t.index) === topicIndex))
   const count = Object.keys(boosters).length
   return (
     <div className="booster">
@@ -60,13 +60,20 @@ export default function Booster({ state, start, review, filters, setFilters }) {
         <div className="tabs">
           {['all', 'Reading', 'Listening', 'Writing', 'Speaking'].map(id =>
             <button key={id} aria-pressed={skill === id} className={skill === id ? 'active' : ''}
-              onClick={() => setFilters({ query, skill: id })}>{id === 'all' ? 'Tất cả' : id}</button>)}
+              onClick={() => setFilters({ ...filters, skill: id })}>{id === 'all' ? 'Tất cả' : id}</button>)}
         </div>
-        <label className="boost-search">
-          <Search size={18} />
-          <input type="search" value={query} aria-label="Tìm chủ đề hoặc bài học"
-            placeholder="Tìm chủ đề hoặc bài học…" onChange={e => setFilters({ skill, query: e.target.value })} />
-        </label>
+        <div className="boost-find">
+          <select aria-label="Lọc chủ đề" value={topicIndex}
+            onChange={e => setFilters({ topicIndex: e.target.value, skill: 'all', query: '' })}>
+            <option value="all">Mọi chủ đề</option>
+            {topics.map((t, index) => <option key={t.title} value={index}>{t.title} · {t.vi}</option>)}
+          </select>
+          <label className="boost-search">
+            <Search size={18} />
+            <input type="search" value={query} aria-label="Tìm chủ đề hoặc bài học"
+              placeholder="Tìm bài học…" onChange={e => setFilters({ ...filters, query: e.target.value })} />
+          </label>
+        </div>
       </div>
       <div className="between boost-count">
         <h2>{visible.length} chủ đề</h2>
@@ -89,11 +96,13 @@ export default function Booster({ state, start, review, filters, setFilters }) {
                 const Skill = icons[type]
                 return (
                   <div className="boost-sheet" data-sheet={page} key={page}>
-                    <strong>{item.title === boosters[id].title ? name : item.title}</strong>
-                    <small>
-                      <Skill size={14} />{type} {num} · tr. {page}–{page + 1}
-                      {track && <> · {type !== 'Listening' && <Headphones size={14} />} Track {track}</>}
-                    </small>
+                    <div className="boost-info">
+                      <strong>{item.title === boosters[id].title ? name : item.title}</strong>
+                      <small>
+                        <Skill size={14} />{type} {num} · tr. {page}–{page + 1}
+                        {track && <> · {type !== 'Listening' && <Headphones size={14} />} Track {track}</>}
+                      </small>
+                    </div>
                     <div className="boost-starts">
                       {[practiceId(page), id].map(key => {
                         const task = state.activities.find(a => a.id === key)

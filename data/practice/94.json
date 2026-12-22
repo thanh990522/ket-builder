@@ -58,7 +58,8 @@
       {
         "prompt": "visitor"
       }
-    ]
+    ],
+    "category": true
   },
   {
     "no": "1b",

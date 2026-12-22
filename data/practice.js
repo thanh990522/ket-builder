@@ -1,4 +1,4 @@
-import { boosters } from './booster.js'
+import { boosters, normalizeBoosterAnswer } from './booster.js'
 import catalog from './practice/catalog.json' with { type: 'json' }
 
 // Separate attempts keep the new work out of previously submitted Exam task scores.
@@ -27,8 +27,11 @@ export function practiceSolutions(id, solutions) {
 function normalize(text, strict) {
   const value = text.trim().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').replace(/\s+([.,?!])/g, '$1')
   if (strict) return value
-  return value.toLowerCase().replace(/[.!?]+$/, '').replace(/,/g, '').replace(/\s*\/\s*/g, '/')
+  return normalizeBoosterAnswer(value).replace(/,/g, '').replace(/\s*\/\s*/g, '/')
     .replace(/\s+/g, ' ').replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
+    .replace(/\b(i|you|we|they)'d like\b/g, '$1 would like')
+    .replace(/\b(you|we|they)'re\b/g, '$1 are').replace(/\b(i|you|we|they)'ll\b/g, '$1 will')
+    .replace(/\bwhat's\b/g, 'what is').replace(/\bcan't\b/g, 'cannot').replace(/\bcan not\b/g, 'cannot')
     .replace(/\bi'm\b/g, 'i am').replace(/\b(did|do|was|were|have|has|must|need)n't\b/g, '$1 not')
 }
 
@@ -36,14 +39,18 @@ export function gradePractice(id, answers, solutions) {
   const result = {}
   const blocks = practiceSolutions(id, solutions)
   practices[id].parts.forEach((part, i) => {
-    const { keys, strict, initial } = blocks[i]
+    const { keys, strict, initial, initials, outerLetters } = blocks[i]
     keys.forEach((alternatives, j) => {
       if (!alternatives) return
       const qid = part.ids[j]
       const value = normalize(answers[qid] || '', strict)
       const ok = alternatives.some(answer => {
         const expected = normalize(answer, strict)
-        return expected === value || (initial && expected.slice(1).replace(/^[- ]/, '') === value)
+        if (expected === value) return true
+        // Where the prompt supplies letters, accept only the missing portion as well.
+        if (outerLetters) return expected.slice(1, -1) === value
+        if (initials?.includes(j) && expected.split(' ').map(word => word.slice(1)).join(' ') === value) return true
+        return !!initial && expected.slice(1).replace(/^[- ]/, '') === value
       })
       result[qid] = { ok, key: alternatives[0], alternatives }
     })

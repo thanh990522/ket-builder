@@ -212,7 +212,14 @@ function Composition({ paper, part, attempt, question, figure, zoom }) {
       ) : (
         <div className="cx-speak">
           {part.num === 2 && <Figures sources={[1,2,3,4,5].map((i) => figure('s' + i))} label="Hình" zoom={zoom} />}
-          <ol lang="en">{prompts.map((prompt, i) => <li key={i}>{prompt}</li>)}</ol>
+          {attempt.kind === 'booster' && part.num === 2 ? (
+            <div lang="en" className="boost-phases">
+              <strong>Phase 1 · Discuss the pictures with a partner for 1–2 minutes.</strong>
+              <ol>{prompts.slice(0, 5).map(prompt => <li key={prompt}>{prompt}</li>)}</ol>
+              <strong>Phase 2 · Ask and answer with a partner.</strong>
+              <ol>{prompts.slice(5).map(prompt => <li key={prompt}>{prompt}</li>)}</ol>
+            </div>
+          ) : <ol lang="en">{prompts.map((prompt, i) => <li key={i}>{prompt}</li>)}</ol>}
         </div>
       )}
       <div>
@@ -280,7 +287,7 @@ export default function CollinsPaper({ unit, attempt, part, question, answers, c
         <p className="cx-instructions" lang="en">
           {part.bonus ? (part.options ? 'Listen to the conversations. Are the sentences true or false?'
             : 'Listen to the conversations and answer the questions.') :
-            unit && skill === 'Speaking' ? (num === 1 ? 'Answer the questions about yourself.' : 'Discuss the pictures and answer the questions.') :
+            unit && skill === 'Speaking' ? (num === 1 ? 'Ask and answer the questions with a partner.' : 'Say what you think and give reasons for your answers.') :
             instruction[type] || 'For each question, choose the correct answer.'}
         </p>
         <div className="cx-body">
