@@ -9,7 +9,7 @@
     "dev": "npm run build && node server.js",
     "build": "vite build web --outDir ../dist --emptyOutDir",
     "start": "node server.js",
-    "test": "node --test",
+    "test": "node --test \"test/*.test.js\"",
     "build:pages": "node scripts/pages.mjs"
   },
   "dependencies": {

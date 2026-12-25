@@ -105,6 +105,8 @@ function session(req, res, user) {
   req.token = id
 }
 app.disable('x-powered-by')
+// Otherwise /api/Admin/… would reach the routes of the teacher without the check below.
+app.enable('case sensitive routing')
 app.use(
   '/api',
   (req, res, next) => {

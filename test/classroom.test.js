@@ -1,37 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { spawn } from 'node:child_process'
-import { once } from 'node:events'
+import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
-
-async function classroom(t) {
-  const dir = mkdtempSync(tmpdir() + '/keyup-')
-  const app = spawn(process.execPath, ['server.js'], {
-    env: { ...process.env, DATA_DIR: dir, ADMIN_PASSWORD: '', PORT: '0' },
-    stdio: ['ignore', 'pipe', 'inherit'],
-  })
-  t.after(() => app.kill())
-  const [ready] = await once(app.stdout, 'data')
-  const url = 'http://127.0.0.1:' + String(ready).trim().split(' ').at(-1) + '/api/'
-  function client() {
-    let cookie = ''
-    return async (path, body, status = 200) => {
-      const headers = { 'X-KeyUp': '1', cookie }
-      if (body) headers['Content-Type'] = body instanceof Blob ? body.type : 'application/json'
-      const res = await fetch(url + path, {
-        method: body ? 'POST' : 'GET',
-        body: body instanceof Blob ? body : JSON.stringify(body),
-        headers,
-      })
-      if (res.headers.has('set-cookie')) cookie = res.headers.get('set-cookie').split(';')[0]
-      assert.equal(res.status, status, path)
-      return res.headers.get('content-type').includes('json') ? res.json() : res.arrayBuffer()
-    }
-  }
-  return { dir, client }
-}
+import { classroom } from './classroom.js'
 
 test('classroom access, marking, reviews, teacher controls and server deadlines', async (t) => {
   const { dir, client } = await classroom(t)
@@ -57,6 +28,8 @@ test('classroom access, marking, reviews, teacher controls and server deadlines'
   assert.equal((await admin('state')).roster.find(p => p.id === guest.id).wordCount, 1)
   await s('account', { action: 'register', name: 'A', login: 'student', password: 'studentpass' })
   await s('admin/activity', {}, 403)
+  // Another spelling of the address does not lead past the check.
+  await s('Admin/activity', { id: 1, open: false }, 404)
   const state = await s('state')
   assert.equal(state.user.id, guest.id)
   assert.deepEqual(state.known, [word.card])
