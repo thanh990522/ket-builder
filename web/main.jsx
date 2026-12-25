@@ -19,7 +19,7 @@ import { LearnerDialog, displayName } from './Learner'
 import { learningProgress } from './learning'
 import { practices } from '../data/practice'
 import { boosters, topics } from '../data/booster'
-import { levelOf } from '../data/levels'
+import { levelOf, levels } from '../data/levels'
 import './style.css'
 
 const Vocabulary = React.lazy(() => import('./Vocabulary'))
@@ -112,6 +112,9 @@ function App() {
   useEffect(() => {
     if (user && chosen) localStorage.setItem(levelKey(user), chosen)
   }, [user, chosen])
+  useEffect(() => {
+    if (user) document.title = level + ' Builder · ' + levels[level].exam
+  }, [user, level])
   async function refresh() {
     const s = await api('state')
     setState({ ...s, linked: linked.current })
