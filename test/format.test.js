@@ -5,7 +5,7 @@ import { lessons, evaluateLesson } from '../data/grammar.js'
 import { grade, solutions } from '../data/keys.js'
 import { topics } from '../data/booster.js'
 import {
-  choicesIn, controlCount, joinAnswer, pieces, setLine, setPart, shown, solutionLines, splitAnswer, splitLines, starters,
+  choicesIn, controlCount, joinAnswer, keyShares, pieces, setLine, setPart, shown, solutionLines, splitAnswer, splitLines, starters,
 } from '../web/answers.js'
 
 const json = (path) => JSON.parse(readFileSync('data/' + path))
@@ -85,9 +85,9 @@ test('each blank and each choice in a grammar sentence has its own share of the 
         assert.equal((text.match(/\*/g) || []).length % 2, 0, label)
         if (part.options || !key || !controls.length) return
         blanks += controls.length
-        const shares = key.split('/').map((answer) => (controls.length > 1 ? answer.split(', ') : [answer]))
+        const shares = keyShares(key.split('/'), controls.length)
+        assert.ok(shares, label)
         controls.forEach((control, n) => {
-          assert.ok(shares.every((list) => list.length === controls.length), label)
           if (control === '___') return
           const options = choicesIn(control)
           assert.ok(options.length > 1 && new Set(options).size === options.length && options.every((x) => x.trim()), label)
@@ -159,6 +159,9 @@ test('a question with several blanks is saved as one answer', () => {
   assert.deepEqual(splitAnswer('have', 2), ['have', ''])
   assert.equal(joinAnswer(['', ' ']), '')
   assert.equal(setPart('x', 1, 0, 'one, two'), 'one, two')
+  assert.deepEqual(keyShares(['is, snowing'], 2), [['is', 'snowing']])
+  assert.deepEqual(keyShares(['No, of course not.'], 1), [['No, of course not.']])
+  assert.equal(keyShares(['is snowing'], 2), null)
   assert.equal(controlCount('{a|b} and ___ or *c*'), 2)
   assert.deepEqual(starters('It is hot.\n→ It isn’t\n→ ___'), { body: 'It is hot.\n→ ___', given: ['→ It isn’t'] })
   assert.equal(setLine('one', 2, 1, 'two'), 'one\ntwo')

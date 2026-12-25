@@ -152,6 +152,17 @@
   border-color: var(--teal);
   color: white;
 }
+/* The six Reading parts of PET stay on one line. */
+.work-nav:has(button:nth-child(6)) .parts > span {
+  width: 62px;
+}
+.work-nav:has(button:nth-child(6)) .parts > span + div {
+  gap: 3px;
+}
+.work-nav:has(button:nth-child(6)) .parts > span + div button {
+  min-width: 29px;
+  padding-inline: 5px;
+}
 .work-tools {
   grid-area: tools;
   padding: 0 8px 0 16px;

@@ -1368,6 +1368,11 @@ progress::-moz-progress-bar {
 .back .word-face {
   gap: min(2cqh, 10px);
 }
+@container (max-height: 290px) {
+  .back .word-face .art {
+    height: 24cqh;
+  }
+}
 @container (max-height: 250px) {
   .back .word-face .art {
     display: none;
@@ -1645,8 +1650,8 @@ progress::-moz-progress-bar {
   .lessons {
     grid-template: repeat(9, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
   }
-  .lessons.half {
-    grid-template-rows: repeat(8, minmax(0, 1fr));
+  .lessons.ten {
+    grid-template-rows: repeat(5, minmax(0, 1fr));
   }
   .lessons .tile {
     flex-direction: row;
@@ -2004,7 +2009,7 @@ progress::-moz-progress-bar {
     padding: 0;
   }
   .pop {
-    left: 50px;
+    left: 64px;
     bottom: 5px;
     max-height: calc(100dvh - 10px);
     overflow: auto;
@@ -2012,8 +2017,8 @@ progress::-moz-progress-bar {
   .lessons {
     grid-template: repeat(6, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
   }
-  .lessons.half {
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+  .lessons.ten {
+    grid-template-rows: repeat(4, minmax(0, 1fr));
   }
   .topics .tile {
     gap: 8px;
@@ -2128,23 +2133,6 @@ progress::-moz-progress-bar {
     margin-right: 0.5em;
   }
 }
-@media (max-width: 760px), (max-height: 480px) {
-  .half .tile-text {
-    display: block;
-  }
-  .half strong {
-    line-height: 1.12;
-  }
-  .half .tile-text small {
-    padding: 0 0.45em;
-    margin-right: 0.45em;
-    border-radius: 6px;
-    background: var(--soft);
-  }
-  .half small span {
-    display: none;
-  }
-}
 @media (max-width: 370px) {
   .topics.many .tile {
     padding-inline: 2px;
@@ -2157,9 +2145,6 @@ progress::-moz-progress-bar {
 @media (max-width: 760px) and (min-height: 481px) and (max-height: 600px) {
   .lessons small span {
     font-size: 0;
-  }
-  .half strong {
-    font-size: 11px;
   }
   .topics .tile {
     gap: 1px;

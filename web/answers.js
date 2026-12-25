@@ -24,6 +24,12 @@ export function setPart(value, count, index, text) {
   return joinAnswer(list)
 }
 
+// Each blank gets its own share of the key. A key without that structure is shown whole.
+export function keyShares(alternatives, count) {
+  const keys = alternatives.map((k) => (count > 1 ? k.split(', ') : [k]))
+  return keys.every((k) => k.length === count) ? keys : null
+}
+
 // A rewriting task shows the given beginning of the answer on lines that start with an arrow.
 export function starters(text) {
   const lines = text.split('\n')

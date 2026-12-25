@@ -11,7 +11,7 @@ export default function Grammar({ state, level, review, start }) {
   const [filter, setFilter] = useState(0)
   const [view, setView] = useState()
   const [listing, setListing] = useState(false)
-  const [chosen, setHalf] = useState()
+  const [chosen, setPart] = useState()
   const narrow = useNarrow()
   const all = state.activities.filter((a) => a.kind === 'lesson')
   const submitted = new Set(state.attempts.filter(a => a.finished).map(a => a.activity))
@@ -31,11 +31,11 @@ export default function Grammar({ state, level, review, start }) {
   const extras = all.filter((a) => !a.lesson)
   const visible = lessons.filter((a) => !filter || filter === a.status)
   const completed = lessons.filter(a => submitted.has(a.id)).length
-  // On a phone thirty lessons take two screens. The first one shown has the lesson to go on with.
-  const half = narrow && lessons.length > 18 && lessons.length / 2
-  const next = lessons.findIndex(a => a.status === 2) + 1 || lessons.findIndex(a => a.status === 1) + 1
-  const second = chosen ?? next > half
-  const shown = half ? visible.filter(a => a.lesson > half === second) : visible
+  // On a phone thirty lessons take three screens. The first one shown has the lesson to go on with.
+  const parts = narrow && lessons.length > 18 ? [0, 1, 2] : null
+  const partOf = a => (a ? Math.floor((a.lesson - 1) / 10) : 0)
+  const part = chosen ?? partOf(lessons.find(a => a.status === 2) || lessons.find(a => a.status === 1))
+  const shown = parts ? visible.filter(a => partOf(a) === part) : visible
   return (
     <>
       <Head title={'English Grammar for ' + level} meta={[
@@ -48,12 +48,12 @@ export default function Grammar({ state, level, review, start }) {
           <FolderOpen size={17} /><span>Tài liệu ({extras.length})</span></button>}
         <Filter label="Trạng thái" value={filter} change={(x) => setFilter(Number(x))} options={statuses.map((x, i) => [i, x])} />
       </Head>
-      {half && <div className="switch">{[false, true].map(x => (
-        <button key={x} aria-pressed={second === x} onClick={() => setHalf(x)}>
-          Lesson {x ? half + 1 + '–' + 2 * half : '1–' + half}</button>
+      {parts && <div className="switch">{parts.map(x => (
+        <button key={x} aria-pressed={part === x} onClick={() => setPart(x)}>
+          <span>Lesson </span>{10 * x + 1}–{10 * x + 10}</button>
       ))}</div>}
       {!shown.length ? <Empty>Chưa có bài học ở trạng thái này.</Empty> : (
-        <ol className={'tiles lessons' + (half ? ' half' : lessons.length > 18 ? ' many' : '')} aria-label="Danh sách bài học">
+        <ol className={'tiles lessons' + (parts ? ' ten' : lessons.length > 18 ? ' many' : '')} aria-label="Danh sách bài học">
           {shown.map((a) => {
             const done = a.status === 3
             const locked = !!a.locked && !done

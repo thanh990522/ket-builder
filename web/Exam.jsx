@@ -132,7 +132,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
     if (book && initial.openSlides) return 0
     if (finished || initial.openListening) return Math.max(0, parts.findIndex((p) => p.track || p.skill === 'Practice'))
     let saved = Number(localStorage.getItem(position))
-    if (book && localStorage.getItem(position) === null) {
+    if (book?.level === 'KET' && localStorage.getItem(position) === null) {
       // Preserve the current exercise when upgrading from the page-based reader.
       const oldPractice = book.parts[0].start - book.theory
       const oldIndex = Number(localStorage.getItem(previousPosition))
@@ -143,9 +143,9 @@ export default function Exam({ initial, state, leave, fail, start }) {
   const part = parts[index]
   const narrow = useNarrow()
   const [checks, setChecks] = useState({})
-  // Older print layouts included six extra free-response boxes in Lesson 4.
+  // Older print layouts included six extra free-response boxes in Lesson 4 of KET.
   const [answers, setAnswers] = useState(() => {
-    if (book?.id !== 4) return attempt.answers
+    if (book?.level !== 'KET' || book.id !== 4) return attempt.answers
     const valid = new Set(parts.flatMap((p) => p.ids))
     return Object.fromEntries(Object.entries(attempt.answers).filter(([id]) => valid.has(id)))
   })

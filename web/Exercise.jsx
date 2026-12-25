@@ -1,6 +1,6 @@
 import React from 'react'
 import { Lightbulb } from 'lucide-react'
-import { choicesIn, controlCount, pieces, setLine, setPart, solutionLines, splitAnswer, splitLines, starters } from './answers'
+import { choicesIn, controlCount, keyShares, pieces, setLine, setPart, solutionLines, splitAnswer, splitLines, starters } from './answers'
 import { Bank, Blank, Choices, Gap, Lines, Pick, Q } from './fields'
 
 const CONTROL = /^(___|\{.*\})$/
@@ -18,21 +18,19 @@ function Sentence({ text, value, result, change, number, size, finished }) {
   const count = controlCount(text)
   const list = splitAnswer(value, count)
   const four = marks(text) === 4
-  // Each blank gets its own share of the key. A key without that structure is shown whole.
-  const keys = result?.alternatives.map((k) => k.split(', '))
-  const shares = keys?.every((k) => k.length === count)
+  const shares = result && keyShares(result.alternatives, count)
   let blank = -1, mark = -1
   return pieces(text).map((piece, i) => {
     if (CONTROL.test(piece)) {
       const at = ++blank
-      const right = shares ? [...new Set(keys.map((k) => k[at]))] : undefined
+      const right = shares ? [...new Set(shares.map((k) => k[at]))] : undefined
       const set = (x) => change(setPart(value, count, at, x))
       const label = 'Câu ' + number + (count > 1 ? ', ô ' + (at + 1) : '')
       if (piece === '___') return <Blank key={i} {...{ size, result }} value={list[at] || ''} keys={right}
         change={set} disabled={finished} aria-label={label} />
       const options = choicesIn(piece)
       const chosen = options.find((x) => x.toLowerCase() === list[at]?.toLowerCase()) || ''
-      const key = result && options.find((x) => right.some((k) => k.toLowerCase() === x.toLowerCase()))
+      const key = right && options.find((x) => right.some((k) => k.toLowerCase() === x.toLowerCase()))
       return <Choices key={i} {...{ options, label }} value={chosen} change={set} disabled={finished}
         result={result && { key: key || '' }} />
     }

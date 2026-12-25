@@ -331,7 +331,7 @@ export default function CollinsPaper(props) {
           <div className={'enlarged n' + expanded.sources.length}>
             {expanded.sources.map((src, i) => (
               <figure key={src}><img src={src} alt={'Hình ' + (i + 1)} />
-                <figcaption>{skill === 'Listening' ? letters[i] : i + 1}</figcaption></figure>
+                <figcaption>{pet || skill === 'Listening' ? letters[i] : i + 1}</figcaption></figure>
             ))}
           </div>
         </Modal>
