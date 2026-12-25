@@ -1,8 +1,8 @@
 [
   {
-    "title": "Fill in the blanks with the correct relative pronoun to complete each sentence.",
+    "title": "Fill in the blanks with the correct relative word: who, which, that, whose or where.",
     "questions": [
-      "Do you know the old man ___ is coming toward us?",
+      "Do you know the old man ___ is coming towards us?",
       "The people ___ are waiting for the taxi in the rain are getting wet.",
       "I come from a city ___ is located in the northern part of the country.",
       "They live in a house ___ was built in 2010.",
@@ -15,9 +15,9 @@
     ]
   },
   {
-    "title": "Write D for a defining relative clause or N for a non-defining relative clause.",
+    "title": "Is the relative clause defining (D) or non-defining (N)?",
     "questions": [
-      "Mr. Richards, who is a bus driver, lives in the suburbs.",
+      "Mr Richards, who is a bus driver, lives in the suburbs.",
       "This is the bank where James was robbed.",
       "We often visit our grandparents in Quang Ninh, which is famous for seafood.",
       "This car, whose driver is a young woman, is from Japan.",
@@ -32,101 +32,253 @@
   {
     "title": "Underline the correct answer.",
     "questions": [
-      "The psychologists [who / whom / which / whose] study the nature of sleep have made important discoveries.",
-      "He was the only man [which / where / whom / who] reached Mt. Everest.",
-      "Bella is always the first [whom / who / to / which] comes and the last [whom / who / to / which] leaves the party.",
-      "People [who / x / whose / why] usually listen to very loud music may suffer from gradual hearing loss.",
-      "He was the last man [whom / who / by whom / which] escaped from fire.",
-      "I haven't got anything [who / whose / it / that] I ordered five days ago.",
-      "This is Henry, [that / whom / who / which] you met at the party last night.",
-      "The sixth woman [whom / who / whose / which] was interviewed was really excellent.",
-      "This is the house [where / in which / in that / which] my parents bought years ago.",
-      "Did you meet people [in that / who / whom / which] joined the interview?"
+      "The psychologists {who|whom|which|whose} study the nature of sleep have made important discoveries.",
+      "He was the only man {which|where|whom|who} reached the top of the mountain that day.",
+      "Bella is always the first {whom|who|to|which} comes and the last {whom|who|to|which} leaves the party.",
+      "People {who|which|whose|why} usually listen to very loud music may suffer from gradual hearing loss.",
+      "He was the last man {whom|who|by whom|which} escaped from the fire.",
+      "I haven’t got anything {who|whose|it|that} I ordered five days ago.",
+      "This is Henry, {that|whom|whose|which} you met at the party last night.",
+      "The sixth woman {whom|who|whose|which} was interviewed was really excellent.",
+      "This is the house {where|in which|in that|which} my parents bought 10 years ago.",
+      "Did you meet the people {in that|who|whom|which} joined the interview?"
     ]
   },
   {
-    "title": "Circle non-defining relative clauses.",
-    "questions": [
-      "A. My brother who lives in Singapore came to see me last month.   B. My brother, who lives in Singapore, came to see me last month.",
-      "Q A. My sister, who is 30 years old, spent her holiday in Turkey.   B. My sister, who is 30 years old spent her holiday in Turkey.",
-      "A. Nick's mum who is a manager has lost her car.   B. Nick's mum, who is a manager, has lost her car.",
-      "Q A. My friend Jane, whose husband is Japanese, moved to Canada last month.   B. My friend Jane whose husband is Japanese moved to Canada last month.",
-      "A. These shoes which I bought yesterday are very fashionable.   B. These shoes, which I bought yesterday, are very fashionable.",
-      "A. Mr. Wick, whom met at the art gallery, is a famous painter.   B. Mr. Wick, whom I met at the art gallery; is a famous painter.",
-      "A. Sue's two dogs, which are playful, are brown.   B. Sue's two dogs, are playful, are brown.",
-      "Q A. Kevin's daughter, who is in grade 3, can play the piano very well.   B. Kevin's daughter, that is in grade 3, can play the piano very well.",
-      "A. That church, where we visited yesterday, is very old.   B. That church, which we visited yesterday. is very old.",
-      "A. Mary, to who my uncle got engaged, is a friendly woman.   B. Mary, who my uncle got engaged to, is a friendly woman."
+    "title": "Which sentence has a correct non-defining relative clause?",
+    "choices": [
+      [
+        "My brother who lives in Singapore came to see me last month.",
+        "My brother, who lives in Singapore, came to see me last month."
+      ],
+      [
+        "My sister, who is 30 years old, spent her holiday in Turkey.",
+        "My sister, who is 30 years old spent her holiday in Turkey."
+      ],
+      [
+        "Nick’s mum who is a manager has lost her car.",
+        "Nick’s mum, who is a manager, has lost her car."
+      ],
+      [
+        "My friend Jane, whose husband is Japanese, moved to Canada last month.",
+        "My friend Jane whose husband is Japanese moved to Canada last month."
+      ],
+      [
+        "These shoes which I bought yesterday are very fashionable.",
+        "These shoes, which I bought yesterday, are very fashionable."
+      ],
+      [
+        "Mr Wick, whom I met at the art gallery, is a famous painter.",
+        "Mr Wick, whom I met at the art gallery is a famous painter."
+      ],
+      [
+        "Sue’s two dogs, which are playful, are brown.",
+        "Sue’s two dogs, are playful, are brown."
+      ],
+      [
+        "Kevin’s daughter, who is in grade 3, can play the piano very well.",
+        "Kevin’s daughter, that is in grade 3, can play the piano very well."
+      ],
+      [
+        "That church, where we visited yesterday, is very old.",
+        "That church, which we visited yesterday, is very old."
+      ],
+      [
+        "Mary, to who my uncle got engaged, is a friendly woman.",
+        "Mary, who my uncle got engaged to, is a friendly woman."
+      ]
     ]
   },
   {
-    "title": "Omit the relative pronoun where necessary.",
+    "title": "Rewrite the sentence without the underlined word if you can leave it out. If you cannot, write “keep”.",
     "questions": [
-      "The students whose reports are very valuable will be awarded ' the present.",
-      "The book which I read yesterday was boring.",
-      "The boy will never forget the day when he got lost in the woods.",
-      "The person who called you two hours ago is called Emma.",
-      "The man whose son is hooked on making models works for my father's company.",
-      "The girls whom you talked to this morning are both college students.",
-      "The people that you are waiting for are my relatives.",
-      "' The students who did not come to class yesterday will have to take another test next week.",
-      "Did you get the message which my secretary sent yesterday afternoon?",
-      "Selena was the second student who entered the classroom _II this morning. Ss. ' ___ all"
+      "The students *whose* reports are very valuable will be awarded a prize.",
+      "The book *which* I read yesterday was boring.",
+      "The boy will never forget the forest *where* he got lost.",
+      "The person *who* called you two hours ago is called Emma.",
+      "The man *whose* son is hooked on making models works for my father’s company.",
+      "The girls *whom* you talked to this morning are both college students.",
+      "The people *that* you are waiting for are my relatives.",
+      "The students *who* did not come to class yesterday will have to take another test next week.",
+      "Did you get the message *which* my secretary sent yesterday afternoon?",
+      "Selena was the second student *who* entered the classroom this morning."
     ]
   },
   {
-    "title": "Reduce the relative clauses using V-ing, Ved / P2, or to V.",
+    "title": "Shorten the relative clauses using V-ing, V3/V-ed or to V.",
     "questions": [
-      "Neil Armstrong was the first man who walked on the moon.",
-      "Ann comes from a city that is located in the central part of Viet Nam.",
-      "The children who attend that school are gifted students.",
-      "The scientists who are researching a cure for cancer are making progress.",
-      "They live with their cousins who study at a famous university in Ha Noi.",
-      "We have an apartment which overlooks the stadium.",
-      "Laika became the first dog that flew into space.",
-      "Do you know the name of the bridge which connects the two villages?",
-      "I come from a city which is located in the southern part of the country fod ___ nm—n—n— ee",
-      "The vegetables which are sold in this grocery store are organic."
+      "Neil Armstrong was the first man *who walked* on the moon.",
+      "Ann comes from a city *that is located* in the central part of Viet Nam.",
+      "The children *who attend* that school are gifted students.",
+      "The scientists *who are researching* a cure for cancer are making progress.",
+      "They live with their cousins *who study* at a famous university in Ha Noi.",
+      "We have a flat *which overlooks* the stadium.",
+      "Laika became the first dog *that flew* into space.",
+      "Do you know the name of the bridge *which connects* the two villages?",
+      "I come from a city *which is located* in the southern part of the country.",
+      "The vegetables *which are sold* in this grocery store are organic."
     ]
   },
   {
-    "title": "Combine these pairs of sentences using relative clauses.",
+    "title": "Combine each pair of sentences using a relative clause.",
     "questions": [
-      "The first boy has just come in. He always tells lies.",
-      "I don't remember the girl. You met her at —_airport last week.",
-      "The only thing is how to get good marks this semester. It makes me nervous.",
-      "The most beautiful girl lives in the city center. I like her smile so",
-      "Mr. Jones was my English teacher. I met him on the way home yesterday. 3",
-      "My children often play football on Sundays. They have a lot of spare time then.",
-      "They are looking for the girl and his cat. They have lost in the fair,",
+      "The boy has just come in. He always tells lies.",
+      "I don’t remember the girl. You met her at the airport last week.",
+      "The only thing is how to get good marks this term. It makes me nervous.",
+      "The girl lives in the city centre. I like her smile so much.",
+      "Mr Jones was my English teacher. I met him on the way home yesterday.",
+      "My children often play football on Sundays. They have a lot of free time then.",
+      "They are looking for the girl and her cat. They got lost at the fair.",
       "The tree has lovely flowers. The tree stands near the gate of my house.",
       "My mother wants you to come over for lunch. You saw her in the market yesterday.",
-      "The man has just returned from the business trip. I want to talk to him now."
+      "The man has just returned from a business trip. I want to talk to him now."
     ]
   },
   {
     "title": "Choose the best answer.",
     "questions": [
-      "Is coffee a kind of drink ___ gives people more energy? b 'A who ___ B which.C. where   D. what",
-      "Tom Hiddleston is an actor ___ was born in England. f\nA. who   B. which.C: where   D. what",
-      "The park is a place ___ people go to walk, play, and relax.\nA. who   B. which   C. where   D. what",
-      "Taylor Swift is a singer ___ sold an estimated 114 million album units worldwide.\nA who   B. which.C, where.D: what",
-      "Qa Dolphins are animals ___ are very intelligent. A' who ___ B? which   C. where ___ D- what",
-      "Arice cooker is an automated kitchen appliance ___ is designed to boil or steam rice. A' who   B. which C' where   D. what",
-      "The hospital is a place ___ people go when they are seriously injured or ill.\nA. who   B. which   C. where   D. what",
-      "These are scissors ___ good for making clothes. A. who :B: whose :C: where   D. that",
-      "\"Messi is a soccer player ___ famous all over the world. 'AY who   B. which   C. where   D. what",
-      "Steve Jobs was one of the people ___ started Apple. A? which   B. that iC: where   D. what",
-      "This is a shop ___ you can buy many different types of cooking utensils.\nA. that   B. which :C where :D: what",
-      "A pencil is something ___ every student needs to write or draw.\nA. who   B. whose iC? where   D. that",
-      "Pizza is a popular food ___ was first made in Italy. \"A? who \"B? which :C: where 'Di what",
-      "The gym is the place ___ people go to exercise and keep fit at.\nA. who   B. which °C} where   D. what",
-      "Mosquitoes are insects ___ like to bite people. \"A* who   B. when   C. that   D. what",
-      "Marie Curie was the first woman ___ a Nobel Prize, in Physics, and with her later win, in Chemistry.\nA towin ___ B_ winning ___ Cc. won ___ D wins",
-      "Does he know the girl to ___ John is talking?\nA who   B. which   C. where D whom",
-      "A pilot of a plane has special controls ___ can be used to fly the plane.\nA. who   B. where   C. that   D. what",
-      "Jung Kook is a singer ___ has millions of fans.\nA when   B. which   C. where   D. who",
-      "I met Lucy in town yesterday, ___ was a nice surprise.\nA. who   B. which   C. where   D. what"
+      "Is coffee a kind of drink ___ gives people more energy?",
+      "Tom Hiddleston is an actor ___ was born in England.",
+      "The park is a place ___ people go to walk, play and relax.",
+      "Taylor Swift is a singer ___ writes her own songs.",
+      "Dolphins are animals ___ are very intelligent.",
+      "A rice cooker is a kitchen appliance ___ is designed to boil or steam rice.",
+      "A hospital is a place ___ people go when they are seriously injured or ill.",
+      "These are scissors ___ are good for making clothes.",
+      "Messi is a football player ___ is famous all over the world.",
+      "Steve Jobs was one of the people ___ started Apple.",
+      "This is a shop ___ you can buy many different types of cooking utensils.",
+      "A pencil is something ___ every student needs to write or draw.",
+      "Pizza is a popular food ___ was first made in Italy.",
+      "The gym is a place ___ people go to exercise and keep fit.",
+      "Mosquitoes are insects ___ like to bite people.",
+      "Marie Curie was the first woman ___ a Nobel Prize.",
+      "Does he know the girl to ___ John is talking?",
+      "A pilot has special controls ___ can be used to fly the plane.",
+      "Jung Kook is a singer ___ has millions of fans.",
+      "I met Lucy in town yesterday, ___ was a nice surprise."
+    ],
+    "choices": [
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "whose",
+        "where",
+        "that"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "which",
+        "that",
+        "where",
+        "what"
+      ],
+      [
+        "that",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "whose",
+        "where",
+        "that"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      [
+        "who",
+        "when",
+        "that",
+        "what"
+      ],
+      [
+        "to win",
+        "winning",
+        "won",
+        "wins"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "whom"
+      ],
+      [
+        "who",
+        "where",
+        "that",
+        "what"
+      ],
+      [
+        "when",
+        "which",
+        "where",
+        "who"
+      ],
+      [
+        "who",
+        "which",
+        "where",
+        "what"
+      ]
     ]
   },
   {
@@ -135,23 +287,23 @@
       "Ed Sheeran is a musician which can sing and play the guitar.",
       "Kangaroos are animals which lives in Australia.",
       "They said they were going to have twins, that surprised all of us.",
-      "They've caught the driver which caused the car accident.",
+      "They’ve caught the driver which caused the car accident.",
       "I have two brothers, both of who are younger than me.",
       "Do you remember the reason why we are arguing for?",
-      "Can you tell me the exact time that we have to be at the airport tomorrow?",
+      "Can you tell me the exact time which we have to be at the airport tomorrow?",
       "My essay on Beethoven, that I found quite difficult, got the best mark in the end.",
-      "That's the house which I was born.",
+      "That’s the house which I was born.",
       "The computer where I bought last week has started making a strange noise."
     ]
   },
   {
-    "title": "Rewrite the following sentences.",
+    "title": "Combine each pair of sentences using a relative clause.",
     "questions": [
       "That man is a famous doctor. His wife is a member of our golf club.",
       "The contract has no signature. We received the contract yesterday morning.",
       "The dress looks elegant. Anne is wearing the dress.",
       "Tracy is the woman. She took me to hospital when I felt sick yesterday.",
-      "I bought a washing machine last month. It doesn't work properly.",
+      "I bought a washing machine last month. It doesn’t work properly.",
       "The music is terrific. The new band is playing the music.",
       "My manager travels to Australia regularly. His wife is Australian.",
       "Her sister always helps him with his homework. This saves him a lot of time.",

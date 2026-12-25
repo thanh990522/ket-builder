@@ -1,9 +1,16 @@
 {
   "1": {
     "title": "Danh từ",
+    "art": "🍎",
     "slides": [
       {
         "title": "Danh từ đếm được và số nhiều",
+        "art": [
+          "✏️",
+          "🚌",
+          "👶",
+          "🍃"
+        ],
         "tip": "Hãy đếm những đồ vật trên bàn. Khi số lượng thay đổi, từ nào cũng thay đổi?",
         "question": "There are three ___ on the shelf. (box)",
         "answer": "boxes",
@@ -30,15 +37,21 @@
           [
             "Đuôi -f, -fe và -o",
             "leaf → leaves · life → lives · potato → potatoes",
-            "Một số từ đổi f hoặc fe thành ves. Cần nhớ các ngoại lệ như roofs, beliefs, safes, photos, kilos và radios.",
-            "There are *leaves* on the *roofs*."
+            "Nhiều từ đuôi f, fe đổi thành ves, nhưng roof, belief, safe chỉ thêm -s. Đuôi o: potato, tomato thêm -es, còn photo, kilo, radio thêm -s.",
+            "There are *leaves* on the *roofs*. I need two *kilos* of *potatoes*."
           ]
         ]
       },
       {
         "title": "Những dạng số nhiều đặc biệt",
+        "art": [
+          "🧒",
+          "🦶",
+          "🐑",
+          "👓"
+        ],
         "tip": "Tra dạng số nhiều của từng từ khi gặp lần đầu. Không thể áp dụng một quy tắc cho mọi danh từ.",
-        "question": "One child, two ___ .",
+        "question": "One child, two ___.",
         "answer": "children",
         "reason": "Child chuyển thành children, không thêm -s.",
         "cards": [
@@ -70,10 +83,16 @@
       },
       {
         "title": "Danh từ không đếm được và danh từ ghép",
+        "art": [
+          "🥛",
+          "🧳",
+          "🧮",
+          "🧩"
+        ],
         "tip": "Muốn gọi hai phần đồ ăn hoặc thức uống, hãy chọn một đơn vị phù hợp.",
         "question": "Could I have two ___ of bread?",
         "answer": "slices",
-        "reason": "Slice đếm được. Bread vẫn giữ nguyên.",
+        "reason": "Slice đếm được nên thêm -s, còn bread giữ nguyên. Pieces cũng đúng.",
         "cards": [
           [
             "Thức ăn và chất lỏng",
@@ -105,9 +124,16 @@
   },
   "2": {
     "title": "Đại từ và sở hữu",
+    "art": "🙋",
     "slides": [
       {
         "title": "Ai làm gì, cho ai?",
+        "art": [
+          "📸",
+          "🐶",
+          "🚲",
+          "🪞"
+        ],
         "tip": "Thử thay tên của một người trong câu. Đại từ thay đổi theo vị trí và chức năng.",
         "question": "Anna and I live here. Can you see ___?",
         "answer": "us",
@@ -141,6 +167,12 @@
       },
       {
         "title": "Chỉ người, vật và vị trí",
+        "art": [
+          "🎲",
+          "👉",
+          "🎉",
+          "🔑"
+        ],
         "tip": "Khi chỉ vào một vật, hãy xét cả khoảng cách lẫn số lượng.",
         "question": "Look at ___ birds over there!",
         "answer": "those",
@@ -176,9 +208,16 @@
   },
   "3": {
     "title": "Mạo từ và lượng từ",
+    "art": "🥛",
     "slides": [
       {
         "title": "Khi nào dùng a, an, the?",
+        "art": [
+          "👩‍⚕️",
+          "🔊",
+          "🔑",
+          "🎻"
+        ],
         "tip": "Nghe âm đầu tiên của từ ngay sau mạo từ trước khi quyết định dùng a hay an.",
         "question": "She waited for ___ hour.",
         "answer": "an",
@@ -212,6 +251,12 @@
       },
       {
         "title": "Khi nào bỏ mạo từ?",
+        "art": [
+          "💧",
+          "🎾",
+          "🏫",
+          "🥛"
+        ],
         "tip": "Đối chiếu go to school và go to the school. Một cụm nói về đi học, cụm kia chỉ một địa điểm cụ thể.",
         "question": "___ dogs need exercise. (nói chung)",
         "answer": "Không dùng mạo từ",
@@ -245,6 +290,12 @@
       },
       {
         "title": "Đo lượng và số lượng",
+        "art": [
+          "🍎",
+          "🙂",
+          "😟",
+          "🪑"
+        ],
         "tip": "Câu có nhiều hay ít thôi chưa đủ. Hãy xét danh từ phía sau đếm được hay không.",
         "question": "There is very ___ time left.",
         "answer": "little",
@@ -278,6 +329,12 @@
       },
       {
         "title": "Từng người, cả nhóm và lựa chọn",
+        "art": [
+          "🚫",
+          "📖",
+          "👭",
+          "🧃"
+        ],
         "tip": "Dùng both, either và neither khi đang nói về hai người hoặc hai vật.",
         "question": "___ of my two brothers can drive. They are only ten.",
         "answer": "Neither",
@@ -313,9 +370,16 @@
   },
   "4": {
     "title": "Tính từ và trạng từ",
+    "art": "🎨",
     "slides": [
       {
         "title": "Miêu tả con người và sự vật",
+        "art": [
+          "🌳",
+          "🍲",
+          "👜",
+          "🤩"
+        ],
         "tip": "Hãy tìm danh từ hoặc người được miêu tả trước khi chọn tính từ.",
         "question": "We were ___ because the film was so long. (bore)",
         "answer": "bored",
@@ -349,6 +413,12 @@
       },
       {
         "title": "Trạng từ bổ nghĩa cho gì?",
+        "art": [
+          "🐢",
+          "🏠",
+          "🍽️",
+          "⚠️"
+        ],
         "tip": "Thử đặt câu hỏi như thế nào, ở đâu, khi nào hoặc thường xuyên đến đâu.",
         "question": "My brother plays the guitar very ___. (good)",
         "answer": "well",
@@ -384,9 +454,22 @@
   },
   "5": {
     "title": "Các dạng so sánh",
+    "art": "⚖️",
     "slides": [
       {
         "title": "So sánh hơn và so sánh nhất",
+        "art": [
+          "🏃",
+          "🚆",
+          "🌡️",
+          "🎬"
+        ],
+        "bars": [
+          "2 3 4*",
+          "2 4*",
+          null,
+          null
+        ],
         "tip": "Dùng than để nhận ra đối tượng so sánh và in hoặc of để xác định nhóm.",
         "question": "This is the ___ street in town. (busy)",
         "answer": "busiest",
@@ -420,6 +503,18 @@
       },
       {
         "title": "Diễn đạt mức độ giống và khác",
+        "art": [
+          "🏊",
+          "⚖️",
+          "🟰",
+          "👗"
+        ],
+        "bars": [
+          "3 3",
+          "1 4* 0 3 3.5*",
+          null,
+          null
+        ],
         "tip": "Giữ đúng giới từ sau same, similar và different.",
         "question": "My coat is the same colour ___ yours.",
         "answer": "as",
@@ -455,9 +550,16 @@
   },
   "6": {
     "title": "Động từ khuyết thiếu",
+    "art": "🚦",
     "slides": [
       {
         "title": "Khả năng, xin phép và đề nghị",
+        "art": [
+          "🏊",
+          "🌦️",
+          "🖊️",
+          "🤝"
+        ],
         "tip": "Sau can, could, may và might, dùng động từ nguyên mẫu không to.",
         "question": "___ you open the window, please?",
         "answer": "Could",
@@ -491,6 +593,12 @@
       },
       {
         "title": "Lời khuyên, nghĩa vụ và điều cấm",
+        "art": [
+          "🛌",
+          "👔",
+          "🍱",
+          "⛔"
+        ],
         "tip": "Phân biệt việc không bắt buộc với việc bị cấm. Nhầm hai ý này có thể đổi nghĩa hoàn toàn.",
         "question": "The sign says “No entry”. You ___ go in.",
         "answer": "mustn’t",
@@ -526,9 +634,16 @@
   },
   "7": {
     "title": "Giới từ",
+    "art": "📍",
     "slides": [
       {
         "title": "Thời gian",
+        "art": [
+          "🗓️",
+          "📅",
+          "🕛",
+          "⏳"
+        ],
         "tip": "Hãy hình dung ba mức độ từ khoảng rộng, đến ngày, rồi tới một thời điểm.",
         "question": "The class starts ___ 8 o’clock ___ Monday.",
         "answer": "at · on",
@@ -562,6 +677,18 @@
       },
       {
         "title": "Vị trí và hướng đi",
+        "art": [
+          "📍",
+          "☕",
+          "🐱",
+          "🚌"
+        ],
+        "places": [
+          "in, on, at",
+          "next to, near, between, among",
+          "in front of, behind, opposite, above, under",
+          "to, into, out of"
+        ],
         "tip": "Cùng một nơi có thể là một điểm trên bản đồ hoặc một không gian có bên trong.",
         "question": "My keys are ___ the table, next to the lamp.",
         "answer": "on",
@@ -595,6 +722,12 @@
       },
       {
         "title": "Những cụm đi cùng giới từ",
+        "art": [
+          "🎨",
+          "📓",
+          "🎊",
+          "📚"
+        ],
         "tip": "Ghi nhớ theo cụm. Sau giới từ, động từ thường chuyển sang dạng V-ing.",
         "question": "I’m interested ___ learning English.",
         "answer": "in",
@@ -630,9 +763,16 @@
   },
   "8": {
     "title": "Các dạng động từ",
+    "art": "🏃",
     "slides": [
       {
         "title": "Nguyên mẫu có to và không to",
+        "art": [
+          "🎤",
+          "📞",
+          "💰",
+          "💡"
+        ],
         "tip": "Tìm thành phần đứng ngay trước động từ cần chia.",
         "question": "My parents let me ___ home alone. (walk)",
         "answer": "walk",
@@ -666,6 +806,12 @@
       },
       {
         "title": "Cấu trúc thường gặp với to V",
+        "art": [
+          "🤗",
+          "🏋️",
+          "⏱️",
+          "🧠"
+        ],
         "tip": "Giữa too và enough, từ nào diễn tả điều kiện vừa đủ?",
         "question": "She’s old ___ to go to school.",
         "answer": "enough",
@@ -699,6 +845,12 @@
       },
       {
         "title": "Danh động từ và thay đổi nghĩa",
+        "art": [
+          "🧼",
+          "😂",
+          "🚉",
+          "🔒"
+        ],
         "tip": "So sánh hành động cần nhớ để làm với ký ức về việc đã làm.",
         "question": "We look forward to ___ you. (see)",
         "answer": "seeing",
@@ -734,9 +886,22 @@
   },
   "9": {
     "title": "Các thì của động từ",
+    "art": "⏳",
     "slides": [
       {
         "title": "Hiện tại",
+        "art": [
+          "🚶",
+          "👟",
+          "🔑",
+          "🏡"
+        ],
+        "time": [
+          "-3; -2; -1; 0; 1; 2; 3",
+          "-0.9..0.9",
+          "-2; -2~0",
+          "-2.4 since; -2.4..0 for"
+        ],
         "tip": "Nói về thói quen, hành động ngay lúc này và trải nghiệm tính đến hiện tại bằng ba thì khác nhau.",
         "question": "Look! The children ___ in the garden. (play)",
         "answer": "are playing",
@@ -770,6 +935,18 @@
       },
       {
         "title": "Quá khứ",
+        "art": [
+          "🧳",
+          "📖",
+          "🚆",
+          "👋"
+        ],
+        "time": [
+          "-2",
+          "-3..-1; -2",
+          "-2.8 1; -1.4 2",
+          "-2.4 last; -2.4~0"
+        ],
         "tip": "Vẽ một trục thời gian để phân biệt việc đang diễn ra, sự kiện xen vào và việc xảy ra trước đó.",
         "question": "While I ___ dinner, the phone rang. (cook)",
         "answer": "was cooking",
@@ -803,6 +980,18 @@
       },
       {
         "title": "Tương lai",
+        "art": [
+          "💪",
+          "🌧️",
+          "🍳",
+          "⌛"
+        ],
+        "time": [
+          "0~2; 2",
+          "-1.6~2; 2",
+          "0.7..2.4; 1.5 6h; 2.9 7h",
+          "0..2.2; 2.2 until"
+        ],
         "tip": "Chọn thì dựa vào việc đã có kế hoạch hay vừa mới quyết định.",
         "question": "I’ll phone you when I ___ home. (get)",
         "answer": "get",
@@ -838,9 +1027,16 @@
   },
   "10": {
     "title": "Sự hòa hợp giữa chủ ngữ và động từ",
+    "art": "🤝",
     "slides": [
       {
         "title": "Chọn động từ theo chủ ngữ",
+        "art": [
+          "🐱",
+          "🚓",
+          "🛣️",
+          "👖"
+        ],
         "tip": "Gạch chân chủ ngữ chính rồi tạm bỏ phần bổ nghĩa nằm giữa chủ ngữ và động từ.",
         "question": "The list of books ___ on my desk. (be)",
         "answer": "is",
@@ -874,6 +1070,12 @@
       },
       {
         "title": "Chủ ngữ nhiều thành phần",
+        "art": [
+          "☝️",
+          "🍰",
+          "👭",
+          "🏠"
+        ],
         "tip": "Khi hai danh từ được nối với nhau, hãy xác định quan hệ giữa chúng.",
         "question": "A number of students ___ absent today. (be)",
         "answer": "are",
@@ -909,9 +1111,16 @@
   },
   "11": {
     "title": "Câu hỏi đuôi",
+    "art": "❓",
     "slides": [
       {
         "title": "Ba bước tạo câu hỏi đuôi",
+        "art": [
+          "🔄",
+          "🎵",
+          "🍵",
+          "🥩"
+        ],
         "tip": "Tìm trợ động từ, chọn đại từ thay chủ ngữ rồi kiểm tra dạng khẳng định hay phủ định.",
         "question": "Your parents lived here, ___?",
         "answer": "didn’t they",
@@ -945,6 +1154,12 @@
       },
       {
         "title": "Các trường hợp đặc biệt",
+        "art": [
+          "🪟",
+          "👥",
+          "🚲",
+          "💭"
+        ],
         "tip": "Đọc cả ý của người nói. Lời rủ rê, yêu cầu và nhận xét có thể cần những phần đuôi khác nhau.",
         "question": "Let’s go for a walk, ___?",
         "answer": "shall we",
@@ -980,9 +1195,16 @@
   },
   "12": {
     "title": "Câu điều kiện loại 0, 1 và 2",
+    "art": "☔",
     "slides": [
       {
         "title": "Điều kiện và kết quả",
+        "art": [
+          "☂️",
+          "🧊",
+          "🌧️",
+          "🚲"
+        ],
         "tip": "Xác định xem người nói nêu quy luật, khả năng thực tế hay tình huống tưởng tượng.",
         "question": "If I ___ you, I would ask for help. (be)",
         "answer": "were",
@@ -1016,6 +1238,12 @@
       },
       {
         "title": "Diễn đạt điều kiện theo cách khác",
+        "art": [
+          "🌦️",
+          "🌂",
+          "🏃",
+          "📞"
+        ],
         "tip": "Khi viết lại, kiểm tra câu mới có giữ nguyên ý khẳng định hoặc phủ định hay không.",
         "question": "You’ll miss the bus unless you ___. (hurry)",
         "answer": "hurry",
@@ -1051,9 +1279,16 @@
   },
   "13": {
     "title": "Câu ước",
+    "art": "🌠",
     "slides": [
       {
         "title": "Điều mong muốn và điều trái thực tế",
+        "art": [
+          "🍀",
+          "🦒",
+          "🤫",
+          "🌠"
+        ],
         "tip": "So sánh điều người nói muốn với thực tế. Chú ý động từ sau wish.",
         "question": "I don’t have a bike. I wish I ___ one. (have)",
         "answer": "had",
@@ -1073,8 +1308,8 @@
           ],
           [
             "Mong có sự thay đổi",
-            "wish + S + would / wouldn’t + V",
-            "Dùng để mong ai đó đổi hành vi hoặc một tình huống thay đổi. Có thể thể hiện sự khó chịu.",
+            "wish + S khác + would / wouldn’t + V",
+            "Dùng để mong người khác đổi hành vi hoặc tình huống thay đổi. Nói về chính mình thì dùng could: I wish I could sing.",
             "I *wish John wouldn’t talk* so loudly."
           ],
           [
@@ -1089,9 +1324,16 @@
   },
   "14": {
     "title": "Liên từ và từ nối",
+    "art": "🔗",
     "slides": [
       {
         "title": "Nối từ, cụm từ và mệnh đề",
+        "art": [
+          "☕",
+          "🌙",
+          "🥶",
+          "💃"
+        ],
         "tip": "Xác định quan hệ giữa hai ý trước khi chọn từ nối.",
         "question": "I was tired, ___ I went to bed early.",
         "answer": "so",
@@ -1125,6 +1367,12 @@
       },
       {
         "title": "Liên kết các câu trong đoạn văn",
+        "art": [
+          "🏐",
+          "🚌",
+          "🚆",
+          "🍓"
+        ],
         "tip": "Hãy chọn từ nối theo ý nghĩa, sau đó kiểm tra dấu câu.",
         "question": "It was raining. ___, we continued the game. (tuy nhiên)",
         "answer": "However",
@@ -1160,9 +1408,16 @@
   },
   "15": {
     "title": "Mệnh đề trạng ngữ",
+    "art": "🧩",
     "slides": [
       {
         "title": "Nhượng bộ và nguyên nhân",
+        "art": [
+          "🌧️",
+          "🥱",
+          "🤒",
+          "🌫️"
+        ],
         "tip": "Nối hai ý rồi kiểm tra sau từ nối là một cụm danh từ hay một mệnh đề.",
         "question": "___ the rain, we played outside. (mặc dù)",
         "answer": "Despite",
@@ -1196,6 +1451,12 @@
       },
       {
         "title": "Kết quả, mức độ và mục đích",
+        "art": [
+          "🥶",
+          "🕺",
+          "🥪",
+          "🎯"
+        ],
         "tip": "Hỏi “Điều gì xảy ra sau đó?” để tìm kết quả và “Làm vậy để làm gì?” để tìm mục đích.",
         "question": "It was ___ a nice day that we went for a walk.",
         "answer": "such",
@@ -1229,6 +1490,12 @@
       },
       {
         "title": "Thời gian và thứ tự hành động",
+        "art": [
+          "💡",
+          "🍽️",
+          "🏪",
+          "⚡"
+        ],
         "tip": "Chọn một mốc làm điểm chuẩn. Việc khác đang diễn ra, đã kết thúc hay chỉ bắt đầu sau mốc đó?",
         "question": "I’ll send you a message as soon as I ___. (arrive)",
         "answer": "arrive",
@@ -1264,9 +1531,16 @@
   },
   "16": {
     "title": "Câu bị động",
+    "art": "🎁",
     "slides": [
       {
         "title": "Chuyển trọng tâm của câu",
+        "art": [
+          "✉️",
+          "🪟",
+          "🚧",
+          "🗝️"
+        ],
         "tip": "Tìm tân ngữ, xác định thì của động từ và chọn dạng quá khứ phân từ.",
         "question": "They clean the room every day. → The room ___ every day.",
         "answer": "is cleaned",
@@ -1300,6 +1574,12 @@
       },
       {
         "title": "Cấu trúc bị động đặc biệt",
+        "art": [
+          "🌹",
+          "⏳",
+          "🏅",
+          "👕"
+        ],
         "tip": "Giữ cả người nhận lẫn vật được trao khi chuyển một câu có hai tân ngữ.",
         "question": "The windows need ___. (clean)",
         "answer": "cleaning / to be cleaned",
@@ -1335,9 +1615,16 @@
   },
   "17": {
     "title": "Câu tường thuật",
+    "art": "🗣️",
     "slides": [
       {
         "title": "Lời kể và sự thay đổi góc nhìn",
+        "art": [
+          "💬",
+          "⏪",
+          "🙋",
+          "📆"
+        ],
         "tip": "Xác định người nói, người nghe và thời điểm thuật lại trước khi đổi đại từ và thì.",
         "question": "“I am tired,” Lan said. → Lan said she ___ tired.",
         "answer": "was",
@@ -1371,6 +1658,12 @@
       },
       {
         "title": "Câu hỏi, yêu cầu và đề nghị",
+        "art": [
+          "❔",
+          "🕵️",
+          "⏰",
+          "🚶"
+        ],
         "tip": "Sau asked, dùng trật tự của câu kể. Không đảo trợ động từ lên trước chủ ngữ.",
         "question": "“Where do you live?” → She asked me where ___.",
         "answer": "I lived",
@@ -1404,6 +1697,12 @@
       },
       {
         "title": "Chọn động từ đúng ý người nói",
+        "art": [
+          "⚠️",
+          "💐",
+          "🙅",
+          "🎫"
+        ],
         "tip": "Nhận diện mục đích của lời nói rồi chọn mẫu theo sau động từ tường thuật.",
         "question": "“Sorry I’m late.” → He apologised ___ being late.",
         "answer": "for",
@@ -1439,9 +1738,16 @@
   },
   "18": {
     "title": "Mệnh đề quan hệ",
+    "art": "🔎",
     "slides": [
       {
         "title": "Chọn từ quan hệ",
+        "art": [
+          "👩‍🏫",
+          "📕",
+          "🎬",
+          "🏠"
+        ],
         "tip": "Xác định danh từ phía trước chỉ người, vật hay sự sở hữu. Sau đó tìm vị trí còn thiếu trong mệnh đề.",
         "question": "The girl ___ bike is red is my cousin.",
         "answer": "whose",
@@ -1475,6 +1781,12 @@
       },
       {
         "title": "Thông tin cần thiết và thông tin thêm",
+        "art": [
+          "👦",
+          "🏞️",
+          "🪑",
+          "✂️"
+        ],
         "tip": "Thử bỏ mệnh đề quan hệ. Người nghe còn biết chính xác ta đang nói về ai hay vật nào không?",
         "question": "My aunt, ___ lives in Hue, is a doctor.",
         "answer": "who",
@@ -1508,6 +1820,12 @@
       },
       {
         "title": "Rút gọn mệnh đề quan hệ",
+        "art": [
+          "👧",
+          "🎂",
+          "🥇",
+          "👨‍🏫"
+        ],
         "tip": "Tìm xem danh từ đứng trước thực hiện hay nhận hành động.",
         "question": "The books ___ by my uncle are popular. (write)",
         "answer": "written",
@@ -1535,7 +1853,7 @@
             "Cụm danh từ bổ sung",
             "tên riêng, cụm danh từ, mệnh đề chính",
             "Nếu mệnh đề quan hệ gồm who is hoặc who was và một cụm danh từ, có thể chỉ giữ lại cụm danh từ giữa hai dấu phẩy.",
-            "Mr Jack, *a teacher*, lives next door."
+            "Mr Jackson, *a teacher*, lives next door."
           ]
         ]
       }

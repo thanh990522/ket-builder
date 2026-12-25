@@ -3,58 +3,67 @@
     "title": "Identify each sentence as simple, compound or complex.",
     "questions": [
       "My friends and I are going to the exhibition this week.",
-      "My daughter was sick, so she didn't go to school yesterday.",
+      "My daughter was sick, so she didn’t go to school yesterday.",
       "Although my grandpa is old, he usually goes jogging every morning.",
       "Would you like some tea or coffee?",
       "Jane likes oranges, but her sister likes strawberries.",
       "Bella can sing and dance very well.",
-      "Because it's raining outside, we can't play volleyball.",
+      "Because it’s raining outside, we can’t play volleyball.",
       "While we were watching TV, our parents were working.",
       "I go fishing on Sundays.",
       "She bought some books this afternoon."
     ]
   },
   {
-    "title": "Identify whether the indicated clause is dependent or independent.",
+    "title": "Is the underlined clause dependent or independent?",
     "questions": [
       "*When she arrives at the airport*, she will call you.",
       "Tom is sad *because he has just lost his wallet*.",
-      "If you don't go to bed early, *you will get up late tomorrow*.",
+      "If you don’t go to bed early, *you will get up late tomorrow*.",
       "*Although that boy is disadvantaged*, he always tries his best to become a good student.",
       "Before she leaves for Paris, *she will visit her relatives in the countryside*.",
-      "I don't like tea *because it's bitter*.",
+      "I don’t like tea *because it’s bitter*.",
       "*While the baby was eating*, her sister was playing with some toys.",
-      "*Don't forget to turn off the lights* before you go out.",
+      "*Don’t forget to turn off the lights* before you go out.",
       "Tim likes studying maths *since he likes solving problems*.",
       "Though she is busy, *she still spends time with her family*."
     ]
   },
   {
-    "title": "Complete the sentences with the correct coordinating conjunction.",
+    "title": "Complete the sentences with the correct coordinating conjunctions.",
     "questions": [
-      "He knows the answer,. ___ he won't tell me.",
-      "Sally didn't study hard, ___ She didn't pass the exam.",
-      "My mother doesn't like carrots, ___ does she like cucumbers.",
-      "You can pay with cash, ___ you can use your credit card. $s) be",
+      "He knows the answer, ___ he won’t tell me.",
+      "Sally didn’t study hard, ___ she didn’t pass the exam.",
+      "My mother doesn’t like carrots, ___ does she like cucumbers.",
+      "You can pay with cash, ___ you can use your credit card.",
       "Hurry up, ___ you will miss the train.",
-      "Iwent to the supermarket, ___ we ran out of sugar.",
+      "I went to the supermarket, ___ we ran out of sugar.",
       "My sister wants to have a new bike, ___ she wants a new helmet, too.",
       "Should I order soup ___ salad for my dinner?",
       "She was hungry, ___ she stopped to buy a hamburger.",
       "It rained heavily, ___ they continued to play football."
+    ],
+    "bank": [
+      "so",
+      "and",
+      "but",
+      "or",
+      "yet",
+      "for",
+      "nor"
     ]
   },
   {
     "title": "Complete the sentences with the correct subordinating conjunctions.",
     "questions": [
-      "___ sd Jim came home, he realized that he had forgot his glass on the bus.",
-      "You'd better bring your map ___ you get lost.",
+      "___ Jim came home, he realised that he had left his glasses on the bus.",
+      "You’d better bring your map ___ you get lost.",
       "We have been classmates ___ we were 10 years old.",
       "___ that lady was a stranger, I helped her.",
-      "My mother went to the shopping mall ___ picking up me at school.",
-      "We won't go hiking ___ the weather is nice.",
-      "Alex behaved ___ nothing had happened before.",
-      "The little girl cried ___ lost her cat.",
+      "My mother went to the shopping mall ___ picking me up at school.",
+      "We won’t go hiking ___ the weather is nice.",
+      "Alex behaved ___ nothing had happened.",
+      "The little girl cried ___ she had lost her cat.",
       "I got home ___ my father was doing the gardening.",
       "I will lend you my camera ___ you use it carefully."
     ],
@@ -72,45 +81,45 @@
     ]
   },
   {
-    "title": "Complete the sentences with the correct correlative conjunction.",
+    "title": "Complete the sentences with the correct pair of conjunctions in brackets.",
     "questions": [
-      "Everyone adores Jane because she is ___ intelligent caring. [no sooner ___ than I not only ___ but also]",
-      "would ___ stay at home. ___ go to the theatre. [prefer ___ rather than I rather ___ than]",
-      "Jack is ___ a stupid ___ a fool. [either ___ or] so ___ that]",
-      "Thomas is ___ smart ___ hard-working. He always get bad marks. [neither ___ nor either ___ or]",
-      "___ my sister ___ like travelling. [Both ___ and I Whether ___ or]",
-      "_'Youcan buy ___ this dress ___ that one. They are really beautiful. [either ___ or] as ___ as]",
-      "___ James SHOWS Up ___ NOt, we will set off at p.m. [Either ___ or Whether ___ or]",
-      "___ the TV ___ the speaker stopped working. [Both ___ and such ___ that]",
-      "Let's meet on ___ Thursday ___ Saturday. [both ___ and I either ___ or]",
-      "had left home ___ it started to rain heavily, [So ___ that Scarcely ___ when]"
+      "Everyone adores Jane because she is ___ intelligent ___ caring. (no sooner … than / not only … but also)",
+      "I would ___ stay at home ___ go to the theatre. (prefer … rather than / rather … than)",
+      "Jack never wants to do anything. He is ___ very tired ___ very lazy. (either … or / so … that)",
+      "Thomas is ___ smart ___ hard-working. He always gets bad marks. (neither … nor / either … or)",
+      "___ my sister ___ I like travelling. (both … and / whether … or)",
+      "You can buy ___ this dress ___ that one. They are both really beautiful. (either … or / as … as)",
+      "___ James shows up ___ not, we will set off at 5 p.m. (either … or / whether … or)",
+      "___ the TV ___ the speaker stopped working. (both … and / such … that)",
+      "Let’s meet on ___ Thursday ___ Saturday. (both … and / either … or)",
+      "___ had I left home ___ it started to rain heavily. (so … that / scarcely … when)"
     ]
   },
   {
     "title": "Join the two sentences using the conjunction in brackets.",
     "questions": [
-      "Mary was absent from class yesterday. She was suffering from a bad cold. (Because",
-      "They are going to move to their new house. They don't want to travel a long distance to work.",
-      "My aunt hurt herself yesterday. She was preparing dinner.",
-      "My mother was cleaning the house. I was doing my homework. (White",
-      "I want to meet my boss. I won't leave the office until then.",
-      "I eat my dinner first. Then, I feed my dogs.",
-      "I arrive at the station. I will call you right after that. ( A fter",
-      "My brother is very outgoing. I am quite modest. (_but",
-      "Mr. Peter was walking home. He saw an accident. (Wien",
-      "I don't have a pet. My parents don't allow me to have one."
+      "Mary was absent from class yesterday. She was suffering from a bad cold. (because)",
+      "They are going to move to their new house. They don’t want to travel a long distance to work. (so)",
+      "My aunt hurt herself yesterday. She was preparing dinner. (while)",
+      "My mother was cleaning the house. I was doing my homework. (while)",
+      "I want to meet my boss. I won’t leave the office until then. (until)",
+      "I eat my dinner first. Then, I feed my dogs. (before)",
+      "I arrive at the station. I will call you right after that. (after)",
+      "My brother is very outgoing. I am quite modest. (but)",
+      "Mr Peter was walking home. He saw an accident. (when)",
+      "I don’t have a pet. My parents don’t allow me to have one. (so)"
     ]
   },
   {
     "title": "Fill in the blanks with the correct conjunctions.",
     "questions": [
-      "it's rainy, we are going for a walk in the park.",
-      "_she finishes the project before Friday, she won't get a good mark.",
-      "I bought that car ___ It looks sporty.",
+      "___ it’s rainy, we are going for a walk in the park.",
+      "___ she finishes the project before Friday, she won’t get a good mark.",
+      "I bought that car ___ it looks sporty.",
       "My bike broke down, ___ my mother drove me to school.",
-      "von ___ I was a kid, I used to fly a kite with friends on windy days.",
+      "___ I was a kid, I used to fly a kite with friends on windy days.",
       "___ I have done all my homework, I will go out with my sisters.",
-      "she apologises to me, will forgive her.",
+      "___ she apologises to me, I will forgive her.",
       "The boy was punished, ___ he broke the vase that his mother had just bought.",
       "Children are not allowed to enter this place ___ they are accompanied by adults.",
       "I want to travel to Paris, ___ I want to visit the Eiffel Tower, too."
@@ -119,31 +128,31 @@
   {
     "title": "Underline the correct answer.",
     "questions": [
-      "The flight was delayed as aresult of because fog.",
-      "The car looks good; moreover nevertheless, the price is reasonable.",
-      "I travel alot. For instance Such as,I just went to Korea last week.",
-      "Instead In conclusion, I would like to say how much have enjoyed myself today.",
-      "Salaries have increased; similarly same, the standard of living has improved.",
-      "My brother likes classical music -1, on the other hand but, like all kinds.",
-      "The phone was on silent and so subsequently she missed an important call from her best friend.",
-      "On the whole the contrary, I believe the project was a success.",
-      "(¢) He's a fast learner; in spite of in other words, he picks up new information quickly and easily.",
-      "Finally Namely, I'd like to thank everyone for coming to the party this evening."
+      "The flight was delayed as {a result of|because} fog.",
+      "The car looks good; {moreover|nevertheless}, the price is reasonable.",
+      "I travel a lot. {For instance|Such as}, I just went to Korea last week.",
+      "{Instead|In conclusion}, I would like to say how much I have enjoyed myself today.",
+      "Salaries have increased; {similarly|same}, the standard of living has improved.",
+      "My brother likes classical music. I, {on the other hand|but}, like all kinds.",
+      "The phone was on silent; {because|subsequently}, she missed an important call from her best friend.",
+      "On {the whole|the contrary}, I believe the project was a success.",
+      "He’s a fast learner; {in spite of|in other words}, he picks up new information quickly and easily.",
+      "{Finally|Namely}, I’d like to thank everyone for coming to the party this evening."
     ]
   },
   {
     "title": "Choose the correct answer (A, B, C or D).",
     "questions": [
-      "My sister is tall, ___ I'm not.",
-      "John didn't know the answer, ___ he asked his teacher for help.",
+      "My sister is tall, ___ I’m not.",
+      "John didn’t know the answer, ___ he asked his teacher for help.",
       "___ Anna is very reliable, we all trust her.",
-      "Children mustn't tell lies, ___ their parents will be very upset.",
+      "Children mustn’t tell lies, ___ their parents will be very upset.",
       "You can play with toys ___ your homework is done.",
-      "Don't disturb me ___ I'm working.",
-      "They couldn't come to the concert ___ they were away on holiday.",
+      "Don’t disturb me ___ I’m working.",
+      "They couldn’t come to the concert ___ they were away on holiday.",
       "Please put on some warm clothes in ___ it gets cold at night.",
-      "The climate in South Africa is perfect. It's ___ too hot nor too cold.",
-      "He spent most of his time playing games. ___ he wasn't well-prepared for the exam yesterday."
+      "The climate in South Africa is perfect. It’s ___ too hot nor too cold.",
+      "He spent most of his time playing games. ___, he wasn’t well prepared for the exam yesterday."
     ],
     "choices": [
       [
@@ -154,14 +163,14 @@
       ],
       [
         "so that",
-        "and",
+        "or",
         "so",
         "because"
       ],
       [
         "Due to",
         "Because",
-        "As the result",
+        "As a result",
         "So"
       ],
       [
@@ -171,16 +180,16 @@
         "finally"
       ],
       [
-        "now that",
+        "unless",
         "as long as",
         "though",
         "so"
       ],
       [
-        "when",
-        "once",
+        "because of",
+        "although",
         "while",
-        "until"
+        "due to"
       ],
       [
         "where",
@@ -209,14 +218,14 @@
     ]
   },
   {
-    "title": "Find a mistake in each sentence, underline and correct it.",
+    "title": "Find and correct the mistake with the conjunctions in each sentence.",
     "questions": [
-      "When we were driving to the countryside, we saw many picturesque villages.",
+      "While we arrived in the countryside, we saw many picturesque villages.",
       "Flight attendants applying for a job must be able to speak both English or Japanese.",
       "Even though life was hard during the war, but people managed to survive.",
-      "I already knew a lot about the topic; yet, the lecture was quite interesting.",
+      "I already knew a lot about the topic; although, the lecture was quite interesting.",
       "He is both intelligent but also hard-working.",
-      "You can't succeed if you work hard.",
+      "You can’t succeed if you work hard.",
       "You can go out for lunch now and later.",
       "The capital city of the United States is not New York, or is it Los Angeles.",
       "Emily lived in France for two years, because she can speak French.",
@@ -226,16 +235,16 @@
   {
     "title": "Combine the two sentences using the conjunction in brackets.",
     "questions": [
-      "Her sister has many friends. She has not found a special one. (white)",
-      "Sue is only nine years old. She can play the violin very well.",
-      "Mybrother ate chicken and rice. He also ate two sandwiches. not only ___ bul also",
-      "Kate has a job. She doesn't make a high salary.",
+      "My sister has many friends. I have only a few. (while)",
+      "Sue is only nine years old. She can play the violin very well. (although)",
+      "My brother ate chicken and rice. He also ate two sandwiches. (not only … but also)",
+      "Kate has a job. She doesn’t make a high salary. (but)",
       "I had breakfast. Then I washed the dishes. (after)",
-      "Tom arrived at home at eight. Then he called his mother. As soon as",
-      "I fell asleep. I was watching TV.",
-      "'I like my grandma very much. She usually tells stories before I sleep. ( since",
-      "Hailey studied a lot. She still got bad marks. (Although",
-      "Everyone likes Hanna. Sheis kind and humorous."
+      "Tom arrived home at eight. Then he called his mother. (as soon as)",
+      "I fell asleep. I was watching TV. (while)",
+      "I like my grandma very much. She usually tells stories before I sleep. (since)",
+      "Hailey studied a lot. She still got bad marks. (although)",
+      "Everyone likes Hanna. She is kind and humorous. (because)"
     ]
   }
 ]

@@ -74,7 +74,7 @@
     "no": "2",
     "page": 14,
     "instruction": "Complete the conversation with your own words. Put ONE word in each space.",
-    "text": "Receptionist: Good morning. Can I # you?\nNikki: Yes please. I # love to go to a museum. Is there one # this hotel?\nReceptionist: Yes. You can walk to it from here. Just go out of the hotel, # left, walk for about ten minutes, and you will see it on your right.\nNikki: Thank you. # it a big museum?\nReceptionist: Yes, it’s the national museum. It’s very large, and there’s a lot to see there.\nNikki: That’s great. I want to buy some postcards. # the museum have a shop?\nReceptionist: Yes, it has a very nice shop. It # books and gifts – and postcards, of course.\nNikki: Thank you very much for your help.\nReceptionist: You’re # ! Just ask me if you need anything else while you’re staying here.",
+    "text": "Receptionist: Good morning. Can I # you?\nNikki: Yes, please. I # love to go to a museum. Is there one # this hotel?\nReceptionist: Yes. You can walk to it from here. Just go out of the hotel, # left, walk for about ten minutes, and you will see it on your right.\nNikki: Thank you. # it a big museum?\nReceptionist: Yes, it’s the national museum. It’s very large, and there’s a lot to see there.\nNikki: That’s great. I want to buy some postcards. # the museum have a shop?\nReceptionist: Yes, it has a very nice shop. It # books and gifts – and postcards, of course.\nNikki: Thank you very much for your help.\nReceptionist: You’re #! Just ask me if you need anything else while you’re staying here.",
     "questions": [
       {
         "prompt": ""

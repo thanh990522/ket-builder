@@ -201,7 +201,7 @@ test('teaching slides, exercise prompts and review text cover both KET volumes',
     for (const [i, part] of book.parts.entries()) {
       const task = tasks[i]
       const label = 'Lesson ' + id + ', Exercise ' + (i + 1)
-      assert.ok(task.title && (task.passage || task.questions || part.labels), label)
+      assert.ok(task.title && (task.passage || task.questions || task.choices || part.labels), label)
       if (task.questions) {
         assert.equal(task.questions.length, part.count, label)
         assert.ok(task.questions.every(s => s.trim()), label)

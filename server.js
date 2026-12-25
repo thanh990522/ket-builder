@@ -660,6 +660,7 @@ app.get('/api/voice/:id/:part', (req, res) => {
     .set('X-Content-Type-Options', 'nosniff')
     .sendFile(file.path, { root, dotfiles: 'allow' })
 })
+app.use('/art', express.static('data/art', { maxAge: '7d' }))
 app.use(express.static('dist'))
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error)

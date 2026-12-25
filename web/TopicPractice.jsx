@@ -1,212 +1,223 @@
 import React, { useState } from 'react'
-import { BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, Maximize2, X } from 'lucide-react'
+import { BookOpenText, FileText, ListChecks, Maximize2 } from 'lucide-react'
 import { Modal, pages } from './common'
+import { Flow, Turner, WorkFoot, useFlow, useNarrow } from './flow'
+import { WorkBrief, WorkNav } from './Bench'
+import { Bank, Blank, Choices, Gap, Lines, Pick, Q } from './fields'
+import { CheckButton, partState } from './Marking'
+import { topicArt } from './Booster'
+import { topics } from '../data/booster'
 import useMaterial from './useMaterial'
-import './practice.css'
 
-const showList = options => options?.length > 4 && !options.every(item => /^\d+$/.test(item))
 const letter = i => String.fromCharCode(97 + i)
-const label = no => /^\d/.test(no) ? 'Bài ' + no : no
+const name = no => /^\d/.test(no) ? 'Bài ' + no : no
+// Long or numerous options are listed once and chosen by letter.
+const listed = options => options?.length > 4 && !options.every(item => /^\d+$/.test(item))
+const underline = text => text.split('*').map((s, i) => i % 2 ? <u key={i}>{s}</u> : s)
 
-function PictureSet({ images, attempt }) {
+// Where the first letter of a missing word is given, it moves into the gap: [text before it, letter].
+const splitGaps = (line, initial) => line.split('#').map((piece, i, all) => {
+  const at = initial && i + 1 < all.length ? piece.search(/\b[a-z] ?$/i) : -1
+  return at < 0 ? [piece, ''] : [piece.slice(0, at), piece.slice(at).trim()]
+})
+
+function Pictures({ images, attempt }) {
   const [current, setCurrent] = useState(null)
   const base = pages ? './data/practice/' : '/api/practice/' + attempt.id + '/'
   return (
-    <div className="tp-pictures">
+    <div className={'figures n' + images.length}>
       {images.map((file, i) => (
         <button key={file} onClick={() => setCurrent(i)} aria-label={'Phóng to tranh ' + (i + 1)}>
           <img src={base + file} alt={'Tranh ' + (i + 1)} />
-          <span>{images.length > 1 ? letter(i).toUpperCase() : 'Phóng to'} <Maximize2 size={14} /></span>
+          <span>{images.length > 1 && <b>{letter(i).toUpperCase()}</b>}<Maximize2 size={14} /></span>
         </button>
       ))}
       {current !== null && (
         <Modal title={'Tranh ' + (current + 1)} wide close={() => setCurrent(null)}>
-          <img src={base + images[current]} alt={'Tranh ' + (current + 1)} />
+          <div className="enlarged n1"><figure><img src={base + images[current]} alt={'Tranh ' + (current + 1)} /></figure></div>
         </Modal>
       )}
     </div>
   )
 }
 
-function Field({ question, number, id, value, section, result, finished, change }) {
+function Field({ question, number, id, section, value, result, change, finished, inline, lead, showHint }) {
+  const { prompt = '', manual } = question
   const options = question.options || section.options
-  const inline = !!section.text
-  const selected = value.split(' + ')
-  const sharedList = showList(section.options)
-  const picker = options && !section.multi && (inline || sharedList || section.category)
-  const compact = !inline && !question.manual && !section.long && section.no !== 'Get it right!' &&
-    (section.category || (question.prompt.length <= 31 && (picker || !options || options.join('').length <= 11)))
-  const input = {
-    value, disabled: finished, 'aria-label': 'Câu ' + number,
-    onChange: e => change(id, e.target.value),
-  }
-  function choose(option) {
-    if (!section.multi) return change(id, value === option ? '' : option)
-    const next = options.filter(x => x === option ? !selected.includes(x) : selected.includes(x))
-    if (next.length <= section.multi) change(id, next.join(' + '))
-  }
-  const Tag = inline ? 'span' : 'div'
+  const { multi, join = ', ' } = section
+  const shared = !question.options && listed(section.options)
+  const label = 'Câu ' + number
+  const field = { value, result, disabled: finished, 'aria-label': label }
+  const set = x => change(id, x)
+  const keys = result?.alternatives
+  const long = section.long || section.no === 'Get it right!'
+  const gaps = prompt.split('#').length - 1
+  const short = options && !multi && options.length < 5 && options.join('').length <= 36
+  const essay = section.questions.length === 1
+  const control = manual ? <Lines rows={essay ? 10 : 2} className={essay ? 'essay' : ''} value={value} change={set} disabled={finished} maxLength={4000}
+      aria-label={label} lang="en" spellCheck="false" placeholder="Viết câu trả lời của em…" />
+    : !options ? <Blank {...field} size={long ? 34 : 12} limit={34} change={set} />
+    : !multi && (shared || inline || (section.category && !short)) ? <Pick {...field} change={set}
+        options={options.map((x, i) => [x, (shared ? letter(i) + ' · ' : '') + x])} />
+    : <Choices {...{ options, value, result, label }} change={set} limit={multi} disabled={finished} />
+  if (inline) return <Gap {...{ id, number }}>{lead}{control}</Gap>
+  // A small control stands in the gap itself, so the sentence can be read through.
+  const inside = gaps === 1 && !manual && !long && (!options || shared || short)
+  const boxes = gaps > 1 && !options && !manual
+  const list = value.includes(join) ? value.split(join) : [value, '']
+  const shares = keys?.map(k => k.split(join)).filter(k => k.length === gaps)
   return (
-    <Tag id={'item-' + id} className={'tp-item ' + (inline ? 'tp-inline ' : compact ? 'tp-compact ' : '') +
-      (result ? result.ok ? 'tp-ok' : 'tp-error' : '')}>
-      <span className="tp-number">{number}</span>
-      {!inline && question.prompt && (
-        <span className={'tp-prompt' + (section.italic ? ' tp-italic' : '')} lang="en">
-          {question.prompt.replaceAll('#', '______').split('*').map((s, i) => i % 2 ? <u key={i}>{s}</u> : s)}
-        </span>
-      )}
-      {question.manual ? (
-        <div className="tp-written">
-          <textarea {...input} maxLength={4000} rows={3} placeholder="Viết câu trả lời của em…" />
-        </div>
-      ) : picker ? (
-        <span className="tp-picker">
-          <span lang={value ? 'en' : 'vi'} aria-hidden="true">
-            {value && sharedList && letter(options.indexOf(value)) + ' · '}{value || 'Chọn…'}
-          </span>
-          {!finished && <ChevronDown size={15} />}
-          <select {...input}>
-            <option value="">Chọn…</option>
-            {options.map((option, i) => (
-              <option key={option} value={option}>{sharedList ? letter(i) + ' · ' : ''}{option}</option>
+    <Q {...{ id, number, result }}>
+      {prompt && <span className={'q-text' + (section.italic ? ' italic' : '')} lang="en">
+        {prompt.split('#').map((piece, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && (inside ? control : !boxes ? '……' : (
+              <Blank value={list[i - 1] || ''} keys={[...new Set(shares?.map(k => k[i - 1]))]} result={result} size={6}
+                disabled={finished} aria-label={label + ', ô ' + i} change={x => {
+                  const next = [...list]
+                  next[i - 1] = x.replaceAll(',', '')
+                  set(next.some(v => v.trim()) ? next.join(join) : '')
+                }} />
             ))}
-          </select>
-        </span>
-      ) : options ? (
-        <div className="tp-options">
-          {options.map(option => (
-            <button key={option} lang="en" disabled={finished ||
-              (!!section.multi && !selected.includes(option) && selected.length === section.multi)}
-              aria-pressed={selected.includes(option)}
-              className={result?.key.split(' + ').includes(option) ? 'tp-answer' : ''}
-              onClick={() => choose(option)}>
-              {section.multi && selected.includes(option) && <Check size={16} />}{option}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <input {...input} spellCheck="false" autoComplete="off" autoCapitalize="off"
-          className={section.long || section.no === 'Get it right!' ? 'tp-long' : ''}
-          placeholder={inline ? '' : 'Nhập đáp án'} maxLength={450} />
+            {underline(piece)}
+          </React.Fragment>
+        ))}
+      </span>}
+      {!inside && !boxes && control}
+      {section.track && finished && result && (
+        <button className="link" onClick={() => showHint(id)}><FileText size={14} />Lời thoại</button>
       )}
-      {result && <small className="tp-result">
-        {result.ok ? <><Check size={16} />Đúng</> : (
-          <><X size={16} />{value ? 'Sai' : 'Bỏ trống'} · {result.alternatives.join(' / ')}</>
-        )}
-        {section.track && finished && <button className="link"
-          onClick={() => document.getElementById('hint-' + id)?.scrollIntoView({ block: 'center' })}>
-          Xem trong lời thoại
-        </button>}
-      </small>}
-    </Tag>
+    </Q>
   )
 }
 
-export default function TopicPractice({ attempt, unit, parts, index, move, answers, change, answered,
-  checks, checkExercise, busy, finish, player, transcript }) {
-  const [material, loading] = useMaterial(attempt, 'practice', true)
-  if (!material) return loading
-  const section = material[index]
-  const part = parts[index]
-  const done = !!attempt.finished
-  const results = done ? attempt.result : checks
-  const { text, options, bank, context, images, legend, table } = section
-  const manual = part.manual?.length === part.count
-  const paired = section.questions.length >= 4 && !section.long && !section.track &&
-    !section.multi && section.questions.every(q => q.prompt.length < 95 &&
-      (q.options || options || []).every(option => option.length < 45))
-  const checked = part.ids.filter(id => results[id])
-  const sample = attempt.samples?.[index]
-  function field(q, i) {
+function Transcript({ script, part, target }) {
+  let start = 0
+  const blocks = []
+  script.hints.forEach((hint, i) => {
+    const where = script.text.indexOf(hint, start)
+    if (where < 0) return
+    const id = part.ids[i]
+    blocks.push(script.text.slice(start, where),
+      <mark key={i} id={'hint-' + id} className={target === id ? 'target' : ''}><b>{i + 1}</b> {hint}</mark>)
+    start = where + hint.length
+  })
+  return <article className="transcript" lang="en"><h2 lang="vi">Lời thoại · Track {part.track}</h2>{blocks}{script.text.slice(start)}</article>
+}
+
+function Sheet({ section, part, parts, index, attempt, material, answers, results, change, narrow, brief, list, busy,
+  check, first, last, back, next }) {
+  const main = useFlow(), aside = useFlow()
+  const [side, setSide] = useState('main')
+  const [target, setTarget] = useState(null)
+  const finished = !!attempt.finished
+  const { text, context, images, table } = section
+  const script = part.track && attempt.script
+  const reading = context?.length > 400
+  const left = script ? <Transcript {...{ script, part, target }} /> : reading &&
+    <article className="reading" lang="en">{context.split('\n').map((line, i) => <p key={i}>{line}</p>)}</article>
+  const flow = narrow && left && side === 'text' ? aside : main
+  React.useEffect(() => {
+    if (target) aside.show(document.getElementById('hint-' + target))
+  }, [target, side])
+  function showHint(id) {
+    setTarget(id)
+    setSide('text')
+  }
+  function field(question, i, inline, lead) {
     const id = part.ids[i]
     const previous = section.useQuestionsFromPrevious && answers[parts[index - 1].ids[i]]?.trim()
-    return <Field key={id} question={previous ? { ...q, prompt: previous } : q} number={i + 1} value={answers[id] || ''}
-      {...{ id, section, change }} result={results[id]} finished={done} />
+    return <Field key={id} {...{ id, section, change, finished, inline, lead, showHint }} number={i + 1}
+      question={previous ? { ...question, prompt: previous } : question} value={answers[id] || ''} result={results[id]} />
   }
+  const sample = attempt.samples?.[index]
+  const marked = part.ids.filter(id => results[id]).length
+  const longest = Math.max(0, ...section.questions.map(q => (q.prompt || '').length))
+  const compact = !text && !section.long && longest < 24 && !part.manual?.length && !listed(section.options)
+  const essay = section.questions.length === 1 && section.questions[0].manual
+  const col = text ? 29 : essay ? 40 : compact ? 14 : longest > 110 ? 25 : 22
+  const tab = (id, label, Icon) => <button aria-pressed={side === id} onClick={() => setSide(id)}><Icon size={16} />{label}</button>
   return (
-    <section className="tp">
-      <div className="between tp-title">
-        <div>
-          <span className="tp-eyebrow"><BookOpen size={16} /> Practice · {unit.skill} {unit.num}</span>
-          <h2>{unit.name}</h2>
-        </div>
-        <small>{index + 1}/{parts.length} phần · Trang {part.page}</small>
-      </div>
-      <div className="tp-tabs">
-        {parts.map((p, i) => {
-          const miss = p.ids.some(id => results[id]?.ok === false)
-          return (
-            <button key={p.num} aria-pressed={i === index} onClick={() => move(i)} disabled={busy}>
-              {label(p.no)}
-              {miss ? <X size={15} /> : p.ids.every(answered) ? <CircleCheck size={15} /> :
-                <span>{p.ids.filter(answered).length}/{p.count}</span>}
-            </button>
-          )
-        })}
-      </div>
-      <article key={index} className="panel tp-sheet">
-        <div className="tp-heading">
-          <div className="between">
-            <strong>{label(part.no)}{part.shared && ' · Ôn chung ' + unit.skill + ' ' + unit.num}</strong>
-            <small>{part.ids.filter(answered).length}/{part.count} câu</small>
-          </div>
-          <p lang="en">{section.instruction}</p>
-          {!!part.manual?.length && <small>{pages ? 'Tự luận · Không tự chấm' : 'Tự luận · Giáo viên nhận xét'}</small>}
-          {section.initial && <small>Nhập cả từ hoặc phần còn thiếu sau chữ cái gợi ý.</small>}
-          {section.multi && <small>Chọn {section.multi} đáp án cho mỗi câu. Bấm lại để bỏ chọn.</small>}
-          {section.strict && <small>Chú ý chữ hoa, dấu câu và dấu nháy đơn.</small>}
-          {legend && <p className="tp-legend" lang="en">{legend}</p>}
-        </div>
-        {player && <div className="tp-listen">{player}{transcript}</div>}
-        {context && <p className="tp-context" lang="en">{context}</p>}
-        {images && <PictureSet {...{ images, attempt }} />}
-        {table && <div className="tp-table" tabIndex={0}>
-          <table lang="en"><tbody>{table.map((row, i) => (
+    <>
+      <main className={'work-sheet' + (left ? ' split' : '')} data-side={left ? side : undefined}>
+        {narrow && left && <div className="switch">
+          {tab('text', script ? 'Lời thoại' : 'Bài đọc', BookOpenText)}{tab('main', 'Câu hỏi', ListChecks)}
+        </div>}
+        {left && <div className="pane-text"><Flow flow={aside} style={{ '--col': '25em' }}>{left}</Flow>
+          {!narrow && <Turner flow={aside} />}</div>}
+        <Flow flow={main} refit={[finished, marked > 0].join()} style={{ '--col': col + 'em' }}>
+          {narrow && brief}
+          {context && !reading && <p className="context" lang="en">{context}</p>}
+          {images && <Pictures {...{ images, attempt }} />}
+          {table && <table className="price-table" lang="en"><tbody>{table.map((row, i) => (
             <tr key={i}>{row.map((cell, j) => i && j ? <td key={j}>{cell}</td> : <th key={j}>{cell}</th>)}</tr>
-          ))}</tbody></table>
-        </div>}
-        {!!bank && <div className="tp-bank" lang="en">{bank.map(w => <b key={w}>{w}</b>)}</div>}
-        {section.showGroupsFromPrevious && <div className="tp-context" lang="en">
-          {material[index - 1].options.map(verb => (
-            <div key={verb}><b>{verb}</b> · {material[index - 1].questions
-              .filter((_, i) => answers[parts[index - 1].ids[i]] === verb)
-              .map(q => q.prompt).join(', ') || '…'}</div>
-          ))}
-        </div>}
-        {showList(options) && (
-          <details className="tp-wordlist" open>
-            <summary>{options.length} lựa chọn</summary>
-            <div className="tp-list" lang="en">
-              {options.map((word, i) => <span key={word}><b>{letter(i)}</b> {word}</span>)}
-            </div>
-          </details>
-        )}
-        {text ? (
-          <div className="tp-passage" lang="en">{text.split('#').map((piece, i) => (
-            <React.Fragment key={i}>{i > 0 && field(section.questions[i - 1], i - 1)}{piece}</React.Fragment>
-          ))}</div>
-        ) : <div className={'tp-rows' + (paired ? ' tp-paired' : '')}>{section.questions.map(field)}</div>}
-        {sample && <aside className="tp-context"><strong>Gợi ý từ sách</strong><p lang="en">{sample}</p></aside>}
-        <div className="between tp-check">
-          <span role="status">
-            {!!checked.length && <b>{checked.filter(id => results[id].ok).length}/{checked.length} câu đúng</b>}
-            {manual && 'Phần tự luận'}
-          </span>
-          {!done && !manual && <button className="soft" disabled={busy} onClick={checkExercise}>
-            <CircleCheck size={16} /> Kiểm tra phần này
-          </button>}
-        </div>
-      </article>
-      <div className="between pager">
-        <button className="soft" disabled={!index || busy} onClick={() => move(index - 1)}>
-          <ChevronLeft size={16} /> Trước
-        </button>
-        {index + 1 < parts.length ? (
-          <button className="primary" disabled={busy} onClick={() => move(index + 1)}>
-            Tiếp theo <ChevronRight size={16} />
-          </button>
-        ) : <button className="primary" disabled={busy} onClick={finish}>{done ? 'Hoàn tất' : 'Nộp bài'}</button>}
-      </div>
-    </section>
+          ))}</tbody></table>}
+          {section.showGroupsFromPrevious && <div className="context" lang="en">
+            {material[index - 1].options.map(verb => (
+              <div key={verb}><b>{verb}</b> · {material[index - 1].questions
+                .filter((_, i) => answers[parts[index - 1].ids[i]] === verb)
+                .map(q => q.prompt).join(', ') || '…'}</div>
+            ))}
+          </div>}
+          {text ? <article className="reading cloze" lang="en">{(() => {
+            let n = 0
+            return text.split('\n').filter(x => x.trim()).map((line, k) => (
+              <p key={k}>{splitGaps(line, section.initial).map(([piece], i, all) => (
+                <React.Fragment key={i}>{i > 0 && field(section.questions[n], n++, true, all[i - 1][1])}{piece}</React.Fragment>
+              ))}</p>
+            ))
+          })()}</article> : section.questions.map((q, i) => field(q, i))}
+          {list}
+          {sample && <aside className="sample"><strong>Gợi ý từ sách</strong><p lang="en">{sample}</p></aside>}
+        </Flow>
+      </main>
+      <WorkFoot flow={flow} {...{ first, back, next, busy }} label={last ? (finished ? 'Hoàn tất' : 'Nộp bài') : 'Phần tiếp'}>
+        <CheckButton part={{ ...part, manual: part.manual?.length === part.count }} check={check}
+          {...{ results, finished, busy, flow }} />
+      </WorkFoot>
+    </>
+  )
+}
+
+export default function TopicPractice(props) {
+  const { attempt, unit, parts, index, move, answered, answers, results, busy, finish, player } = props
+  const [material, loading] = useMaterial(attempt, 'practice', true)
+  const narrow = useNarrow()
+  if (!material) return <main className="work-sheet">{loading}</main>
+  const section = material[index]
+  const part = parts[index]
+  const finished = !!attempt.finished
+  const { options, bank, legend } = section
+  const used = new Set(part.ids.map(id => answers[id]))
+  const list = listed(options) &&
+    <Bank words={options} letters={options.map((_, i) => letter(i))} ids={options} used={used} />
+  // Whole sentences to choose from need the width of the sheet.
+  const beside = list && !narrow && options.join('').length > 250
+  const last = index === parts.length - 1
+  const groups = [{ items: parts.map((p, at) => ({
+    at, text: name(p.no), title: name(p.no), state: partState({ ...p, manual: false }, results, answered, finished),
+  })) }]
+  const brief = (
+    <div className="brief">
+      <small className="eyebrow">{name(part.no)} · {part.ids.filter(answered).length}/{part.count} câu · Trang {part.page}</small>
+      <h2 lang="en">{section.instruction}</h2>
+      {part.shared && <p>Ôn chung cho {unit.skill} {unit.num}.</p>}
+      {!!part.manual?.length && <p>{pages ? 'Câu tự luận không tự chấm.' : 'Giáo viên nhận xét câu tự luận.'}</p>}
+      {section.initial && <p>Nhập cả từ hoặc phần còn thiếu sau chữ cái gợi ý.</p>}
+      {section.multi && <p>Chọn {section.multi} đáp án cho mỗi câu. Bấm lại để bỏ chọn.</p>}
+      {section.strict && <p>Chú ý chữ hoa, dấu câu và dấu nháy đơn.</p>}
+      {legend && <p className="legend" lang="en">{legend}</p>}
+      {!!bank && <Bank words={bank} />}
+      {!beside && list}
+    </div>
+  )
+  return (
+    <>
+      <WorkNav {...{ groups, index, move, brief }} disabled={busy} />
+      <div className="work-tools">{player}</div>
+      {!narrow && <WorkBrief watch={[index, finished]} art={topicArt[topics.indexOf(unit.topic)]}>{brief}</WorkBrief>}
+      <Sheet key={index} {...props} {...{ section, part, material, narrow, brief }} list={beside && list} first={!index} last={last}
+        back={() => move(index - 1)} next={() => (last ? finish() : move(index + 1))} />
+    </>
   )
 }

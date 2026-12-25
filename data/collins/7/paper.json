@@ -132,7 +132,7 @@
   },
   "cloze": {
     "title": "Madame Tussauds",
-    "text": "Madame Tussauds is a famous museum in London, where visitors can see lifelike wax statues of famous people. The first Madame Tussauds museum opened over 200 years ago. It was started by Madame Marie Tussauds, who was an art # in France. She made wax masks of # people. Today, the artists who work at Madame Tussauds usually # about four months to make a wax statue. First, they # a lot of photographs of a person because they help them in their work. The artists use a lot of wax to make a statue and the head alone can # about five kilograms. Then they add hair to the statue’s head. This # can take about 140 hours to finish. After that, they paint the statue’s face and, finally, they dress it.",
+    "text": "Madame Tussauds is a famous museum in London, where visitors can see lifelike wax statues of famous people. The first Madame Tussauds museum opened almost 200 years ago. It was started by Madame Marie Tussaud, who was an art # in France. She made wax masks of # people. Today, the artists who work at Madame Tussauds usually # about four months to make a wax statue. First, they # a lot of photographs of a person because they help them in their work. The artists use a lot of wax to make a statue and the head alone can # about five kilograms. Then they add hair to the statue’s head. This # can take about 140 hours to finish. After that, they paint the statue’s face and, finally, they dress it.",
     "choices": [
       [
         "worker",
@@ -342,14 +342,14 @@
   },
   "speaking": [
     [
-      "And what's your name, Candidate B?",
+      "And what’s your name, Candidate B?",
       "Candidate B, how old are you?",
       "Where do you come from, Candidate B?",
       "Candidate B, what kinds of hobbies are popular with your friends?",
       "What hobbies would you like to try, Candidate B?",
-      "Now, let's talk about jobs. Candidate B, what kind of weekend jobs are popular with young people?",
+      "Now, let’s talk about jobs. Candidate B, what kind of weekend jobs are popular with young people?",
       "What job would you like to do, Candidate B?",
-      "Now Candidate B, please tell me something about a job you wouldn't want to do."
+      "Now Candidate B, please tell me something about a job you wouldn’t want to do."
     ],
     [
       "Do you like these different ways to stay healthy? Say why or why not.",

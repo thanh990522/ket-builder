@@ -29,7 +29,7 @@
     },
     {
       "notice": "Emily,\nI won’t be home in time to take you to photography club. Aunt Jan will collect you at 4. Please be ready.\nMum",
-      "prompt": "Why did Emily's mum write the message?",
+      "prompt": "Why did Emily’s mum write the message?",
       "choices": [
         "to check if Emily is at home",
         "to remind Emily about photography club",
@@ -78,7 +78,7 @@
     ]
   },
   "article": {
-    "title": "Back to school ... and relax!",
+    "title": "Back to school … and relax!",
     "author": "by Robbie Nicholson",
     "paragraphs": [
       "School seemed easier when you were younger. Now things are different; there is lots more studying and lots of planning for the future. You can soon start feeling stressed, so here are some things you can do to feel more relaxed.",
@@ -131,7 +131,7 @@
   },
   "cloze": {
     "title": "The Amazon River",
-    "text": "The Amazon River begins in the Andes Mountains and # more than 6,000 kilometres to the Atlantic Ocean. It is the second longest river in the world. Most of the river’s water comes from rain. During the wet #, there is so much water in the river that it is 190 kilometres # near the sea. The river goes mainly # rainforests, not cities. That is why there are no # that go across it. More than half of the river is in Brazil, in the world’s largest rainforest. The Amazon rainforest has the # number of plant and animal species on Earth - more than 40,000 different kinds of plants and about 3,000 kinds of fish - and there are still many more animals and plants for us to discover.",
+    "text": "The Amazon River begins in the Andes Mountains and # more than 6,000 kilometres to the Atlantic Ocean. It is the second longest river in the world. Most of the river’s water comes from rain. During the wet #, there is so much water in the river that it is 190 kilometres # near the sea. The river goes mainly # rainforests, not cities. That is why there are no # that go across it. More than half of the river is in Brazil, in the world’s largest rainforest. The Amazon rainforest has the # number of plant and animal species on Earth – more than 40,000 different kinds of plants and about 3,000 kinds of fish – and there are still many more animals and plants for us to discover.",
     "choices": [
       [
         "travels",
@@ -346,14 +346,14 @@
   },
   "speaking": [
     [
-      "And what's your name, Candidate B?",
+      "And what’s your name, Candidate B?",
       "Candidate B, how old are you?",
       "Where do you live, Candidate B?",
       "Candidate B, what kind of music do your friends listen to?",
       "What kind of music do you often listen to, Candidate B?",
-      "Now, let's talk about your home. Candidate B, what is your favourite room in your home?",
+      "Now, let’s talk about your home. Candidate B, what is your favourite room in your home?",
       "What do you like best about your bedroom, Candidate B?",
-      "Now Candidate B, please tell me about something you don't like about your home."
+      "Now Candidate B, please tell me about something you don’t like about your home."
     ],
     [
       "Do you like these different types of weather? Say why or why not.",

@@ -1,9 +1,12 @@
 import { learningProgress } from './learning'
-import CollinsPlayer from './CollinsPlayer'
+import { CollinsPlayer } from './Player'
 import TrackImport from './TrackImport'
 import React, { useState } from 'react'
 import { Settings2, Plus, ExternalLink, RefreshCw, Lock, Unlock, Upload } from 'lucide-react'
 import { api, skills, Modal, Empty, Deadline } from './common'
+import { Head, Filter } from './Shell'
+import { Paged } from './flow'
+import Progress from './Progress'
 
 const sections = {
   lesson: 'Bài học',
@@ -226,18 +229,19 @@ function AudioManager({ state, refresh, fail }) {
     }
   }
   return (
-    <div className="stack">
-      <div className="panel pad stack">
-        <div className="between">
-          <h3>Bản nghe Collins</h3>
-          <button className="primary" onClick={() => showBatch(true)}>
-            Nhập nhiều MP3
-          </button>
-        </div>
+    <>
+      <div className="panel pad between audio-bar">
+        <Filter label="Đề nghe" value={test} change={(x) => setTest(+x)}
+          options={state.activities.filter((a) => a.kind === 'test').map((a) => [a.test, a.title])} />
         <small>
           8 đề Listening có bản gốc Collins · {16 - state.tracks.filter((n) => (n - 1) % 7 >= 5).length}{' '}
-          phần Speaking đang dùng câu hỏi dạng chữ.
+          phần Speaking dùng câu hỏi dạng chữ. Có thể thay riêng từng phần bằng MP3 của phần đó, tối đa 60 MB.
         </small>
+        <a className="soft" target="_blank" rel="noreferrer"
+          href="https://drive.google.com/drive/folders/1d5RvVaGGuXR7UKG3hQB99F9pjvF2yhov">
+          Drive <ExternalLink size={16} />
+        </a>
+        <button className="primary" onClick={() => showBatch(true)}>Nhập nhiều MP3</button>
         {batch && (
           <TrackImport
             existing={state.tracks}
@@ -248,64 +252,41 @@ function AudioManager({ state, refresh, fail }) {
             }}
           />
         )}
-        <p>
-          Đã gắn 8 file gốc theo từng đề. Để thay riêng một phần, chọn đúng đoạn MP3 của phần đó (tối đa
-          60 MB). Khi làm và chữa bài, học sinh sẽ nghe bản thay thế.
-        </p>
-        <a
-          className="link"
-          target="_blank"
-          rel="noreferrer"
-          href="https://drive.google.com/drive/folders/1d5RvVaGGuXR7UKG3hQB99F9pjvF2yhov"
-        >
-          Mở thư mục gốc trên Drive <ExternalLink size={16} />
-        </a>
-        <select aria-label="Đề nghe" value={test} onChange={(e) => setTest(+e.target.value)}>
-          {state.activities
-            .filter((a) => a.kind === 'test')
-            .map((a) => (
-              <option value={a.test} key={a.id}>
-                {a.title}
-              </option>
-            ))}
-        </select>
       </div>
-      {Array.from({ length: 7 }, (_, i) => {
-        const n = (test - 1) * 7 + i + 1,
-          original = state.tracks.includes(n)
-        return (
-          <div className="panel row track" key={n}>
-            <div>
-              <strong>
-                Track {n} · {i < 5 ? 'Listening ' + (i + 1) : 'Speaking ' + (i - 4)}
-              </strong>
-              <p>{original ? 'Bản thu giáo viên' : i < 5 ? 'Bản gốc Collins' : 'Câu hỏi dạng chữ'}</p>
+      <Paged watch={String(test)}>
+        {Array.from({ length: 7 }, (_, i) => {
+          const n = (test - 1) * 7 + i + 1,
+            original = state.tracks.includes(n)
+          return (
+            <div className="panel row track" key={n}>
+              <div>
+                <strong>Track {n} · {i < 5 ? 'Listening ' + (i + 1) : 'Speaking ' + (i - 4)}</strong>
+                <small>{original ? 'Bản thu giáo viên' : i < 5 ? 'Bản gốc Collins' : 'Câu hỏi dạng chữ'}</small>
+              </div>
+              <button className="link" onClick={() => selectDrive(n)}>Chọn từ Drive</button>
+              <label className="soft">
+                <Upload size={17} />
+                {uploading === n ? 'Đang tải…' : original ? 'Thay MP3' : 'Tải MP3 lên'}
+                <input
+                  hidden
+                  type="file"
+                  accept=".mp3,audio/mpeg"
+                  disabled={!!uploading}
+                  onChange={(e) => {
+                    upload(n, e.target.files[0])
+                    e.target.value = ''
+                  }}
+                />
+              </label>
+              {i < 5 && !original ? (
+                <CollinsPlayer lazy review test={test} part={i + 1} src={'/api/audio/' + n + '?v=' + version} />
+              ) : (
+                original && <audio controls preload="none" src={'/api/audio/' + n + '?v=' + version} />
+              )}
             </div>
-            {i < 5 && !original ? (
-              <CollinsPlayer admin test={test} part={i + 1} src={'/api/audio/' + n + '?v=' + version} />
-            ) : (
-              original && <audio controls preload="none" src={'/api/audio/' + n + '?v=' + version} />
-            )}
-            <button className="link" onClick={() => selectDrive(n)}>
-              Chọn từ Drive
-            </button>
-            <label className="soft inline">
-              <Upload size={17} />
-              {uploading === n ? 'Đang tải…' : original ? 'Thay MP3' : 'Tải MP3 lên'}
-              <input
-                hidden
-                type="file"
-                accept=".mp3,audio/mpeg"
-                disabled={!!uploading}
-                onChange={(e) => {
-                  upload(n, e.target.files[0])
-                  e.target.value = ''
-                }}
-              />
-            </label>
-          </div>
-        )
-      })}
+          )
+        })}
+      </Paged>
       {drive > 0 && (
         <DriveImport
           n={drive}
@@ -316,11 +297,11 @@ function AudioManager({ state, refresh, fail }) {
           }}
         />
       )}
-    </div>
+    </>
   )
 }
 
-export default function Admin({ state, review, refresh, fail, Progress }) {
+export default function Admin({ state, review, refresh, fail }) {
   const [section, select] = useState(() => sessionStorage.getItem('admin-section') || 'lesson')
   const [editing, edit] = useState()
   const [student, choose] = useState(() => Number(sessionStorage.getItem('student')))
@@ -339,62 +320,38 @@ export default function Admin({ state, review, refresh, fail, Progress }) {
       fail(e)
     }
   }
+  const adding = !['test', 'booster', 'practice', 'audio', 'students'].includes(section)
   return (
-    <div className="stack admin">
-      <div className="between">
-        <h2>Quản trị giáo viên</h2>
-        <button className="icon" title="Cập nhật" onClick={() => refresh().catch(fail)}>
+    <>
+      <Head title="Quản trị giáo viên" meta={items.length ? [items.length + ' bài'] : []}>
+        {section === 'students' && !!state.roster.length && (
+          <Filter label="Học sinh" value={id} options={state.roster.map((s) => [s.id, s.name + ' · ' + (s.login || 'Khách')])}
+            change={(x) => {
+              choose(+x)
+              sessionStorage.setItem('student', x)
+            }} />
+        )}
+        {adding && (
+          <button className="primary" onClick={() => edit({ kind: section, open: 1 })}>
+            <Plus size={17} /><span>{section === 'lesson' ? 'Thêm tài liệu' : 'Giao bài'}</span>
+          </button>
+        )}
+        <Filter label="Mục quản trị" value={section} change={set} options={Object.entries(sections)} />
+        <button className="icon" title="Cập nhật" aria-label="Cập nhật" onClick={() => refresh().catch(fail)}>
           <RefreshCw size={20} />
         </button>
-      </div>
-      <div className="tabs">
-        {Object.entries(sections).map(([key, title]) => (
-          <button key={key} onClick={() => set(key)} className={section === key ? 'active' : ''}>
-            {title}
-          </button>
-        ))}
-      </div>
+      </Head>
       {section === 'audio' ? (
         <AudioManager {...{ state, refresh, fail }} />
       ) : section === 'students' ? (
         state.roster.length ? (
-          <div className="stack">
-            <label>
-              Chọn học sinh
-              <select
-                value={id}
-                onChange={(e) => {
-                  choose(+e.target.value)
-                  sessionStorage.setItem('student', e.target.value)
-                }}
-              >
-                {state.roster.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name} · {s.login || 'Khách'}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <Progress key={id} attempts={attempts} review={review} admin
-              stats={learningProgress(attempts, state.activities, id, state.roster.find(s => s.id === id)?.wordCount)} />
-          </div>
+          <Progress key={id} attempts={attempts} review={review} admin
+            stats={learningProgress(attempts, state.activities, id, state.roster.find(s => s.id === id)?.wordCount)} />
         ) : (
           <Empty>Chưa có học sinh.</Empty>
         )
-      ) : (
-        <>
-          {!['test', 'booster', 'practice'].includes(section) && (
-            <div className="between">
-              <h3>
-                {items.length} {section === 'lesson' ? 'bài học' : 'bài đã tạo'}
-              </h3>
-              <button className="primary" onClick={() => edit({ kind: section, open: 1 })}>
-                <Plus size={17} />
-                {section === 'lesson' ? 'Thêm tài liệu' : 'Giao bài'}
-              </button>
-            </div>
-          )}
-          {!items.length && <Empty>Chưa giao bài tập.</Empty>}
+      ) : !items.length ? <Empty>Chưa giao bài tập.</Empty> : (
+        <Paged watch={section + items.length}>
           {items.map((a) => (
             <div className="panel row" key={a.id}>
               <div>
@@ -403,37 +360,25 @@ export default function Admin({ state, review, refresh, fail, Progress }) {
                   {a.title}
                 </strong>
                 {a.kind === 'homework' && (
-                  <p>
+                  <small>
                     Test {a.test} · {skills[a.skill]} · {a.minutes} phút ·{' '}
                     {a.student ? state.roster.find((s) => s.id === a.student)?.name : 'Cả lớp'}
-                  </p>
+                  </small>
                 )}
-                <p>
+                <small>
                   <Deadline a={a} now={state.now} /> ·{' '}
                   {state.reports.filter((x) => x.activity === a.id && x.finished).length} lượt nộp
-                </p>
+                </small>
               </div>
-              <div className="actions">
-                <button className="soft" onClick={() => toggle(a)}>
-                  {a.open ? (
-                    <>
-                      <Lock size={16} />
-                      Đóng bài
-                    </>
-                  ) : (
-                    <>
-                      <Unlock size={16} />
-                      Mở bài
-                    </>
-                  )}
-                </button>
-                <button className="icon" aria-label={'Cài đặt ' + a.title} onClick={() => edit(a)}>
-                  <Settings2 size={20} />
-                </button>
-              </div>
+              <button className="soft" onClick={() => toggle(a)}>
+                {a.open ? <><Lock size={16} />Đóng bài</> : <><Unlock size={16} />Mở bài</>}
+              </button>
+              <button className="icon" aria-label={'Cài đặt ' + a.title} onClick={() => edit(a)}>
+                <Settings2 size={20} />
+              </button>
             </div>
           ))}
-        </>
+        </Paged>
       )}
       {editing && (
         <Editor
@@ -446,6 +391,6 @@ export default function Admin({ state, review, refresh, fail, Progress }) {
           }}
         />
       )}
-    </div>
+    </>
   )
 }

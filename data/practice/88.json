@@ -5,7 +5,7 @@
     "instruction": "Choose the correct word to complete the conversation, a, b or c.",
     "questions": [
       {
-        "prompt": "Have you bought your ticket to York yet? No, but my dad is driving me to the # to get it this afternoon.",
+        "prompt": "— Have you bought your ticket to York yet?\n— No, but my dad is driving me to the # to get it this afternoon.",
         "options": [
           "cinema",
           "museum",
@@ -13,7 +13,7 @@
         ]
       },
       {
-        "prompt": "What do you do at the weekends? I love dancing, so I always go to the # on Fridays.",
+        "prompt": "— What do you do at the weekends?\n— I love dancing, so I always go to the # on Fridays.",
         "options": [
           "supermarket",
           "disco",
@@ -21,7 +21,7 @@
         ]
       },
       {
-        "prompt": "Where do you usually meet your friends? We often spend the whole day in the #, but we never buy anything!",
+        "prompt": "— Where do you usually meet your friends?\n— We often spend the whole day in the #, but we never buy anything!",
         "options": [
           "library",
           "shopping centre",
@@ -29,7 +29,7 @@
         ]
       },
       {
-        "prompt": "Have you finished writing your postcards yet? Yes, and now I need to buy some stamps. Where’s the # ?",
+        "prompt": "— Have you finished writing your postcards yet?\n— Yes, and now I need to buy some stamps. Where’s the #?",
         "options": [
           "department store",
           "museum",
@@ -37,7 +37,7 @@
         ]
       },
       {
-        "prompt": "What are you doing tomorrow afternoon? I’m having a surfing lesson at 3 p.m. with my friend at the #",
+        "prompt": "— What are you doing tomorrow afternoon?\n— I’m having a surfing lesson at 3 p.m. with my friend at the #",
         "options": [
           "beach",
           "sports centre",
@@ -45,7 +45,7 @@
         ]
       },
       {
-        "prompt": "How often do you go to the # ? I do my food shopping there every Friday.",
+        "prompt": "— How often do you go to the #?\n— I do my food shopping there every Friday.",
         "options": [
           "supermarket",
           "café",
@@ -53,7 +53,7 @@
         ]
       },
       {
-        "prompt": "What’s your favourite film? I don’t like films. I prefer watching plays at the #",
+        "prompt": "— What’s your favourite film?\n— I don’t like films. I prefer watching plays at the #",
         "options": [
           "theatre",
           "school",
@@ -61,7 +61,7 @@
         ]
       },
       {
-        "prompt": "Where do you do sport? I usually go running in the # every afternoon.",
+        "prompt": "— Where do you do sport?\n— I usually go running in the # every afternoon.",
         "options": [
           "swimming pool",
           "park",
@@ -69,7 +69,7 @@
         ]
       },
       {
-        "prompt": "Do you like reading books? Yes, I do. I borrow books from the # every month.",
+        "prompt": "— Do you like reading books?\n— Yes, I do. I borrow books from the # every month.",
         "options": [
           "bookshop",
           "library",
@@ -77,7 +77,7 @@
         ]
       },
       {
-        "prompt": "Please tell me something about your best friend. Her name’s Rosie and she’s a nurse. She works in a #",
+        "prompt": "— Please tell me something about your best friend.\n— Her name’s Rosie and she’s a nurse. She works in a #",
         "options": [
           "school",
           "pharmacy",
@@ -90,7 +90,6 @@
     "no": "2 · Prepare",
     "page": 89,
     "instruction": "Complete the questions and sentences. Ask and answer with a partner.",
-    "legend": "For question 3, separate the two answers with / .",
     "questions": [
       {
         "prompt": "What’s # name?"

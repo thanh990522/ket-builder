@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ChevronRight, PencilLine, UserRound, UserRoundPlus, UsersRound } from 'lucide-react'
 import { pages, Modal } from './common'
+import { Art } from './art'
 
 export function displayName(user) {
   return user.role === 'guest' && user.name === 'Học sinh ' + user.id ? '' : user.name
@@ -44,7 +45,7 @@ export function LearnerDialog({ state, close, change }) {
         <strong>{adding ? 'Tên người học mới' : name ? 'Đổi tên của bạn' : 'Tên của bạn'}</strong>
         <NameForm key={String(adding)} initial={adding ? '' : name} adding={adding} change={change} />
         {pages ? <>
-          <small>{adding ? 'Hồ sơ mới bắt đầu từ 0 bài.' : 'Đổi tên sẽ giữ nguyên lịch sử học tập.'} Mỗi người có tiến độ riêng trên trình duyệt này. Ai dùng chung trình duyệt cũng có thể mở các hồ sơ.</small>
+          <small>{adding ? 'Hồ sơ mới bắt đầu từ 0 bài.' : 'Đổi tên sẽ giữ nguyên lịch sử học tập.'} Bài làm và bản ghi chỉ lưu trong trình duyệt này, ai dùng chung cũng có thể mở. Xóa dữ liệu trang web sẽ xóa tiến độ.</small>
           <button className="soft" onClick={() => setAdding(!adding)}>
             {adding ? <><PencilLine size={17} />Quay lại hồ sơ hiện tại</> :
               <><UserRoundPlus size={18} />Thêm người học</>}
@@ -75,70 +76,54 @@ function Meter({ stat, label }) {
 export function Overall({ stats: { overall, inProgress } }) {
   return (
     <div className="learner-overall">
-      <div>
-        <strong>{overall.count}/{overall.total} bài hoàn thành</strong>
-        {inProgress > 0 && <small> · {inProgress} đang học</small>}
-        <b>{percentage(overall)}</b>
-      </div>
+      <span><strong>{overall.count}/{overall.total} bài</strong>{inProgress > 0 && <small> · {inProgress} đang học</small>}
+        <b>{percentage(overall)}</b></span>
       <Meter stat={overall} label="Tiến độ bài học" />
     </div>
   )
 }
 
-export function LearnerBar({ user, stats, change, manage, details }) {
+export function LearnerCard({ user, stats, change, manage, details }) {
   const name = displayName(user)
   return (
-    <section className="panel learner-bar" aria-label="Hồ sơ và tiến độ">
+    <section className="learner-card" aria-label="Hồ sơ và tiến độ">
       {name ? (
         <div className="learner-welcome">
           <strong title={name}>Chào, {name}!</strong>
-          <button onClick={manage} className="link">
-            {pages ? <><UsersRound size={16} />Đổi người học</> : <><PencilLine size={16} />Đổi tên</>}
-          </button>
+          <button onClick={manage} className="icon" title={pages ? 'Đổi người học' : 'Đổi tên'}
+            aria-label={pages ? 'Đổi người học' : 'Đổi tên'}>{pages ? <UsersRound size={17} /> : <PencilLine size={17} />}</button>
         </div>
       ) : <NameForm change={change} />}
-      {details ? (
-        <button className="learner-details" onClick={details} title="Xem tiến độ học tập">
-          <Overall stats={stats} /><ChevronRight size={18} />
-        </button>
-      ) : <Overall stats={stats} />}
+      <button className="learner-details" onClick={details} title="Xem tiến độ học tập"><Overall stats={stats} /></button>
     </section>
   )
 }
 
-function Metric({ label, stat }) {
-  return (
-    <div className="learner-metric">
-      <span>{label}</span>
-      <strong>{stat.total ? stat.count + '/' + stat.total : 'Chưa có'}</strong>
-      <b>{percentage(stat)}</b>
-      <Meter stat={stat} label={label} />
-    </div>
-  )
-}
+const metrics = [
+  ['grammar', 'Ngữ pháp', '📗'],
+  ['booster', 'Exam Booster', '🎯'],
+  ['practice', 'Booster · Practice', '✏️'],
+  ['exam', 'Booster · Exam task', '📝'],
+  ['words', 'Thẻ từ đã nhớ', '🃏'],
+  ['tests', 'Đề Collins', '📚'],
+  ['homework', 'Homework đã nộp', '🎒'],
+  ['accuracy', 'Trả lời đúng', '✅'],
+]
+export const metricNote = 'Một bài Booster hoàn thành khi nộp cả Practice và Exam task. Một đề Collins cần đủ 4 kỹ năng. ' +
+  'Tỉ lệ đúng tính trên câu tự chấm của mọi lượt nộp.'
 
 export function LearningSummary({ stats }) {
   return (
-    <>
-      <div className="learner-summary">
-        <div className="panel">
-          <h3>Bài học</h3>
-          <Metric label="Ngữ pháp" stat={stats.grammar} />
-          <Metric label="Exam Booster" stat={stats.booster} />
-          <Metric label="Booster · Practice" stat={stats.practice} />
-          <Metric label="Booster · Exam task" stat={stats.exam} />
-          <small>Nộp bài để hoàn thành bài Ngữ pháp. Mỗi bài Booster cần nộp cả Practice và Exam task. Làm lại chỉ tính một lần.</small>
+    <div className="metrics">
+      {metrics.map(([id, label, picture]) => (
+        <div className="metric" key={id}>
+          <Art of={picture} />
+          <span>{label}</span>
+          <strong>{stats[id].total ? stats[id].count + '/' + stats[id].total : 'Chưa có'}</strong>
+          <b>{percentage(stats[id])}</b>
+          <Meter stat={stats[id]} label={label} />
         </div>
-        <div className="panel">
-          <h3>Luyện tập và kết quả</h3>
-          <Metric label="Thẻ từ đã nhớ" stat={stats.words} />
-          <Metric label="Đề Collins" stat={stats.tests} />
-          <Metric label="Homework đã nộp" stat={stats.homework} />
-          <Metric label="Tỉ lệ trả lời đúng" stat={stats.accuracy} />
-          <small>Mỗi đề Collins cần đủ 4 kỹ năng. Tỉ lệ đúng tính trên các câu tự chấm của tất cả lượt nộp, kể cả khi làm lại.</small>
-        </div>
-      </div>
-      {pages && <small>Tiến độ chỉ lưu trên trình duyệt này. Chọn “Xem lại” để tải kết quả từng bài kèm tên người học.</small>}
-    </>
+      ))}
+    </div>
   )
 }

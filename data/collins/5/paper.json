@@ -63,9 +63,9 @@
       "Ellie"
     ],
     "texts": [
-      "I’m from Cornwall in the UK and we have an unusual dish here: Stargazey pie. It’s made with fish, usually sardines, and we bake them whole in pastry with eggs and potatoes. It’s traditional in a village called Mousehole. There’s a story that long ago, people didn’t have much money, and they were very hungry. A fisherman went out in a storm and caught enough fish for everyone in the village. The pie celebrates this brave fisherman. And the unusual part? The heads of the fish poke out from the pastry, gazing (or ‘looking’ at the stars!",
-      "An unusual type of food where I’m from, in Gloucestershire, is called Stinking Bishop. It’s a type of cheese. It smells bad - like dirty socks! But it’s delicious. When they make the cheese they wash it in juice from pears called Stinking Bishops. The pears get their name from Frederick Bishop, a farmer who grew the pears in the nineteenth century. You can’t buy the cheese in supermarkets. It’s special and you can only find it in a few shops in the UK.",
-      "I’m from Wales and an unusual food here is called Laver bread. It isn’t really bread at all. It’s made from seaweed! To make Laver bread, you boil the seaweed for four hours and then mash it. It’s a bright green colour and you can eat it with many things - with bread, meat, soup and fish. I like eating it in the morning before I go to school!"
+      "I’m from Cornwall in the UK and we have an unusual dish here: Stargazey pie. It’s made with fish, usually sardines, and we bake them whole in pastry with eggs and potatoes. It’s traditional in a village called Mousehole. There’s a story that long ago, people didn’t have much money, and they were very hungry. A fisherman went out in a storm and caught enough fish for everyone in the village. The pie celebrates this brave fisherman. And the unusual part? The heads of the fish poke out from the pastry, gazing (or ‘looking’) at the stars!",
+      "An unusual type of food where I’m from, in Gloucestershire, is called Stinking Bishop. It’s a type of cheese. It smells bad – like dirty socks! But it’s delicious. When they make the cheese they wash it in juice from pears called Stinking Bishops. The pears get their name from Frederick Bishop, a farmer who grew the pears in the nineteenth century. You can’t buy the cheese in supermarkets. It’s special and you can only find it in a few shops in the UK.",
+      "I’m from Wales and an unusual food here is called Laver bread. It isn’t really bread at all. It’s made from seaweed! To make Laver bread, you boil the seaweed for four hours and then mash it. It’s a dark green colour and you can eat it with many things – with bread, meat, soup and fish. I like eating it in the morning before I go to school!"
     ],
     "questions": [
       "Who thinks the food smells like some clothes?",
@@ -83,7 +83,7 @@
     "paragraphs": [
       "Franky Zapata is an inventor and he is also the first person to cross the English Channel on a flyboard. He flew from Sangatte, near Calais in France at 6.17 a.m. on 4 August 2019 and landed in St Margaret’s Bay in Dover, England. The 35.4-kilometre journey took exactly 22 minutes. Mr Zapata wore a special suit and a backpack. In the backpack there was fuel for the flyboard.",
       "Mr Zapata travelled up to 170 kilometres per hour during the flight, but it wasn’t easy. He needed to change to a different backpack during the flight because there wasn’t enough fuel in the first backpack. The last time Mr Zapata tried to cross the English Channel he fell into the sea. Luckily, there was a boat waiting for him in the water. This time, three helicopters followed him across the sea.",
-      "‘We made a machine three years ago ... and now we’ve crossed the Channel - it’s crazy,’ he told English journalists before he started crying with happiness.",
+      "‘We made a machine three years ago … and now we’ve crossed the Channel – it’s crazy,’ he told English journalists before he started crying with happiness.",
       "Many people like Mr Zapata’s machine. The French government have given him over £1.28 million to help him make more flyboards. So perhaps we will see more people flying on one in the future!"
     ],
     "questions": [
@@ -131,7 +131,7 @@
   },
   "cloze": {
     "title": "Tim Peake",
-    "text": "Tim Peake was the first British astronaut to live and work in space. The European Space Agency (ESA) # him to become an astronaut in 2009 and it took six years of training before he went into space in 2015. During his training, Tim # a week living underground and 12 days in a laboratory # the sea. He learnt a lot about space and he also learnt to # Russian, the language used by the ESA. Living in space is difficult because there is zero gravity, so Tim had to learn how to stay # while he was floating around. Tim was in space for six #. While he was there he did a spacewalk, and he was also the first astronaut to run a marathon in space!",
+    "text": "Tim Peake was the first British astronaut to live and work on the International Space Station. The European Space Agency (ESA) # him to become an astronaut in 2009 and it took six years of training before he went into space in 2015. During his training, Tim # a week living underground and 12 days in a laboratory # the sea. He learnt a lot about space and he also learnt to # Russian, one of the languages used on the space station. Living in space is difficult because there is zero gravity, so Tim had to learn how to stay # while he was floating around. Tim was in space for six #. While he was there he did a spacewalk, and he was also the first man to run a marathon in space!",
     "choices": [
       [
         "agreed",
@@ -346,12 +346,12 @@
   },
   "speaking": [
     [
-      "And what's your name, Candidate B?",
+      "And what’s your name, Candidate B?",
       "Candidate B, how old are you?",
       "Where do you come from, Candidate B?",
       "Candidate B, what places are popular with young people?",
-      "What places would you like in your neighbourhood that you don't have, Candidate B?",
-      "Now, let's talk about shopping. Candidate B, how often do you go shopping?",
+      "What places would you like in your neighbourhood that you don’t have, Candidate B?",
+      "Now, let’s talk about shopping. Candidate B, how often do you go shopping?",
       "When do you buy new clothes, Candidate B?",
       "Now Candidate B, please tell me about something you bought recently."
     ],

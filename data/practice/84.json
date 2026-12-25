@@ -91,34 +91,34 @@
     "instruction": "Complete the sentences with the correct word. The first letter of each word is given to help you.",
     "questions": [
       {
-        "prompt": "Bob is your first name and Brown is your s _ _ _ _ _ _ ."
+        "prompt": "Bob is your first name and Brown is your s _ _ _ _ _ _."
       },
       {
-        "prompt": "You are a man. You are married. You have a w _ _ _ ."
+        "prompt": "You are a man. You are married. You have a w _ _ _."
       },
       {
-        "prompt": "Eric has got a sister but he hasn’t got any b _ _ _ _ _ _ _ ."
+        "prompt": "Eric has got a sister but he hasn’t got any b _ _ _ _ _ _ _."
       },
       {
-        "prompt": "Your mum has got a sister. She’s your a _ _ _ ."
+        "prompt": "Your mum has got a sister. She’s your a _ _ _."
       },
       {
-        "prompt": "My father’s father is my g _ _ _ _ _ _ _ _ _ _ ."
+        "prompt": "My father’s father is my g _ _ _ _ _ _ _ _ _ _."
       },
       {
-        "prompt": "You’ve got a child. She’s a girl. She’s your d _ _ _ _ _ _ _ ."
+        "prompt": "You’ve got a child. She’s a girl. She’s your d _ _ _ _ _ _ _."
       },
       {
-        "prompt": "I am 15 years old and my brother is 17. We’re both t _ _ _ _ _ _ _ _ ."
+        "prompt": "I am 15 years old and my brother is 17. We’re both t _ _ _ _ _ _ _ _."
       },
       {
-        "prompt": "Your uncle’s got two children. They’re your c _ _ _ _ _ _ ."
+        "prompt": "Your uncle’s got two children. They’re your c _ _ _ _ _ _."
       },
       {
-        "prompt": "The people who live near you are your n _ _ _ _ _ _ _ _ _ ."
+        "prompt": "The people who live near you are your n _ _ _ _ _ _ _ _ _."
       },
       {
-        "prompt": "Your mum and dad are your p _ _ _ _ _ _ ."
+        "prompt": "Your mum and dad are your p _ _ _ _ _ _."
       }
     ],
     "initial": true

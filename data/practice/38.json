@@ -42,8 +42,8 @@
       {
         "prompt": "My brother # walk until he was nearly two!",
         "options": [
-          "shouldn't",
-          "couldn't"
+          "shouldn’t",
+          "couldn’t"
         ]
       },
       {
@@ -56,7 +56,7 @@
       {
         "prompt": "Excuse me – you # smoke in here!",
         "options": [
-          "mustn't",
+          "mustn’t",
           "might not"
         ]
       }

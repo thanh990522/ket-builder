@@ -14,28 +14,28 @@
     ],
     "questions": [
       {
-        "prompt": "What’s # ? It’s milk."
+        "prompt": "What’s #? It’s milk."
       },
       {
-        "prompt": "What’s # ? It’s a cake."
+        "prompt": "What’s #? It’s a cake."
       },
       {
-        "prompt": "What are # ? They’re crisps."
+        "prompt": "What are #? They’re crisps."
       },
       {
-        "prompt": "What are # ? They’re biscuits."
+        "prompt": "What are #? They’re biscuits."
       },
       {
-        "prompt": "# ? They’re sandwiches."
+        "prompt": "#? They’re sandwiches."
       },
       {
-        "prompt": "# ? It’s cola."
+        "prompt": "#? It’s cola."
       },
       {
-        "prompt": "# ? They’re strawberries."
+        "prompt": "#? They’re strawberries."
       },
       {
-        "prompt": "# ? It’s water."
+        "prompt": "#? It’s water."
       }
     ]
   },

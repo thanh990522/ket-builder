@@ -242,10 +242,12 @@
         "no"
       ],
       "L6": [
-        "burgers"
+        "burgers",
+        "some burgers"
       ],
       "L7": [
-        "jeans"
+        "jeans",
+        "his jeans"
       ],
       "L8": [
         "the woman’s laptop",
@@ -448,7 +450,7 @@
   },
   "48": {
     "keys": {},
-    "sample": "Maria and her friend Tamsin were walking along the street. It was a hot day and they were feeling very tired. Suddenly they saw a new café. ‘Shall we go in?’ said Maria to her friend. ‘Yes, please,’ said Tamsin. They both ordered ice creams. When the waitress brought their ice-creams, the girls were so happy."
+    "sample": "Maria and her friend Tamsin were walking along the street. It was a hot day and they were feeling very tired. Suddenly they saw a new café. ‘Shall we go in?’ said Maria to her friend. ‘Yes, please,’ said Tamsin. They both ordered ice creams. When the waitress brought their ice creams, the girls were so happy."
   },
   "50": {
     "keys": {},
@@ -906,7 +908,7 @@
       ]
     },
     "script": {
-      "text": "For each question, choose the correct answer. Look at questions 1–5 now. You have fifteen seconds. You will hear Tanya talking to a friend about a sports camp. Which sport did each person try?\nEric: Hi, Tanya. Did you have good time at the sports camp in Wales last weekend?\nTanya: Yes, thank you. I went with all my friends and there were university students from other countries too. We had a fantastic time!\nEric: Really? What sports did you try?\nTanya: I went climbing! It was fun, but I wasn’t very good.\nEric: What about Chris? He loves water sports. Did he go sailing again?\nTanya: No, this year he learnt to windsurf, but it wasn’t very windy so he didn’t enjoy it.\nEric: And what about Gina? What sport did she play?\nTanya: Well, she went to the pool every morning before breakfast. The teacher was fantastic and her swimming really improved. Next year she’s going to play water polo!\nEric: That’s great news! And what did Tom do?\nTanya: He wanted to play golf, but the teacher was ill so he had tennis lessons instead. There were lots of people on the courts so he had fun!\nEric: Did Emma go to the camp? She doesn’t like sports.\nTanya: That’s true, but she loves animals. She went horse riding on the beach every day. Her horse was called Thunder. He was beautiful and he ran really fast!\nEric: And did Harry play football?\nTanya: No. Football is his favourite sport, but this time he played basketball. He entered a competition with his team and they won first prize!\nEric: He’s very good at sport. He always wins competitions.\nTanya: Yes, but he didn’t win the competition on Sunday afternoon!\nEric: Why not?\nTanya: We were all very tired, so we left the camp before lunch. He didn’t play!",
+      "text": "For each question, choose the correct answer. Look at questions 1–5 now. You have fifteen seconds. You will hear Tanya talking to a friend about a sports camp. Which sport did each person try?\nEric: Hi, Tanya. Did you have a good time at the sports camp in Wales last weekend?\nTanya: Yes, thank you. I went with all my friends and there were university students from other countries too. We had a fantastic time!\nEric: Really? What sports did you try?\nTanya: I went climbing! It was fun, but I wasn’t very good.\nEric: What about Chris? He loves water sports. Did he go sailing again?\nTanya: No, this year he learnt to windsurf, but it wasn’t very windy so he didn’t enjoy it.\nEric: And what about Gina? What sport did she play?\nTanya: Well, she went to the pool every morning before breakfast. The teacher was fantastic and her swimming really improved. Next year she’s going to play water polo!\nEric: That’s great news! And what did Tom do?\nTanya: He wanted to play golf, but the teacher was ill so he had tennis lessons instead. There were lots of people on the courts so he had fun!\nEric: Did Emma go to the camp? She doesn’t like sports.\nTanya: That’s true, but she loves animals. She went horse riding on the beach every day. Her horse was called Thunder. He was beautiful and he ran really fast!\nEric: And did Harry play football?\nTanya: No. Football is his favourite sport, but this time he played basketball. He entered a competition with his team and they won first prize!\nEric: He’s very good at sport. He always wins competitions.\nTanya: Yes, but he didn’t win the competition on Sunday afternoon!\nEric: Why not?\nTanya: We were all very tired, so we left the camp before lunch. He didn’t play!",
       "hints": [
         "he learnt to windsurf",
         "her swimming really improved",

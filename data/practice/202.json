@@ -11,7 +11,7 @@
       "five (×2)",
       "250"
     ],
-    "legend": "For two gaps, type both numbers with “or” between them.",
+    "join": " or ",
     "questions": [
       {
         "prompt": "In A2 Key Reading and Writing Part 3, there is # long text to read."

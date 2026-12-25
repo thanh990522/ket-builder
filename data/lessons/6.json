@@ -1,17 +1,17 @@
 [
   {
-    "title": "Fill in the blanks with suitable modal verbs. The use of the modal in each sentence is given in brackets to help you choose the right one.",
+    "title": "Fill in the blanks with suitable modal verbs. The use of the modal is given in square brackets to help you.",
     "questions": [
-      "You're putting on weight. You ___ eat so much fast food. [advice]",
-      "You ___ eat in the classroom. It's against the school rules. [prohibition]",
+      "You’re putting on weight. You ___ eat so much fast food. [advice]",
+      "You ___ eat in the classroom. It’s against the school rules. [prohibition]",
       "___ you mind closing the window, please? [request]",
       "You ___ use this computer if you need to finish your report. [permission]",
       "Students ___ finish their exercises before going to school. [obligation]",
       "I ___ you to help me with the cooking. [necessity]",
-      "Tony doesn't go to work today. He ___ be ill, but I am not sure. [possibility]",
+      "Tony doesn’t go to work today. He ___ be ill, but I am not sure. [possibility]",
       "Susan is so clever that she ___ answer all of these questions in five minutes. [ability]",
       "___ I carry this bag for you? It looks so heavy. [offer]",
-      "I hope it ___ rain tomorrow. I'm going camping with my friends. [possibility]"
+      "The sky is clear, so it ___ rain tomorrow. We can go camping! [possibility]"
     ]
   },
   {
@@ -21,225 +21,521 @@
       "I ___ read when I was four years old.",
       "We ___ water the flowers because it is raining.",
       "You ___ drive on the right in England.",
-      "___ I go out with my friend, Mom?",
-      "I'm free on Tuesday. I ___ take you to the zoo.",
+      "___ I go out with my friend, Mum?",
+      "I’m free on Tuesday. I ___ take you to the zoo.",
       "She ___ find a better job if she ___ speak English.",
       "I ___ be careful while driving. It is foggy.",
       "I ___ to buy some flour to make a birthday cake for my dad.",
-      "'I have a toothache'. 'You ___ go to the dentist'."
+      "— I have a toothache. — You ___ go to the dentist."
     ],
     "bank": [
       "can (×2)",
       "may (×2)",
       "must",
-      "shouldn't",
+      "shouldn’t",
       "need",
       "could",
-      "mustn't",
+      "mustn’t",
       "ought to",
-      "don't have to"
+      "don’t have to"
     ]
   },
   {
     "title": "Complete the sentences with a suitable modal verb from the box.",
     "questions": [
-      "I ___ lend you my course book because I'm using it now.",
+      "I ___ lend you my course book because I’m using it now.",
       "___ you like a piece of chocolate cake?",
-      "It rain. Don't forget your umbrella.",
+      "It ___ rain. Don’t forget your umbrella.",
       "Students ___ use their mobile phones in class.",
       "John ___ play the piano when he was a kid because his mother is a famous pianist.",
-      "I think you go to bed so late. It's bad for your health.",
+      "I think you ___ go to bed so late. It’s bad for your health.",
       "You look tired. ___ I drive you home now?",
-      "You ___ put on your jacket. It's quite hot outside.",
-      "All employees ___ wear protective clothing when working. It's the rule of my factory.",
-      "I've been learning English for 10 years, so I ___ speak English now."
+      "You ___ put on your jacket. It’s quite hot outside.",
+      "All employees ___ wear protective clothing when working. It’s the rule of my factory.",
+      "I’ve been learning English for 10 years, so I ___ speak English now."
     ],
     "bank": [
       "may",
       "could",
-      "can't",
+      "can’t",
       "ought not to",
-      "mustn't",
+      "mustn’t",
       "can",
       "have to",
       "would",
       "shall",
-      "needn't"
+      "needn’t"
     ]
   },
   {
-    "title": "Fill in the blanks with suitable modal verbs. You can fill in more than one option.",
+    "title": "Fill in the blanks with suitable modal verbs from the box. More than one answer may be possible.",
     "questions": [
       "My sister ___ speak five languages.",
-      "When was five, I ___ (not) ride a bike.",
-      "you help me with these bags, please?",
+      "When I was five, I ___ (not) ride a bike.",
+      "___ you help me with these bags, please?",
       "Tom ___ study hard if he wants to pass the exam.",
-      "I borrow your ruler, please?",
+      "___ I borrow your ruler, please?",
       "We ___ (not) bring pets inside this hotel.",
       "Look at the black clouds in the sky. It ___ rain soon.",
       "You ___ eat more fruit and vegetables.",
       "I ___ (not) do the washing up because I have bought a dishwasher.",
       "We ___ get up early to go to work every day except Sunday."
+    ],
+    "bank": [
+      "should",
+      "could",
+      "must",
+      "may",
+      "have to",
+      "need",
+      "will",
+      "can"
     ]
   },
   {
-    "title": "Fill in the blanks with suitable modal verbs. You can fill in more than one option and use negative form if necessary.",
+    "title": "Fill in the blanks with suitable modal verbs from the box. More than one answer may be possible. Use the negative form if necessary.",
     "questions": [
       "___ I speak to Jane, please? I want to tell her about my birthday party.",
-      "Tony ___ spend more time studying this semester if he wants to get a scholarship.",
+      "Tony ___ spend more time studying this term if he wants to get a scholarship.",
       "___ you help me fix this laptop?",
       "You ___ make noise in the library.",
       "Jane ___ work on Sunday, so she usually gets up late.",
       "Lucy ___ help you if you ask her, but I am not sure.",
       "I have bought a lot of snacks, so you ___ buy anything.",
-      "___ speak to Paul because he didn't come to the office today.",
+      "I ___ speak to Paul because he didn’t come to the office today.",
       "___ you like some more coffee?",
       "My kids ___ go to school from Monday to Friday."
+    ],
+    "bank": [
+      "could",
+      "have to",
+      "may",
+      "would",
+      "can",
+      "need",
+      "must",
+      "had better"
     ]
   },
   {
     "title": "Underline the correct answer.",
     "questions": [
-      "You [mustn't] [don't have to] smoke here. It's forbidden.",
-      "You [can] [should] brush your teeth at least twice a day.",
-      "The ice is too thin to skate on. It [might] [can] break suddenly.",
-      "We [can't] [don't have to] go to school today because it's a national holiday.",
-      "If you continue driving carelessly like this, you [May] [ought to] have an accident in the future!",
-      "My youngest sister [mustn t] [can't] speak because she's only one year old.",
-      "I know you're busy, but [can] [may] you help me with the housework?",
-      "We [musi] [should] do homework every day.",
-      "My mother said that I [ought not to] [nad not better] waste my time playing computer games.",
-      "My father [can] [cou'c] run fast when he was young."
+      "You {mustn’t|don’t have to} smoke here. It’s forbidden.",
+      "You {can|should} brush your teeth at least twice a day.",
+      "The ice is too thin to skate on. It {might|can} break suddenly.",
+      "We {can’t|don’t have to} go to school today because it’s a national holiday.",
+      "If you continue driving carelessly like this, you {may|ought to} have an accident in the future!",
+      "My youngest sister {mustn’t|can’t} speak because she’s only one year old.",
+      "I know you’re busy, but {can|may} you help me with the housework?",
+      "It’s a school rule: we {must|might} do our homework every day.",
+      "My mother said that I {ought not to|had not better} waste my time playing computer games.",
+      "My father {can|could} run fast when he was young."
     ]
   },
   {
     "title": "Underline the correct answer.",
     "questions": [
-      "We don't have to can't takea taxi to go to Ann's house. Her house is near here. It will take us only ten minutes to get there on foot.",
-      "You may should take your umbrella. It looks as if it's going to rain soon.",
-      "Jane has just lost her purse so she can't mustn't buy a ticket for the concert.",
-      "'I must might leave now. The flight takes off in 2 hours.",
-      "'+ Can Shall you help me, please? My bike is broken.",
-      "You shouldn't mustn't enter the museum without buying tickets. It's the rule!",
-      "Should Can i buy that blue sweater? It's nice but quite expensive.",
-      "Henry may can come to the party, but he isn't sure.",
-      "You mustn't needn't wear formal clothes tonight; we're having a warm party.",
-      "Susan hasto must obey the traffic rules if she rides her motorbike."
+      "We {don’t have to|can’t} take a taxi to go to Ann’s house. Her house is near here. It will take us only ten minutes to get there on foot.",
+      "You {may|should} take your umbrella. It looks as if it’s going to rain soon.",
+      "Jane has just lost her purse, so she {can’t|mustn’t} buy a ticket for the concert.",
+      "I {must|might} leave now. The flight takes off in 2 hours.",
+      "{Can|Shall} you help me, please? My bike is broken.",
+      "You {shouldn’t|mustn’t} enter the museum without buying tickets. It’s the rule!",
+      "{Should|Can} I buy that blue sweater? It’s nice but quite expensive.",
+      "Henry {may|can} come to the party, but he isn’t sure.",
+      "You {mustn’t|needn’t} wear formal clothes tonight; we’re having an informal party.",
+      "Susan {has to|might} obey the traffic rules if she rides her motorbike."
     ]
   },
   {
     "title": "Underline the correct answer.",
     "questions": [
-      "If you want to understand the lesson, you [must can may] pay more attention in class.",
-      "I think you [can have to ought to] do morning exercises every day to keep fit.",
-      "My brother [can could might] run very fast, he runs faster than me.",
-      "Students [shouidn't mustn't may not] talk to each other during class.",
-      "I [must might can] save money for my English course next year.",
-      "If you feel tired, you [should have to might] take a rest now.",
-      "I [can't couldn't shouldn't] speak English until I moved to London.",
-      "[Would Will Shall] you like to have a picnic with me this weekend?",
-      "You [can had better may] take this pill, then you'll feel better.",
-      "[Can Will Would] you mind driving me to the train station?"
+      "If you want to understand the lesson, you {must|can|may} pay more attention in class.",
+      "I think you {can|mustn’t|ought to} do morning exercises every day to keep fit.",
+      "My brother {can|could|might} run very fast; he runs faster than me.",
+      "It’s a rule: students {needn’t|mustn’t|might not} talk to each other during tests.",
+      "My English course next year is expensive. I {must|mustn’t|may not} save money for it.",
+      "If you feel tired, you {should|shouldn’t|mustn’t} take a rest now.",
+      "I {can’t|couldn’t|shouldn’t} speak English until I moved to London.",
+      "{Would|Will|Shall} you like to have a picnic with me this weekend?",
+      "You {couldn’t|had better|needn’t} take this pill, then you’ll feel better.",
+      "{Can|Will|Would} you mind driving me to the train station?"
     ]
   },
   {
     "title": "Choose the correct answer.",
     "questions": [
-      "She (has to might go home because she has too much exercise.",
-      "This river is so deep that you (i needn't I mustn't) play near it.",
-      "Tom has gone to bed already because he (ought to has to go to work early tomorrow.",
-      "I try on this dress?",
-      "'We have run out of food, so we needIcan go to the market this afternoon.",
-      "I (must may travel to Tokyo next summer, but I'm not sure.",
-      "The train leaves in 10 minutes. We hurry up.",
-      "Would Will you mind turning down the radio, please? I'm reading a book.",
-      "'I bring you some cookies if you want.",
-      "Everyone smoke at the airport.",
-      "Sarah get her father's permission if she wants to go out.",
-      "I (needn't mustn't) clean the floor because my mother has done it.",
-      "All the employees in this company work overtime every day.",
-      "om have a terrible headache.\" - \"You (should might take a rest.\"",
-      "Mary walk because she has a broken leg."
+      "She {has to|might not} go home because she has too much homework.",
+      "This river is so deep that you {needn’t|mustn’t} play near it.",
+      "Tom has gone to bed already because he {couldn’t|has to} go to work early tomorrow.",
+      "{May|Would} I try on this dress, please?",
+      "We have run out of food, so we {need to|needn’t} go to the market this afternoon.",
+      "I {must|may} travel to Tokyo next summer, but I’m not sure.",
+      "The train leaves in 10 minutes. We {needn’t|must} hurry up.",
+      "{Would|Will} you mind turning down the radio, please? I’m reading a book.",
+      "I {will|must} bring you some biscuits if you want.",
+      "You {don’t have to|mustn’t} smoke at the airport. It’s forbidden.",
+      "Sarah {can’t|has to} get her father’s permission if she wants to go out.",
+      "I {needn’t|mustn’t} clean the floor because my mother has already done it.",
+      "All the employees in this company {needn’t|have to} work overtime every day. It’s the rule.",
+      "— I have a terrible headache. — You {should|mustn’t} take a rest.",
+      "Mary {can’t|couldn’t} walk because she has a broken leg."
     ]
   },
   {
     "title": "Choose the correct answer.",
     "questions": [
-      "I mustn't/can't/ shouldn't go into the room because I have lost the key.",
-      "Shall / May / Would you like to have a drink after work?",
-      "John can't / might not / couldn't ride a bike two months ago, but he can / could / may now.",
-      "You ought to / have to / need to fasten your seatbelt on the airplane.",
-      "We had better / can / may leave now or we will miss the bus.",
-      "Can / May / Shall you instruct me how to use this application?",
-      "You had better not / don't have to / mustn't play with matches or knives. It's dangerous.",
-      "I shouldn't / may not / can't go to next Friday's concert because haven't got enough money for the ticket.",
-      "You must / might / need wake up now, otherwise you will be late for school.",
-      "Keep trying! Your dream must / may / can come true in the future.",
-      "You could / need to / might finish your homework today if you want to watch TV.",
-      "Would / May / Shall I make some tea for you?",
-      "The farmer should / can / must work hard to have a good harvest.",
-      "You mustn't /needn't / can't take a bus. I will drive you there.",
-      "\"Can / Will / Need you drive a car?\" \"No, I'm afraid I couldn't / can't / needn't.\""
+      "I {mustn’t|can’t|shouldn’t} go into the room because I have lost the key.",
+      "{Shall|May|Would} you like to have a drink after work?",
+      "John {can’t|might not|couldn’t} ride a bike two months ago, but he {can|could|may} now.",
+      "You {might|have to|needn’t} fasten your seatbelt on the plane. It’s the rule.",
+      "We {had better|can|may} leave now or we will miss the bus.",
+      "{Can|May|Shall} you instruct me how to use this application?",
+      "You {needn’t|don’t have to|mustn’t} play with matches or knives. It’s dangerous.",
+      "I {shouldn’t|may not|can’t} go to next Friday’s concert because I haven’t got enough money for the ticket.",
+      "You {must|might|need} wake up now; otherwise, you will be late for school.",
+      "Keep trying! Your dream {must|may|can’t} come true in the future.",
+      "You {could|need to|might} finish your homework today if you want to watch TV.",
+      "{Would|Will|Shall} I make some tea for you?",
+      "The farmer {needn’t|mustn’t|must} work hard to have a good harvest.",
+      "You {mustn’t|needn’t|can’t} take a bus. I will drive you there.",
+      "— {Can|Will|Need} you drive a car? — No, I’m afraid I {couldn’t|can’t|needn’t}."
     ]
   },
   {
     "title": "Choose the correct answer.",
     "questions": [
-      "I use your mobile phone, Dad?\nA. Can   B. Must   C. Should   D. Shall",
-      "He ___ smoke so much or he'll suffer from lung cancer.\nA. mustn't   B. ought not to   C. don't have to   D. can't",
-      "your brother play football well now? - Yes, he\nA. Can ___ could   B. May - can   C. Can - can   D. Will - can",
-      "With a temperature like that, you ___ be in bed. You ___ play outside.\nA. should - shouldn't   B. must ___ can't   C. need - can't   D. have to —- may not",
-      "Oh dear! It's half past nine. We ___ be late for the meeting. Hurry up!\nA. must   B. may   C. should   D. need",
-      "I'm afraid I ___ have lunch with you today because I'm working until 1 p.m.\nA. may not   B. shouldn't   C. can't   D. won't",
-      "You ___ borrow my calculator if you need.\nA. should   B. must   C. need   D. may",
-      "You ___ step on the grass here. It is forbidden.\nA. can't   B. shouldn't   C. musin't   D. don't have to",
-      "you give me a lift to the bus station, David?\nA. Might   B. Can   C. Shall   D. Would",
-      "The sky is quite bright. It ___ rain today.\nA. might not   B. mustn't   C. shouldn't   D. needn't",
-      "This bag is too heavy for you. ___ I help you?\nA. Shall   B. Should   C. Might   D. Need",
-      "You ___ to bring anything; we've bought everything for dinner.\nA. may not   B. needn't   C. shouldn't   D. mustn't",
-      "Our daughter ___ walk when she was nine months old.\nA. can   B. may   C. could   D. had to",
-      "A. mustn't   B. can't   C. might not   D. don't have to",
-      "kitchen.\nA. must   B. might   C. should   D. need"
+      "___ I use your mobile phone, Dad?",
+      "He ___ smoke so much or he’ll suffer from lung cancer.",
+      "— ___ your brother play football well now? — Yes, he ___.",
+      "With a temperature like that, you ___ be in bed. You ___ play outside.",
+      "Oh dear! It’s half past nine. We ___ be late for the meeting. Hurry up!",
+      "I’m afraid I ___ have lunch with you today because I’m working until 1 p.m.",
+      "You ___ borrow my calculator if you need.",
+      "You ___ step on the grass here. It is forbidden.",
+      "___ you give me a lift to the bus station, David?",
+      "The sky is quite bright. It ___ rain today.",
+      "This bag is too heavy for you. ___ I help you?",
+      "You ___ bring anything; we’ve bought everything for dinner.",
+      "Our daughter ___ walk when she was nine months old.",
+      "You ___ send this letter now. You can do it later.",
+      "I don’t know where your gloves are. They ___ be in the kitchen."
+    ],
+    "choices": [
+      [
+        "Can",
+        "Must",
+        "Should",
+        "Shall"
+      ],
+      [
+        "needn’t",
+        "ought not to",
+        "don’t have to",
+        "can’t"
+      ],
+      [
+        "Can – could",
+        "May – can",
+        "Can – can",
+        "Will – can"
+      ],
+      [
+        "should – shouldn’t",
+        "may – must",
+        "need – can’t",
+        "might – have to"
+      ],
+      [
+        "must",
+        "may",
+        "should",
+        "need"
+      ],
+      [
+        "may not",
+        "shouldn’t",
+        "can’t",
+        "needn’t"
+      ],
+      [
+        "should",
+        "must",
+        "need",
+        "may"
+      ],
+      [
+        "needn’t",
+        "shouldn’t",
+        "mustn’t",
+        "don’t have to"
+      ],
+      [
+        "Might",
+        "Can",
+        "Shall",
+        "May"
+      ],
+      [
+        "might not",
+        "mustn’t",
+        "shouldn’t",
+        "needn’t"
+      ],
+      [
+        "Shall",
+        "Should",
+        "Might",
+        "Need"
+      ],
+      [
+        "may not",
+        "needn’t",
+        "shouldn’t",
+        "mustn’t"
+      ],
+      [
+        "can",
+        "may",
+        "could",
+        "had to"
+      ],
+      [
+        "mustn’t",
+        "can’t",
+        "might not",
+        "don’t have to"
+      ],
+      [
+        "must",
+        "might",
+        "should",
+        "need"
+      ]
     ]
   },
   {
     "title": "Choose the correct answer.",
     "questions": [
-      "Students in this school ___ wear uniforms on Fridays.\nA. mustn't   B. don't have to   C. shouldn't   D. may not",
-      "___ I ask you a question?\nA. May   B. Should   C. Need   D. Would",
-      "I ___ buy a gift for my mom because today is her birthday.\nA. can   B. have to   C. need to   D. may",
-      "___ you bring me acup of coffee, please?\nA. Should   B. May   C. Need   D. Could",
-      "Susan ___ come tomorrow. She is busy with her work now.\nA. may not   B. mustn't   C. doesn't have to   D. couldn't",
-      "___ I translate this document for you, sir?\nA. May   B. Shall   C. Would   D. Will.",
-      "You ___ turn off all the lights before leaving the room.\nA. may   B. might   C. must   D. can",
-      "It's still early, so we ___ run.\nA. needn't   B. can't   C. mustn't   D.",
-      "You ___ be hungry after studying, so you ___ bring some sandwiches.\nA. can - can   B. might - should   C. must - should   D. should - have to",
-      "___ you help me with my homework?\nA. Shall   B. Should   C. May   D. Will",
-      "You ___ cross the road when the red light is on.\nA. shouldn't   B. don't have to   C. mustn't   D. might not",
-      "Sorry, I ___ lend you my pen because I am using it now.\nA. wont   B. mustn't   C. can't   D.",
-      "___ you mind fixing this bike for me?\nA. Would   B. May   C. Can   D. Will",
-      "You ___ drink less soft drink.\nA. have to   B. may   C. can   D. had better",
-      "You ___ go on a diet if you want to lose weight.\nA. might   B. must   C. have better   D. could"
+      "Students in this school can wear what they like on Fridays. They ___ wear uniforms.",
+      "___ I ask you a question?",
+      "I ___ buy a gift for my mum because today is her birthday.",
+      "___ you bring me a cup of coffee, please?",
+      "Susan ___ come tomorrow. She is busy with her work now.",
+      "___ I translate this document for you, sir?",
+      "You ___ turn off all the lights before leaving the room.",
+      "It’s still early, so we ___ run.",
+      "You ___ be hungry after studying, so you ___ bring some sandwiches.",
+      "___ you help me with my homework?",
+      "You ___ cross the road when the red light is on.",
+      "Sorry, I ___ lend you my pen because I am using it now.",
+      "___ you mind fixing this bike for me?",
+      "You ___ drink fewer soft drinks. They’re bad for your teeth.",
+      "You ___ go on a diet if you want to lose weight."
+    ],
+    "choices": [
+      [
+        "mustn’t",
+        "don’t have to",
+        "shouldn’t",
+        "may not"
+      ],
+      [
+        "May",
+        "Should",
+        "Need",
+        "Would"
+      ],
+      [
+        "can",
+        "has to",
+        "need to",
+        "may"
+      ],
+      [
+        "Should",
+        "May",
+        "Need",
+        "Could"
+      ],
+      [
+        "may not",
+        "mustn’t",
+        "doesn’t have to",
+        "couldn’t"
+      ],
+      [
+        "Must",
+        "Shall",
+        "Would",
+        "Will"
+      ],
+      [
+        "may",
+        "might",
+        "must",
+        "can"
+      ],
+      [
+        "needn’t",
+        "can’t",
+        "mustn’t",
+        "couldn’t"
+      ],
+      [
+        "can – can",
+        "might – should",
+        "must – can’t",
+        "should – have to"
+      ],
+      [
+        "Shall",
+        "Should",
+        "May",
+        "Will"
+      ],
+      [
+        "shouldn’t",
+        "don’t have to",
+        "mustn’t",
+        "might not"
+      ],
+      [
+        "shouldn’t",
+        "mustn’t",
+        "can’t",
+        "needn’t"
+      ],
+      [
+        "Would",
+        "May",
+        "Can",
+        "Will"
+      ],
+      [
+        "has to",
+        "may",
+        "can",
+        "had better"
+      ],
+      [
+        "might",
+        "must",
+        "have better",
+        "could"
+      ]
     ]
   },
   {
     "title": "Choose the correct answer.",
     "questions": [
-      "___ you sing or dance?\nA. Can   B. Must   C. Will   D. Shall",
-      "You ___ enter the building without a visit card.\nA. mustn't   B. should   C. may   D. can't",
-      "Cigarettes ___ seriously damage your health.\nA. must   B. will   C. can   D. need",
-      "oss ___ you post this letter for me?\nA. Shall   B. May   C. Should   D. Will",
-      "ooo ___ [turn on the air conditioner?\nA. May   B. Shall   C. Will   D. Must",
-      "We ___ leave now or we will be stuck in a traffic jam.\nA. must   B. has to   C. might   D. can",
-      "'You ___ bring a map in case you may get lost in the city centre.\nA. must   B. should   C. may   D. could",
-      "___ YOU Pass me the newspaper over there, please?\nA. May   B. Could   C. Need   D. Might",
-      "Take an umbrella with you. It ___ rain later.\nA. need   B. can   C. must   D. might",
-      "My younger sister ___ ride a bike when she was four years old.\nA. could   B. can   C. may   D. ought to",
-      "If you don't feel better, you ___ go to the doctor.\nA. can   B. may   C. should   D. would",
-      "You ___ go alone at night. It's very dangerous.\nA. don't have to   B. might not   C. needn't   D. mustn't",
-      "We ___ play football today because it is raining.\nA. couldn't   B. may not   C. can't   D.",
-      "Good morning, Madam, what ___ do for you?\nA. shall   B. would   C. must   D. may",
-      "Everyone ___ recycle things to protect the environment.\nA. has better   B. hadbetter   C. can   D."
+      "___ you sing or dance?",
+      "You ___ enter the building without a visitor’s card.",
+      "Cigarettes ___ seriously damage your health.",
+      "___ you post this letter for me?",
+      "___ I turn on the air conditioner?",
+      "We ___ leave now or we will be stuck in a traffic jam.",
+      "You ___ bring a map in case you get lost in the city centre.",
+      "___ you pass me the newspaper over there, please?",
+      "Take an umbrella with you. It ___ rain later.",
+      "My younger sister ___ ride a bike when she was four years old.",
+      "If you don’t feel better, you ___ go to the doctor.",
+      "You ___ go out alone at night. It’s very dangerous.",
+      "We ___ play football today because it is raining.",
+      "Good morning, madam. What ___ I do for you?",
+      "Everyone ___ recycle things to protect the environment."
+    ],
+    "choices": [
+      [
+        "Can",
+        "Must",
+        "Will",
+        "Shall"
+      ],
+      [
+        "needn’t",
+        "should",
+        "may",
+        "can’t"
+      ],
+      [
+        "must",
+        "should",
+        "can",
+        "need"
+      ],
+      [
+        "Shall",
+        "May",
+        "Should",
+        "Will"
+      ],
+      [
+        "Would",
+        "Shall",
+        "Will",
+        "Must"
+      ],
+      [
+        "must",
+        "has to",
+        "might",
+        "can"
+      ],
+      [
+        "has to",
+        "should",
+        "may",
+        "could"
+      ],
+      [
+        "May",
+        "Could",
+        "Need",
+        "Might"
+      ],
+      [
+        "need",
+        "can",
+        "must",
+        "might"
+      ],
+      [
+        "could",
+        "can",
+        "may",
+        "ought to"
+      ],
+      [
+        "can",
+        "may",
+        "should",
+        "would"
+      ],
+      [
+        "don’t have to",
+        "might not",
+        "needn’t",
+        "mustn’t"
+      ],
+      [
+        "couldn’t",
+        "may not",
+        "can’t",
+        "needn’t"
+      ],
+      [
+        "can",
+        "would",
+        "must",
+        "may"
+      ],
+      [
+        "has better",
+        "should",
+        "may not",
+        "mustn’t"
+      ]
     ]
   },
   {
@@ -247,57 +543,119 @@
     "questions": [
       "Is it possible for you to lend me your pencil?",
       "Do you know how to play the guitar?",
-      "Don't throw litter in the playground. It's against the rules.",
+      "Don’t throw litter in the playground. It’s against the rules.",
       "My advice is for you to study harder.",
-      "Perhaps I won't go to the cinema.",
-      "We won't go to school tomorrow because it is Sunday.",
+      "Perhaps I won’t go to the cinema.",
+      "We won’t go to school tomorrow because it is Sunday.",
       "Go to the doctor if you still feel unwell.",
-      "Can you open the door, please?",
-      "It's snowing heavily. Don't go out.",
+      "Open the door for me, please.",
+      "It’s snowing heavily. Don’t go out.",
       "Look at the sky. Perhaps it will rain soon."
     ]
   },
   {
-    "title": "Choose the sentence that is closest in meaning to the original sentence in each of the following questions.",
+    "title": "Choose the sentence that is closest in meaning to the original sentence.",
     "questions": [
-      "We are not allowed to take photos in the museum.\nA. We may take photos in the museum. t eS)   B. We should take photos in the museum. pee RT   C. We mustn't take photos in the museum. bis   D. We needn't take photos in the museum. ail",
-      "Perhaps he will come home after 8 p.m. Com\nA. He must come home after 8 p.m.   B. He can come home after 8 p.m. WE, \"S   C. He should come home after 8 p.m. a   D. He may come home after 8 p.m. Be Law",
-      "It isn't necessary for you to do the shopping today.\nA. You mustn't do the shopping today. AR fos   B. You shouldn't do the shopping today. cr oO   C. You may not do the shopping today. ral   D. You needn't do the shopping today.",
-      "They don't let us wear shorts in the temple.\nA. We may wear shorts in the temple. a   B. We should wear shorts in the temple. Sia sy,   C. We mustn't wear shorts in the temple.   D. We needn't wear shorts in the temple. —-",
-      "'It's likely that we will be late for the meeting.\nA. We need get to the meeting late. »   B. We should get to the meeting late. mm b   C. We might get to the meeting late.   D. We must get to the meeting late. '",
-      "'It's possible that we won't go camping this weekend. ___\nA. We will probably go camping this weekend. Aq.   B. We will not go camping this weekend.   C. We may not go camping this weekend.   D. We must not go camping this weekend.",
-      "'It is against the rules to fight at school. ___\nA. You don't have to fight at school. (   B. You must fight at school. ae   C. You mustn't fight at school. hy, J   D. You shouldn't fight at school.",
-      "'It's better for you to go to bed early.\nA. You must go to bed early.   B. You ought to go to bed early. oe   C. You may go to bed early. Lys +{ Ly   D. You needn't go to bed late. ax",
-      "It is unnecessary for you to finish your essay by tomorrow.\nA. You don't have to finish your essay by tomorrow.   B. You have to finish your essay by tomorrow. \"A   C. You may finish your essay after tomorrow. ___ SS   D. You shouldn't finish your essay until tomorrow. Om",
-      "Itis compulsory for all the students to hand in their assignments on time.\nA. All the students must hand in their assignments on time.   B. All the students can't hand in their assignments on time.   C. All the students may hand in their assignments on time.   D. All the students needn't hand in their assignments on time."
+      "We are not allowed to take photos in the museum.",
+      "Perhaps he will come home after 8 p.m.",
+      "It isn’t necessary for you to do the shopping today.",
+      "They don’t let us wear shorts in the temple.",
+      "It’s likely that we will be late for the meeting.",
+      "It’s possible that we won’t go camping this weekend.",
+      "It is against the rules to fight at school.",
+      "It’s better for you to go to bed early.",
+      "It is unnecessary for you to finish your essay by tomorrow.",
+      "It is compulsory for all the students to hand in their assignments on time."
+    ],
+    "choices": [
+      [
+        "We may take photos in the museum.",
+        "We should take photos in the museum.",
+        "We mustn’t take photos in the museum.",
+        "We needn’t take photos in the museum."
+      ],
+      [
+        "He must come home after 8 p.m.",
+        "He can come home after 8 p.m.",
+        "He should come home after 8 p.m.",
+        "He may come home after 8 p.m."
+      ],
+      [
+        "You mustn’t do the shopping today.",
+        "You shouldn’t do the shopping today.",
+        "You may not do the shopping today.",
+        "You needn’t do the shopping today."
+      ],
+      [
+        "We may wear shorts in the temple.",
+        "We should wear shorts in the temple.",
+        "We mustn’t wear shorts in the temple.",
+        "We needn’t wear shorts in the temple."
+      ],
+      [
+        "We need to get to the meeting late.",
+        "We should get to the meeting late.",
+        "We might get to the meeting late.",
+        "We must get to the meeting late."
+      ],
+      [
+        "We will probably go camping this weekend.",
+        "We will not go camping this weekend.",
+        "We may not go camping this weekend.",
+        "We must not go camping this weekend."
+      ],
+      [
+        "You don’t have to fight at school.",
+        "You must fight at school.",
+        "You mustn’t fight at school.",
+        "You could fight at school."
+      ],
+      [
+        "You must go to bed early.",
+        "You ought to go to bed early.",
+        "You may go to bed early.",
+        "You needn’t go to bed late."
+      ],
+      [
+        "You don’t have to finish your essay by tomorrow.",
+        "You have to finish your essay by tomorrow.",
+        "You may finish your essay after tomorrow.",
+        "You shouldn’t finish your essay until tomorrow."
+      ],
+      [
+        "All the students must hand in their assignments on time.",
+        "All the students can’t hand in their assignments on time.",
+        "All the students may hand in their assignments on time.",
+        "All the students needn’t hand in their assignments on time."
+      ]
     ]
   },
   {
-    "title": "Choose the sentence that is closest in meaning to the original sentence in each of the following questions.",
+    "title": "Choose the sentence that is closest in meaning to the original sentence.",
     "questions": [
       "You are allowed to take some photos at the park.",
-      "It isn't necessary for us to get a visa for Singapore.",
+      "It isn’t necessary for us to get a visa for Singapore.",
       "Every student is required to study a foreign language.",
-      "It's necessary for you to drink enough water every day.",
+      "It’s necessary for you to drink enough water every day.",
       "My son has the ability to speak three languages.",
-      "Those bags look heavy. Let me help you, Mistress.",
-      "Do you stay for dinner this evening?",
-      "It's possible that I will finish work earlier than usual today.",
-      "It isn't necessary for your mum to do the cleaning.",
-      "I'm thinking about travelling to Paris next month."
+      "Those bags look heavy. Let me help you, madam.",
+      "Do you want to stay for dinner this evening?",
+      "It’s possible that I will finish work earlier than usual today.",
+      "It isn’t necessary for your mum to do the cleaning.",
+      "I’m thinking about travelling to Paris next month."
     ],
     "choices": [
       [
         "You may take some photos at the park.",
-        "You musn't take some photos at the park.",
+        "You mustn’t take some photos at the park.",
         "You could take some photos at the park.",
         "You need to take some photos at the park."
       ],
       [
-        "We needn't get a visa for Singapore.",
-        "We musin't get a visa for Singapore.",
-        "We mayn't get a visa for Singapore.",
-        "We shouldn't get a visa for Singapore."
+        "We needn’t get a visa for Singapore.",
+        "We mustn’t get a visa for Singapore.",
+        "We may not get a visa for Singapore.",
+        "We shouldn’t get a visa for Singapore."
       ],
       [
         "Every student might study a foreign language.",
@@ -308,8 +666,8 @@
       [
         "You need to drink enough water every day.",
         "You may drink enough water every day.",
-        "You needn't drink enough water every day.",
-        "You mustn't drink enough water every day."
+        "You needn’t drink enough water every day.",
+        "You mustn’t drink enough water every day."
       ],
       [
         "My son could speak three languages.",
@@ -318,10 +676,10 @@
         "My son might speak three languages."
       ],
       [
-        "May I help you with those heavy bags, Mistress?",
-        "Shall I help you with those heavy bags, Mistress?",
-        "Should I help you with those heavy bags, Mistress?",
-        "Will I help you with those heavy bags, Mistress?"
+        "Must I help you with those heavy bags, madam?",
+        "Shall I help you with those heavy bags, madam?",
+        "Might I help you with those heavy bags, madam?",
+        "Will I help you with those heavy bags, madam?"
       ],
       [
         "Will you like to stay for dinner this evening?",
@@ -336,9 +694,9 @@
         "I may finish earlier than usual today."
       ],
       [
-        "Your mum doesn't have to do the cleaning.",
+        "Your mum doesn’t have to do the cleaning.",
         "Your mum needs to do the cleaning.",
-        "Your mum shouldn't do the cleaning.",
+        "Your mum shouldn’t do the cleaning.",
         "Your mum might not do the cleaning."
       ],
       [
@@ -350,48 +708,172 @@
     ]
   },
   {
-    "title": "Choose the sentence that is closest in meaning to the original sentence in each of the following questions.",
+    "title": "Choose the sentence that is closest in meaning to the original sentence.",
     "questions": [
-      "Don't eat so quickly or you'll get stomachache. A. Don't eat so quickly because you may get a stomachache.   B. Don't eat so quickly because you must get a stomachache.   C. Don't eat so quickly because you had better get a stomachache.   D. Don't eat so quickly because you could get a stomachache.",
-      "It's not a good idea to stay up late.\nA. You ought to stay up late.   B. You have to stay up late.   C. You shouldn't stay up late.   D. You can stay up late.",
-      "You are allowed to eat at the restaurant without reserving in advance. A. You need to reserve in advance to eat at the restaurant.   B. You may not reserve in advance to eat at the restaurant.   C. You mustn't reserve in advance to eat at the restaurant.   D. You don't have to reserve in advance to eat at the restaurant.",
-      "I advised you to put your money in the bank. A. You had better put your money in the bank.   B. You have better put your money in the bank.   C. You can put your money in the bank.   D. You need put your money in the bank.",
-      "You are free to look at anything you like. A. You must look at anything you like.   B. You could look at anything you like.   C. You ought to look at anything you like.   D. You may look at anything you like.",
-      "It's not necessary to leave now. The train hasn't arrived.\nA. We mustn't leave now. The train hasn't arrived.   B. We don't have to leave now. The train hasn't arrived.   C. We can't leave now. The train hasn't arrived.   D. We need to leave now. The train hasn't arrived.",
-      "Smoking is prohibited in this building.\nA. You mustn't smoke in this building.   B. You don't have to smoke in this building.   C. You needn't smoke in this building.   D. You may not smoke in this building.",
-      "My daughter is able to play the guitar and the piano. A. My daughter may play the guitar and the piano.   B. My daughter should play the guitar and the piano.   C. My daughter can play the guitar and the piano.,ID. My daughter could play the guitar and the piano.",
-      "It's necessary to wear a helmet when riding a motorbike. A. You have to wear a helmet when riding a motorbike. (IB. You should wear a helmet when riding a motorbike.   C. You might wear a helmet when riding a motorbike.   D. You may wear a helmet when riding a motorbike.",
-      "It's possible that the bus comes late.\nA. The bus must come late.   B. The bus should come late.   C. The bus has to come late.   D. The bus may come late."
+      "Don’t eat so quickly or you’ll get a stomachache.",
+      "It’s not a good idea to stay up late.",
+      "You are allowed to eat at the restaurant without reserving in advance.",
+      "I advise you to put your money in the bank.",
+      "You are free to look at anything you like.",
+      "It’s not necessary to leave now. The train hasn’t arrived.",
+      "Smoking is prohibited in this building.",
+      "My daughter is able to play the guitar and the piano.",
+      "It’s necessary to wear a helmet when riding a motorbike.",
+      "It’s possible that the bus comes late."
+    ],
+    "choices": [
+      [
+        "Don’t eat so quickly because you may get a stomachache.",
+        "Don’t eat so quickly because you must get a stomachache.",
+        "Don’t eat so quickly because you had better get a stomachache.",
+        "Don’t eat so quickly because you should get a stomachache."
+      ],
+      [
+        "You ought to stay up late.",
+        "You have to stay up late.",
+        "You shouldn’t stay up late.",
+        "You can stay up late."
+      ],
+      [
+        "You need to reserve in advance to eat at the restaurant.",
+        "You may not reserve in advance to eat at the restaurant.",
+        "You mustn’t reserve in advance to eat at the restaurant.",
+        "You don’t have to reserve in advance to eat at the restaurant."
+      ],
+      [
+        "You had better put your money in the bank.",
+        "You have better put your money in the bank.",
+        "You can put your money in the bank.",
+        "You need put your money in the bank."
+      ],
+      [
+        "You must look at anything you like.",
+        "You could look at anything you like.",
+        "You ought to look at anything you like.",
+        "You may look at anything you like."
+      ],
+      [
+        "We mustn’t leave now. The train hasn’t arrived.",
+        "We don’t have to leave now. The train hasn’t arrived.",
+        "We can’t leave now. The train hasn’t arrived.",
+        "We need to leave now. The train hasn’t arrived."
+      ],
+      [
+        "You mustn’t smoke in this building.",
+        "You don’t have to smoke in this building.",
+        "You needn’t smoke in this building.",
+        "You might not smoke in this building."
+      ],
+      [
+        "My daughter may play the guitar and the piano.",
+        "My daughter should play the guitar and the piano.",
+        "My daughter can play the guitar and the piano.",
+        "My daughter must play the guitar and the piano."
+      ],
+      [
+        "You have to wear a helmet when riding a motorbike.",
+        "You could wear a helmet when riding a motorbike.",
+        "You might wear a helmet when riding a motorbike.",
+        "You may wear a helmet when riding a motorbike."
+      ],
+      [
+        "The bus must come late.",
+        "The bus should come late.",
+        "The bus has to come late.",
+        "The bus may come late."
+      ]
     ]
   },
   {
-    "title": "Choose sentence that is closest in meaning to the original sentence in each of the following questions.",
+    "title": "Choose the sentence that is closest in meaning to the original sentence.",
     "questions": [
-      "It's essential to bring your books to each class.\nA. You must bring your books to each class.   B. You needn't bring your books to each class.   C. You might bring your books to each class.   D. You can bring your books to each class.",
-      "My kid knew how to skate when she was four.\nA. My kid can skate when she was four.   B. My kid could skate when she was four.   C. My kid had to skate when she was four.   D. My kid had better skate when she was four.",
-      "It is not necessary for Mary to come so early.\nA. Mary needs to come so early.   B. Mary mustn't come so early.   C. Mary may not come so early.   D. Mary doesn't have to come so early.",
-      "I suggest you use a dictionary more often.\nA. I think you may use a dictionary more often.   B. I think you ought to use a dictionary more often.   C. I think you must use a dictionary more often.   D. I think you can use a dictionary more often.",
-      "I'm not going to water the plants today in case it rains.\nA. I'm not going to water the plants today because it may rain.   B. I'm not going to water the plants today because it must rain.   C. I'm not going to water the plants today because it can rain.   D. I'm not going to water the plants today because it needs rain.",
-      "It's likely they won't receive the invitation from Jane.\nA. They must not receive the invitation from Jane.   B. They may not receive the invitation from Jane.   C. They should not receive the invitation from Jane.   D. They need not receive the invitation from Jane.",
-      "It was a bad idea for us to be so rude to our teacher.\nA. We mustn't be so rude to the policeman.   B. We may not be so rude to the policeman.   C. We shouldn't be so rude to the policeman.   D. We can't be so rude to the policeman.",
-      "There is a possibility of better weather tomorrow.\nA. The weather might be better tomorrow.   B. The weather should be better tomorrow.   C. The weather must be better tomorrow.   D. The weather could be better tomorrow.",
-      "You are not allowed to get married if you are under 18.\nA. You needn't get married if you are under 18.   B. You don't have to get married if you are under 18.   C. You mustn't get married if you are under 18.   D. You may not get married if you are under 18.",
-      "I've finished my project. It isn't necessary for me to work overtime any more.\nA. I need to work overtime any more. I've finished my project.   B. I don't have to work overtime any more. I've finished my project.   C. I mustn't work overtime any more. I've finished my project.   D. I can't work overtime any more. I've finished my project."
+      "It’s essential to bring your books to each class.",
+      "My kid knew how to skate when she was four.",
+      "It is not necessary for Mary to come so early.",
+      "I suggest you use a dictionary more often.",
+      "I’m not going to water the plants today in case it rains.",
+      "It’s likely they won’t receive the invitation from Jane.",
+      "It is a bad idea for us to be so rude to our teacher.",
+      "There is a possibility of better weather tomorrow.",
+      "You are not allowed to get married if you are under 18.",
+      "I’ve finished my project. It isn’t necessary for me to work overtime any more."
+    ],
+    "choices": [
+      [
+        "You must bring your books to each class.",
+        "You needn’t bring your books to each class.",
+        "You might bring your books to each class.",
+        "You can bring your books to each class."
+      ],
+      [
+        "My kid can skate when she was four.",
+        "My kid could skate when she was four.",
+        "My kid had to skate when she was four.",
+        "My kid had better skate when she was four."
+      ],
+      [
+        "Mary needs to come so early.",
+        "Mary mustn’t come so early.",
+        "Mary may not come so early.",
+        "Mary doesn’t have to come so early."
+      ],
+      [
+        "I think you may use a dictionary more often.",
+        "I think you ought to use a dictionary more often.",
+        "I think you must use a dictionary more often.",
+        "I think you can use a dictionary more often."
+      ],
+      [
+        "I’m not going to water the plants today because it may rain.",
+        "I’m not going to water the plants today because it must rain.",
+        "I’m not going to water the plants today because it can rain.",
+        "I’m not going to water the plants today because it needs rain."
+      ],
+      [
+        "They must not receive the invitation from Jane.",
+        "They may not receive the invitation from Jane.",
+        "They should not receive the invitation from Jane.",
+        "They need not receive the invitation from Jane."
+      ],
+      [
+        "We needn’t be so rude to our teacher.",
+        "We may not be so rude to our teacher.",
+        "We shouldn’t be so rude to our teacher.",
+        "We couldn’t be so rude to our teacher."
+      ],
+      [
+        "The weather might be better tomorrow.",
+        "The weather should be better tomorrow.",
+        "The weather must be better tomorrow.",
+        "The weather has to be better tomorrow."
+      ],
+      [
+        "You needn’t get married if you are under 18.",
+        "You don’t have to get married if you are under 18.",
+        "You mustn’t get married if you are under 18.",
+        "You might not get married if you are under 18."
+      ],
+      [
+        "I need to work overtime any more. I’ve finished my project.",
+        "I don’t have to work overtime any more. I’ve finished my project.",
+        "I mustn’t work overtime any more. I’ve finished my project.",
+        "I can’t work overtime any more. I’ve finished my project."
+      ]
     ]
   },
   {
     "title": "Underline the mistake in the following sentences and correct it.",
     "questions": [
       "Your hair is too long. You may have it cut.",
-      "You've got a toothache. You can go to the dentist.",
+      "You’ve got a toothache. You can go to the dentist.",
       "The phone is ringing. Shall you answer it, Laura?",
       "You ought to not watch TV while you are studying.",
       "Henry can drive a car when he was eighteen.",
       "I could like to listen to pop music.",
       "I missed the bus this morning, so I need walk to school.",
-      "We must go camping tomorrow if it doesn't rain.",
-      "I don't think we should get to school in time.",
-      "Visitors don't have to touch anything in the museum."
+      "We must go camping tomorrow if it doesn’t rain.",
+      "I don’t think we should get to school in time.",
+      "Visitors don’t have to touch anything in the museum."
     ]
   },
   {
@@ -399,34 +881,34 @@
     "questions": [
       "A horse can run faster than an elephant.",
       "You may do yoga if you want to relax your mind.",
-      "Students don't have to cheat in the exams.",
-      "Shall I rest for a few minutes? feel tired.",
+      "Students don’t have to cheat in the exams.",
+      "Shall I rest for a few minutes? I feel tired.",
       "Would you like to have lunch with me?",
       "Road users should stop at a red light.",
-      "You needn't say anything to her. It's a surprise. (C)",
-      "You have to find parkland as you musin't park here.",
-      "They shouldn't win the match because they played (C) badly yesterday.",
-      "We musin't buy tickets for the concert. Susan has (C) already bought them."
+      "You needn’t say anything to her. It’s a surprise.",
+      "You have to find a car park, as you mustn’t park here.",
+      "They shouldn’t win the match because they played badly yesterday.",
+      "We mustn’t buy tickets for the concert. Susan has already bought them."
     ]
   },
   {
-    "title": "Find and correct the mistakes in the following sentences.",
+    "title": "Find and correct the mistakes in the following sentences. One of the four underlined parts is wrong.",
     "questions": [
-      "Rob may speak Chinese really well. He sounds like a native speaker.",
-      "All of you should be careful when using chemicals.",
-      "When we were at school, we could stand_up whenever a teacher came into the room.",
-      "You needn't use a motorbike without wearing a helmet.",
-      "I can_be at home before 10 p.m; otherwise, my father w/'!! be angry with me.",
-      "You needn't solve this problem because you don't know anything about technology.",
-      "I think you must buy this dress if you want to look more beautiful.",
-      "We should spend our holiday in Thailand next month, but I'm not sure.",
-      "'My son is so talented that he will paint very well.",
-      "They said that you shouldn't use your mobile phone at the cinema.",
-      "I may not see the singers because there were too many people.",
-      "In Vietnamese culture, children should obey their parents and teachers.",
-      "Be careful with the knife! It's very sharp, you must cut your finger.",
-      "Tourists should pay for their accommodation in advance because it's the hotel's rule.",
-      "___ Peter, will I borrow your camera tonight?\nA B ___ Of course, but you must give it back to me tomorrow."
+      "Rob *may* *speak* Chinese *really well*. He *sounds* like a native speaker.",
+      "*All of* you *should* *be careful* when *using* chemicals. It’s a safety rule.",
+      "When we *were* at school, we *could* *stand up* whenever a teacher *came into* the room.",
+      "You *needn’t* *use* a motorbike *without* *wearing* a helmet.",
+      "I *can be* at home *before* 10 p.m.; *otherwise*, my father *will be* angry with me.",
+      "You *needn’t* *solve* this problem because you *don’t know* *anything* about technology.",
+      "I *think* you *must* *buy* this dress if you *want to look* more beautiful.",
+      "We *should* *spend* our holiday *in Thailand* next month, but I’m not *sure*.",
+      "My son is *so* *talented* that he *will* paint *very well*.",
+      "They *said that* you *shouldn’t* *use* your mobile phone *at the cinema*. It’s not allowed.",
+      "I *may not* *see* the singers because there *were* *too many* people.",
+      "In *Vietnamese culture*, *children* *might* *obey* their parents and teachers.",
+      "*Be* careful with *the knife*! It’s very sharp, you *must* cut your *finger*.",
+      "Tourists *should* *pay for* their accommodation *in advance* because it’s the *hotel’s rule*.",
+      "— Peter, *will* I *borrow* your camera tonight?\n— Of course, but you *must* *give it back* to me tomorrow."
     ]
   }
 ]

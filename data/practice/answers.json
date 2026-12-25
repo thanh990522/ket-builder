@@ -111,7 +111,10 @@
           "’d"
         ],
         [
-          "near"
+          "near",
+          "by",
+          "beside",
+          "opposite"
         ],
         [
           "turn",
@@ -125,7 +128,8 @@
         ],
         [
           "sells",
-          "has"
+          "has",
+          "offers"
         ],
         [
           "welcome"
@@ -471,10 +475,12 @@
           "no"
         ],
         [
-          "burgers"
+          "burgers",
+          "some burgers"
         ],
         [
-          "jeans"
+          "jeans",
+          "his jeans"
         ],
         [
           "the woman’s laptop",
@@ -588,7 +594,7 @@
         null,
         null
       ],
-      "sample": "1b Go is used for sports which have a name ending in -ing. Play is used for sports or games where you play against someone or against another team. Do is used for all other sports and games.\nOther examples: cycling climbing horse riding sailing skating skateboarding snowboarding surfing walking windsurfing\nOther examples: badminton baseball basketball cricket hockey rugby table tennis volleyball\nOther examples: jazz dance gymnastics"
+      "sample": "1b Go is used for sports which have a name ending in -ing. Play is used for sports or games where you play against someone or against another team. Do is used for all other sports and games.\ngo + cycling, climbing, horse riding, sailing, skating, skateboarding, snowboarding, surfing, walking, windsurfing\nplay + badminton, baseball, basketball, cricket, hockey, rugby, table tennis, volleyball\ndo + jazz dance, gymnastics"
     },
     {
       "keys": [
@@ -896,13 +902,13 @@
           "Would"
         ],
         [
-          "couldn't"
+          "couldn’t"
         ],
         [
           "Shall"
         ],
         [
-          "mustn't"
+          "mustn’t"
         ]
       ]
     },
@@ -921,10 +927,13 @@
         ],
         [
           "has lived",
-          "’s lived"
+          "’s lived",
+          "has been living",
+          "’s been living"
         ],
         [
-          "are you still studying"
+          "are you still studying",
+          "do you still study"
         ],
         [
           "am doing",
@@ -990,7 +999,8 @@
           "How are you getting to the airport?"
         ],
         [
-          "I am going to China with my family."
+          "I am going to China with my family.",
+          "I am going with my family to China."
         ],
         [
           "How long will you stay there?"
@@ -1163,7 +1173,11 @@
     {
       "keys": [
         [
-          "I’m having a day off next week and I would like to come to visit you."
+          "I’m having a day off next week and I would like to come to visit you.",
+          "I’m having a day off next week, and I would like to come to visit you.",
+          "I’m having a day off next week, so I would like to come to visit you.",
+          "I’m having a day off next week so I would like to come to visit you.",
+          "I’m having a day off next week. I would like to come to visit you."
         ]
       ]
     }
@@ -1925,10 +1939,14 @@
           "it wasn’t"
         ],
         [
-          "Every Friday."
+          "Every Friday.",
+          "Friday",
+          "Fridays",
+          "on Fridays"
         ],
         [
-          "London"
+          "London",
+          "in London"
         ]
       ]
     },
@@ -2278,7 +2296,8 @@
           "Call"
         ],
         [
-          "Phone"
+          "Phone",
+          "phone Peter"
         ],
         [
           "Look"
@@ -2287,13 +2306,17 @@
           "Don’t talk"
         ],
         [
-          "show"
+          "show",
+          "show me"
         ],
         [
-          "Send"
+          "Send",
+          "send me"
         ],
         [
-          "fill in"
+          "fill in",
+          "please fill in",
+          "fill"
         ],
         [
           "-",
@@ -2302,7 +2325,8 @@
           "–"
         ],
         [
-          "go"
+          "go",
+          "go to bed"
         ],
         [
           "Meet"
@@ -2376,7 +2400,8 @@
     {
       "keys": [
         [
-          "You have to eat lots of fruit and vegetables."
+          "You have to eat lots of fruit and vegetables.",
+          "You have to eat lots of vegetables and fruit."
         ],
         [
           "You mustn’t run in the corridors!"
@@ -2388,10 +2413,12 @@
           "You don’t have to help me."
         ],
         [
-          "You must turn off your mobile phone in an exam."
+          "You must turn off your mobile phone in an exam.",
+          "You must turn your mobile phone off in an exam."
         ],
         [
-          "You needn’t shout, I can hear you!"
+          "You needn’t shout, I can hear you!",
+          "I can hear you, you needn’t shout!"
         ]
       ]
     },
@@ -2665,7 +2692,8 @@
           "Would you like to go skiing at the weekend?"
         ],
         [
-          "Let’s go running on the beach tomorrow morning."
+          "Let’s go running on the beach tomorrow morning.",
+          "Let’s go running tomorrow morning on the beach."
         ],
         [
           "Do you want to play tennis after school?"
@@ -2886,34 +2914,49 @@
     {
       "keys": [
         [
-          "I never get up early at the weekend."
+          "I never get up early at the weekend.",
+          "At the weekend I never get up early."
         ],
         [
           "My brother always reads comics."
         ],
         [
-          "We often eat pizza on Saturdays."
+          "We often eat pizza on Saturdays.",
+          "On Saturdays we often eat pizza.",
+          "We eat pizza often on Saturdays."
         ],
         [
-          "It is usually sunny in the summer."
+          "It is usually sunny in the summer.",
+          "In the summer it is usually sunny.",
+          "Usually it is sunny in the summer."
         ],
         [
-          "I always have English classes on Mondays."
+          "I always have English classes on Mondays.",
+          "On Mondays I always have English classes."
         ],
         [
-          "I am sometimes tired in the evening."
+          "I am sometimes tired in the evening.",
+          "Sometimes I am tired in the evening.",
+          "In the evening I am sometimes tired.",
+          "I am tired in the evening sometimes."
         ],
         [
-          "I usually leave the house at half past eight."
+          "I usually leave the house at half past eight.",
+          "Usually I leave the house at half past eight.",
+          "At half past eight I usually leave the house."
         ],
         [
-          "My dad sometimes rides a motorbike to work."
+          "My dad sometimes rides a motorbike to work.",
+          "Sometimes my dad rides a motorbike to work.",
+          "My dad rides a motorbike to work sometimes."
         ],
         [
-          "I never do the cooking at home."
+          "I never do the cooking at home.",
+          "At home I never do the cooking."
         ],
         [
-          "I often meet my friends in the evening."
+          "I often meet my friends in the evening.",
+          "In the evening I often meet my friends."
         ]
       ]
     }

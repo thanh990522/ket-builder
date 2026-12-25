@@ -46,7 +46,7 @@
       ]
     },
     {
-      "notice": "To all students!\nPlease note that the Study Room will be closed from 18th – 24th May for building work. Please use the library instead.",
+      "notice": "To all students!\nPlease note that the Study Room will be closed from 18th–24th May for building work. Please use the library instead.",
       "prompt": "",
       "choices": [
         "The Study Room will be closed for a week, but the library will be open.",
@@ -68,7 +68,7 @@
       "Be clever when you use a smartphone. All the tips for keeping safe on a computer are the same for a phone. Be careful who you give your phone number to. Turn off the location setting on your phone so that it can’t show where you are or where you have been. Keep your phone safe with a password. And make sure you know how to log into the iCloud or Android Find my Device so you can find or delete information from a lost or missing phone."
     ],
     "questions": [
-      "Who says that you probably don’t get a good idea about a person's life online?",
+      "Who says that you probably don’t get a good idea about a person’s life online?",
       "Who advises you not to let people know where to find you?",
       "Who says that you shouldn’t share information about yourself online?",
       "Who suggests that you should be nice to other people online?",
@@ -81,7 +81,7 @@
     "title": "Feeling the music",
     "author": "by Kyle Meadows",
     "paragraphs": [
-      "Evelyn Glennie is one of the world’s most famous musicians. However, she doesn’t hear music like most of us. She feels it through her feet and body. Evelyn is deaf - she cannot hear. She feels the movement of sound through the floor and she can feel the rhythm and beat of the music.",
+      "Evelyn Glennie is one of the world’s most famous musicians. However, she doesn’t hear music like most of us. She feels it through her feet and body. Evelyn is deaf – she cannot hear. She feels the movement of sound through the floor and she can feel the rhythm and beat of the music.",
       "Evelyn plays percussion instruments like the drums, and she performs solo at concerts around the world. When she was a child, she learned how to play musical instruments such as the harmonica and the piano. Then at the age of eight, she began to lose her hearing, but that didn’t stop her love of music. She continued to play instruments while her hearing got worse, but she found that she could ‘hear’ notes in her feet and body.",
       "Evelyn decided to learn the drums after she saw a friend playing them. At the age of 16, she started studying at a music college in England and she graduated three years later. At 23, she won her first Grammy award. She is the first person in musical history to have a career as a solo percussion player.",
       "Evelyn performs and practises with bare feet; she can’t feel the music well if she wears shoes. She also teaches other musicians, and her YouTube videos teach people how to listen. She hopes that people will live better if they learn to listen better. She also collects percussion instruments and has more than 2,000 drums and other instruments. Evelyn now works with orchestras all around the world."
@@ -131,7 +131,7 @@
   },
   "cloze": {
     "title": "Mya-Rose Craig",
-    "text": "Mya-Rose Craig, also # as Birdgirl, is a British bird expert who travels around the world to see rare birds. Her aim is to see 5,400 different # of birds - half of the world’s species. Mya-Rose spends most of her free time # birds. She writes about them on social media and her blog. At the weekend she goes birdwatching. She loves organising weekend nature camps and meeting other young people who are # in nature. She loves nature and wildlife, and she believes that birds are very special. Mya-Rose is right: these amazing animals can fly # the air. Mya-Rose wants # to enjoy nature. She thinks that young people should go outside more and enjoy the wildlife because our planet needs them.",
+    "text": "Mya-Rose Craig, also # as Birdgirl, is a British bird expert who travels around the world to see rare birds. Her aim is to see 5,400 different # of birds – half of the world’s species. Mya-Rose spends most of her free time # birds. She writes about them on social media and her blog. At the weekend she goes birdwatching. She loves organising weekend nature camps and meeting other young people who are # in nature. She loves nature and wildlife, and she believes that birds are very special. Mya-Rose is right: these amazing animals can fly # the air. Mya-Rose wants # to enjoy nature. She thinks that young people should go outside more and enjoy the wildlife because our planet needs them.",
     "choices": [
       [
         "called",
@@ -346,14 +346,14 @@
   },
   "speaking": [
     [
-      "And what's your name, Candidate B?",
+      "And what’s your name, Candidate B?",
       "Candidate B, how old are you?",
       "Where do you live, Candidate B?",
       "Candidate B, what subjects do you enjoy at school?",
       "Would you like to study in Japan or would you like to study in another country, Candidate B?",
-      "Now, let's talk about television. Candidate B, how often do you watch television?",
+      "Now, let’s talk about television. Candidate B, how often do you watch television?",
       "What kind of television programmes do you watch, Candidate B?",
-      "Now Candidate B, please tell me about the sort of television programmes that you don't like."
+      "Now Candidate B, please tell me about the sort of television programmes that you don’t like."
     ],
     [
       "Do you like these different ways to travel? Say why or why not.",

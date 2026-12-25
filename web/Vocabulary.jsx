@@ -1,63 +1,56 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
-  AlarmClock, Apple, ArrowLeft, ArrowRight, Bike, BookA, BriefcaseBusiness, Building2,
-  Check, ChevronDown, CircleCheck, CloudSun, Clapperboard, Gamepad2, GraduationCap,
-  HeartPulse, House, Landmark, MapPin, MessageSquare, Mountain, Palette, Plane,
-  Plug, RotateCw, Ruler, ScrollText, Search, Shirt, ShoppingBag, Shuffle, Smile,
-  Trees, UsersRound, Volume2,
+  ArrowLeft, ArrowRight, Check, ChevronDown, CircleCheck, RotateCw, Search, Shuffle, Volume2,
 } from 'lucide-react'
 import { vocabulary, cardIds, partsOfSpeech, exampleIndex } from '../data/vocabulary'
 import { api, Modal } from './common'
-import './vocabulary.css'
+import { Head } from './Shell'
+import { Art } from './art'
+import { useNarrow } from './flow'
 
-const symbols = [Plug, Shirt, Palette, MessageSquare, ScrollText, GraduationCap, Clapperboard,
-  UsersRound, Apple, HeartPulse, Gamepad2, House, Ruler, Smile, Building2, Mountain, MapPin,
-  Landmark, ShoppingBag, Bike, Trees, AlarmClock, Plane, CloudSun, BriefcaseBusiness]
+const topicArt = ['🔌', '👕', '🎨', '💬', '📄', '🎓', '🎬', '👨‍👩‍👧', '🍎', '💪', '🎮', '🏠', '📏', '😊',
+  '🏢', '⛰️', '🗺️', '🏦', '🛍️', '⚽', '🌳', '⏰', '✈️', '⛅', '💼']
 const simplify = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
 const matches = (q, ...fields) => fields.some(text => simplify(text).includes(q))
 const countKnown = (topic, known) => topic.cards.filter(c => known.has(c.id)).length
 
 function Topics({ index, known, choose }) {
   const [query, setQuery] = useState('')
-  const current = useRef()
   const q = simplify(query.trim())
-  useEffect(() => {
-    if (q || !current.current) return
-    const button = current.current
-    const panel = button.parentNode
-    if (button.offsetTop < panel.scrollTop ||
-        button.offsetTop + button.offsetHeight > panel.scrollTop + panel.clientHeight) {
-      panel.scrollTop = button.offsetTop - panel.clientHeight / 3
-    }
-  }, [index, q])
-  const topics = vocabulary.flatMap((topic, i) => {
-    if (q && !matches(q, topic.title, topic.vi)) return []
-    const Icon = symbols[i]
-    return (
-      <button key={topic.title} aria-pressed={index === i} ref={index === i ? current : null}
-        onClick={() => { setQuery(''); choose(i) }}>
-        <Icon size={19} />
-        <span><b>{topic.title}</b><small>{topic.vi}</small></span>
-        <small>{countKnown(topic, known)}/{topic.cards.length}</small>
-      </button>
-    )
-  })
-  const results = q && vocabulary.flatMap((topic, i) =>
-    topic.cards.filter(c => matches(q, c.term, c.vi, c.source)).map(c => (
-      <button key={c.id} onClick={() => { setQuery(''); choose(i, c) }}>
-        <BookA size={17} /><span><b>{c.term}</b><small>{topic.title}</small></span>
-        {known.has(c.id) && <Check size={17} />}
-      </button>
-    )))
+  const pick = (i, card) => {
+    setQuery('')
+    choose(i, card)
+  }
+  const seen = new Set()
+  const rank = c => simplify(c.term).startsWith(q) ? 0 : simplify(c.term).includes(q) ? 1 : 2
+  const found = q ? vocabulary.flatMap((topic, i) =>
+    topic.cards.filter(c => matches(q, c.term, c.vi, c.source)).map(c => ({ ...c, i, topic })))
+    .filter(c => !seen.has(c.term + c.vi) && seen.add(c.term + c.vi)).sort((a, b) => rank(a) - rank(b)) : []
+  const named = vocabulary.map((topic, i) => ({ topic, i })).filter(({ topic }) => !q || matches(q, topic.title, topic.vi))
+  const shown = found.slice(0, 26 - named.length)
   return (
-    <div className="word-picker">
-      <label><Search size={18} /><input aria-label="Tìm chủ đề hoặc từ" type="search"
+    <div className="word-topics">
+      <label className="search"><Search size={17} /><input aria-label="Tìm chủ đề hoặc từ" type="search"
         placeholder="Tìm chủ đề hoặc từ…" value={query} onChange={e => setQuery(e.target.value)} /></label>
-      <div className="word-list" key={q}>
-        {topics}
-        {results}
-        {!topics.length && !results.length && <p>Không tìm thấy. Thử một từ khác nhé.</p>}
+      <div className="word-list">
+        {named.map(({ topic, i }) => {
+          const count = countKnown(topic, known)
+          return (
+            <button key={topic.title} aria-pressed={index === i} title={topic.title + ' · ' + topic.vi}
+              className={topic.title.length > 32 ? 'long' : undefined} onClick={() => pick(i)}>
+              <Art of={topicArt[i]} /><span>{topic.title}</span>
+              <small>{count === topic.cards.length ? <Check size={15} /> : count + '/' + topic.cards.length}</small>
+            </button>
+          )
+        })}
+        {shown.map(c => (
+          <button key={c.id} title={c.topic.title} onClick={() => pick(c.i, c)}>
+            <Art of={c.art || topicArt[c.i]} /><span>{c.term}<em>{c.vi}</em></span>{known.has(c.id) && <Check size={15} />}
+          </button>
+        ))}
       </div>
+      {!named.length && !found.length && <p>Không tìm thấy. Thử một từ khác nhé.</p>}
+      {found.length > shown.length && <p className="more">Còn {found.length - shown.length} từ khác. Gõ thêm để thu hẹp.</p>}
     </div>
   )
 }
@@ -84,7 +77,7 @@ function Pronounce({ term }) {
   return <button className="word-sound" aria-label="Nghe phát âm" title="Nghe phát âm" onClick={speak}><Volume2 size={21} /></button>
 }
 
-function Flashcard({ card, flipped, flip, Icon }) {
+function Flashcard({ card, flipped, flip, picture }) {
   const { term, ipa, example, source, pos, vi } = card
   const at = exampleIndex(card)
   const end = at + term.length
@@ -94,14 +87,16 @@ function Flashcard({ card, flipped, flip, Icon }) {
       <button className={'word-card' + (flipped ? ' back' : '')} aria-pressed={flipped}
         onClick={flip} aria-keyshortcuts="Space" title="Lật thẻ">
         <span key={card.id + flipped} className="word-face">
-          {!flipped && <span className="word-symbol"><Icon size={34} /></span>}
-          <strong lang="en" className={term.length > 14 ? 'long' : ''}>{term}</strong>
-          {flipped && <>
-            <span className="word-ipa" lang="en-GB">/{ipa}/</span>
-            <span className="word-gloss"><span>{partsOfSpeech[pos]}</span>{vi}</span>
-            <span className="word-example" lang="en">{example.slice(0, at)}<mark>{example.slice(at, end)}</mark>{example.slice(end)}</span>
-            {variant && <small>Trong sách · {source}</small>}
-          </>}
+          <Art of={card.art || picture} className={card.art ? '' : 'general'} />
+          <span className="word-main">
+            <strong lang="en" className={term.length > 14 ? 'long' : ''}>{term}</strong>
+            {flipped && <>
+              <span className="word-ipa" lang="en-GB">/{ipa}/</span>
+              <span className="word-gloss"><span>{partsOfSpeech[pos]}</span>{vi}</span>
+              <span className="word-example" lang="en">{example.slice(0, at)}<mark>{example.slice(at, end)}</mark>{example.slice(end)}</span>
+              {variant && <small>Trong sách · {source}</small>}
+            </>}
+          </span>
         </span>
         <span className="word-hint"><RotateCw size={15} />{flipped ? 'Về mặt trước' : 'Lật thẻ'}</span>
       </button>
@@ -128,6 +123,7 @@ export default function Vocabulary({ state, refresh }) {
   const [showTopics, setShowTopics] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const narrow = useNarrow()
   const known = new Set(state.known)
   const index = Math.max(0, vocabulary.findIndex(t => t.cards.some(c => c.id === selected)))
   const topic = vocabulary[index]
@@ -192,48 +188,46 @@ export default function Vocabulary({ state, refresh }) {
   })
   const picker = <Topics {...{ index, known, choose }} />
   return (
-    <section className="vocabulary">
-      <div className="word-heading">
-        <h2>Vocabulary</h2>
-        <span>{vocabulary.length} chủ đề · Đã nhớ {known.size}/{cardIds.size} thẻ</span>
-      </div>
-      <div className="word-grid">
-        <aside className="panel word-sidebar">{picker}</aside>
+    <>
+      <Head title="Vocabulary" meta={[vocabulary.length + ' chủ đề', 'Đã nhớ ' + known.size + '/' + cardIds.size + ' thẻ']}>
+        <button className={'soft' + (review ? ' on' : '')} aria-pressed={review} disabled={busy} onClick={filter}
+          title="Chỉ ôn từ chưa nhớ"><CircleCheck size={17} /><span>Từ chưa nhớ</span></button>
+        <button className={'soft' + (mixed ? ' on' : '')} aria-pressed={!!mixed} disabled={busy || !card} onClick={mix}>
+          <Shuffle size={17} /><span>Trộn thẻ</span></button>
+      </Head>
+      <div className="vocabulary">
+        {!narrow && <aside className="panel">{picker}</aside>}
         <section className="panel word-deck">
           <div className="word-title">
-            <div><h3>{topic.title}</h3><small>{topic.vi}</small></div>
-            <button className="soft" onClick={() => setShowTopics(true)}>Chủ đề <ChevronDown size={15} /></button>
+            <Art of={topicArt[index]} />
+            <div><h2 lang="en">{topic.title}</h2><small>{topic.vi}</small></div>
+            {narrow && <button className="soft" onClick={() => setShowTopics(true)}>Chủ đề<ChevronDown size={15} /></button>}
           </div>
           <div className="word-status">
+            <progress aria-label="Đã nhớ trong chủ đề" max={topic.cards.length} value={learned} />
             <small>Đã nhớ {learned}/{topic.cards.length}</small>
-            <progress className="learner-meter" aria-label="Đã nhớ trong chủ đề" max={topic.cards.length} value={learned} />
-            <b aria-live="polite">{card ? (position + 1) + ' / ' + cards.length : 'Hoàn thành'}</b>
+            <b aria-live="polite">{card ? 'Thẻ ' + (position + 1) + '/' + cards.length : 'Hoàn thành'}</b>
           </div>
           {card ? <>
-            <Flashcard card={card} flipped={flipped} flip={() => setFlipped(!flipped)} Icon={symbols[index]} />
+            <Flashcard card={card} flipped={flipped} flip={() => setFlipped(!flipped)} picture={topicArt[index]} />
             <div className="word-actions">
-              <button aria-label="Thẻ trước" disabled={cards.length < 2 || busy} onClick={() => move(-1)}>
+              <button className="soft" aria-label="Thẻ trước" disabled={cards.length < 2 || busy} onClick={() => move(-1)}>
                 <ArrowLeft size={19} /><span>Trước</span></button>
               <button className={remembered ? 'soft' : 'primary'} disabled={busy}
                 aria-pressed={remembered} onClick={mark}><CircleCheck size={18} />
                 {remembered ? 'Đã nhớ · Bỏ dấu' : 'Đánh dấu đã nhớ'}</button>
-              <button aria-label="Thẻ tiếp" disabled={cards.length < 2 || busy} onClick={() => move(1)}>
+              <button className="soft" aria-label="Thẻ tiếp" disabled={cards.length < 2 || busy} onClick={() => move(1)}>
                 <span>Tiếp</span><ArrowRight size={19} /></button>
             </div>
           </> : <div className="word-finished">
-            <CircleCheck size={46} /><h3>Bạn đã nhớ hết thẻ trong chủ đề này!</h3>
+            <Art of="🎉" /><h3>Bạn đã nhớ hết thẻ trong chủ đề này!</h3>
             <button className="soft" onClick={filter}>Xem lại tất cả</button>
           </div>}
           {error && <small className="error" role="alert">{error}</small>}
-          <div className="word-options">
-            <label><input type="checkbox" checked={review} onChange={filter} disabled={busy} />Chỉ ôn từ chưa nhớ</label>
-            <button aria-pressed={!!mixed} disabled={busy || !card} onClick={mix}>
-              <Shuffle size={16} />{mixed ? 'Thứ tự gốc' : 'Trộn thẻ'}</button>
-          </div>
+          <small className="word-source">KET Vocabulary List · UCLES 2009 · Appendix 3 · trang {topic.page}. IPA Anh–Anh, nghĩa và ví dụ được bổ sung cho bài học.</small>
         </section>
       </div>
-      <small className="word-source">KET Vocabulary List · UCLES 2009 · Appendix 3 · Trang {topic.page}. IPA Anh–Anh, nghĩa và ví dụ được bổ sung cho bài học.</small>
       {showTopics && <Modal title="Chọn chủ đề" close={() => setShowTopics(false)}>{picker}</Modal>}
-    </section>
+    </>
   )
 }

@@ -1,112 +1,79 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Eye, EyeOff,
-  Lightbulb, Maximize2, Minimize2, NotebookPen, Presentation,
-} from 'lucide-react'
-import { date, pages } from './common'
+import { BookOpen, ChevronDown, Eye, EyeOff, FileText, Lightbulb, Maximize2, Minimize2, NotebookPen, Presentation } from 'lucide-react'
+import { Modal } from './common'
 import { Supplement } from './Grammar'
+import { Art } from './art'
+import { Bars, Formula, TimeLine } from './Sketch'
+import { Flow, WorkFoot, useFit, useFlow, useNarrow } from './flow'
+import { WorkBrief, WorkNav } from './Bench'
+import Exercise, { Brief, columnWidth } from './Exercise'
+import { CheckButton, partState } from './Marking'
 import decks from '../data/decks.json'
-import './lesson.css'
 import useMaterial from './useMaterial'
 
-function Slide({ slide }) {
-  const [reveal, setReveal] = useState(false)
-  return (
-    <>
-      <div className="rules">
-        {slide.cards.map(([title, formula, description, example], i) => (
-          <article key={title}>
-            <h3><span>{i + 1}</span>{title}</h3>
-            <div className="formula">{formula}</div>
-            <p>{description}</p>
-            <blockquote lang="en">
-              {example.split('*').map((s, j) => j % 2 ? <strong key={j}>{s}</strong> : s)}
-            </blockquote>
-          </article>
-        ))}
-      </div>
-      <div className="teaching-tip"><Lightbulb size={20} />{slide.tip}</div>
-      <div className="quick-check">
-        <div>
-          <b>Thử sức</b>
-          <span lang="en">{slide.question}</span>
-        </div>
-        <button className="soft" aria-expanded={reveal} onClick={() => setReveal(!reveal)}>
-          {reveal ? <EyeOff size={17} /> : <Eye size={17} />}
-          {reveal ? 'Ẩn đáp án' : 'Xem đáp án'}
-        </button>
-        {reveal && <p><strong>{slide.answer}</strong> · {slide.reason}</p>}
-      </div>
-    </>
-  )
-}
+const bold = (text) => text.split('*').map((s, i) => (i % 2 ? <strong key={i}>{s}</strong> : s))
 
-function Practice({ attempt, part, question, checks, checkExercise, busy, material, loading }) {
-  const [solutions, pending] = useMaterial(attempt, 'solutions', !!attempt.finished && part.manual)
-  const task = material?.[part.num - 1]
-  if (!task) return loading
-  const checked = !attempt.finished && part.ids.every((id) => checks[id])
-  const button = !attempt.finished && !part.manual && (
-    <button className="primary" disabled={busy} onClick={checkExercise}>
-      <CheckCircle2 size={17} />Kiểm tra
-    </button>
-  )
+export function LessonTabs({ theory, slides, tasks, open }) {
   return (
-    <div className="worksheet">
-      <div className="instructions">
-        <h3 lang="en">{task.title}</h3>
-        {part.note && <p>{part.note}</p>}
-        {part.manual ? (
-          <p>{pages ? 'Bài tự luận. Nộp bài để xem gợi ý.' : 'Giáo viên nhận xét phần này.'}
-            {attempt.book.id === 16 && part.num === 4 && ' Các nhóm A–I có 5 câu mỗi nhóm. Điền theo thứ tự từ 1 đến 45.'}
-          </p>
-        ) : !part.options && <p>Điền các từ theo thứ tự, cách nhau bằng dấu cách.</p>}
-        {task.bank && <div className="word-bank" lang="en">{task.bank.map((s, i) => <span key={i}>{s}</span>)}</div>}
-        {task.intro && <p lang="en" className="passage">{task.intro}</p>}
-        {attempt.finished && part.manual && (
-          <details key={part.num} className="references">
-            <summary>Gợi ý đáp án · Exercise {part.num}</summary>
-            {solutions ? <p className="passage">{solutions[part.num]}</p> : pending}
-          </details>
-        )}
-      </div>
-      <div className={task.passage ? 'with-text' : ''}>
-        {task.passage && <div className="passage exercise-text" lang="en">{task.passage}</div>}
-        <div className="questions">
-          <div className="between">
-            <strong>{attempt.finished ? 'Chữa bài' : 'Phiếu trả lời'} · {part.ids.length} câu</strong>
-            {button}
-          </div>
-          {checked && <p className="check-result" role="status">
-            Đúng {part.ids.filter((id) => checks[id].ok).length}/{part.ids.length} câu. Bạn có thể sửa trước khi nộp.
-          </p>}
-          <div className={task.compact ? 'short-questions' : ''}>
-            {part.ids.map((id, i) => question(id, task.questions?.[i], task.choices?.[i]))}
-          </div>
-          {button}
-        </div>
-      </div>
+    <div className="switch" role="group" aria-label="Nội dung bài học">
+      <button aria-pressed={theory} onClick={() => open(true)}><BookOpen size={17} /><span>Lý thuyết</span><small>{slides}</small></button>
+      <button aria-pressed={!theory} onClick={() => open(false)}><NotebookPen size={17} /><span>Practice</span><small>{tasks}</small></button>
     </div>
   )
 }
 
-export default function Lesson(props) {
-  const { attempt, item, parts, index, move, answered, confirm, finish, busy } = props
-  const { book, finished } = attempt
-  const deck = decks[book.id]
-  const part = parts[index]
-  const theory = !!part.slide
+function QuickCheck({ slide }) {
+  const [reveal, setReveal] = useState(false)
+  return (
+    <div className="quick-check">
+      <Art of="🤔" />
+      <div>
+        <b>Thử sức</b>
+        <span lang="en">{slide.question}</span>
+        {/* The answer always takes its space, so showing it never moves the slide. */}
+        <p aria-live="polite" className={reveal ? '' : 'veiled'}>{reveal ? <><strong lang="en">{slide.answer}</strong> · {slide.reason}</>
+          : <span aria-hidden="true">{slide.answer} · {slide.reason}</span>}</p>
+      </div>
+      <button className="soft" aria-expanded={reveal} onClick={() => setReveal(!reveal)}>
+        {reveal ? <EyeOff size={17} /> : <Eye size={17} />}<span>{reveal ? 'Ẩn đáp án' : 'Xem đáp án'}</span>
+      </button>
+    </div>
+  )
+}
+
+function slideBlocks(slide) {
+  return [
+    ...slide.cards.map(([title, formula, description, example], i) => (
+      <article className="rule" key={title}>
+        <h3>
+          <Art of={slide.art[i]} /><span>{title}</span>
+          {slide.time && <TimeLine of={slide.time[i]} />}
+          {slide.bars?.[i] && <Bars of={slide.bars[i]} />}
+        </h3>
+        <div className="formula"><Formula text={formula} draw={slide.places?.[i]} /></div>
+        <p>{description}</p>
+        <blockquote lang="en">{bold(example)}</blockquote>
+      </article>
+    )),
+    <p className="tip" key="tip"><Lightbulb size={20} /><span>{slide.tip}</span></p>,
+    <QuickCheck key="check" slide={slide} />,
+  ]
+}
+
+function WideSlide({ slide, presenting, index }) {
+  const node = useFit([index, presenting], 11, 34)
+  return <div className="slide" ref={node}>{slideBlocks(slide)}</div>
+}
+
+function Slides({ attempt, item, parts, index, move, tabs, confirm }) {
+  const deck = decks[attempt.book.id]
   const total = deck.slides.length
-  const [material, loading] = useMaterial(attempt, 'lessons', !theory)
-  const [presenting, setPresenting] = useState(false)
+  const { slide } = parts[index]
+  const narrow = useNarrow()
+  const flow = useFlow()
   const panel = useRef(null)
-  const lastSlide = useRef(0)
-  const lastTask = useRef(total)
-  useEffect(() => {
-    if (theory) lastSlide.current = index
-    else lastTask.current = index
-    panel.current.scrollTop = 0
-  }, [index, theory])
+  const [presenting, setPresenting] = useState(false)
+  const [extra, setExtra] = useState(false)
   function closePresentation() {
     if (document.fullscreenElement === panel.current) document.exitFullscreen().catch(() => {})
     setPresenting(false)
@@ -117,6 +84,12 @@ export default function Lesson(props) {
     // Keep the in-window presentation on browsers without the fullscreen API.
     panel.current.requestFullscreen?.().catch(() => {})
   }
+  function turn(i) {
+    if (i < 0) return
+    if (i >= total && presenting) closePresentation()
+    flow.go(0, true)
+    move(i)
+  }
   useEffect(() => {
     if (!presenting) return
     const listener = () => {
@@ -126,96 +99,106 @@ export default function Lesson(props) {
     return () => document.removeEventListener('fullscreenchange', listener)
   }, [presenting])
   useEffect(() => {
-    if (!theory && presenting) closePresentation()
-  }, [theory, presenting])
-  useEffect(() => {
-    if (!theory || confirm) return
+    if (confirm || extra) return
     function key(e) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]')) return
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable], [role="dialog"]')) return
       if (e.key === 'Escape' && presenting) closePresentation()
-      if (e.key === 'ArrowLeft' && index > 0) move(index - 1)
-      if (e.key === 'ArrowRight' && index + 1 < total) move(index + 1)
+      if (e.key === 'ArrowLeft') turn(index - 1)
+      if (e.key === 'ArrowRight' && index + 1 < total) turn(index + 1)
     }
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
-  }, [theory, index, total, confirm, presenting, move])
-  const end = index === parts.length - 1
-  const nextPractice = index + 1 === total
+  })
   return (
-    <section ref={panel} className={'lesson-deck' + (presenting ? ' presenting' : '')}>
-      <div className="deck-inner">
-        <div className="deck-tools">
-          {!presenting ? (
-            <div className="switch-mode">
-              <button aria-pressed={theory} onClick={() => move(lastSlide.current)}>
-                <BookOpen size={17} />Lý thuyết <span>{total}</span>
-              </button>
-              <button aria-pressed={!theory} onClick={() => move(lastTask.current)}>
-                <NotebookPen size={17} />Practice <span>{book.parts.length}</span>
-              </button>
-            </div>
-          ) : <strong className="inline"><Presentation size={22} />{deck.title} · {attempt.title}</strong>}
-          {theory && (
-            <button className="primary present-toggle" onClick={togglePresentation}>
-              {presenting ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
-              {presenting ? 'Thoát' : 'Trình chiếu'}
-            </button>
-          )}
-          {!theory && item?.deadline && <small>Hạn nộp {date(item.deadline)}</small>}
+    <section ref={panel} className={'deck' + (presenting ? ' presenting' : '')}>
+      {narrow && !presenting && <div className="work-nav">{tabs}</div>}
+      <div className="deck-title">
+        {presenting && <Presentation size={22} />}
+        <div>
+          <small>{presenting ? attempt.title + ' · ' + deck.title : deck.title}</small>
+          <h1 aria-live="polite">{slide.title}</h1>
         </div>
-        <div className="deck-heading">
-          <div>
-            <div className="eyebrow">Lesson {book.id} · {deck.title}</div>
-            <h1 aria-live="polite">{theory ? part.slide.title : 'Exercise ' + part.num}</h1>
-          </div>
-          {theory && (
-            <label className="slide-jump">
-              Slide {part.num} / {total}<ChevronDown size={16} />
-              <select aria-label="Chọn slide" value={index} onChange={(e) => move(Number(e.target.value))}>
-                {deck.slides.map((s, i) => <option key={i} value={i}>{i + 1}. {s.title}</option>)}
-              </select>
-            </label>
-          )}
-        </div>
-        {theory ? (
-          <Slide key={index} slide={part.slide} />
-        ) : (
-          <>
-            <div className="steps exercise-list" aria-label="Chọn bài tập">
-              {parts.slice(total).map((p, i) => (
-                <button
-                  key={i}
-                  title={'Exercise ' + p.num}
-                  aria-current={p === part ? 'step' : undefined}
-                  className={p === part ? 'here'
-                    : finished && p.ids.some((id) => attempt.result[id]?.ok === false) ? 'miss'
-                    : p.ids.every(answered) ? 'filled' : ''}
-                  onClick={() => move(i + total)}
-                >{p.num}</button>
-              ))}
-            </div>
-            <Practice {...props} {...{ part, material, loading }} />
-          </>
+        <label className="part-select">
+          <span>Slide {index + 1}/{total}</span><ChevronDown size={16} />
+          <select aria-label="Chọn slide" value={index} onChange={(e) => turn(Number(e.target.value))}>
+            {deck.slides.map((s, i) => <option key={i} value={i}>{i + 1}. {s.title}</option>)}
+          </select>
+        </label>
+        {(item?.content || item?.pdf) && !presenting && (
+          <button className="soft" onClick={() => setExtra(true)}><FileText size={17} /><span>Tài liệu</span></button>
         )}
-        <div className="deck-pages">
-          <button className="soft" disabled={index === 0} onClick={() => move(index - 1)}>
-            <ArrowLeft size={17} />Trước
-          </button>
-          {theory ? (
-            <div className="slide-dots">
-              {deck.slides.map((s, i) => (
-                <button key={s.title} title={s.title} aria-label={'Slide ' + (i + 1)}
-                  aria-current={i === index ? 'step' : undefined} onClick={() => move(i)} />
-              ))}
-            </div>
-          ) : <small>{part.num} / {book.parts.length}</small>}
-          <button className="primary" disabled={busy} onClick={() => end ? finish() : move(index + 1)}>
-            {end ? (finished ? 'Hoàn tất' : 'Nộp bài') : nextPractice ? 'Làm Practice' : 'Tiếp theo'}
-            <ArrowRight size={17} />
-          </button>
-        </div>
-        {!presenting && theory && index === 0 && (item?.content || item?.pdf) && <Supplement item={item} />}
+        <button className="soft" onClick={togglePresentation}>
+          {presenting ? <Minimize2 size={17} /> : <Maximize2 size={17} />}<span>{presenting ? 'Thoát' : 'Trình chiếu'}</span>
+        </button>
       </div>
+      {narrow
+        ? <Flow flow={flow} refit={index} className="slide-pages" sizes={[17, 16, 15, 14]}>{slideBlocks(slide)}</Flow>
+        : <WideSlide key={index} {...{ slide, presenting, index }} />}
+      <WorkFoot flow={narrow ? flow : null} first={!index} back={() => turn(index - 1)} next={() => turn(index + 1)}
+        label={index + 1 === total ? 'Làm Practice' : 'Slide tiếp'}>
+        {!narrow && <div className="pages" role="group" aria-label="Các slide">
+          {deck.slides.map((s, i) => (
+            <button key={s.title} title={s.title} aria-label={'Slide ' + (i + 1)}
+              aria-current={i === index ? 'page' : undefined} onClick={() => turn(i)} />
+          ))}
+          <small>Slide {index + 1}/{total}</small>
+        </div>}
+      </WorkFoot>
+      {extra && <Modal wide title={item.title} close={() => setExtra(false)}><Supplement item={item} /></Modal>}
     </section>
   )
+}
+
+function PracticeSheet({ part, task, attempt, answers, results, change, solutions, narrow, move, index, first, last, finish, check, busy, brief }) {
+  const flow = useFlow()
+  const finished = !!attempt.finished
+  const marked = part.ids.filter((id) => results[id]).length
+  return (
+    <>
+      <main className="work-sheet">
+        <Flow flow={flow} refit={[finished, marked > 0, !!solutions].join()} style={{ '--col': columnWidth(part, task) + 'em' }}
+          className={part.manual ? 'written' : ''}>
+          {narrow && brief}
+          <Exercise {...{ part, task, answers, results, change, finished, solutions }} />
+        </Flow>
+      </main>
+      <WorkFoot flow={flow} first={first} back={() => move(index - 1)} next={() => (last ? finish() : move(index + 1))}
+        label={last ? (finished ? 'Hoàn tất' : 'Nộp bài') : 'Bài tiếp'} busy={busy}>
+        <CheckButton hints {...{ part, results, finished, busy, check, flow }} />
+      </WorkFoot>
+    </>
+  )
+}
+
+function Practice(props) {
+  const { attempt, parts, index, move, answers, answered, results, tabs, busy } = props
+  const part = parts[index]
+  const finished = !!attempt.finished
+  const narrow = useNarrow()
+  const [material, loading] = useMaterial(attempt, 'lessons', true)
+  const [solutions] = useMaterial(attempt, 'solutions', finished)
+  const task = material?.[part.num - 1]
+  if (!task) return <main className="work-sheet">{loading}</main>
+  const used = new Set(part.ids.map((id) => answers[id]))
+  const brief = <Brief {...{ part, task, used }} />
+  const tasks = parts.flatMap((p, at) => p.slide ? [] : [{
+    at, text: p.num, title: 'Exercise ' + p.num, state: partState(p, results, answered, finished),
+  }])
+  return (
+    <>
+      <WorkNav groups={[{ items: tasks }]} lead={tabs} {...{ index, move, brief }} disabled={busy} />
+      {!narrow && (
+        <WorkBrief watch={[index, material, finished]} art={decks[attempt.book.id].art}>
+          <small className="eyebrow">Exercise {part.num} · {part.ids.filter(answered).length}/{part.ids.length} câu</small>
+          {brief}
+        </WorkBrief>
+      )}
+      <PracticeSheet key={index} {...props} {...{ part, task, narrow, brief }} solutions={solutions?.[part.num]}
+        first={false} last={index === parts.length - 1} />
+    </>
+  )
+}
+
+export default function Lesson(props) {
+  return props.parts[props.index].slide ? <Slides {...props} /> : <Practice {...props} />
 }

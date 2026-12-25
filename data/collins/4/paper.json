@@ -83,7 +83,7 @@
     "paragraphs": [
       "There are more young people playing video games around the world than ever before. It is a fun hobby and now, for some, it is also a big business. In 2019 over 12,000 fans were in a stadium in London, watching a game. But this wasn’t an ordinary sports game. This was an e-sports game and the prize money for the winners was over £3 million.",
       "Over the last few years, many people have chosen to change their hobby into a job. They have become full-time gamers and play in big competitions, winning lots of prize money too. They usually practise for ten or more hours a day, five or six days a week.",
-      "As well as playing games, many people like watching them. Video websites like Twitch and YouTube have become popular places to watch games, and in the UK there is a TV channel showing e-sports 24 hours a day. They can be exciting to watch — just like other sports.",
+      "As well as playing games, many people like watching them. Video websites like Twitch and YouTube have become popular places to watch games, and in the UK there is a TV channel showing e-sports 24 hours a day. They can be exciting to watch – just like other sports.",
       "However, many people ask: are e-sports really sports? Are the players athletes? Some say no because e-sports players don’t need to run, jump, throw or move. But others say yes because players need lots of skills to win.",
       "In China and South Korea, the government classify e-sports as sports, and people will play them in the Asian Games from 2022. They are certainly very popular and it looks like they will be important in the future."
     ],
@@ -132,7 +132,7 @@
   },
   "cloze": {
     "title": "Braille",
-    "text": "All over the world, blind people, who don’t have the ability to see, use a # of writing called Braille. Braille doesn’t use letters; it uses raised dots. There are 63 combinations of dots, and each group of dots stands for a different letter, number, punctuation mark or word. It lets people # by touch - by using their # to feel. Braille is a code, so people can use it to write in different #. It is called Braille because a Frenchman, Louis Braille, invented it. Louis lost his sight when he was #, after an accident. Because he was blind, he went to school at the Royal Institute for Blind Children in France. He was very intelligent and he invented the code at the # of 15.",
+    "text": "All over the world, blind people, who don’t have the ability to see, use a # of writing called Braille. Braille doesn’t use letters; it uses raised dots. There are 63 combinations of dots, and each group of dots stands for a different letter, number, punctuation mark or word. It lets people # by touch – by using their # to feel. Braille is a code, so people can use it to write in different #. It is called Braille because a Frenchman, Louis Braille, invented it. Louis lost his sight when he was #, after an accident. Because he was blind, he went to school at the Royal Institute for Blind Children in France. He was very intelligent and he invented the code at the # of 15.",
     "choices": [
       [
         "plan",
@@ -342,12 +342,12 @@
   },
   "speaking": [
     [
-      "And what's your name, Candidate B?",
+      "And what’s your name, Candidate B?",
       "Candidate B, how old are you?",
       "Where do you live, Candidate B?",
       "Candidate B, what do you like to do at the weekend with your family?",
       "What do you like to eat when you go out with your family, Candidate B?",
-      "Now, let's talk about holidays. Candidate B, did you do anything interesting on your holiday?",
+      "Now, let’s talk about holidays. Candidate B, did you do anything interesting on your holiday?",
       "What do you like doing on holiday, Candidate B?",
       "Now Candidate B, please tell me something about a place that you enjoyed visiting."
     ],
@@ -357,7 +357,8 @@
       "Candidate B, do you think playing board games is interesting?",
       "And you, Candidate B, which of these types of entertainment do you like the best?",
       "Thank you. Now, do you prefer enjoying yourself indoors or outside, Candidate B?",
-      "Why?",
+      "Why, Candidate B?",
+      "And you, Candidate B? Do you prefer having fun with friends or family?",
       "Why, Candidate B?"
     ]
   ]

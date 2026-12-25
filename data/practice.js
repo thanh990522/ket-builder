@@ -31,8 +31,9 @@ function normalize(text, strict) {
     .replace(/\s+/g, ' ').replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
     .replace(/\b(i|you|we|they)'d like\b/g, '$1 would like')
     .replace(/\b(you|we|they)'re\b/g, '$1 are').replace(/\b(i|you|we|they)'ll\b/g, '$1 will')
-    .replace(/\bwhat's\b/g, 'what is').replace(/\bcan't\b/g, 'cannot').replace(/\bcan not\b/g, 'cannot')
-    .replace(/\bi'm\b/g, 'i am').replace(/\b(did|do|was|were|have|has|must|need)n't\b/g, '$1 not')
+    .replace(/\b(what|who|where|he|she|it|that|there)'s\b/g, '$1 is')
+    .replace(/\bcan(?:'t| not)\b/g, 'cannot').replace(/\bwon't\b/g, 'will not')
+    .replace(/\bi'm\b/g, 'i am').replace(/n't\b/g, ' not')
 }
 
 export function gradePractice(id, answers, solutions) {

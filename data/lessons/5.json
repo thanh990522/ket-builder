@@ -2,55 +2,55 @@
   {
     "title": "Write the comparative and superlative forms of each adjective.",
     "questions": [
-      "high",
-      "small",
-      "large",
-      "heavy",
-      "new",
-      "interesting",
-      "beautiful",
-      "difficult",
-      "creative",
-      "careful",
-      "bad",
-      "many / much",
-      "good",
-      "little",
-      "nice",
-      "narrow",
-      "expensive",
-      "modern",
-      "popular",
-      "pretty"
+      "high → ___ → ___",
+      "small → ___ → ___",
+      "large → ___ → ___",
+      "heavy → ___ → ___",
+      "new → ___ → ___",
+      "interesting → ___ → ___",
+      "beautiful → ___ → ___",
+      "difficult → ___ → ___",
+      "creative → ___ → ___",
+      "careful → ___ → ___",
+      "bad → ___ → ___",
+      "many / much → ___ → ___",
+      "good → ___ → ___",
+      "little → ___ → ___",
+      "nice → ___ → ___",
+      "narrow → ___ → ___",
+      "expensive → ___ → ___",
+      "modern → ___ → ___",
+      "popular → ___ → ___",
+      "pretty → ___ → ___"
     ],
     "compact": true
   },
   {
     "title": "Complete the sentences with the comparative form of the adjectives in brackets.",
     "questions": [
-      "The USA is much ___ than Viet Nam. (big",
+      "The USA is much ___ than Viet Nam. (big)",
       "This shopping bag is ___ than that one. (heavy)",
-      "I think Bangkok is ___ than Chiangmai. (interesting",
+      "I think Bangkok is ___ than Chiang Mai. (interesting)",
       "My house is ___ from school than yours. (far)",
-      "Your sister is two years. ___ than mine. (old)",
+      "Your sister is two years ___ than mine. (old)",
       "This blue dress is ___ than the green one. (expensive)",
       "Peter is ___ than you and me. (rich)",
       "The roads in my town are much ___ than the ones in your town. (narrow)",
-      "This street is ___ than that one at night. (noisy",
-      "Tom is a good student, so his grades are always than mine. (good)"
+      "This street is ___ than that one at night. (noisy)",
+      "Tom is a good student, so his grades are always ___ than mine. (good)"
     ]
   },
   {
     "title": "Complete the sentences using the comparative form of the adjectives in the box.",
     "questions": [
       "In terms of area, Russia is ___ than Korea.",
-      "Obviously, diamond is ___ than silver.",
+      "Obviously, diamonds are ___ than silver.",
       "The air in the city is ___ than that in the countryside.",
       "I think Japanese is ___ than English, so I choose to study English.",
       "In Viet Nam, June and July are ___ than April and May.",
       "Going to the zoo is ___ than going to the cinema because I can see a lot of animals.",
-      "You should eat fruit and vegetables because they are than fast food.",
-      "Ann's marks are always ___ than mine because she is very lazy.",
+      "You should eat fruit and vegetables because they are ___ than fast food.",
+      "Ann’s marks are always ___ than mine because she is very lazy.",
       "Susan performed ___ than other people in the competition, so she got the first prize.",
       "Monkeys are ___ than tigers and elephants."
     ],
@@ -83,218 +83,586 @@
     ]
   },
   {
-    "title": "Complete the sentences with the comparative or superlative form of the adjectives.",
+    "title": "Complete the sentences with the comparative or superlative form of the words in brackets. Use “the” where necessary.",
     "questions": [
-      "Anna is [happy ___ Qirl today because she has come first in the race.",
-      "The Nile River is Long ___ Fiver in the world.",
-      "This reading task is easy ___ than the others.",
-      "Tony works r hard] ___ In the factory.",
-      "Henry always drives dangerously ___ than you, so don't let him use your Car.",
-      "The weather today is ___ than yesterday.",
-      "Bob was born in a rich family, so he usually wears expensive ___ clothes than me.",
-      "This problem is far Y bad] ___ than we thought.",
-      "Mr. Green is polite ___ Man at the party.",
-      "Who is GSD ___ runner of all competitors?",
-      "Janeis GED ___ than Peter but Peteris 'hard. working ___ than her.",
-      "Seven o'clock is Gn ___ time I can be there.",
-      "I think watching TV is [interesting ___ than reading a book.",
-      "Our house is Large ___ than yours.",
+      "Anna is ___ (happy) girl today because she has come first in the race.",
+      "The Nile is ___ (long) river in the world.",
+      "This reading task is ___ (easy) than the others.",
+      "Tony works ___ (hard) of all the people in the factory.",
+      "Henry always drives ___ (dangerously) than you, so don’t let him use your car.",
+      "The weather today is ___ (good) than yesterday.",
+      "Bob was born in a rich family, so he usually wears ___ (expensive) clothes than me.",
+      "This problem is far ___ (bad) than we thought.",
+      "Mr Green is ___ (polite) man at the party.",
+      "Who is ___ (fast) runner of all the competitors?",
+      "Jane is ___ (clever) than Peter, but Peter is ___ (hard-working) than her.",
+      "Seven o’clock is ___ (early) time I can be there.",
+      "I think watching TV is ___ (interesting) than reading a book.",
+      "Our house is ___ (large) than yours.",
       "My neighbourhood is ___ (quiet) than the city centre.",
-      "Is Fansipan qe ___ mountain in Viet Nam?",
-      "This is ___ story I've ever heard.",
-      "To me, Vietnamese food is ___ than Korean food.",
-      "Living in the countryside is ___ than living in the city.",
-      "Bullet trains are ___ (good) mode of transportation in Taiwan."
+      "Is Fansipan ___ (high) mountain in Viet Nam?",
+      "This is ___ (sad) story I’ve ever heard.",
+      "To me, Vietnamese food is ___ (tasty) than Korean food.",
+      "Living in the countryside is ___ (peaceful) than living in the city.",
+      "Bullet trains are ___ (good) way to travel in Taiwan."
     ]
   },
   {
-    "title": "Complete the sentences using the correct comparative form of the given words.",
+    "title": "Complete the sentences using the correct form of the words in brackets. Use “the” where necessary.",
     "questions": [
-      "Lisa is ___ beautiful woman I've ever seen.",
-      "Dave ate most of these cupcakes. Ithinkhewas ___ (hungry than me.",
-      "My car isn't aso. 'modern! as John's.",
-      "I think it is ___ r quick way to solve this problem.",
-      "Lucy had ___ wees, bad behaviour at the party last night.",
-      "You must drive ___ (carefully if you don't want to cause an accident.",
-      "Harry is ___ ' lazy student I have ever known.",
-      "Which is ___ poor country in the world?",
-      "Paul is addicted to fast food, so now he is ___ fat than me.",
-      "Lucia speaks English as ___ flue ently' as me.",
-      "TNIS IS ___ expensive bike in the store, but it has good quality.",
-      "This book is AS ___ \\interest \"Ias the one read last week.",
-      "My grandfather is. ___ 7 healthy today than he was yesterday.",
-      "It's 7 sad ending I've ever seen.",
-      "This morning, Jack went to school ___ 7 late than me.",
-      "This sofa is not as ___ 'comfortable as the old one in your living room, so you shouldn't buy it.",
-      "Antony is 7 intel ligent_! than his brother.",
-      "Their bedroom isn't as ' big as ours.",
-      "This beef steak is far ___ I than we thought.",
-      "Which was ___ day in your life?"
-    ]
-  },
-  {
-    "title": "Underline the correct option.",
-    "questions": [
-      "Chinese is [the most spoken] [more spoken than] language in the world with over 1.3 billion native speakers.",
-      "My brother is [lazier than] [the!aziest] me! He never does housework.",
-      "Lisa doesn't speak Vietnamese [More fluently as] [as fluently as] David.",
-      "Hoi An ancient town is one of [the most popular] [more popular] tourist destinations in Viet Nam.",
-      "Henry thinks football is [ihe most exciting] [more exciting than] volleyball.",
-      "The brown house is [as old as] [ihe older than] the green one.",
-      "It is [more important] [the most important] to save endangered species than to develop tourist zones!",
-      "Are you [as smart as] [the smartest] your brother?",
-      "Doing morning exercises is [Detter] [the best] for your health than sitting in front of TV.",
-      "The cheetah is considered [ihe fastest] [faster than] land animal in the world.",
-      "Ms. Julia is [he most beautiful] [more beautiful] girlin the competition.",
-      "Look! Jenny has [ihe similar] [ihe same] dress as you.",
-      "The weather here is [hotter] [the hotter] than that in my country.",
-      "Your opinion about this matter is [Similar as] [different from ]mine.",
-      "Learning Japanese is [thie most difficult] [more difficult than] learning English."
+      "Lisa is ___ (beautiful) woman I’ve ever seen.",
+      "Dave ate most of these cupcakes. I think he was ___ (hungry) than me.",
+      "My car isn’t as ___ (modern) as John’s.",
+      "I think it is ___ (quick) way of all to solve this problem.",
+      "Lucy had ___ (bad) behaviour of all the guests at the party last night.",
+      "You must drive ___ (carefully) if you don’t want to cause an accident.",
+      "Harry is ___ (lazy) student I have ever known.",
+      "Which is ___ (poor) country in the world?",
+      "Paul is addicted to fast food, so now he is ___ (fat) than me.",
+      "Lucia speaks English as ___ (fluently) as me.",
+      "This is ___ (expensive) bike in the store, but it is of good quality.",
+      "This book is as ___ (interesting) as the one I read last week.",
+      "My grandfather is ___ (healthy) today than he was yesterday.",
+      "It’s ___ (sad) ending I’ve ever seen.",
+      "This morning, Jack went to school ___ (late) than me.",
+      "This sofa is not as ___ (comfortable) as the old one in your living room, so you shouldn’t buy it.",
+      "Antony is ___ (intelligent) than his brother.",
+      "Their bedroom isn’t as ___ (big) as ours.",
+      "This beef steak is far ___ (delicious) than we thought.",
+      "Which was ___ (memorable) day in your life?"
     ]
   },
   {
     "title": "Underline the correct option.",
     "questions": [
-      "Jenny is nicer than the nicest Antony because she is willing to help me whenever I need.",
-      "My car can run faster than the fastest yours.",
-      "Jackie is more generous than the most generous boy have ever known.",
-      "I am sure the Amazon is the longest longer than river in the world. You can check!",
-      "Jack works more hard harder than me, so he always gets scholarships.",
-      "I think diamonds are the most valuable more valuable than precious stones in the world.",
-      "Are dogs more intelligent than most intelligent cats?",
-      "Australia is nearly as big as bigger than the United States.",
-      "I think Blackpink and BTS are the best better than music bands in Korea!",
-      "New York is one of the most expensive more expensive than cities in the world.",
-      "Mark is not so talkative as more talkative Lucy.",
-      "I hope my exam's result will be better the best this time.",
-      "Global warming is one of the most challenging more challenging than problems in many countries.",
-      "Susan is much richer than the richest me. He earns $3000 a month.",
-      "Long time no see! You are far the tallest taller than me."
+      "Chinese is {the most spoken|more spoken than} first language in the world, with about 1.3 billion native speakers.",
+      "My brother is {lazier than|the laziest} me! He never does housework.",
+      "Lisa doesn’t speak Vietnamese {more fluently as|as fluently as} David.",
+      "Hoi An Ancient Town is one of {the most popular|more popular} tourist destinations in Viet Nam.",
+      "Henry thinks football is {the most exciting|more exciting than} volleyball.",
+      "The brown house is {as old as|the older than} the green one.",
+      "It is {more important|the most important} to save endangered species than to develop tourist zones!",
+      "Are you {as smart as|the smartest} your brother?",
+      "Doing morning exercises is {better|the best} for your health than sitting in front of the TV.",
+      "The cheetah is considered {the fastest|faster than} land animal in the world.",
+      "Ms Julia is {the most beautiful|more beautiful} girl in the competition.",
+      "Look! Jenny has {the similar|the same} dress as you.",
+      "The weather here is {hotter|the hotter} than that in my country.",
+      "Your opinion about this matter is {similar as|different from} mine.",
+      "Learning Japanese is {the most difficult|more difficult than} learning English."
+    ]
+  },
+  {
+    "title": "Underline the correct option.",
+    "questions": [
+      "Jenny is {nicer than|the nicest} Antony because she is willing to help me whenever I need.",
+      "My car can run {faster than|the fastest} yours.",
+      "Jackie is {more generous than|the most generous} boy I have ever known.",
+      "I am sure the Nile is {the longest|longer than} river in the world. You can check!",
+      "Jack works {more hard|harder} than me, so he always gets scholarships.",
+      "I think diamonds are {the most valuable|more valuable than} precious stones in the world.",
+      "Are dogs {more intelligent than|most intelligent} cats?",
+      "Australia is nearly {as big as|bigger than} the United States.",
+      "I think Blackpink and BTS are {the best|better than} music bands in Korea!",
+      "New York is one of {the most expensive|more expensive than} cities in the world.",
+      "Mark is not {so talkative as|more talkative} Lucy.",
+      "I hope my exam result will be {better|the best} than last time.",
+      "Global warming is one of {the most challenging|more challenging than} problems in many countries.",
+      "Susan is much {richer than|the richest} me. She earns $3,000 a month.",
+      "Long time no see! You are far {the tallest|taller than} me."
     ]
   },
   {
     "title": "Circle the correct answer.",
     "questions": [
-      "London is ___ city in England.\nA. the biggest   B. bigger than   C. the bigest   D. as big as",
-      "Jane got mark 8 and I got mark 9 in the final exam. Jane's mark is ___ mine.\nA. better than   B. the best   C. worse than   D. the same as",
-      "Antony has bought a new car. It is ___ car in the world.\nA. the modernest   B. the most modern   C. more modern   D. as modern as",
-      "Susan is ___ student in our class. She always gets praise from our teachers.\nA. the better   B. better   C. the gooder   D. the best",
-      "don't have enough money, so my bike is not ___ yours.\nA. as expensive as   B. more expensive as   C. so expensive than   D. as expensive than",
-      "' I chose to study English because think it is ___ French.\nA. more easy than   B. the easiest   C. easier than   D. more easier than",
-      "Oh, you are fifteen years old. You are ___ me.\nA. the same as age   B. the same age as   C. same age as   D. the age same as",
-      "Put on your coat. Today is ___ yesterday.\nA. colder   B. not as cold as   C. colder than   D. as hot as",
-      "You look ___ in this dress. Buy it now.\nA. the most beautiful   B. more beautiful   C. uglier   D. more ugly",
-      "Driving a car is ___ riding a motorbike.\nA. more difficult   B. more difficult than   C. difficultier   D. the most difficult",
-      "___ My laptop is ___ yours. Its brand is Dell.\nA. similar to   B. the same similar   C. same laptop as   D. the similar as",
-      "Today is ___ day of my life because it's my wedding day.\nA. the happiest   B. happier   C. happiest   D. the happier",
-      "___ The colour of my hair is ___ that of yours.\nA. same as   B. the same to   C. different than   D. different from",
-      "My English is ___ now because practise speaking every day.\nA. the best   B. better   C. best   D. better than",
-      "» Landmark 81 is ___ building in Viet Nam.\nA. tallest   B. taller than   C. the tallest   D. as tall as"
+      "London is ___ city in England.",
+      "Jane got 8 points and I got 9 points in the final exam. Jane’s mark is ___ mine.",
+      "Antony has bought a new car. It is ___ car in the world.",
+      "Susan is ___ student in our class. She always gets praise from our teachers.",
+      "I don’t have enough money, so my bike is not ___ yours.",
+      "I chose to study English because I think it is ___ French.",
+      "Oh, you are fifteen years old. You are ___ me.",
+      "Put on your coat. Today is ___ yesterday.",
+      "You look ___ in this dress. Buy it now.",
+      "Driving a car is ___ riding a motorbike.",
+      "My laptop is ___ yours. They are both Dell laptops.",
+      "Today is ___ day of my life because it’s my wedding day.",
+      "The colour of my hair is ___ that of yours.",
+      "My English is ___ now because I practise speaking every day.",
+      "Landmark 81 is ___ building in Viet Nam."
+    ],
+    "choices": [
+      [
+        "the biggest",
+        "bigger than",
+        "the bigest",
+        "as big as"
+      ],
+      [
+        "better than",
+        "the best",
+        "worse than",
+        "the same as"
+      ],
+      [
+        "the modernest",
+        "the most modern",
+        "more modern",
+        "as modern as"
+      ],
+      [
+        "the better",
+        "better",
+        "the gooder",
+        "the best"
+      ],
+      [
+        "as expensive as",
+        "more expensive as",
+        "so expensive than",
+        "as expensive than"
+      ],
+      [
+        "more easy than",
+        "the easiest",
+        "easier than",
+        "more easier than"
+      ],
+      [
+        "the same as age",
+        "the same age as",
+        "same age as",
+        "the age same as"
+      ],
+      [
+        "colder",
+        "not as cold as",
+        "colder than",
+        "as hot as"
+      ],
+      [
+        "the most beautiful",
+        "more beautiful",
+        "uglier",
+        "more ugly"
+      ],
+      [
+        "more difficult",
+        "more difficult than",
+        "difficultier",
+        "the most difficult"
+      ],
+      [
+        "similar to",
+        "the same similar",
+        "same laptop as",
+        "the similar as"
+      ],
+      [
+        "the happiest",
+        "happier",
+        "happiest",
+        "the happier"
+      ],
+      [
+        "same as",
+        "the same to",
+        "different than",
+        "different from"
+      ],
+      [
+        "the best",
+        "better",
+        "best",
+        "better than"
+      ],
+      [
+        "tallest",
+        "taller than",
+        "the tallest",
+        "as tall as"
+      ]
     ]
   },
   {
     "title": "Circle the correct answer.",
     "questions": [
-      "I was born on 5 April, 2010. You were born on 5 April, 2010, too. You have ___ me.\nA. same birthday as   B. different birthday from   C. the same birthday as   D. similar birthday as",
-      "They are not ___ US, SO we think we will win the match.\nA. the most confident   B. more confident   C. as confident as   D. confidenter than",
-      "Put on the red shoes. They are ___ for you than the brown shoes.\nA. as Suitable as   B. the most suitable   C. so suitable as   D. more suitable",
-      "Winter is ___ season of the year.\nA. colder   B. the coldest   C. the hottest   D. hotter",
-      "Seoul is ___ city in Korea.\nA. the modernest   B. moderner   C. the most modern   D. more modern",
-      "This room is ___ that one, sir.\nA. cheaper ___ comfortable than   B. cheaper ___ more comfortable than   C. the cheapest ___ the most comfortable   D. cheapest ___ most comfortable",
-      "This question is easier. It is ___ question 1.\nA. as easier as   B. more difficult   C. not as difficult as   D. as difficult than",
-      "No one in this team plays tennis ___ Henry.\nA. better than   B. as good as   C. gooder than   D. the best",
-      "When arrived at the train station, Lucy had already been there. She came ___ Me.\nA. as early as   B. earlier   C. the earliest   D. earlier than",
-      "Tom's essay is bad but Peter's is.\nA. badder   B. worse   C. the worst   D. more bad",
-      "Janet and I study ___ at university.\nA. as same major   B. the same major   C. same major   D. the similar major to",
-      "Living in the countryside is ___ living in the city.\nA. the same comfortable as   B. not comfortable than   C. more comfortable than   D. not as comfortable than",
-      "What is ___ mountain in the world?\nA. the higher   B. the highest   C. higher   D. highest",
-      "Jenifer is ___ me, so she can play volleyball easily.\nA. similar to   B. shorter than   C. so tall as   D. taller than",
-      "Don't let Williams drive the car because he doesn't drive you.\nA. as Carefully as   B. as carefully than   C. more carefully   D. the most carefully"
+      "I was born on 5 April, 2010. You were born on 5 April, 2010, too. You have ___ me.",
+      "They are not ___ us, so we think we will win the match.",
+      "Put on the red shoes. They are ___ for you than the brown shoes.",
+      "Winter is ___ season of the year.",
+      "Seoul is ___ city in Korea.",
+      "This room is ___ and ___ that one, sir.",
+      "This question is easier. It is ___ question 1.",
+      "No one in this team plays tennis ___ Henry.",
+      "When I arrived at the train station, Lucy was already there. She came ___ me.",
+      "Tom’s essay is bad but Peter’s is ___.",
+      "Janet and I study ___ at university.",
+      "Living in the countryside is ___ living in the city.",
+      "What is ___ mountain in the world?",
+      "Jenifer is ___ me, so she can play volleyball easily.",
+      "Don’t let William drive the car because he doesn’t drive ___ you."
+    ],
+    "choices": [
+      [
+        "same birthday as",
+        "different birthday from",
+        "the same birthday as",
+        "similar birthday as"
+      ],
+      [
+        "the most confident",
+        "more confident",
+        "as confident as",
+        "confidenter than"
+      ],
+      [
+        "as suitable as",
+        "the most suitable",
+        "so suitable as",
+        "more suitable"
+      ],
+      [
+        "colder",
+        "the coldest",
+        "the hottest",
+        "hotter"
+      ],
+      [
+        "the modernest",
+        "moderner",
+        "the most modern",
+        "more modern"
+      ],
+      [
+        "cheaper – comfortable than",
+        "cheaper – more comfortable than",
+        "the cheapest – the most comfortable",
+        "cheapest – most comfortable"
+      ],
+      [
+        "as easier as",
+        "more difficult",
+        "not as difficult as",
+        "as difficult than"
+      ],
+      [
+        "better than",
+        "as good as",
+        "gooder than",
+        "the best"
+      ],
+      [
+        "as early as",
+        "earlier",
+        "the earliest",
+        "earlier than"
+      ],
+      [
+        "badder",
+        "worse",
+        "the worst",
+        "more bad"
+      ],
+      [
+        "as same major",
+        "the same major",
+        "same major",
+        "the similar major to"
+      ],
+      [
+        "the same comfortable as",
+        "not comfortable than",
+        "more comfortable than",
+        "not as comfortable than"
+      ],
+      [
+        "the higher",
+        "the highest",
+        "higher",
+        "highest"
+      ],
+      [
+        "similar to",
+        "shorter than",
+        "so tall as",
+        "taller than"
+      ],
+      [
+        "as carefully as",
+        "as carefully than",
+        "more carefully",
+        "the most carefully"
+      ]
     ]
   },
   {
     "title": "Circle the correct answer.",
     "questions": [
-      "Taipei 101 is ___ building in Taiwan.\nA. taller   B. the more tall   C. the tallest   D. tallest",
-      "My brother was feeling tired last night, so he went to bed ___ usual.\nA. more early than   B. as early as   C. more earlier as   D. earlier than",
-      "Although she is very kind and friendly, she is not ___ her sister.\nA. as pretty as   B. as pretty   C. more pretty than   D. most pretty than",
-      "Living cost in Tokyo is ___ that in Seoul.\nA. sohighas   B. ashighto   C. ashigheras   D. higher than",
-      "Everyone looks much ___ today than they did yesterday.\nA. happy   B. happily   C. more happily   D. happier",
-      "David receives a ___ salary than anyone else in the company because he is a good employee.\nA. big   B. more bigger   C. bigger   D. the bigger",
-      "The Boeing 707 isn't ___ the Boeing 747.\nA. biggest than   B. as bigger as   C. as big as   D. more bigger than",
-      "Phill is ___ person we know in my village.\nA. the kinder 6B.the kindest   C. the most kind   D. kindest",
-      "My young brother grew very quickly and soon he was ___ my father.\nA. more tall than   B. so tall than   C. so tall as   D. as tall as",
-      "I live in ___ most of my friends.\nA. the same street as   B. same street as   C. the same street than   D. same street to",
-      "Who are you going to vote for? - Maybe Rose because she is ___ of all.\nA. more beautiful   B. as beautiful as   C. the most beautiful   D. most beautiful",
-      "I can't hear your voice, could you speak ___ please?\nA. more loud   B. the loudest CC. louder   D. the louder",
-      "I can finish the task ___ my friend does.\nA. quicker than   B. as quickly as   C. the quickest   D. more quickly as",
-      "Of the three shirts, this one is ___\nA. cheaper   B. the cheaper   C. cheapest   D. the cheapest",
-      "The grandfather's illness is ___ than we thought at first.\nA. bad   B. worst   C. worse   D. badly"
+      "Taipei 101 is ___ building in Taiwan.",
+      "My brother was feeling tired last night, so he went to bed ___ usual.",
+      "Although she is very kind and friendly, she is not ___ her sister.",
+      "The cost of living in Tokyo is ___ that in Seoul.",
+      "Everyone looks much ___ today than they did yesterday.",
+      "David receives a ___ salary than anyone else in the company because he is a good employee.",
+      "The Boeing 707 isn’t ___ the Boeing 747.",
+      "Phil is ___ person I know in my village.",
+      "My young brother grew very quickly and soon he was ___ my father.",
+      "I live in ___ most of my friends.",
+      "Who are you going to vote for? - Maybe Rose because she is ___ of all.",
+      "I can’t hear your voice. Could you speak ___, please?",
+      "I can finish the task ___ my friend does.",
+      "Of the three shirts, this one is ___.",
+      "The grandfather’s illness is ___ than we thought at first."
+    ],
+    "choices": [
+      [
+        "taller",
+        "the more tall",
+        "the tallest",
+        "tallest"
+      ],
+      [
+        "more early than",
+        "as early as",
+        "more earlier as",
+        "earlier than"
+      ],
+      [
+        "as pretty as",
+        "as pretty",
+        "more pretty than",
+        "most pretty than"
+      ],
+      [
+        "so high as",
+        "as high to",
+        "as higher as",
+        "higher than"
+      ],
+      [
+        "happy",
+        "happily",
+        "more happily",
+        "happier"
+      ],
+      [
+        "big",
+        "more bigger",
+        "bigger",
+        "the bigger"
+      ],
+      [
+        "biggest than",
+        "as bigger as",
+        "as big as",
+        "more bigger than"
+      ],
+      [
+        "the kinder",
+        "the kindest",
+        "the most kind",
+        "kindest"
+      ],
+      [
+        "more tall than",
+        "so tall than",
+        "so tall as",
+        "as tall as"
+      ],
+      [
+        "the same street as",
+        "same street as",
+        "the same street than",
+        "same street to"
+      ],
+      [
+        "more beautiful",
+        "as beautiful as",
+        "the most beautiful",
+        "most beautiful"
+      ],
+      [
+        "more loud",
+        "the loudest",
+        "louder",
+        "the louder"
+      ],
+      [
+        "quick than",
+        "as quickly as",
+        "the quickest",
+        "more quickly as"
+      ],
+      [
+        "cheaper",
+        "the cheaper",
+        "cheapest",
+        "the cheapest"
+      ],
+      [
+        "bad",
+        "worst",
+        "worse",
+        "badly"
+      ]
     ]
   },
   {
     "title": "Circle the correct answer.",
     "questions": [
-      "It's too noisy here. Can we go anywhere ___\nA. noisier   B. more quieter   C. more noisy   D. quieter",
-      "Please drive more ___ or you will cause an accident.\nA. slow   B. slowly   C. most slowly   D. slowest",
-      "It's ___ to go by bus than by car.\nA. cheaper   B. cheapest   C. more cheap   D. more cheaper",
-      "That house is ___ one on the street.\nA. oldest   B. the oldest   C. old   D. older",
-      "This hotel must be much ___ than the small one opposite.\nA. expensive   B. more expensive   C. the most expensive   D. the more expensive",
-      "David works for ___ me.\nA. the same factory as   B. the same factory to   C. same factory as   D. the similar factory as",
-      "What is the ___ thing you have ever done?\nA. more difficult   B. most difficult   C. difficulty   D. difficult than",
-      "The roads in my village are ___ than those in yours.\nA. narrow   B. narrowest   C. narrower   D. most narrow",
-      "Peter swims ___ Mary.\nA. more fast   B. more fast than   C. faster than   D. B and C",
-      "Anna doesn't feel ___ me.\nA. more confident as   B. as confident than   C. as confidently as   D. as confident as",
-      "At 3,810 metres above sea level in Bolivia, Lake Titicacais in the world.\nA. the deepest lake   B. deepest lake   C. deeper lake   D. the deep lake",
-      "She sings ___ her sister. They are really good.\nA. as good as   B. as well as   C. better as   D. the best",
-      "My watch looks ___ to yours.\nA. the same   B. different   C. same   D. similar",
-      "The town centre was not ___ uSual.\nA. as crowded than   B. more crowded as   C. as crowded as   D. the most crowded",
-      "I think planes are ___ way to travel abroad.\nA. the most convenient   B. the more convenient   C. as convenient as   D. the convenientest"
+      "It’s too noisy here. Can we go somewhere ___?",
+      "Please drive more ___ or you will cause an accident.",
+      "It’s ___ to go by bus than by car.",
+      "That house is ___ one on the street.",
+      "This hotel must be much ___ than the small one opposite.",
+      "David works for ___ me.",
+      "What is the ___ thing you have ever done?",
+      "The roads in my village are ___ than those in yours.",
+      "Peter swims ___ Mary.",
+      "Anna doesn’t feel ___ me.",
+      "At 3,810 metres above sea level, Lake Titicaca is often called ___ in the world for big ships.",
+      "She sings ___ her sister. They are really good.",
+      "My watch looks ___ to yours.",
+      "The town centre was not ___ usual.",
+      "I think planes are ___ way to travel abroad."
+    ],
+    "choices": [
+      [
+        "noisier",
+        "more quieter",
+        "more noisy",
+        "quieter"
+      ],
+      [
+        "slow",
+        "slowly",
+        "most slowly",
+        "slowest"
+      ],
+      [
+        "cheaper",
+        "cheapest",
+        "more cheap",
+        "more cheaper"
+      ],
+      [
+        "oldest",
+        "the oldest",
+        "old",
+        "older"
+      ],
+      [
+        "expensive",
+        "more expensive",
+        "the most expensive",
+        "the more expensive"
+      ],
+      [
+        "the same factory as",
+        "the same factory to",
+        "same factory as",
+        "the similar factory as"
+      ],
+      [
+        "more difficult",
+        "most difficult",
+        "difficulty",
+        "difficult than"
+      ],
+      [
+        "narrow",
+        "narrowest",
+        "narrower",
+        "most narrow"
+      ],
+      [
+        "more fast",
+        "more fast than",
+        "faster than",
+        "the fastest"
+      ],
+      [
+        "more confident as",
+        "as confident than",
+        "as confidently as",
+        "as confident as"
+      ],
+      [
+        "the highest lake",
+        "highest lake",
+        "higher lake",
+        "the high lake"
+      ],
+      [
+        "as good as",
+        "as well as",
+        "better as",
+        "the best"
+      ],
+      [
+        "the same",
+        "differently",
+        "same",
+        "similar"
+      ],
+      [
+        "as crowded than",
+        "more crowded as",
+        "as crowded as",
+        "the most crowded"
+      ],
+      [
+        "the most convenient",
+        "the more convenient",
+        "as convenient as",
+        "the convenientest"
+      ]
     ]
   },
   {
-    "title": "Rewrite or join the following sentences using “as... as” “not so/ as ... as”.",
+    "title": "Rewrite or join the following sentences using “as … as” or “not so / as … as” and the word in brackets.",
     "questions": [
-      "This book has 345 pages. That novel has 345 pages, too.",
-      "My cat is naughtier than yours.",
-      "Both Jane and Susan are good singers. eee eee ecw eee nnn e ween n ___ en wn nen cece en ne nnn nee ___ ener ene ennn aera neccnnsesens.",
-      "Tony plays the violin more skillfully than Jack.",
-      "A dictionary is more useful than a translator app.",
-      "These chocolate cakes are delicious. Those biscuits are delicious, too.",
-      "Jack's house is bigger than Jane's house.",
-      "1am 165 cm tall and my sister is 160 cm tall.",
-      "Both the blue dress and the red one have the same price, but I think they are too expensive.",
-      "Lucia and I were both born in 2010."
+      "This book has 345 pages. That novel has 345 pages, too. (thick)",
+      "My cat is naughtier than yours. (naughty)",
+      "Both Jane and Susan are good singers. (well)",
+      "Tony plays the violin more skilfully than Jack. (skilfully)",
+      "A dictionary is more useful than a translator app. (useful)",
+      "These chocolate cakes are delicious. Those biscuits are delicious, too. (delicious)",
+      "Jack’s house is bigger than Jane’s house. (big)",
+      "I am 165 cm tall and my sister is 160 cm tall. (tall)",
+      "Both the blue dress and the red one have the same price, but I think they are too expensive. (expensive)",
+      "Lucia and I were both born in 2010. (old)"
     ]
   },
   {
-    "title": "Combine the following pairs of sentences using “the same... as” and the given nouns.",
+    "title": "Combine the following pairs of sentences using “the same … as” and the noun in brackets.",
     "questions": [
-      "This hat costs twenty dollars. That scarf costs twenty dollars as well. U \"price - \"",
-      "Mira is ten years old. Antony is ten years old, too. C age a",
-      "My father enjoys playing the piano. My brother loves playing the piano, too. C 'musical instrument 3",
-      "James studies at Oxford university and so does Monica.",
-      "Anna is studying English. Julia is studying English. C Language",
-      "Iran has a hot dry climate. Egypt has a hot dry climate as well.",
-      "Linda lives in Hanoi now. Janet also lives in Hanoi now.",
-      "My mother is a nurse. My aunt is a nurse, too. c job a",
-      "arrived at the party at seven o'clock. Rose arrived at the party at seven o'clock, too. time",
-      "Mark likes pop music and so does Linda. kind of music"
+      "This hat costs twenty dollars. That scarf costs twenty dollars as well. (price)",
+      "Mira is ten years old. Antony is ten years old, too. (age)",
+      "My father enjoys playing the piano. My brother loves playing the piano, too. (musical instrument)",
+      "James studies at Oxford University and so does Monica. (university)",
+      "Anna is studying English. Julia is studying English. (language)",
+      "Iran has a hot dry climate. Egypt has a hot dry climate as well. (climate)",
+      "Linda lives in Hanoi now. Janet also lives in Hanoi now. (city)",
+      "My mother is a nurse. My aunt is a nurse, too. (job)",
+      "I arrived at the party at seven o’clock. Rose arrived at the party at seven o’clock, too. (time)",
+      "Mark likes pop music and so does Linda. (kind of music)"
     ]
   },
   {
     "title": "Rewrite the sentences using the word in brackets.",
     "questions": [
-      "Barbara is more intelligent than her brother.",
-      "I think I am friendlier than Whitney.",
-      "Jenny and I are going to Viet Nam this summer vacation. (country)",
-      "No one in my class is as clever as Antony.",
-      "They are not as good at Maths as us.",
-      "Susan is the same height as Tony.",
-      "New York is more crowded than Chicago.",
-      "I'm not as interested in cooking as Mary.",
-      "To me, nothing is as important as health.",
-      "Your car is cheaper than my car."
+      "Barbara is more intelligent than her brother. (as)",
+      "I think I am friendlier than Whitney. (as)",
+      "Jenny and I are going to Viet Nam this summer holiday. (country)",
+      "No one in my class is as clever as Antony. (the)",
+      "They are not as good at Maths as us. (than)",
+      "Susan is the same height as Tony. (as)",
+      "New York is more crowded than Chicago. (as)",
+      "I’m not as interested in cooking as Mary. (more)",
+      "To me, nothing is as important as health. (most)",
+      "Your car is cheaper than my car. (as)"
     ]
   },
   {
@@ -304,41 +672,41 @@
       "Judy performed better than Henry did.",
       "Linda is more intelligent than Elena.",
       "David drives more carelessly than he used to.",
-      "Jane isn't as sociable as her sister.",
+      "Jane isn’t as sociable as her sister.",
       "No one in our club speaks English as fluently as Duong.",
-      "I can't cook as well as my mother.",
-      "The living room isn't as large as the kitchen.",
+      "I can’t cook as well as my mother.",
+      "The living room isn’t as large as the kitchen.",
       "Henry plays the piano worse than his sister.",
       "In Viet Nam, football is more popular than volleyball."
     ],
     "choices": [
       [
         "My house is more modern than yours.",
-        "My house isn't as modern as yours house.",
-        "My house isn't as modern as yours.",
+        "My house isn’t as modern as yours house.",
+        "My house isn’t as modern as yours.",
         "My house is as modern as yours."
       ],
       [
-        "Henry didn't perform better than Judy did.",
+        "Henry didn’t perform better than Judy did.",
         "Henry performed as well as Judy did.",
-        "Henry didn't perform as well as Judy did.",
+        "Henry didn’t perform as well as Judy did.",
         "Henry performed more well than Judy did."
       ],
       [
         "Elena is not as intelligent as Linda.",
         "Elena is more intelligent than Linda.",
         "Linda is as intelligent as Elena.",
-        "Linda isn't more intelligent than Elena."
+        "Linda isn’t more intelligent than Elena."
       ],
       [
-        "David doesn't drive as carefully as he used to.",
-        "David doesn't drive carefully than he used to.",
-        "David doesn't drive as carefully than he used to.",
-        "David doesn't drive as carefully he does."
+        "David doesn’t drive as carefully as he used to.",
+        "David doesn’t drive carefully than he used to.",
+        "David doesn’t drive as carefully than he used to.",
+        "David doesn’t drive as carefully he does."
       ],
       [
-        "Jane's sister is not as sociable as her.",
-        "Jane's sister is more sociable than her.",
+        "Jane’s sister is not as sociable as her.",
+        "Jane’s sister is more sociable than her.",
         "Jane is more sociable than her sister.",
         "Jane is as sociable as her sister."
       ],
@@ -362,9 +730,9 @@
       ],
       [
         "Henry plays the piano as well as his sister does.",
-        "Henry's sister doesn't play the piano as well as he does.",
-        "Henry's sister plays the piano worse than he does.",
-        "Henry doesn't play the piano as well as his sister does."
+        "Henry’s sister doesn’t play the piano as well as he does.",
+        "Henry’s sister plays the piano worse than he does.",
+        "Henry doesn’t play the piano as well as his sister does."
       ],
       [
         "In Viet Nam, football is not as popular as volleyball.",
@@ -375,31 +743,31 @@
     ]
   },
   {
-    "title": "Circle the sentence to indicate the most meaningful sentence written from the given words.",
+    "title": "Choose the correct sentence made from the given words.",
     "questions": [
-      "To me, / Vietnamese food / delicious / Japanese one.",
+      "To me, / Vietnamese food / delicious / Japanese food.",
       "This hotel / not / good / the one / we / stay / last year.",
       "Julie / hard-working / student / our class.",
-      "Peter / one / successful / friend / mine",
+      "Peter / one / successful / friend / mine.",
       "Jane / not / do the test / good / as / Tom.",
-      "Antony / brother / hard-working / him",
-      "Happiness / health / the / precious / thinas / life",
-      "Nobody / my / class / intelligent / John",
-      "A supermarket is more convenient than a market.",
+      "Antony / brother / hard-working / him.",
+      "Happiness / health / the / precious / things / life.",
+      "Nobody / my / class / intelligent / John.",
+      "A market / not / convenient / a supermarket.",
       "Jenny / like / study / the / subject / Lucy."
     ],
     "choices": [
       [
-        "To me, Vietnamese food is deliciouser than Japanese one.",
-        "To me, Vietnamese food is more delicious than Japanese one.",
-        "To me, Vietnamese food is as more delicious as Japanese one.",
-        "To me, Vietnamese food is more delicious as Japanese one."
+        "To me, Vietnamese food is deliciouser than Japanese food.",
+        "To me, Vietnamese food is more delicious than Japanese food.",
+        "To me, Vietnamese food is as more delicious as Japanese food.",
+        "To me, Vietnamese food is more delicious as Japanese food."
       ],
       [
-        "This hotel isn't as good as the one we stayed in last year.",
-        "This hotel isn't more good as the one we stayed in last year.",
-        "This hotel isn't as better as the one we stayed in last year.",
-        "This hotel isn't more better than the one we stayed in last year."
+        "This hotel isn’t as good as the one we stayed in last year.",
+        "This hotel isn’t more good as the one we stayed in last year.",
+        "This hotel isn’t as better as the one we stayed in last year.",
+        "This hotel isn’t more better than the one we stayed in last year."
       ],
       [
         "Julie is most hard-working student in our class.",
@@ -414,16 +782,16 @@
         "Peter is one of most successful friends of mine."
       ],
       [
-        "Jane didn't do the test as good as Tom.",
-        "Jane didn't do the test better as Tom.",
-        "Jane didn't do the test as well as Tom.",
-        "Jane didn't do the test as well than Tom."
+        "Jane didn’t do the test as good as Tom.",
+        "Jane didn’t do the test better as Tom.",
+        "Jane didn’t do the test as well as Tom.",
+        "Jane didn’t do the test as well than Tom."
       ],
       [
         "Antony brother is not as hard-working as him.",
-        "Antony's brother is not as hard-working as him.",
-        "Antony's brother isn't as hard-working than him.",
-        "Antony's brother isn't more hard-working as him."
+        "Antony’s brother is not as hard-working as him.",
+        "Antony’s brother isn’t as hard-working than him.",
+        "Antony’s brother isn’t more hard-working as him."
       ],
       [
         "Happiness and health are the most precious things in my life.",
@@ -439,9 +807,9 @@
       ],
       [
         "A market is not as convenient as a supermarket.",
-        "A market is more convenient than a supermarket.",
-        "A supermarket is not as convenient as a market.",
-        "A supermarket is as inconvenient as a market."
+        "A market is not so convenient than a supermarket.",
+        "A market is not more convenient as a supermarket.",
+        "A market is not most convenient than a supermarket."
       ],
       [
         "Jenny likes to study the similar subject as Lucy.",
@@ -455,13 +823,13 @@
     "title": "Underline the mistake in each of the following sentences, then correct it.",
     "questions": [
       "Tony did good in Physics than in Chemistry.",
-      "This is the worse performance I've ever seen.",
+      "This is the worse performance I’ve ever seen.",
       "In my house, this room is the bigest of all.",
-      "Winter days aren't as longer as summer days.",
+      "Winter days aren’t as longer as summer days.",
       "The speed of your motorbike is a bit slow than that of mine.",
       "January is the colder month of the year.",
-      "Today is hottest as yesterday, so I don't want to go out.",
-      "Susan's room is messiest than yours.",
+      "Today is hottest as yesterday, so I don’t want to go out.",
+      "Susan’s room is messiest than yours.",
       "This is the famous painting in the museum.",
       "I have same hobby as my brother."
     ]
@@ -469,36 +837,36 @@
   {
     "title": "Underline the mistake in each of the following sentences, then correct it.",
     "questions": [
-      "'The cinema is more far than the park.",
+      "The cinema is more far than the park.",
       "Julia is more bad at English than me.",
-      "'These grapes look deliciouser than those apples.",
-      "'I think London is the much crowded city in England.",
-      "'These flowers are much more fresh than those over there.",
-      "Ben's son is cleverest than mine.",
-      "Noone in my team can run as faster as me.",
-      "'David is fattest than his brother.",
+      "These grapes look deliciouser than those apples.",
+      "I think London is the much crowded city in England.",
+      "These flowers are much more fresh than those over there.",
+      "Ben’s son is cleverest than mine.",
+      "No one in my team can run as faster as me.",
+      "David is fattest than his brother.",
       "My new shoes are very similar as a pair I had before.",
-      "My appearance looks different to my twin sister."
+      "My appearance looks different as my twin sister’s."
     ]
   },
   {
-    "title": "Circle the letter A, B, C, or D that needs correcting, then correct it.",
+    "title": "One of the underlined parts A, B, C or D needs correcting. Find it and correct it.",
     "questions": [
-      "This exercise is much more easier than the others.",
-      "Mary and Daisy are both intelligent students. Mary is most intelligent as Daisy.",
-      "The Caspian Sea, a salt lake, is the largest than any other lakes in the world.",
-      "He crives the car more dangerous than his brother does.",
-      "it was the most biggest theme park that I had ever seen.",
-      "Paris is one of the more famous cities in the world,",
-      "She can play the piano more good than her sister",
-      "Many people believe that Bangkok is most interesting city in Asia.",
-      "iv friends have same interest in science as me.",
-      "Stories are the mosi good way of teaching moral lessons to young people.",
-      "buy this sofa because it's comfortabler than my old one at home.",
-      "This metal box is more heavy than the wooden one.",
-      "It gets coldest when winter is coming in my country,",
-      "They offer the Iab to Peter because he is younger and intel igenter than John.",
-      "We left carler because the show wasn't so most exciting as we expected."
+      "This exercise *is* *much more* easier *than* the *others*.",
+      "Mary *and* Daisy are *both* intelligent students. Mary is *most* intelligent *as* Daisy.",
+      "*The* Caspian Sea, *a salt lake*, is *the largest* than any other *lake* in the world.",
+      "He *drives* the car more *dangerous* *than* his brother *does*.",
+      "*It* was the *most biggest* theme park *that* I had *ever* seen.",
+      "Paris is one of *the more* *famous* *cities* in *the world*.",
+      "She *can* play *the* piano *more good* than *her sister*.",
+      "*Many* people *believe* that Bangkok is *most* *interesting* city in Asia.",
+      "*My friends* have *same* *interest* in science *as* me.",
+      "Stories are *the* *most good* way of *teaching* moral lessons *to* young people.",
+      "*I’ll buy* this sofa because it’s *comfortabler* *than* my old *one* at home.",
+      "This *metal* box is *more heavy* *than* the *wooden one*.",
+      "It gets *coldest* when *winter* *is coming* in *my country*.",
+      "They offered *the job* to Peter because he is *younger* and *intelligenter* *than* John.",
+      "We left *earlier* because the show wasn’t *so* *most exciting* *as* we expected."
     ]
   }
 ]
