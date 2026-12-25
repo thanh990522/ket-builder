@@ -419,7 +419,7 @@ ins {
   line-height: 1.5;
   text-align: left;
 }
-.choices button:hover:enabled {
+.choices button:hover:enabled:not([aria-pressed='true']) {
   background: var(--mint);
   border-color: var(--teal);
 }
@@ -729,9 +729,13 @@ ins {
 .choice blockquote p {
   margin: 0;
 }
-/* Pictures of the listening questions that are drawn, not photographed */
+.choice blockquote small {
+  display: block;
+}
+/* Pictures of the listening questions that are drawn, not photographed. Prices and signs become smaller on a narrow button. */
 .drawn button {
   align-items: stretch;
+  container-type: inline-size;
 }
 .pieces {
   display: flex;
@@ -768,7 +772,7 @@ ins {
   border-radius: 9px;
   background: var(--gold);
   color: #46320a !important;
-  font-size: 1.45em;
+  font-size: min(1.45em, 25cqi);
   font-weight: 700;
 }
 .day {
@@ -791,11 +795,11 @@ ins {
   line-height: 1.7;
 }
 .pieces .sign {
-  padding: 0.45em 0.6em;
+  padding: 0.45em 0.25em;
   border-radius: 8px;
   background: #2c6a9f;
   color: white !important;
-  font-size: 1.05em;
+  font-size: min(1.05em, 19.5cqi);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -912,11 +916,16 @@ ins {
 }
 .pictured button b {
   position: absolute;
-  top: 0.15em;
+  z-index: 1;
+  top: 0.28em;
   left: 0.3em;
   padding: 0 0.3em;
+  line-height: 1.25;
   border-radius: 6px;
   background: white;
+}
+.drawn button b {
+  background: none;
 }
 .pictured button span {
   flex: 1;
@@ -926,6 +935,22 @@ ins {
   width: 100%;
   height: 6.6em;
   object-fit: contain;
+}
+/* A dark ground would hide the picture: a chosen one has a frame and its letter in colour. */
+.pictured .choices [aria-pressed='true']:not(.key, .miss) {
+  background: var(--mint);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.pictured .choices [aria-pressed='true']:not(.key, .miss) span * {
+  color: var(--ink);
+}
+.pictured .choices [aria-pressed='true']:not(.key, .miss) b {
+  background: var(--teal);
+  color: white;
+}
+/* Printed pictures have a white ground, which would cover the colour of a chosen or marked answer. */
+.pictured:not(.drawn) img {
+  mix-blend-mode: multiply;
 }
 .notes {
   color: var(--ink);
