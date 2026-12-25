@@ -308,19 +308,20 @@ function forms(s) {
       .replace(/\bwon't\b/g, 'will not')
       .replace(/\bshan't\b/g, 'shall not')
       .replace(/n't\b/g, ' not')
-      .replace(/\bi'm\b/g, 'i am')
+      .replace(/(^|\bi)'m\b/g, '$1 am')
       .replace(/'re\b/g, ' are')
       .replace(/'ve\b/g, ' have')
       .replace(/'ll\b/g, ' will'),
   ]
   for (const [short, ...long] of [
-    [/\b(i|you|he|she|it|we|they|there|who)'d\b/g, 'would', 'had'],
-    [/\b(he|she|it|that|there|who|what|where)'s\b/g, 'is', 'has'],
+    [/(^|\b(?:i|you|he|she|it|we|they|there|who))'d\b/g, 'would', 'had'],
+    [/(^|\b(?:he|she|it|that|there|who|what|where))'s\b/g, 'is', 'has'],
   ])
     all = all.flatMap((x) => (x.match(short) ? long.map((w) => x.replace(short, '$1 ' + w)) : x))
-  return all
+  // The subject may stand outside the box: “’ll call” for “will call”.
+  return all.map((x) => x.trim())
 }
-function matches(key, answer) {
+export function matches(key, answer) {
   const k = norm(key)
   const a = norm(answer)
   if (k === a) return true

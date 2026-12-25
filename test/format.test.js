@@ -20,14 +20,14 @@ function walk(value, visit, place) {
 
 test('every picture on the site is stored once, and none is left over', () => {
   const used = new Set()
-  for (const { art, slides } of Object.values(json('decks.json'))) {
+  for (const { art, slides } of [...Object.values(json('decks.json')), ...Object.values(json('pet/decks.json'))]) {
     used.add(art)
     for (const slide of slides) {
       assert.equal(slide.art.length, slide.cards.length)
       for (const symbol of slide.art) used.add(symbol)
     }
   }
-  for (const { cards } of json('vocabulary.json')) for (const { art } of cards) if (art) used.add(art)
+  for (const { cards } of [...json('vocabulary.json'), ...json('pet/vocabulary.json')]) for (const { art } of cards) if (art) used.add(art)
   for (const file of readdirSync('web').filter((f) => /\.jsx?$/.test(f)))
     for (const [, symbol] of readFileSync('web/' + file, 'utf8').matchAll(/['"](\p{Extended_Pictographic}[^'"\w\s]{0,12})['"]/gu))
       used.add(symbol)
@@ -39,7 +39,7 @@ test('every picture on the site is stored once, and none is left over', () => {
 test('the drawings on the slides match their cards', () => {
   const drawn = readFileSync('web/Sketch.jsx', 'utf8')
   const count = { time: 0, bars: 0, places: 0 }
-  for (const { slides } of Object.values(json('decks.json'))) for (const slide of slides) {
+  for (const { slides } of [...Object.values(json('decks.json')), ...Object.values(json('pet/decks.json'))]) for (const slide of slides) {
     for (const kind of Object.keys(count)) {
       if (!slide[kind]) continue
       assert.equal(slide[kind].length, slide.cards.length, slide.title)
@@ -54,13 +54,13 @@ test('the drawings on the slides match their cards', () => {
     for (const bars of slide.bars || []) if (bars) assert.match(bars, /^[\d.]+\*?( [\d.]+\*?)+$/)
     slide.places?.forEach((names, i) => {
       const parts = slide.cards[i][1].split(' · ')
-      names.split(', ').forEach((name, k) => {
+      names?.split(', ').forEach((name, k) => {
         assert.ok(` ${parts[k]} `.includes(` ${name} `), parts[k])
         assert.match(drawn, new RegExp(`^  '?${name}'?: <>`, 'm'))
       })
     })
   }
-  assert.deepEqual(count, { time: 12, bars: 4, places: 4 })
+  assert.deepEqual(count, { time: 40, bars: 14, places: 8 })
 })
 
 test('each blank and each choice in a grammar sentence has its own share of the key', () => {
