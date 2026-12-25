@@ -1826,6 +1826,10 @@ progress::-moz-progress-bar {
   .learner-list {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
+  /* The name needs the space of the arrow. */
+  .learner-list svg:last-child {
+    display: none;
+  }
 }
 
 /* Upright: a bar above and the menu below */
