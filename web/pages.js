@@ -9,15 +9,17 @@ import petBooster from '../data/pet/booster/answers.json'
 import { grade } from '../data/keys.js'
 import { lessons, evaluateLesson } from '../data/grammar.js'
 import { levelOf } from '../data/levels.js'
+import { packTests, missingPack, packSolutions, gradePack } from '../data/pack.js'
+import { packs, syncPacks, addPack, removePack } from './packs'
 import { homeworkURL, parseHomework } from './sharing'
 
 const practiceAnswers = { ...ketPractice, ...petPractice }
 const boosterAnswers = { ...ketBooster, ...petBooster }
+const examTests = [
+  ...Array.from({ length: 8 }, (_, i) => ({ id: i + 1, test: i + 1, title: 'Practice Test ' + (i + 1) })),
+  ...petTests, ...packTests,
+].map(({ id, test, title }) => ({ id, test, title, kind: 'test', open: true }))
 const catalog = [
-  ...Array.from({ length: 8 }, (_, i) => ({
-    id: i + 1, test: i + 1, title: 'Practice Test ' + (i + 1), kind: 'test', open: true,
-  })),
-  ...petTests.map(({ id, test, title }) => ({ id, test, title, kind: 'test', open: true })),
   ...Object.entries(lessons).map(([activity, { id, title, book }]) => ({
     id: Number(activity), lesson: id, title, kind: 'lesson', skill: 'Grammar', open: true, exercises: book.parts.length,
   })),
@@ -28,6 +30,13 @@ const catalog = [
     id, title, skill, kind: 'booster', open: true,
   })),
 ]
+// A test from a pack is there as long as its pack is.
+const activities = () => [...examTests.filter(({ test }) => test < 12 || packs.has(test)), ...catalog]
+const lacksPack = ({ test }) => test > 11 && !packs.has(test)
+function needPack(a) {
+  if (lacksPack(a)) throw new Error(missingPack(a.test))
+}
+const titleOf = (a) => (a.kind === 'test' ? examTests.find(({ test }) => test === a.test).title : a.title)
 const newId = () => crypto.randomUUID().replaceAll('-', '')
 function check(ok, message) {
   if (!ok) throw new Error(message)
@@ -107,6 +116,7 @@ function mark(a) {
   if (a.kind === 'practice') return gradePractice(a.activity, a.answers, practiceAnswers)
   if (a.kind === 'booster') return gradeBooster(boosterAnswers[-a.activity], a.answers)
   if (a.kind === 'lesson') return evaluateLesson(a.activity, a.answers)
+  if (a.test > 11) return gradePack(packs.get(a.test), a.skill, a.answers)
   return a.test > 8 ? gradeTest(a.test, a.skill, a.answers, boosterAnswers) : grade(a.test, a.skill, a.answers)
 }
 
@@ -121,7 +131,8 @@ function expire(data) {
   let changed = false
   for (const a of data.attempts) {
     const limit = Math.min(a.expires || Infinity, a.deadline || Infinity)
-    if (!a.finished && Date.now() >= limit) {
+    // Without its pack a test waits to be marked.
+    if (!a.finished && Date.now() >= limit && !lacksPack(a)) {
       finish(a, limit)
       changed = true
     }
@@ -133,9 +144,10 @@ function dashboard(data, learner, list) {
   return {
     now: Date.now(), user: { ...learner, role: 'local' }, learners: list.people, saved: data.saved,
     known: data.known || [],
-    activities: [...catalog, ...data.tasks], tracks: [],
+    activities: [...activities(), ...data.tasks], tracks: [],
     attempts: data.attempts.map(({ answers, ...a }) => ({
-      ...a, ...boosterScore(a, () => mark({ ...a, answers })), answered: Object.values(answers).filter(Boolean).length,
+      ...a, title: titleOf(a), answered: Object.values(answers).filter(Boolean).length,
+      ...(!lacksPack(a) && boosterScore(a, () => mark({ ...a, answers }))),
     })),
   }
 }
@@ -147,11 +159,12 @@ function details(a) {
   const samples = a.finished && a.kind === 'practice' ? practiceSolutions(a.activity, practiceAnswers).map(s => s.sample) : undefined
   const result = a.finished ? mark(a) : undefined
   const more = { samples, script, sample }
-  if (a.finished && a.test > 8) {
+  if (a.finished && a.test > 11) Object.assign(more, packSolutions(packs.get(a.test), a.skill))
+  else if (a.finished && a.test > 8) {
     const solutions = testParts(a.test, a.skill).map(({ unit }) => boosterAnswers[-unit.id])
     Object.assign(more, { scripts: solutions.map(x => x.script), samples: solutions.map(x => x.sample) })
   }
-  return { ...a, ...boosterScore({ ...a, result }, mark), ...more, book: lessons[a.activity]?.book, now: Date.now(), result }
+  return { ...a, title: titleOf(a), ...boosterScore({ ...a, result }, mark), ...more, book: lessons[a.activity]?.book, now: Date.now(), result }
 }
 
 function saveTask(data, task) {
@@ -190,8 +203,9 @@ function handle(path, body, data, voice, learner, list) {
     return { write: true, value: {} }
   }
   if (action === 'start') {
-    const activity = [...catalog, ...data.tasks].find(t => String(t.id) === key)
+    const activity = [...activities(), ...data.tasks].find(t => String(t.id) === key)
     check(activity, 'Không tìm thấy bài.')
+    needPack(activity)
     const { id, kind, test, title, minutes, deadline } = activity
     const skill = kind === 'test' ? body.skill : activity.skill
     const current = data.attempts.find(a => a.activity === id && a.skill === skill &&
@@ -207,6 +221,7 @@ function handle(path, body, data, voice, learner, list) {
   }
   const a = data.attempts.find(t => t.id === key)
   check(a, 'Không tìm thấy bài làm trên trình duyệt này.')
+  needPack(a)
   if (action === 'voice') {
     check(!a.finished && (levelOf(a) === 'PET' ? /^S[123]$/ : /^S[12]$/).test(part), 'Không thể lưu bản ghi.')
     check(body?.type.startsWith('audio/') && body.size <= 25 * 1024 * 1024, 'Chọn tệp âm thanh tối đa 25 MB.')
@@ -228,6 +243,9 @@ function handle(path, body, data, voice, learner, list) {
 }
 
 export async function request(path, body) {
+  if (path === 'admin/pack') return addPack(body)
+  if (path.startsWith('pack/')) return removePack(Number(path.slice(5)))
+  await syncPacks()
   if (path === 'word') {
     const { validWordChange } = await import('../data/vocabulary.js')
     check(validWordChange(body), 'Thẻ từ không hợp lệ.')

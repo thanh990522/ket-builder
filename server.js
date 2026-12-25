@@ -3,11 +3,12 @@ import { driveID, listFolder, downloadTrack } from './drive.js'
 import express from 'express'
 import { DatabaseSync } from 'node:sqlite'
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { practices, gradePractice, practiceSolutions } from './data/practice.js'
 import { boosters, boosterParts, gradeBooster, boosterScore, petTests, testParts, gradeTest } from './data/booster.js'
 import { levelOf } from './data/levels.js'
+import { packTests, missingPack, readPack, packPapers, packFiles, packSolutions, gradePack } from './data/pack.js'
 import { grade } from './data/keys.js'
 import { learnerName } from './data/learner.js'
 
@@ -70,8 +71,20 @@ for (let i = 1; i <= 8; i++) {
     i,
   )
 }
-for (const { id, title, test } of petTests) {
+function addTest({ id, title, test }) {
   run("INSERT OR IGNORE INTO activities(id,kind,title,test,open) VALUES(?,'test',?,?,1)", id, title, test)
+}
+petTests.forEach(addTest)
+// Their first name now belongs to the tests of the pack files.
+petTests.forEach(({ id, title }) => run('UPDATE activities SET title=? WHERE id=? AND title=?', title, id, title.replace('Booster', 'Practice')))
+// Tests that the teacher loaded, each with its pictures and recordings in a folder of its own.
+const packs = new Map()
+const packFolder = (test) => root + '/pack-' + test
+for (const item of packTests) {
+  const file = packFolder(item.test) + '/pack.json'
+  if (!existsSync(file)) continue
+  packs.set(item.test, JSON.parse(readFileSync(file)))
+  addTest(item)
 }
 for (const [id, l] of Object.entries(lessons)) {
   run(
@@ -91,6 +104,12 @@ for (const { id, title, skill } of Object.values(practices)) {
 }
 function check(condition, message, status = 400) {
   if (!condition) throw Object.assign(new Error(message), { status })
+}
+const lacksPack = ({ test }) => test > 11 && !packs.has(test)
+// Only for tests above 11.
+function packOf(test) {
+  check(packs.has(test), missingPack(test), 409)
+  return packs.get(test)
 }
 function session(req, res, user) {
   const id = token()
@@ -192,6 +211,7 @@ function evaluate(a, answers) {
   if (a.kind === 'practice') return gradePractice(a.activity, answers, practiceAnswers)
   if (a.kind === 'booster') return gradeBooster(boosterAnswers[-a.activity], answers)
   if (a.kind === 'lesson') return evaluateLesson(a.activity, answers)
+  if (a.test > 11) return gradePack(packOf(a.test), a.skill, answers)
   return a.test > 8 ? gradeTest(a.test, a.skill, answers, boosterAnswers) : grade(a.test, a.skill, answers)
 }
 function finalize(a, time) {
@@ -211,6 +231,8 @@ function expire() {
     now,
     now,
   )) {
+    // Without its pack a test waits to be marked.
+    if (lacksPack(a)) continue
     finalize(a, Math.min(a.expires ?? Infinity, a.deadline ?? Infinity))
   }
 }
@@ -249,7 +271,8 @@ function details(a) {
       const { script, sample } = boosterAnswers[-a.activity]
       Object.assign(a, { script, sample })
     }
-    if (a.test > 8) {
+    if (a.test > 11) Object.assign(a, packSolutions(packOf(a.test), a.skill))
+    else if (a.test > 8) {
       const solutions = testParts(a.test, a.skill).map(({ unit }) => boosterAnswers[-unit.id])
       a.scripts = solutions.map((x) => x.script)
       a.samples = solutions.map((x) => x.sample)
@@ -276,7 +299,7 @@ app.get('/api/state', (req, res) => {
     const parsed = JSON.parse(answers)
     return {
       ...a,
-      ...boosterScore(a, () => evaluate(a, parsed)),
+      ...(!lacksPack(a) && boosterScore(a, () => evaluate(a, parsed))),
       answered: Object.values(parsed).filter(Boolean).length,
     }
   }
@@ -426,8 +449,7 @@ app.post('/api/admin/activity', (req, res) => {
   if (!old && kind === 'homework') {
     check(
       Number.isInteger(test) &&
-        test >= 1 &&
-        test <= 8 + petTests.length &&
+        get("SELECT id FROM activities WHERE kind='test' AND test=?", test) &&
         ['Reading', 'Listening', 'Writing', 'Speaking', 'all'].includes(skill),
       'Chọn đề và kỹ năng.',
     )
@@ -544,7 +566,7 @@ app.get(['/api/booster/:id/audio', '/api/booster/:id/audio/:track'], (req, res) 
   const a = attempt(req)
   if (!a.finished) available(a)
   const { audio } = boosters[a.activity] || practices[a.activity] ||
-    (a.test > 8 && testParts(a.test, a.skill).find((p) => p.track === Number(req.params.track))) || {}
+    (a.test > 8 && a.test < 12 && testParts(a.test, a.skill).find((p) => p.track === Number(req.params.track))) || {}
   check(audio, 'Bài này không có bản nghe.', 404)
   res.sendFile(resolve('data', audio))
 })
@@ -591,6 +613,27 @@ app.post(
     res.json({})
   },
 )
+app.post('/api/admin/pack', express.raw({ type: () => true, limit: '60mb' }), async (req, res) => {
+  check(Buffer.isBuffer(req.body), 'Hãy chọn tệp gói đề.')
+  const { pack, files } = await readPack(new Blob([req.body]))
+  const item = packTests[pack.number - 1]
+  // The new folder takes its place only when it is complete.
+  const folder = root + '/' + token()
+  mkdirSync(folder, { mode: 0o700 })
+  writeFileSync(folder + '/pack.json', JSON.stringify(pack), { mode: 0o600 })
+  for (const [name, blob] of files) writeFileSync(folder + '/' + name, Buffer.from(await blob.arrayBuffer()), { mode: 0o600 })
+  rmSync(packFolder(item.test), { recursive: true, force: true })
+  renameSync(folder, packFolder(item.test))
+  packs.set(item.test, pack)
+  addTest(item)
+  res.json({ title: item.title })
+})
+app.get('/api/pack/:id/:file', (req, res) => {
+  const a = attempt(req)
+  if (!a.finished) available(a)
+  check(a.test > 11 && packFiles(packOf(a.test), a.skill).includes(req.params.file), 'Không tìm thấy nội dung.', 404)
+  res.sendFile(req.params.file, { root: packFolder(a.test), dotfiles: 'allow' })
+})
 app.get('/api/material/:id/:name', (req, res) => {
   const a = attempt(req)
   if (req.params.name === 'practice' && practices[a.activity]) {
@@ -603,6 +646,7 @@ app.get('/api/material/:id/:name', (req, res) => {
   }
   if (req.params.name === 'collins' && a.test) {
     if (!a.finished) available(a)
+    if (a.test > 11) return res.json(packPapers(packOf(a.test), a.skill))
     if (a.test > 8) return res.json(testParts(a.test, a.skill).map(({ unit }) => read(unit.paper)))
     const paper = read('collins/' + a.test + '/paper.json')
     const fields = {

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { ArrowRight, ChevronLeft, CircleCheck, Download, RotateCcw, Send, Timer, Trophy } from 'lucide-react'
 import { api, pages, Modal, score, percent, date, closed } from './common'
 import { boosters, boosterParts, testParts } from '../data/booster'
-import { levelOf } from '../data/levels'
+import { levelOf, testName } from '../data/levels'
 import { practices } from '../data/practice'
 import TopicPractice from './TopicPractice'
 import CollinsPaper from './CollinsPaper'
@@ -12,6 +12,7 @@ import Lesson, { LessonTabs } from './Lesson'
 import { useNarrow } from './flow'
 import { Art } from './art'
 import { deckOf } from './decks'
+import { packFile } from './packs'
 import './work.css'
 
 const sequence = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
@@ -271,7 +272,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
     const file = new Blob([reportCSV({ ...attempt, name: pages ? state.user.name : attempt.name }, parts)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
-    link.download = level + '-Builder-' + (practice ? 'Practice-' + practice.page : unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : 'Test-' + (attempt.test > 8 ? attempt.test - 8 : attempt.test) + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
+    link.download = level + '-Builder-' + (practice ? 'Practice-' + practice.page : unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : testName(attempt.test).replace('PET ', '').replaceAll(' ', '-') + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
   }
@@ -288,7 +289,8 @@ export default function Exam({ initial, state, leave, fail, start }) {
     : nextUnit && { start: () => start(nextUnit.id), label: nextUnit.skill + ' ' + boosters[nextUnit.id].num }
   const track = part.audio ? part.track : part.track ? (attempt.test - 1) * 7 + part.track : null
   const boosterPlayer = (n, audio) => <Player title={'Track ' + n} key={n}
-    src={pages ? './data/' + audio : '/api/booster/' + attempt.id + '/audio' + (attempt.test ? '/' + n : '')} />
+    src={attempt.test > 11 ? packFile(attempt, audio) : pages ? './data/' + audio
+      : '/api/booster/' + attempt.id + '/audio' + (attempt.test ? '/' + n : '')} />
   // Collins parts share one recording, so the player survives a move between them.
   function player(next) {
     if (unit || level === 'PET') return track && boosterPlayer(track, part.audio)

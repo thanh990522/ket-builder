@@ -1,14 +1,14 @@
 import React, { useState } from 'react'
-import { BookOpenText, FileText, ListChecks, Lightbulb, Maximize2 } from 'lucide-react'
+import { BookA, BookOpenText, FileText, ListChecks, Lightbulb, Maximize2 } from 'lucide-react'
 import { Modal, pages } from './common'
-import { Flow, Turner, WorkFoot, useFlow, useNarrow } from './flow'
+import { Flow, Paged, Turner, WorkFoot, useFlow, useNarrow } from './flow'
 import { WorkBrief, WorkNav } from './Bench'
 import { Bank, Blank, Choices, Gap, Lines, Pick, Q } from './fields'
 import { partState } from './Marking'
 import { Warmup } from './Warmup'
 import Recorder from './Recorder'
 import useMaterial from './useMaterial'
-import { composePet, petInstructions, petRange } from './petTasks'
+import { composePet, numberOf, petInstructions, petRange } from './petTasks'
 import { levelOf } from '../data/levels'
 
 const letters = 'ABCDEFGH'
@@ -23,8 +23,6 @@ const instructions = {
 const skillArt = { Reading: '📖', Writing: '✍️', Listening: '🎧', Speaking: '🎤', Practice: '🎧' }
 const skills = Object.keys(skillArt).slice(0, 4)
 const words = (text) => text.trim().split(/\s+/).filter(Boolean).length
-// “L7” is question 7 of the paper, “L2_1” question 1 of Part 2.
-const numberOf = (id) => id.split('_')[1] || id.slice(1)
 
 function Figures({ sources, label, zoom, story }) {
   return (
@@ -93,10 +91,11 @@ function compose(props) {
     )
   }
   const [id] = ids
+  const recorder = skill === 'Speaking' && <Recorder {...{ id, attempt, fail, setRecording, saved }} />
   const answer = (
     <div className="answer-sheet" key="answer">
-      {skill === 'Speaking' && <Recorder {...{ id, attempt, fail, setRecording, saved }} />}
-      <Lines rows={skill === 'Writing' ? 8 : 4} className={skill === 'Writing' ? 'essay' : ''} value={answers[id] || ''}
+      {!paper.talks && recorder}
+      <Lines rows={skill === 'Writing' ? 8 : paper.talks ? 2 : 4} className={skill === 'Writing' ? 'essay' : ''} value={answers[id] || ''}
         change={(x) => change(id, x)} disabled={finished} maxLength={4000} lang="en"
         aria-label={skill === 'Writing' ? 'Bài viết' : 'Ghi chú'}
         placeholder={skill === 'Writing' ? 'Write your answer here…' : 'Ghi chú (nếu có)'} />
@@ -104,7 +103,7 @@ function compose(props) {
         {pages ? 'Phần tự luận không chấm tự động.' : 'Giáo viên nhận xét phần này.'}</small>
     </div>
   )
-  if (level === 'PET') return composePet({ ...props, ask, gap, more, field, answer })
+  if (level === 'PET') return composePet({ ...props, ask, gap, more, field, answer, recorder })
   if (part.bonus) return { items: paper.bonus.map(({ prompt, choices }, i) => part.options
     ? ask(i, prompt, choices)
     : <Q key={ids[i]} id={ids[i]} number={i + 1} result={results[ids[i]]}>
@@ -218,6 +217,24 @@ function compose(props) {
     </article>, answer] }
 }
 
+// The words of a loaded paper that its book explains.
+function Dictionary({ words, close }) {
+  return (
+    <Modal wide={words.length > 2} title="Mini-dictionary" close={close}>
+      <Paged className="dictionary" col={24} watch={String(words.length)}
+        style={{ '--words': words.length, '--pairs': Math.ceil(words.length / 2) }}>
+        {words.map(({ word, ipa, forms, pos, meaning, example }) => (
+          <div className="panel pad" key={word} lang="en">
+            <strong>{word}</strong> /{ipa}/<br /><small>{pos}{forms && ' · ' + forms}</small>
+            <p>{meaning}</p>
+            {example && <p>• {example}</p>}
+          </div>
+        ))}
+      </Paged>
+    </Modal>
+  )
+}
+
 function Sheet({ content, script, part, narrow, brief, finished, first, last, back, next, busy, target, side, setSide }) {
   const main = useFlow(), aside = useFlow()
   const text = content.text || (script && <Transcript {...{ script, part, target }} />)
@@ -267,6 +284,7 @@ export default function CollinsPaper(props) {
   const [expanded, setExpanded] = useState(null)
   const [target, setTarget] = useState(null)
   const [warm, setWarm] = useState(false)
+  const [lookup, setLookup] = useState(false)
   const part = parts[index]
   const { ids, skill, num } = part
   const finished = !!attempt.finished
@@ -302,7 +320,7 @@ export default function CollinsPaper(props) {
       <small className="eyebrow">{!narrow && name + ' · '}{range}</small>
       <h2 lang="en">{part.bonus ? (part.options ? 'Listen to the conversations. Are the sentences true or false?'
         : 'Listen to the conversations and answer the questions.')
-        : pet ? petInstructions[type] || 'For each question, choose the correct answer.'
+        : pet ? paper.instructions || petInstructions[type] || 'For each question, choose the correct answer.'
         : unit && skill === 'Speaking' ? (num === 1 ? 'Ask and answer the questions with a partner.' : 'Say what you think and give reasons for your answers.')
         : instructions[type] || 'For each question, choose the correct answer.'}</h2>
       {content.intro && <p lang="en">{content.intro}</p>}
@@ -310,6 +328,7 @@ export default function CollinsPaper(props) {
         {!finished && <button className="soft" onClick={() => setWarm(true)}><Lightbulb size={17} />Khởi động</button>}
         <small>Trang {unit.page}–{unit.page + 1}</small>
       </div>}
+      {paper.words && <button className="soft" onClick={() => setLookup(true)}><BookA size={17} />Mini-dictionary · {paper.words.length} từ</button>}
     </div>
   )
   function turn(at) {
@@ -321,7 +340,7 @@ export default function CollinsPaper(props) {
   return (
     <>
       <WorkNav {...{ groups, index, brief }} move={turn} disabled={busy} />
-      <div className="work-tools">{player?.(() => turn(index + 1))}</div>
+      <div className="work-tools">{player?.(() => turn(index + 1))}{content.tools}</div>
       {!narrow && <WorkBrief watch={[index, finished]} art={skillArt[skill]}>{brief}</WorkBrief>}
       <Sheet key={index} {...{ content, script, part, narrow, brief, finished, busy, target, side, setSide }}
         first={!index} last={index === parts.length - 1} back={() => turn(index - 1)}
@@ -331,12 +350,13 @@ export default function CollinsPaper(props) {
           <div className={'enlarged n' + expanded.sources.length}>
             {expanded.sources.map((src, i) => (
               <figure key={src}><img src={src} alt={'Hình ' + (i + 1)} />
-                <figcaption>{pet || skill === 'Listening' ? letters[i] : i + 1}</figcaption></figure>
+                {expanded.sources.length > 1 && <figcaption>{pet || skill === 'Listening' ? letters[i] : i + 1}</figcaption>}</figure>
             ))}
           </div>
         </Modal>
       )}
       {warm && <Warmup unit={unit} close={() => setWarm(false)} />}
+      {lookup && <Dictionary words={paper.words} close={() => setLookup(false)} />}
     </>
   )
 }

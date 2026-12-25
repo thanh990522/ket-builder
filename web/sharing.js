@@ -1,5 +1,5 @@
-// Practice tests 1–8 are for KET, 9–11 for PET.
-const lastTest = 11
+// The last practice test that comes from a pack file.
+const lastTest = 19
 
 // Only assignment settings go into the fragment. Answers and recordings stay on this device.
 export function homeworkURL(task, base) {

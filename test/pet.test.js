@@ -29,7 +29,7 @@ test('KET and PET keep separate numbers, and every activity knows its level', ()
   for (const [id, { level }] of [...Object.entries(lessons), ...Object.entries(boosters), ...Object.entries(practices)])
     assert.equal(levelOf({ id: Number(id) }), level)
   assert.deepEqual(petLessons.map(([id]) => Number(id)).sort((a, b) => b - a), Array.from({ length: 30 }, (_, i) => -2001 - i))
-  assert.deepEqual([3, 8, 9, 11].map(testName), ['Test 3', 'Test 8', 'PET Test 1', 'PET Test 3'])
+  assert.deepEqual([3, 8, 9, 11, 12, 19].map(testName), ['Test 3', 'Test 8', 'PET Booster Test 1', 'PET Booster Test 3', 'PET Test 1', 'PET Test 8'])
   // Homework has a positive id, so its test decides. An attempt carries the id of its activity.
   assert.equal(levelOf({ id: 240, test: 9 }), 'PET')
   assert.equal(levelOf({ id: 240, test: 8 }), 'KET')
@@ -168,7 +168,7 @@ test('12 PET recordings belong to the Listening parts, with one highlight for ea
   for (const unit of units) assert.equal(!!answers[3000 + unit.page].script, unit.skill === 'Listening')
 })
 
-test('three PET practice tests use each Exam task once and are marked by part', () => {
+test('three PET Booster tests use each Exam task once and are marked by part', () => {
   assert.deepEqual(petTests.map(t => t.test), [9, 10, 11])
   assert.deepEqual(petTests.flatMap(t => t.units.map(u => u.page)).sort((a, b) => a - b), pages)
   const sizes = { Reading: 32, Writing: 2, Listening: 25, Speaking: 3 }

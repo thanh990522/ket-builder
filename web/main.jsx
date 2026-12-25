@@ -251,7 +251,7 @@ function App() {
           {page === 'vocabulary' && (
             <React.Suspense fallback={<p>Đang tải thẻ từ…</p>}><Vocabulary {...shared} refresh={refresh} /></React.Suspense>
           )}
-          {page === 'practice' && <Collins {...shared} save={save} choose={setChoice} />}
+          {page === 'practice' && <Collins {...shared} {...{ save, refresh }} choose={setChoice} />}
           {page === 'homework' && <Homework {...shared} refresh={refresh} choose={setChoice} account={setModal} />}
           {page === 'progress' && <Progress attempts={here.attempts} {...{ stats, level, review }} />}
           {page === 'admin' && state.user.role === 'admin' && <Admin {...shared} {...{ refresh, fail }} />}
@@ -261,7 +261,8 @@ function App() {
         <LearnerDialog state={state} change={changeLearner} close={() => setModal('')} />
       ) : modal && <Auth key={modal} mode={modal} set={setModal} finish={account} name={displayName(state.user)} />}
       {choice && !exam && (
-        <Choose test={choice} close={() => setChoice(null)} start={(id, skill) => start(id, { skill })} review={review} />
+        <Choose test={choice} close={() => setChoice(null)} start={(id, skill) => start(id, { skill })}
+          {...{ review, refresh }} activities={state.activities} />
       )}
       {error && (
         <div role="alert" className="toast">

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { practices } from '../data/practice'
 import { boosters, testParts } from '../data/booster'
+import { packPapers } from '../data/pack'
+import { packs, openPack } from './packs'
 import { api, pages } from './common'
 
 // Only request the answer material in review mode. The classroom server enforces submission.
@@ -22,6 +24,10 @@ export default function useMaterial(attempt, name, enabled) {
       if (name === 'practice') return (await Promise.all(practices[activity].files.map(read))).flat()
       if (name === 'booster') return read(boosters[activity].paper)
       // A PET test is a list of papers, one for each part.
+      if (test > 11) {
+        await openPack(test)
+        return packPapers(packs.get(test), attempt.skill)
+      }
       if (test > 8) return Promise.all(testParts(test, attempt.skill).map(({ unit }) => read(unit.paper)))
       if (name === 'collins') return read('collins/' + test + '/paper.json')
       return read((book.level === 'PET' ? 'pet/' : '') + name + '/' + book.id + '.json')

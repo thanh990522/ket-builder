@@ -178,14 +178,22 @@
 .work-brief > * {
   flex-shrink: 0;
 }
-/* The picture takes only the space that the words leave over. */
-.work-brief > .art {
+/* The picture takes only the space that the words leave over, and none if that is too little. */
+.work-brief > .art-room {
   flex: 0 1 150px;
-  width: 100%;
-  height: 0;
   min-height: 0;
   margin-top: auto;
+  container-type: size;
+}
+.art-room .art {
+  width: 100%;
+  height: 100%;
   object-position: 50% 100%;
+}
+@container (max-height: 47px) {
+  .art-room .art {
+    display: none;
+  }
 }
 .eyebrow {
   color: #00725f;
@@ -529,7 +537,7 @@ ins {
   font-size: 0.8em;
   color: #00725f;
 }
-:is(.q, .notes) .link {
+:is(.q, .notes, .cloze) .link {
   margin-left: 0.4em;
   font-size: 0.85em;
 }
@@ -621,7 +629,7 @@ ins {
   width: 1.9em;
   height: 1.9em;
 }
-.paper p {
+.paper :is(p, strong) {
   color: var(--ink);
   white-space: pre-line;
 }
@@ -656,6 +664,20 @@ ins {
 }
 .person strong {
   display: block;
+}
+.person > .q-body:has(> img) {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr);
+  gap: 0.2em 0.8em;
+  align-items: start;
+}
+.person img {
+  grid-row: span 2;
+  width: 100%;
+  border-radius: 10px;
+}
+.person img ~ .pick {
+  margin: 0;
 }
 .sentences p {
   display: flex;
@@ -815,6 +837,18 @@ ins {
   color: inherit;
   margin-top: 0.2em;
 }
+.prompts i {
+  color: #00725f;
+  font-style: normal;
+  font-weight: 500;
+}
+.prompts h2 {
+  margin-top: 0.8em;
+  break-after: avoid;
+}
+.prompts ul + h3 {
+  margin-top: 0.6em;
+}
 .phrases {
   display: flex;
   flex-wrap: wrap;
@@ -850,7 +884,16 @@ ins {
   height: min(40cqh, 270px);
   object-fit: cover;
 }
-.photos :is(b, svg) {
+/* The two photos of a loaded test, whole and side by side */
+.pair img {
+  height: auto;
+}
+.pair figcaption {
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.photos :is(b, svg),
+.shot svg {
   position: absolute;
   bottom: 6px;
   padding: 2px 9px;
@@ -861,7 +904,8 @@ ins {
 .photos b {
   left: 6px;
 }
-.photos svg {
+.photos svg,
+.shot svg {
   right: 6px;
   width: 28px;
   height: 26px;
@@ -871,6 +915,63 @@ ins {
   font-size: 11px;
   line-height: 1.4;
   color: var(--muted);
+}
+/* One picture: the sheet of a discussion, or the photo of a text */
+.shot {
+  margin-bottom: 0.6em;
+}
+.shot button {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+}
+.shot img {
+  width: 100%;
+  max-height: 58cqh;
+  object-fit: contain;
+}
+.cloze .shot button {
+  width: auto;
+}
+.cloze .shot img {
+  width: auto;
+  max-width: 100%;
+  max-height: 32cqh;
+}
+/* A conversation of the Speaking test. The coloured turns belong to the learner. */
+.talk p {
+  margin-bottom: 0.5em;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.talk .turn {
+  padding: 0.3em 0.8em;
+  border-radius: 10px;
+  background: #eafaf3;
+  box-decoration-break: clone;
+}
+.talk svg {
+  margin-right: 0.3em;
+}
+/* The words that a paper explains: as high as they need, one or two beside each other */
+.shade > .modal:has(> .dictionary) {
+  height: auto;
+}
+.dictionary {
+  flex: 0 1 calc(var(--words) * 10.5em);
+}
+.wide > .dictionary {
+  flex-basis: calc(var(--pairs) * 10.5em);
+}
+.dictionary .panel {
+  margin-bottom: 0.6em;
+  line-height: 1.45;
+}
+.dictionary p {
+  color: var(--ink);
 }
 .discuss {
   display: grid;
@@ -976,6 +1077,14 @@ ins {
   .split .notes > div:not(.bank),
   .split .pictured .choices {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .split .person > .q-body:has(> img) {
+    display: block;
+  }
+  .split .person img {
+    float: left;
+    width: 3.8em;
+    margin: 0.25em 0.7em 0.2em 0;
   }
 }
 .figures {
@@ -1122,11 +1231,13 @@ ins {
   flex: 1 1 220px;
   height: 38px;
 }
-.recorder label {
+.recorder label,
+.upload {
   position: relative;
   overflow: hidden;
 }
-.recorder input {
+.recorder input,
+.upload input {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -1771,6 +1882,11 @@ ins {
   }
   .quick-check .soft {
     margin-inline: auto;
+  }
+}
+@media (max-width: 860px) {
+  .wide > .dictionary {
+    flex-basis: calc(var(--words) * 10.5em);
   }
 }
 /* On their side the title and the choice of part share one row. */

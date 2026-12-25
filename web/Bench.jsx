@@ -46,5 +46,5 @@ export function WorkNav({ groups, index, move, disabled, lead, brief }) {
 
 export function WorkBrief({ children, watch = [], art }) {
   const node = useFit(watch, 12, 17)
-  return <aside className="work-brief" ref={node}>{children}<Art of={art} /></aside>
+  return <aside className="work-brief" ref={node}>{children}<div className="art-room"><Art of={art} /></div></aside>
 }

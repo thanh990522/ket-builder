@@ -165,10 +165,10 @@ export function Turner({ flow, children }) {
 }
 
 // A list that fills the space it is given and turns its own pages.
-export function Paged({ children, col = 29, watch = '', className = '' }) {
+export function Paged({ children, col = 29, watch = '', className = '', style }) {
   const flow = useFlow()
   return (
-    <div className={'paged ' + className}>
+    <div className={'paged ' + className} style={style}>
       <Flow flow={flow} refit={watch} sizes={[16, 15, 14]} style={{ '--col': col + 'em' }}>{children}</Flow>
       <Turner flow={flow} />
     </div>

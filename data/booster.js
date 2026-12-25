@@ -172,18 +172,33 @@ export function boosterParts(unit) {
   return parts
 }
 
-// A full PET practice test is made of the Exam tasks: the first, second or third worksheet of every part.
+// A Booster test of PET is made of the Exam tasks: the first, second or third worksheet of every part.
 // Its questions keep the numbers of their part, as the recordings do: L2_1 is question 1 of Listening Part 2.
 export const petTests = [1, 2, 3].map(n => ({
-  id: -5000 - n, test: 8 + n, title: 'PET Practice Test ' + n,
+  id: -5000 - n, test: 8 + n, title: 'PET Booster Test ' + n,
   units: Array.from({ length: 15 }, (_, group) => boosters[-3012 - 6 * group - 2 * (n - 1)]),
 }))
-export function testParts(test, skill = 'all') {
-  return petTests[test - 9].units.filter(unit => skill === 'all' || unit.skill === skill).map(unit => {
+function boosterTest({ units }) {
+  return units.map(unit => {
     const part = petPart(unit)
     const { ids, manual, num } = part
     return { ...part, unit, ids: manual ? ids : ids.map(id => id[0] + num + '_' + id.slice(1)) }
   })
+}
+// A practice test from a pack file (pack.js) counts through its papers, R1–R32 and L1–L25.
+// The book gives each of its tests eight tracks, four of them for Listening.
+function packTest(number) {
+  const next = { R: 1, L: 1 }
+  return Object.entries({ Reading: 6, Writing: 2, Listening: 4, Speaking: 3 }).flatMap(([skill, count]) =>
+    sequence(skill[0], count).map((name, i) => {
+      const heard = skill === 'Listening'
+      const part = petPart({ skill, num: i + 1, track: heard ? 8 * number - 7 + i : null, audio: heard ? name + '.mp3' : null })
+      return part.manual ? part : { ...part, ids: part.ids.map(() => skill[0] + next[skill[0]]++) }
+    }))
+}
+export function testParts(test, skill = 'all') {
+  const parts = test > 11 ? packTest(test - 11) : boosterTest(petTests[test - 9])
+  return parts.filter(part => skill === 'all' || part.skill === skill)
 }
 export function gradeTest(test, skill, answers, keys) {
   return Object.fromEntries(testParts(test, skill).flatMap(({ unit, ids, manual }) => {
@@ -210,9 +225,10 @@ export function gradeBooster({ keys }, answers) {
 }
 
 // Reuse the current marking rules for reviews and totals, including submissions
-// made before a spelling or time variant was added. Leave stored attempts intact.
+// made before a spelling or time variant was added or a pack was corrected.
+// Leave stored attempts intact.
 export function boosterScore(attempt, evaluate) {
-  if (!attempt.finished || !['booster', 'practice'].includes(attempt.kind)) return {}
+  if (!attempt.finished || !(['booster', 'practice'].includes(attempt.kind) || attempt.test > 8)) return {}
   const results = Object.values(attempt.result || evaluate(attempt))
   return { correct: results.filter(entry => entry.ok).length, total: results.length }
 }
