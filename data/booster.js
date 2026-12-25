@@ -1,51 +1,53 @@
+import pet from './pet/units.json' with { type: 'json' }
+
 // Each two-page worksheet keeps its printed starting page as a stable reference.
 // The classroom uses negative ids to avoid collisions with teacher-created activities.
-function topic(title, vi, vocabulary, ...pages) {
-  return { title, vi, words: vocabulary.split('|').map(pair => pair.split('=')), pages }
+function topic(art, title, vi, vocabulary, ...pages) {
+  return { level: 'KET', art, title, vi, words: vocabulary.split('|').map(pair => pair.split('=')), pages }
 }
 
-export const topics = [
-  topic('Daily life', 'Sinh hoạt hằng ngày',
+const ket = [
+  topic('⏰', 'Daily life', 'Sinh hoạt hằng ngày',
     'get up=thức dậy|appointment=cuộc hẹn|pick up=đón ai đó|receipt=hóa đơn', 12, 36, 86),
-  topic('Places & buildings', 'Địa điểm và công trình',
+  topic('🏛️', 'Places & buildings', 'Địa điểm và công trình',
     'changing room=phòng thay đồ|lift=thang máy|stairs=cầu thang bộ|nearby=ở gần', 14, 88),
-  topic('Services', 'Dịch vụ và lịch hẹn',
+  topic('🛎️', 'Services', 'Dịch vụ và lịch hẹn',
     'cash desk=quầy thu ngân|post office=bưu điện|book a place=đặt chỗ|opening hours=giờ mở cửa', 16, 54, 64),
-  topic('The natural world', 'Thế giới tự nhiên',
+  topic('🌳', 'The natural world', 'Thế giới tự nhiên',
     'wildlife=động vật hoang dã|lake=hồ|forest=rừng|insect=côn trùng', 18),
-  topic('Education & study', 'Trường học và học tập',
+  topic('🎒', 'Education & study', 'Trường học và học tập',
     'subject=môn học|equipment=thiết bị|borrow=mượn|field trip=chuyến đi thực tế', 20, 58, 76),
-  topic('Travel & holidays', 'Du lịch và kỳ nghỉ',
+  topic('✈️', 'Travel & holidays', 'Du lịch và kỳ nghỉ',
     'journey=hành trình|roundabout=vòng xuyến|abroad=ở nước ngoài|flight=chuyến bay', 22, 40, 70, 94),
-  topic('Social interaction', 'Giao tiếp và kết bạn',
+  topic('💬', 'Social interaction', 'Giao tiếp và kết bạn',
     'invite=mời|keep in touch=giữ liên lạc|lend=cho mượn|agree=đồng ý', 24, 38),
-  topic('Feelings & experiences', 'Cảm xúc và trải nghiệm',
+  topic('😊', 'Feelings & experiences', 'Cảm xúc và trải nghiệm',
     'excited=hào hứng|afraid=sợ|take care of=chăm sóc|experience=trải nghiệm', 26),
-  topic('Hobbies & leisure', 'Sở thích và thời gian rảnh',
+  topic('🎸', 'Hobbies & leisure', 'Sở thích và thời gian rảnh',
     'musical instrument=nhạc cụ|join a club=tham gia câu lạc bộ|practise=luyện tập|bake=nướng bánh', 28, 66, 90),
-  topic('Sports & games', 'Thể thao và trò chơi',
+  topic('⚽', 'Sports & games', 'Thể thao và trò chơi',
     'racket=vợt|score=ghi điểm|team=đội|competition=cuộc thi', 30, 82, 92),
-  topic('Entertainment & media', 'Giải trí và truyền thông',
+  topic('🎬', 'Entertainment & media', 'Giải trí và truyền thông',
     'stage=sân khấu|audience=khán giả|exhibition=triển lãm|ticket office=quầy vé', 32, 46, 74),
-  topic('Transport', 'Phương tiện đi lại',
+  topic('🚌', 'Transport', 'Phương tiện đi lại',
     'passenger=hành khách|traffic=giao thông|station=nhà ga|return ticket=vé khứ hồi', 34),
-  topic('Health & exercise', 'Sức khỏe và vận động',
+  topic('💪', 'Health & exercise', 'Sức khỏe và vận động',
     'go running=chạy bộ|keep fit=giữ gìn sức khỏe|medical centre=trung tâm y tế|advice=lời khuyên', 42, 62),
-  topic('Personal identification', 'Thông tin cá nhân và gia đình',
+  topic('🪪', 'Personal identification', 'Thông tin cá nhân và gia đình',
     'surname=họ|relative=họ hàng, người thân|cousin=anh chị em họ|wedding=đám cưới', 44, 84),
-  topic('Food & drink', 'Đồ ăn và thức uống',
+  topic('🍕', 'Food & drink', 'Đồ ăn và thức uống',
     'order=gọi món|waitress=nữ phục vụ|meal=bữa ăn|bring=mang đến', 48, 78),
-  topic('Clothes', 'Quần áo và phụ kiện',
+  topic('👕', 'Clothes', 'Quần áo và phụ kiện',
     'scarf=khăn quàng|trainers=giày thể thao|try on=thử đồ|size=kích cỡ', 50),
-  topic('The weather', 'Thời tiết',
+  topic('⛅', 'The weather', 'Thời tiết',
     'storm=cơn bão, giông|fog=sương mù|cloudy=nhiều mây|get wet=bị ướt', 52),
-  topic('Shopping', 'Mua sắm và giá cả',
+  topic('🛍️', 'Shopping', 'Mua sắm và giá cả',
     'price=giá tiền|cheap=rẻ|spend=chi tiêu|shop assistant=nhân viên bán hàng', 56, 80),
-  topic('Making plans', 'Lập kế hoạch',
+  topic('📅', 'Making plans', 'Lập kế hoạch',
     'rent=thuê|available=còn trống|in advance=từ trước, sớm hơn|diary=sổ ghi lịch', 60),
-  topic('Social media & technology', 'Mạng xã hội và công nghệ',
+  topic('📱', 'Social media & technology', 'Mạng xã hội và công nghệ',
     'download=tải xuống|laptop=máy tính xách tay|memory=bộ nhớ|website=trang web', 68),
-  topic('House & home', 'Nhà ở và đồ dùng',
+  topic('🏠', 'House & home', 'Nhà ở và đồ dùng',
     'shelf=kệ|furniture=đồ nội thất|curtains=rèm cửa|cupboard=tủ đựng đồ', 72),
 ]
 
@@ -95,40 +97,101 @@ const warmups = {
   94: ['Kỳ nghỉ yêu thích', 'I prefer camping ___ staying in a hotel.', '*to|than', 'Nêu sở thích với prefer A to B, sau đó nói vì sao em chọn A.'],
 }
 
+// PET has 15 parts with three worksheets each, on pages 12–100 of its own book.
+export const topics = [...ket, ...pet.topics.map(topic => ({ level: 'PET', ...topic }))]
+
 export const boosters = {}
 for (const topic of topics) {
+  const { level } = topic
   for (const page of topic.pages) {
     const group = Math.floor((page - 12) / 6)
-    const skill = group < 5 ? 'Reading' : group < 7 ? 'Writing' : group < 12 ? 'Listening' : 'Speaking'
-    const num = group < 7 ? group + 1 : group < 12 ? group - 6 : group - 11
+    // The number of parts in each skill, in the order of the book.
+    const parts = level === 'PET' ? [6, 2, 4, 3] : [5, 2, 5, 2]
+    let num = group + 1, at = 0
+    while (num > parts[at]) num -= parts[at++]
+    const skill = ['Reading', 'Writing', 'Listening', 'Speaking'][at]
+    if (level === 'PET') {
+      const { name, warmup: [prompt, choices, tip] } = pet.units[page]
+      const track = skill === 'Listening' ? (page - 58) / 2 : null
+      const id = -3000 - page
+      boosters[id] = {
+        id, level, page, skill, num, track, name, topic, group,
+        title: topic.title + ' · ' + skill + ' ' + num,
+        warmup: { prompt, choices, tip },
+        paper: 'pet/booster/' + page + '.json',
+        audio: track && 'pet/audio/' + page + '.mp3',
+      }
+      continue
+    }
+    if (skill === 'Writing') num += 5
     const track = skill === 'Listening' ? (page - 48) / 2 : page === 22 ? 1 : page === 26 ? 2 : null
     const [name, prompt, options, tip] = warmups[page]
     boosters[-page] = {
-      id: -page, page, skill, num, track, name, topic, group,
+      id: -page, level, page, skill, num, track, name, topic, group,
       title: topic.title + ' · ' + skill + ' ' + num,
       warmup: { prompt, choices: options.split('|'), tip },
+      paper: 'booster/' + page + '/paper.json',
+      audio: track && 'booster/audio/' + track + '.mp3',
     }
   }
 }
 
+const sequence = (letter, count) => Array.from({ length: count }, (_, i) => letter + (i + 1))
+
+// The parts of B1 Preliminary: how many questions, and the letters to choose from.
+const petParts = {
+  Reading: [[5, 'ABC'], [5, 'ABCDEFGH'], [5, 'ABCD'], [5, 'ABCDEFGH'], [6, 'ABCD'], [6]],
+  Listening: [[7, 'ABC'], [6, 'ABC'], [6], [6, 'ABC']],
+}
+function petPart({ skill, num, track, audio }) {
+  const [count, options] = petParts[skill]?.[num - 1] || []
+  return {
+    skill, num, track, audio, options: options ? [...options] : null, manual: !count,
+    ids: count ? sequence(skill[0], count) : [skill[0] + num],
+  }
+}
+
 export function boosterParts(unit) {
-  const { skill, num, track } = unit
+  if (unit.level === 'PET') return [petPart(unit)]
+  const { skill, num, track, audio } = unit
   const count = skill === 'Reading' ? [6, 7, 5, 6, 6][num - 1] : skill === 'Listening' ? 5 : 1
   const first = skill === 'Speaking' ? num : skill === 'Writing' ? 25 + num : 1
   const manual = skill === 'Writing' || skill === 'Speaking'
   const options = manual || (skill === 'Reading' && num === 5) || (skill === 'Listening' && num === 2)
     ? null : [...(skill === 'Listening' && num === 5 ? 'ABCDEFGH' : 'ABC')]
   const parts = [{
-    skill, num, options, manual, track: skill === 'Listening' ? track : null,
+    skill, num, options, manual, track: skill === 'Listening' ? track : null, audio,
     ids: Array.from({ length: count }, (_, i) => skill[0] + (first + i)),
   }]
   if (track && skill === 'Reading') {
     parts.push({
-      skill: 'Listening', num: 'Bonus', track, bonus: true, options: track === 1 ? ['A', 'B'] : null,
-      ids: Array.from({ length: 8 }, (_, i) => 'L' + (i + 1)),
+      skill: 'Listening', num: 'Bonus', track, audio, bonus: true, options: track === 1 ? ['A', 'B'] : null,
+      ids: sequence('L', 8),
     })
   }
   return parts
+}
+
+// A full PET practice test is made of the Exam tasks: the first, second or third worksheet of every part.
+// Its questions keep the numbers of their part, as the recordings do: L2_1 is question 1 of Listening Part 2.
+export const petTests = [1, 2, 3].map(n => ({
+  id: -5000 - n, test: 8 + n, title: 'PET Practice Test ' + n,
+  units: Array.from({ length: 15 }, (_, group) => boosters[-3012 - 6 * group - 2 * (n - 1)]),
+}))
+export function testParts(test, skill = 'all') {
+  return petTests[test - 9].units.filter(unit => skill === 'all' || unit.skill === skill).map(unit => {
+    const part = petPart(unit)
+    const { ids, manual, num } = part
+    return { ...part, unit, ids: manual ? ids : ids.map(id => id[0] + num + '_' + id.slice(1)) }
+  })
+}
+export function gradeTest(test, skill, answers, keys) {
+  return Object.fromEntries(testParts(test, skill).flatMap(({ unit, ids, manual }) => {
+    if (manual) return []
+    const given = Object.fromEntries(ids.map(id => [id[0] + id.split('_')[1], answers[id]]))
+    const results = gradeBooster(keys[-unit.id], given)
+    return ids.map(id => [id, results[id[0] + id.split('_')[1]]])
+  }))
 }
 
 export function normalizeBoosterAnswer(text) {

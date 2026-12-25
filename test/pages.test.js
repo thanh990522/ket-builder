@@ -16,9 +16,11 @@ test('Pages shares settings only, including UTF-8 titles and UTC deadlines', () 
   assert.equal(parseHomework('#lesson'), null)
   const noDeadline = { ...task, deadline: null }
   assert.deepEqual(parseHomework(new URL(homeworkURL(noDeadline, base)).hash), noDeadline)
+  const pet = { ...task, test: 11, skill: 'all' }
+  assert.deepEqual(parseHomework(new URL(homeworkURL(pet, base)).hash), pet)
 })
 test('Pages rejects invalid assignment links before saving or starting a timer', () => {
-  for (const invalid of [{test:9},{test:0},{skill:'invalid'},{minutes:0},{minutes:241},{minutes:1.1},
+  for (const invalid of [{test:12},{test:0},{skill:'invalid'},{minutes:0},{minutes:241},{minutes:1.1},
     {title:'    '},{title:'A'.repeat(121)},{deadline:-1},{deadline:'invalid'},{id:'__proto__'}]) {
     const url = new URL(homeworkURL({ ...task,...invalid },base))
     assert.throws(() => parseHomework(url.hash), /không hợp lệ/)

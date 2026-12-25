@@ -2,14 +2,17 @@ import React, { useState } from 'react'
 import { CircleCheck, FolderOpen, LockKeyhole, Play } from 'lucide-react'
 import { closed, date, Modal, Empty } from './common'
 import { Head, Filter } from './Shell'
+import { useNarrow } from './flow'
 import { Art } from './art'
-import decks from '../data/decks.json'
+import { deckOf } from './decks'
 
 const statuses = ['Tất cả', 'Chưa học', 'Đang học', 'Hoàn thành']
-export default function Grammar({ state, review, start }) {
+export default function Grammar({ state, level, review, start }) {
   const [filter, setFilter] = useState(0)
   const [view, setView] = useState()
   const [listing, setListing] = useState(false)
+  const [chosen, setHalf] = useState()
+  const narrow = useNarrow()
   const all = state.activities.filter((a) => a.kind === 'lesson')
   const submitted = new Set(state.attempts.filter(a => a.finished).map(a => a.activity))
   const lessons = all
@@ -22,16 +25,22 @@ export default function Grammar({ state, review, start }) {
         recent,
         status: recent ? (recent.finished ? 3 : 2) : 1,
         locked: closed(a, state.now),
+        deck: deckOf({ level, id: a.lesson }),
       }
     })
   const extras = all.filter((a) => !a.lesson)
   const visible = lessons.filter((a) => !filter || filter === a.status)
   const completed = lessons.filter(a => submitted.has(a.id)).length
+  // On a phone thirty lessons take two screens. The first one shown has the lesson to go on with.
+  const half = narrow && lessons.length > 18 && lessons.length / 2
+  const next = lessons.findIndex(a => a.status === 2) + 1 || lessons.findIndex(a => a.status === 1) + 1
+  const second = chosen ?? next > half
+  const shown = half ? visible.filter(a => a.lesson > half === second) : visible
   return (
     <>
-      <Head title="English Grammar for KET" meta={[
+      <Head title={'English Grammar for ' + level} meta={[
         lessons.length + ' bài học',
-        lessons.reduce((n, a) => n + decks[a.lesson].slides.length, 0) + ' slide',
+        lessons.reduce((n, a) => n + a.deck.slides.length, 0) + ' slide',
         lessons.reduce((n, a) => n + a.exercises, 0) + ' bài tập',
         completed > 0 && 'Đã xong ' + completed,
       ].filter(Boolean)}>
@@ -39,12 +48,16 @@ export default function Grammar({ state, review, start }) {
           <FolderOpen size={17} /><span>Tài liệu ({extras.length})</span></button>}
         <Filter label="Trạng thái" value={filter} change={(x) => setFilter(Number(x))} options={statuses.map((x, i) => [i, x])} />
       </Head>
-      {!visible.length ? <Empty>Chưa có bài học ở trạng thái này.</Empty> : (
-        <ol className="tiles lessons" aria-label="Danh sách bài học">
-          {visible.map((a) => {
+      {half && <div className="switch">{[false, true].map(x => (
+        <button key={x} aria-pressed={second === x} onClick={() => setHalf(x)}>
+          Lesson {x ? half + 1 + '–' + 2 * half : '1–' + half}</button>
+      ))}</div>}
+      {!shown.length ? <Empty>Chưa có bài học ở trạng thái này.</Empty> : (
+        <ol className={'tiles lessons' + (half ? ' half' : lessons.length > 18 ? ' many' : '')} aria-label="Danh sách bài học">
+          {shown.map((a) => {
             const done = a.status === 3
             const locked = !!a.locked && !done
-            const deck = decks[a.lesson]
+            const { deck } = a
             return (
               <li key={a.id}>
                 <button className={'tile s' + a.status} disabled={locked}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link2, Copy, Check } from 'lucide-react'
+import { testName } from '../data/levels'
 import { Modal, api, skills, date } from './common'
 import { homeworkURL } from './sharing'
 
@@ -15,7 +16,7 @@ export default function ShareHomework({ tasks, refresh, close, existing }) {
     const { title, test, skill, minutes, deadline } = Object.fromEntries(new FormData(event.target))
     try {
       const newTask = await api('homework', {
-        title: title.trim() || 'Practice Test ' + test + ' · ' + skills[skill],
+        title: title.trim() || (test > 8 ? '' : 'Practice ') + testName(test) + ' · ' + skills[skill],
         test: +test, skill, minutes: +minutes,
         deadline: deadline ? Date.parse(deadline + ':00+07:00') : null,
       })
@@ -42,7 +43,7 @@ export default function ShareHomework({ tasks, refresh, close, existing }) {
       {task ? (
         <div className="stack">
           <strong>{task.title}</strong>
-          <p>Test {task.test} · {skills[task.skill]} · {task.minutes} phút
+          <p>{testName(task.test)} · {skills[task.skill]} · {task.minutes} phút
             {task.deadline && ' · Hạn ' + date(task.deadline)}</p>
           <label>Liên kết bài tập
             <input readOnly value={link} onFocus={e => e.target.select()} />

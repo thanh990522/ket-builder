@@ -1,11 +1,22 @@
 import React, { useState } from 'react'
 import { ArrowRight, Bookmark, Check, LockKeyhole, Timer } from 'lucide-react'
+import { levelOf, testName } from '../data/levels'
 import { pages, date, score, skills, icons, Empty, Modal, doneSkills, closed } from './common'
 import { examSkills } from './learning'
 import { Head, Filter } from './Shell'
+import { Art } from './art'
 
 const statuses = ['Tất cả', 'Chưa làm', 'Đang làm', 'Hoàn thành']
-export default function Collins({ state, choose, save, review }) {
+const headings = {
+  KET: ['A2 Key for Schools', 'Collins English for Exams', '8 đề thi', '4 kỹ năng', 'Không giới hạn thời gian'],
+  PET: ['B1 Preliminary', 'Ghép từ các bài Exam task', '3 đề thi', '4 kỹ năng', 'Không giới hạn thời gian'],
+}
+const sizes = {
+  KET: { all: '4 kỹ năng', Reading: '30 câu', Writing: '2 bài viết', Listening: '25 câu', Speaking: '2 phần' },
+  PET: { all: '4 kỹ năng', Reading: '32 câu', Writing: '2 bài viết', Listening: '25 câu', Speaking: '4 phần' },
+}
+
+export default function Collins({ state, level, choose, save, review }) {
   const [filter, setFilter] = useState(0)
   const [saved, setSaved] = useState(false)
   const tests = state.activities
@@ -21,10 +32,11 @@ export default function Collins({ state, choose, save, review }) {
         saved: state.saved.includes(a.id),
       }
     })
+  const [title, ...meta] = headings[level]
   const list = tests.filter((t) => (!saved || t.saved) && (!filter || t.status === filter))
   return (
     <>
-      <Head title="A2 Key for Schools" meta={['Collins English for Exams', '8 đề thi', '4 kỹ năng', 'Không giới hạn thời gian']}>
+      <Head title={title} meta={meta}>
         <button className={'soft' + (saved ? ' on' : '')} aria-pressed={saved} onClick={() => setSaved(!saved)}>
           <Bookmark size={17} fill={saved ? 'currentColor' : 'none'} /><span>Đã lưu</span></button>
         <Filter label="Trạng thái" value={filter} change={(x) => setFilter(Number(x))} options={statuses.map((x, i) => [i, x])} />
@@ -32,7 +44,7 @@ export default function Collins({ state, choose, save, review }) {
       {!list.length ? (
         <Empty>{saved ? 'Chưa có đề đã lưu phù hợp. Dùng biểu tượng đánh dấu trên mỗi đề để lưu.' : 'Chưa có đề ở trạng thái này.'}</Empty>
       ) : (
-        <div className="tiles tests">
+        <div className={'tiles tests' + (level === 'PET' ? ' few' : '')}>
           {list.map((t) => {
             const locked = closed(t, state.now)
             const last = t.history.find((a) => a.finished)
@@ -40,16 +52,17 @@ export default function Collins({ state, choose, save, review }) {
               <article className={'tile test color' + t.test} key={t.id}>
                 <button className="cover" disabled={!!locked && !last} aria-label={t.title}
                   onClick={() => (locked ? review(last.id) : choose(t))} />
-                <i className="object" style={{
+                {t.test > 8 ? <Art of={['🧭', '🚀', '🏆'][t.test - 9]} /> : <i className="object" style={{
                   backgroundPosition: (((t.test - 1) % 4) * 100) / 3 + '% ' + (t.test > 4 ? 100 : 0) + '%',
-                }} />
+                }} />}
                 <strong>{t.title}</strong>
                 <span className="test-skills">
                   {examSkills.map((skill) => {
                     const Icon = icons[skill]
                     return <span key={skill} className={t.done.has(skill) ? 'done' : ''}
                       title={skill + (t.done.has(skill) ? ' · Đã nộp' : '')}>
-                      {t.done.has(skill) ? <Check size={14} /> : <Icon size={14} />}<small>{skill}</small></span>
+                      {t.done.has(skill) ? <Check size={14} /> : <Icon size={14} />}<small>{skill}</small>
+                      {level === 'PET' && <em>{sizes.PET[skill]}</em>}</span>
                   })}
                 </span>
                 {t.deadline && <small>Hạn nộp {date(t.deadline)}</small>}
@@ -83,7 +96,7 @@ export function Choose({ test, close, start, review }) {
       {hw ? (
         <div className="stack">
           <p>
-            Practice Test {test.test} · {skills[skill]}
+            {testName(test.test)} · {skills[skill]}
           </p>
           <p>
             <Timer size={18} /> {test.minutes} phút · Tự nộp khi hết giờ hoặc đến hạn.{' '}
@@ -108,13 +121,7 @@ export function Choose({ test, close, start, review }) {
                       ? last.finished
                         ? score(last)
                         : 'Đang làm'
-                      : {
-                          all: '4 kỹ năng',
-                          Reading: '30 câu',
-                          Writing: '2 bài viết',
-                          Listening: '25 câu',
-                          Speaking: '2 phần',
-                        }[id]}
+                      : sizes[levelOf(test)][id]}
                   </small>
                 </button>
               )

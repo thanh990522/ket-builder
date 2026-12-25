@@ -4,11 +4,17 @@ import { learnerName } from '../data/learner.js'
 import { boosters } from '../data/booster.js'
 import { lessons } from '../data/grammar.js'
 import { practiceId } from '../data/practice.js'
+import { levelOf } from '../data/levels.js'
 import { learningProgress } from '../web/learning.js'
 import { changeLearner, learnerList, learningKey } from '../web/progress.js'
 
-const grammar = Object.values(lessons).map(({ id }) => ({ kind: 'lesson', id: 100 + id, lesson: id }))
-const units = Object.values(boosters).map(({ id }) => ({ kind: 'booster', id }))
+const every = [
+  ...Object.entries(lessons).map(([id, { id: lesson }]) => ({ kind: 'lesson', id: Number(id), lesson })),
+  ...Object.values(boosters).map(({ id }) => ({ kind: 'booster', id })),
+]
+const course = every.filter(a => levelOf(a) === 'KET')
+const grammar = course.filter(a => a.kind === 'lesson')
+const units = course.filter(a => a.kind === 'booster')
 const tests = Array.from({ length: 8 }, (_, i) => ({ kind: 'test', id: i + 1 }))
 const activities = [...grammar, ...units, ...tests, { kind: 'lesson', id: 119 }]
 const submitted = activity => ({ activity, finished: 10 })
@@ -68,4 +74,16 @@ test('tests, assigned homework and accuracy stay separate from course completion
   assert.deepEqual(stats.accuracy, { count: 7, total: 10, percent: 70 })
   assert.equal(stats.overall.count, 0)
   assert.equal(stats.inProgress, 0)
+})
+
+test('PET progress counts its own 30 lessons, 45 worksheets, 3 tests and words', () => {
+  const pet = every.filter(a => levelOf(a) === 'PET')
+  const activities = [...pet, ...[9, 10, 11].map(test => ({ kind: 'test', id: -4992 - test, test }))]
+  const empty = learningProgress([], activities, 1, 0, 'PET')
+  assert.deepEqual([empty.overall.total, empty.grammar.total, empty.booster.total], [75, 30, 45])
+  assert.deepEqual([empty.tests.total, empty.words.total], [3, 1959])
+  const trials = pet.flatMap(a => [submitted(a.id), ...(a.kind === 'booster' ? [submitted(practiceId(-a.id))] : [])])
+  const full = learningProgress([...trials, { ...submitted(-5002), kind: 'test', skill: 'all' }], activities, 1, 1959, 'PET')
+  assert.equal(full.overall.percent, 100)
+  assert.deepEqual([full.tests.count, full.words.percent], [1, 100])
 })

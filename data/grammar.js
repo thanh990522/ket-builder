@@ -1,17 +1,21 @@
+import pet from './pet/grammar.json' with { type: 'json' }
+
 // Page numbers refer to the PDF. A number instead of a key means the teacher reviews the response.
 const mc = 'ABCD'
 const lessons = {}
-function lesson(id, title, theory, keyPages, exercises) {
+function lesson(id, title, theory, keyPages, exercises, level = 'KET') {
   const keys = {}
   const parts = exercises.map(([start, end, answers, options], i) => {
     const values =
       typeof answers === 'number'
         ? Array(answers).fill(null)
-        : answers.includes('|')
-          ? answers.split('|')
-          : options
-            ? [...answers]
-            : answers.split(' ')
+        : Array.isArray(answers)
+          ? answers
+          : answers.includes('|')
+            ? answers.split('|')
+            : options
+              ? [...answers]
+              : answers.split(' ')
     values.forEach((value, j) => {
       keys['G' + (i + 1) + '_' + (j + 1)] = value
     })
@@ -25,7 +29,10 @@ function lesson(id, title, theory, keyPages, exercises) {
       size: values[0] && !options ? Math.max(...values.join('/').split(/\/|, /).map((x) => x.length)) : undefined,
     }
   })
-  lessons[id + 100] = { id, title, keys, book: { id, volume: id > 9 ? 2 : 1, theory, keyPages, parts } }
+  const volume = level === 'PET' ? 3 : id > 9 ? 2 : 1
+  lessons[level === 'PET' ? -2000 - id : id + 100] = {
+    id, level, title, keys, book: { id, level, volume, theory, keyPages, parts },
+  }
 }
 lesson(10, 'Subject–Verb Agreement', 3, 2, [
   [6, 6, "is|were|does, work|is wearing|like|enjoys|was|have gone/went/have been|are|hasn’t finished"],
@@ -814,3 +821,8 @@ lesson(9, 'Tenses', 221, 5, [
   [259, 260, 15],
   [260, 261, 15],
 ])
+
+// B1 Preliminary. The questions were written for this site and follow the units of Cambridge Grammar for PET.
+for (const { id, title, page, exercises } of Object.values(pet)) {
+  lesson(id, title, page, 0, exercises.map((keys) => [page, page, keys]), 'PET')
+}

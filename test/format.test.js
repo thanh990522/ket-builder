@@ -3,14 +3,16 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { lessons, evaluateLesson } from '../data/grammar.js'
 import { grade, solutions } from '../data/keys.js'
+import { topics } from '../data/booster.js'
 import {
   choicesIn, controlCount, joinAnswer, pieces, setLine, setPart, shown, solutionLines, splitAnswer, splitLines, starters,
 } from '../web/answers.js'
 
 const json = (path) => JSON.parse(readFileSync('data/' + path))
 const tests = [1, 2, 3, 4, 5, 6, 7, 8]
-const papers = ['lessons', 'solutions', 'practice', 'collins', 'booster'].flatMap((dir) =>
+const papers = ['lessons', 'solutions', 'practice', 'collins', 'booster', 'pet/lessons', 'pet/practice', 'pet/booster'].flatMap((dir) =>
   readdirSync('data/' + dir, { recursive: true }).filter((f) => /\d+(\/paper)?\.json$/.test(f)).map((f) => dir + '/' + f))
+const folder = ({ level }) => (level === 'PET' ? 'pet/' : '')
 
 // Calls visit(text, place) for every string of a JSON document.
 function walk(value, visit, place) {
@@ -28,6 +30,11 @@ test('every picture on the site is stored once, and none is left over', () => {
     }
   }
   for (const { cards } of [...json('vocabulary.json'), ...json('pet/vocabulary.json')]) for (const { art } of cards) if (art) used.add(art)
+  for (const { art } of topics) used.add(art)
+  // The pictures of the PET Listening and Speaking tasks. A time, a price, a day and a sign are drawn by the page.
+  for (const page of [60, 62, 64]) for (const { pictures } of json(`pet/booster/${page}.json`).items)
+    for (const symbol of pictures.join(' ').match(/\[[^\]]+\]|<[^>]+>|\S+/g)) if (!/^[\d£[<]/.test(symbol)) used.add(symbol)
+  for (const page of [96, 98, 100]) for (const [symbol] of json(`pet/booster/${page}.json`).pictures) used.add(symbol)
   for (const file of readdirSync('web').filter((f) => /\.jsx?$/.test(f)))
     for (const [, symbol] of readFileSync('web/' + file, 'utf8').matchAll(/['"](\p{Extended_Pictographic}[^'"\w\s]{0,12})['"]/gu))
       used.add(symbol)
@@ -66,7 +73,7 @@ test('the drawings on the slides match their cards', () => {
 test('each blank and each choice in a grammar sentence has its own share of the key', () => {
   let blanks = 0
   for (const { id, book, keys } of Object.values(lessons)) {
-    const tasks = json(`lessons/${id}.json`)
+    const tasks = json(`${folder(book)}lessons/${id}.json`)
     book.parts.forEach((part, i) => {
       const { passage, questions = [] } = tasks[i]
       const texts = passage ? pieces(passage).filter(controlCount) : questions
@@ -74,7 +81,7 @@ test('each blank and each choice in a grammar sentence has its own share of the 
       texts.forEach((text, k) => {
         const key = keys[`G${i + 1}_${k + 1}`]
         const controls = pieces(text).filter(controlCount)
-        const label = `Lesson ${id}, Exercise ${i + 1}, ${k + 1}: ${text} → ${key}`
+        const label = `${book.level} lesson ${id}, Exercise ${i + 1}, ${k + 1}: ${text} → ${key}`
         assert.equal((text.match(/\*/g) || []).length % 2, 0, label)
         if (part.options || !key || !controls.length) return
         blanks += controls.length
@@ -89,12 +96,12 @@ test('each blank and each choice in a grammar sentence has its own share of the 
       })
     })
   }
-  assert.ok(blanks > 1500)
+  assert.ok(blanks > 2500, String(blanks))
 })
 
 test('texts are clean: curly quotes, even pairs, no scanning marks or stray spaces', () => {
-  for (const file of [...papers, 'decks.json', 'scripts.json']) walk(json(file), (text, place) => {
-    if (/\.(source|join|legend)$|\.(time|bars|places)\.\d$/.test(place)) return
+  for (const file of [...papers, 'decks.json', 'scripts.json', 'pet/decks.json', 'pet/units.json']) walk(json(file), (text, place) => {
+    if (/\.(source|join|legend|link|by)$|\.(time|bars|places)\.\d$|\.items\.\d\.pictures\.\d$/.test(place)) return
     assert.doesNotMatch(text, /["']/, place)
     assert.doesNotMatch(text.replace(/\[(PAUSE [A-Z ]+|[a-z ]+)\]/g, ''), /[»«¥§©®\\~`<>[\]]/, place)
     assert.doesNotMatch(text.replace(/\{[^}]*\}/g, ''), /\|/, place)
@@ -117,8 +124,8 @@ test('questions in the Speaking tests are the words of the examiner', () => {
 test('grammar answers accept natural spelling, but keep the form that is being tested', () => {
   // Look an exercise up by its key, so that the check follows the book.
   const find = (wanted) => {
-    for (const { id, keys } of Object.values(lessons))
-      for (const [q, key] of Object.entries(keys)) if (key?.split('/').includes(wanted)) return [100 + id, q]
+    for (const [id, { keys }] of Object.entries(lessons))
+      for (const [q, key] of Object.entries(keys)) if (key?.split('/').includes(wanted)) return [Number(id), q]
     assert.fail(wanted)
   }
   const mark = (key, answer) => {
@@ -136,8 +143,8 @@ test('grammar answers accept natural spelling, but keep the form that is being t
     ['is, snowing', 'is snowing', true],
     ['is, snowing', 'snowing, is', false],
   ]) assert.equal(mark(key, answer), ok, key + ' ← ' + answer)
-  for (const { id, keys } of Object.values(lessons))
-    for (const [q, result] of Object.entries(evaluateLesson(100 + id, {}))) {
+  for (const [id, { keys }] of Object.entries(lessons))
+    for (const [q, result] of Object.entries(evaluateLesson(Number(id), {}))) {
       assert.equal(result.ok, false, q)
       assert.ok(result.alternatives.every((x) => x.trim()) && result.key === result.alternatives[0], id + ' ' + q + keys[q])
     }

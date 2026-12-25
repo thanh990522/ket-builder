@@ -1,11 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { practices, practiceId, gradePractice } from '../data/practice.js'
-import { boosters, topics } from '../data/booster.js'
+import { practices as allPractices, practiceId, gradePractice } from '../data/practice.js'
+import { boosters, topics as allTopics } from '../data/booster.js'
 import answers from '../data/practice/answers.json' with { type: 'json' }
 import catalog from '../data/practice/catalog.json' with { type: 'json' }
 import boosterAnswers from '../data/booster/answers.json' with { type: 'json' }
+
+const topics = allTopics.filter(t => t.level === 'KET')
+const practices = Object.fromEntries(Object.entries(allPractices).filter(([, p]) => p.level === 'KET'))
 
 // Number of responses per section in each two-page worksheet, in page order.
 // Each line corresponds to the three worksheets in one Part of the book.

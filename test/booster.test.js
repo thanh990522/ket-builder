@@ -2,10 +2,11 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { gradeBooster, boosters, topics, boosterParts } from '../data/booster.js'
+import { gradeBooster, boosters, topics as allTopics, boosterParts } from '../data/booster.js'
 
 const read = file => JSON.parse(readFileSync('data/booster/' + file + '.json'))
 const answers = read('answers')
+const topics = allTopics.filter(t => t.level === 'KET')
 
 test('Booster covers all 42 two-page worksheets with 181 graded questions and 12 open tasks', () => {
   const pages = topics.flatMap(t => t.pages).sort((a, b) => a - b)
@@ -59,12 +60,13 @@ test('Booster covers all 42 two-page worksheets with 181 graded questions and 12
 
 test('Booster uses all 17 original Cambridge practice tracks and 91 ordered answer highlights', () => {
   const { tracks } = read('audio/manifest')
-  const audio = Object.values(boosters).filter(u => u.track).sort((a, b) => a.page - b.page)
+  const audio = Object.values(boosters).filter(u => u.level === 'KET' && u.track).sort((a, b) => a.page - b.page)
   assert.equal(audio.length, 17)
   let highlights = 0
   for (const [index, unit] of audio.entries()) {
     const { track, page } = unit
     assert.equal(track, index + 1)
+    assert.equal(unit.audio, 'booster/audio/' + track + '.mp3')
     const bytes = readFileSync('data/booster/audio/' + track + '.mp3')
     assert.equal(bytes.length, tracks[track].size)
     assert.equal(createHash('sha256').update(bytes).digest('hex'), tracks[track].sha256)

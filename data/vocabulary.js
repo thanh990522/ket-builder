@@ -1,4 +1,5 @@
-import topics from './vocabulary.json' with { type: 'json' }
+import ket from './vocabulary.json' with { type: 'json' }
+import pet from './pet/vocabulary.json' with { type: 'json' }
 
 export const partsOfSpeech = {
   n: 'Danh từ', v: 'Động từ', a: 'Tính từ', adv: 'Trạng từ', int: 'Thán từ',
@@ -7,11 +8,12 @@ export const partsOfSpeech = {
 }
 
 // The same spelling can mean something different in another topic (e.g. coach).
-export const vocabulary = topics.map(topic => ({
+const number = (topics, prefix) => topics.map(topic => ({
   ...topic,
-  cards: topic.cards.map(card => ({ ...card, id: topic.title + '/' + card.term })),
+  cards: topic.cards.map(card => ({ ...card, id: prefix + topic.title + '/' + card.term })),
 }))
-export const cardIds = new Set(vocabulary.flatMap(topic => topic.cards.map(card => card.id)))
+export const vocabulary = { KET: number(ket, ''), PET: number(pet, 'PET/') }
+export const cardIds = new Set(Object.values(vocabulary).flat().flatMap(topic => topic.cards.map(card => card.id)))
 
 export function validWordChange(change) {
   return cardIds.has(change?.card) && typeof change.known === 'boolean'

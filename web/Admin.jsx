@@ -3,6 +3,7 @@ import { CollinsPlayer } from './Player'
 import TrackImport from './TrackImport'
 import React, { useState } from 'react'
 import { Settings2, Plus, ExternalLink, RefreshCw, Lock, Unlock, Upload } from 'lucide-react'
+import { testName } from '../data/levels'
 import { api, skills, Modal, Empty, Deadline } from './common'
 import { Head, Filter } from './Shell'
 import { Paged } from './flow'
@@ -301,11 +302,14 @@ function AudioManager({ state, refresh, fail }) {
   )
 }
 
-export default function Admin({ state, review, refresh, fail }) {
-  const [section, select] = useState(() => sessionStorage.getItem('admin-section') || 'lesson')
+export default function Admin({ state, level, review, refresh, fail }) {
+  // Only the Collins tests have recordings to replace.
+  const here = Object.entries(sections).filter(([id]) => id !== 'audio' || level === 'KET')
+  const [section, select] = useState(() => here.find(([id]) => id === sessionStorage.getItem('admin-section'))?.[0] || 'lesson')
   const [editing, edit] = useState()
   const [student, choose] = useState(() => Number(sessionStorage.getItem('student')))
-  const id = state.roster.find((s) => s.id === student)?.id || state.roster[0]?.id
+  const person = state.roster.find((s) => s.id === student) || state.roster[0]
+  const id = person?.id
   const items = state.activities.filter((a) => a.kind === section)
   const attempts = state.reports.filter(r => r.user === id)
   const set = (s) => {
@@ -336,7 +340,7 @@ export default function Admin({ state, review, refresh, fail }) {
             <Plus size={17} /><span>{section === 'lesson' ? 'Thêm tài liệu' : 'Giao bài'}</span>
           </button>
         )}
-        <Filter label="Mục quản trị" value={section} change={set} options={Object.entries(sections)} />
+        <Filter label="Mục quản trị" value={section} change={set} options={here} />
         <button className="icon" title="Cập nhật" aria-label="Cập nhật" onClick={() => refresh().catch(fail)}>
           <RefreshCw size={20} />
         </button>
@@ -346,7 +350,7 @@ export default function Admin({ state, review, refresh, fail }) {
       ) : section === 'students' ? (
         state.roster.length ? (
           <Progress key={id} attempts={attempts} review={review} admin
-            stats={learningProgress(attempts, state.activities, id, state.roster.find(s => s.id === id)?.wordCount)} />
+            stats={learningProgress(attempts, state.activities, id, level === 'PET' ? person.petWordCount : person.wordCount, level)} />
         ) : (
           <Empty>Chưa có học sinh.</Empty>
         )
@@ -361,7 +365,7 @@ export default function Admin({ state, review, refresh, fail }) {
                 </strong>
                 {a.kind === 'homework' && (
                   <small>
-                    Test {a.test} · {skills[a.skill]} · {a.minutes} phút ·{' '}
+                    {testName(a.test)} · {skills[a.skill]} · {a.minutes} phút ·{' '}
                     {a.student ? state.roster.find((s) => s.id === a.student)?.name : 'Cả lớp'}
                   </small>
                 )}

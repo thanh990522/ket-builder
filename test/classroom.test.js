@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { DatabaseSync } from 'node:sqlite'
 
-test('classroom access, marking, reviews, teacher controls and server deadlines', async (t) => {
+async function classroom(t) {
   const dir = mkdtempSync(tmpdir() + '/keyup-')
   const app = spawn(process.execPath, ['server.js'], {
     env: { ...process.env, DATA_DIR: dir, ADMIN_PASSWORD: '', PORT: '0' },
@@ -30,10 +30,15 @@ test('classroom access, marking, reviews, teacher controls and server deadlines'
       return res.headers.get('content-type').includes('json') ? res.json() : res.arrayBuffer()
     }
   }
+  return { dir, client }
+}
+
+test('classroom access, marking, reviews, teacher controls and server deadlines', async (t) => {
+  const { dir, client } = await classroom(t)
   const admin = client(),
     s = client(),
     other = client()
-  for (const request of [admin, s, other]) assert.equal((await request('state')).activities.length, 110)
+  for (const request of [admin, s, other]) assert.equal((await request('state')).activities.length, 233)
   await admin('account', {
     login: 'admin',
     password: readFileSync(dir + '/admin-password.txt', 'utf8').trim(),
@@ -227,4 +232,89 @@ test('classroom access, marking, reviews, teacher controls and server deadlines'
   const timedOut = await s('attempt/' + pictures.id)
   assert.ok(timedOut.finished)
   assert.match(timedOut.samples.at(-1), /False/)
+})
+
+test('PET lessons, worksheets, recordings, tests and homework work like those of KET', async (t) => {
+  const { dir, client } = await classroom(t)
+  const admin = client(), s = client(), other = client()
+  await admin('state')
+  await admin('account', { login: 'admin', password: readFileSync(dir + '/admin-password.txt', 'utf8').trim() })
+  const state = await s('state')
+  const pet = state.activities.filter(a => a.id < -2000)
+  const kinds = {}
+  for (const { kind } of pet) kinds[kind] = (kinds[kind] || 0) + 1
+  assert.deepEqual(kinds, { lesson: 30, booster: 45, practice: 45, test: 3 })
+  const verbs = pet.find(a => a.id === -2007)
+  assert.deepEqual([verbs.lesson, verbs.exercises > 4], [7, true])
+  await other('state')
+
+  await s('word', { card: 'PET/Clothes and Accessories/backpack', known: true })
+  await s('word', { card: 'Appliances/camera', known: true })
+  const learner = (await admin('state')).roster.find(p => p.id === state.user.id)
+  assert.deepEqual([learner.wordCount, learner.petWordCount], [1, 1])
+
+  const g = await s('start/-2007', {})
+  assert.equal(g.book.level, 'PET')
+  const lesson = await s('material/' + g.id + '/lessons')
+  assert.equal(lesson.length, g.book.parts.length)
+  await other('material/' + g.id + '/lessons', undefined, 404)
+  await s('material/' + g.id + '/solutions', undefined, 404)
+  await s('book/' + g.id + '/key/0', undefined, 404)
+  await s('attempt/' + g.id, { revision: 0, answers: { G1_1: 'x' } })
+  assert.equal((await s('check/' + g.id + '/1', { revision: 1 })).G1_1.ok, false)
+  const grammar = await s('attempt/' + g.id, { revision: 1, answers: { G1_1: 'x' }, submit: true })
+  const right = Object.fromEntries(Object.entries(grammar.result).map(([q, { key }]) => [q, key]))
+  const again = await s('start/-2007', {})
+  const perfect = await s('attempt/' + again.id, { revision: 0, answers: right, submit: true })
+  assert.ok(perfect.total > 30 && perfect.correct === perfect.total)
+
+  const practice = await s('start/-4012', {})
+  assert.equal((await s('material/' + practice.id + '/practice')).length, 4)
+  await s('booster/' + practice.id + '/audio', undefined, 404)
+  await s('attempt/' + practice.id, { answers: { P5_1: 'A' }, revision: 0 }, 400)
+  const trial = await s('attempt/' + practice.id, { answers: { P1_1: 'alarm' }, revision: 0, submit: true })
+  assert.deepEqual([trial.correct, trial.script], [1, undefined])
+
+  const listening = await s('start/-3060', {})
+  assert.equal(listening.script, undefined)
+  assert.equal((await s('material/' + listening.id + '/booster')).items.length, 7)
+  await other('booster/' + listening.id + '/audio', undefined, 404)
+  const audio = await s('booster/' + listening.id + '/audio')
+  assert.equal(audio.byteLength, readFileSync('data/pet/audio/60.mp3').length)
+  await s('figure/' + listening.id + '/l1.webp', undefined, 404)
+  await s('attempt/' + listening.id, { answers: { L8: 'A' }, revision: 0 }, 400)
+  const heard = await s('attempt/' + listening.id, { answers: { L1: 'B' }, revision: 0, submit: true })
+  assert.deepEqual([heard.correct, heard.total, heard.script.hints.length], [1, 7, 7])
+
+  assert.equal((await s('../photos/90a.webp')).byteLength, readFileSync('data/pet/photos/90a.webp').length)
+  const voice = new Blob([audio.slice(0, 8192)], { type: 'audio/webm' })
+  const talk = await s('start/-3096', {})
+  await s('voice/' + talk.id + '/S1', voice, 403)
+  await s('voice/' + talk.id + '/S3', voice)
+  assert.equal((await admin('voice/' + talk.id + '/S3')).byteLength, voice.size)
+  assert.match((await s('attempt/' + talk.id, { answers: {}, revision: 0, submit: true })).sample, /B: /)
+
+  const reading = await s('start/-5001', { skill: 'Reading' })
+  assert.equal((await s('material/' + reading.id + '/collins')).length, 6)
+  await s('booster/' + reading.id + '/audio/1', undefined, 404)
+  await s('media/' + reading.id + '/listening/9', undefined, 404)
+  await s('attempt/' + reading.id, { answers: { L1_1: 'A' }, revision: 0 }, 400)
+  const read = await s('attempt/' + reading.id, { answers: { R1_1: 'B', R6_1: 'x' }, revision: 0, submit: true })
+  assert.deepEqual([read.correct, read.total, read.scripts.length, read.scripts.filter(Boolean).length], [1, 32, 6, 0])
+
+  await s('account', { action: 'register', name: 'Hà', login: 'learner', password: 'password' })
+  const task = { kind: 'homework', test: 10, skill: 'all', minutes: 90, title: 'PET Test 2', open: true }
+  await admin('admin/activity', { ...task, test: 12 }, 400)
+  const { id } = await admin('admin/activity', task)
+  const work = await s('start/' + id, {})
+  assert.equal(work.expires - work.started, 90 * 60000)
+  assert.equal((await s('material/' + work.id + '/collins')).length, 15)
+  assert.equal((await s('booster/' + work.id + '/audio/2')).byteLength, readFileSync('data/pet/audio/62.mp3').length)
+  await s('booster/' + work.id + '/audio/1', undefined, 404)
+  await s('voice/' + work.id + '/S2', voice)
+  const done = await s('attempt/' + work.id, { answers: { W1: 'Hi Sam,', L2_1: 'B', S1: '' }, revision: 0, submit: true })
+  assert.deepEqual([done.correct, done.total, done.recordings], [1, 57, ['S2']])
+  assert.deepEqual([done.scripts.filter(Boolean).length, done.samples.filter(Boolean).length], [4, 5])
+  const report = (await admin('state')).reports.find(a => a.id === work.id)
+  assert.deepEqual([report.test, report.correct], [10, 1])
 })

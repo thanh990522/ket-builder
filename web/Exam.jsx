@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { ArrowRight, ChevronLeft, CircleCheck, Download, RotateCcw, Send, Timer, Trophy } from 'lucide-react'
 import { api, pages, Modal, score, percent, date, closed } from './common'
-import { boosters, boosterParts } from '../data/booster'
+import { boosters, boosterParts, testParts } from '../data/booster'
+import { levelOf } from '../data/levels'
 import { practices } from '../data/practice'
 import TopicPractice from './TopicPractice'
 import CollinsPaper from './CollinsPaper'
@@ -10,17 +11,18 @@ import { reportCSV } from './sharing'
 import Lesson, { LessonTabs } from './Lesson'
 import { useNarrow } from './flow'
 import { Art } from './art'
-import decks from '../data/decks.json'
+import { deckOf } from './decks'
 import './work.css'
 
 const sequence = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
 function partsFor(attempt) {
   if (attempt.kind === 'practice') return practices[attempt.activity].parts
   if (attempt.kind === 'booster') return boosterParts(boosters[attempt.activity])
+  if (attempt.test > 8) return testParts(attempt.test, attempt.skill)
   if (attempt.book) {
     const { book } = attempt
     return [
-      ...decks[book.id].slides.map((slide, i) => ({
+      ...deckOf(book).slides.map((slide, i) => ({
         skill: 'Lý thuyết',
         num: i + 1,
         slide,
@@ -119,6 +121,7 @@ function Results({ attempt, parts, teacher, close, again, following, report, chi
 
 export default function Exam({ initial, state, leave, fail, start }) {
   const [attempt, setAttempt] = useState(initial)
+  const level = levelOf(attempt)
   const unit = boosters[attempt.activity]
   const practice = practices[attempt.activity]
   const parts = partsFor(attempt)
@@ -133,7 +136,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
       // Preserve the current exercise when upgrading from the page-based reader.
       const oldPractice = book.parts[0].start - book.theory
       const oldIndex = Number(localStorage.getItem(previousPosition))
-      if (oldIndex >= oldPractice) saved = decks[book.id].slides.length + oldIndex - oldPractice
+      if (oldIndex >= oldPractice) saved = deckOf(book).slides.length + oldIndex - oldPractice
     }
     return Number.isInteger(saved) && parts[saved] ? saved : 0
   })
@@ -165,7 +168,7 @@ export default function Exam({ initial, state, leave, fail, start }) {
   const count = ids.filter(answered).length
   const item = state.activities.find((a) => a.id === attempt.activity)
   const teacher = state.user.role === 'admin' && state.user.id !== attempt.user
-  const slides = book ? decks[book.id].slides.length : 0
+  const slides = book ? deckOf(book).slides.length : 0
   const last = useRef({ slide: 0, task: slides })
   if (book) last.current[part.slide ? 'slide' : 'task'] = index
   // Marks the current exercise and returns the first wrong question.
@@ -268,27 +271,27 @@ export default function Exam({ initial, state, leave, fail, start }) {
     const file = new Blob([reportCSV({ ...attempt, name: pages ? state.user.name : attempt.name }, parts)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
-    link.download = 'KET-Builder-' + (practice ? 'Practice-' + practice.page : unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : 'Test-' + attempt.test + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
+    link.download = level + '-Builder-' + (practice ? 'Practice-' + practice.page : unit ? 'Exam-Booster-' + unit.page : book ? 'Lesson-' + book.id : 'Test-' + (attempt.test > 8 ? attempt.test - 8 : attempt.test) + '-' + attempt.skill) + '-' + attempt.finished + '.csv'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
   }
   const time = [Math.floor(seconds / 60), seconds % 60].map((n) => String(n).padStart(2, '0')).join(':')
-  const available = (match) => state.activities.find((a) => match(a) && !closed(a, state.now))
+  const available = (match) => state.activities.find((a) => levelOf(a) === level && match(a) && !closed(a, state.now))
   // After a lesson comes the next one, after Practice its Exam task, then the topic's next unit.
   const nextLesson = book && available((a) => a.lesson === book.id + 1)
-  const examTask = practice && available((a) => a.id === -practice.page)
+  const examTask = practice && available((a) => a.id === practice.booster)
   const nextUnit = unit?.topic.pages.slice(unit.topic.pages.indexOf(unit.page) + 1)
-    .map((page) => available((a) => a.id === -page))
+    .map((page) => available((a) => boosters[a.id]?.page === page))
     .find((a) => a && !state.attempts.some((x) => x.activity === a.id && x.finished))
   const following = nextLesson ? { start: () => start(nextLesson.id), label: 'Lesson ' + nextLesson.lesson }
     : examTask ? { start: () => start(examTask.id), label: 'Làm Exam task' }
     : nextUnit && { start: () => start(nextUnit.id), label: nextUnit.skill + ' ' + boosters[nextUnit.id].num }
-  const track = unit ? part.track : part.track ? (attempt.test - 1) * 7 + part.track : null
-  const boosterPlayer = (n) => <Player title={'Track ' + n} key={n}
-    src={pages ? './data/booster/audio/' + n + '.mp3' : '/api/booster/' + attempt.id + '/audio'} />
+  const track = part.audio ? part.track : part.track ? (attempt.test - 1) * 7 + part.track : null
+  const boosterPlayer = (n, audio) => <Player title={'Track ' + n} key={n}
+    src={pages ? './data/' + audio : '/api/booster/' + attempt.id + '/audio' + (attempt.test ? '/' + n : '')} />
   // Collins parts share one recording, so the player survives a move between them.
   function player(next) {
-    if (unit) return track && boosterPlayer(track)
+    if (unit || level === 'PET') return track && boosterPlayer(track, part.audio)
     if (part.skill === 'Listening' && !state.tracks.includes(track)) return (
       <CollinsPlayer key={finished ? 'review' : 'practice'} test={attempt.test} part={part.num} review={!!finished}
         src={pages ? './data/listening/' + attempt.test + '.mp3' : '/api/media/' + attempt.id + '/listening/' + attempt.test}
@@ -326,12 +329,13 @@ export default function Exam({ initial, state, leave, fail, start }) {
         )}
       </header>
       {practice ? (
-        <TopicPractice {...shared} unit={boosters[-practice.page]} player={part.track && boosterPlayer(part.track)} />
+        <TopicPractice {...shared} unit={boosters[practice.booster]} player={part.track && boosterPlayer(part.track, practice.audio)} />
       ) : book ? (
         <Lesson {...shared} />
       ) : (
         <CollinsPaper {...shared} player={player}
-          script={unit ? part.track && attempt.script : attempt.scripts?.[part.track - 1]}
+          script={unit ? part.track && attempt.script : attempt.scripts?.[level === 'PET' ? index : part.track - 1]}
+          sample={unit ? attempt.sample : attempt.samples?.[index]}
           saved={(id) => setAttempt((a) => ({ ...a, recordings: [...a.recordings, id] }))} />
       )}
       {summary && (

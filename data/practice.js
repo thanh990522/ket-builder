@@ -1,27 +1,35 @@
 import { boosters, normalizeBoosterAnswer } from './booster.js'
-import catalog from './practice/catalog.json' with { type: 'json' }
+import { matches } from './grammar.js'
+import ket from './practice/catalog.json' with { type: 'json' }
+import pet from './pet/practice/catalog.json' with { type: 'json' }
 
 // Separate attempts keep the new work out of previously submitted Exam task scores.
-// Worksheet files use the printed start page. 200–213 are the 14 shared part reviews.
+// Worksheet files use the printed start page. 200–213 are the 14 shared part reviews of KET.
+// The PET worksheets are kept under 3000 + page.
 export const practices = {}
 export const practiceId = page => -1000 - page
-for (const { page, skill, title, group } of Object.values(boosters)) {
-  const id = practiceId(page)
-  const review = 200 + group
-  const parts = [...catalog[page], ...catalog[review]].map((section, i) => ({
+for (const { id: booster, level, page, skill, title, group, topic } of Object.values(boosters)) {
+  const id = practiceId(-booster)
+  const review = level === 'KET' ? 200 + group : undefined
+  const own = level === 'KET' ? ket[page] : pet[-booster]
+  const parts = [...own, ...(review ? ket[review] : [])].map((section, i) => ({
     ...section,
     skill: 'Practice',
     num: i + 1,
-    shared: i === catalog[page].length,
+    shared: i === own.length,
     ids: Array.from({ length: section.count }, (_, j) => 'P' + (i + 1) + '_' + (j + 1)),
   }))
   const track = parts.find(part => part.track)?.track
-  practices[id] = { id, title: title + ' · Practice', skill, page, review, track, parts }
+  practices[id] = {
+    id, level, booster, title: title + ' · Practice', skill, page, review, track, topic, parts,
+    audio: track && boosters[booster].audio,
+    files: review ? [page, review].map(n => 'practice/' + n + '.json') : ['pet/practice/' + page + '.json'],
+  }
 }
 
 export function practiceSolutions(id, solutions) {
-  const { page, review } = practices[id]
-  return [...solutions[page], ...solutions[review]]
+  const { booster, review } = practices[id]
+  return [...solutions[-booster], ...(review ? solutions[review] : [])]
 }
 
 function normalize(text, strict) {
@@ -39,7 +47,8 @@ function normalize(text, strict) {
 export function gradePractice(id, answers, solutions) {
   const result = {}
   const blocks = practiceSolutions(id, solutions)
-  practices[id].parts.forEach((part, i) => {
+  const { level, parts } = practices[id]
+  parts.forEach((part, i) => {
     const { keys, strict, initial, initials, outerLetters } = blocks[i]
     keys.forEach((alternatives, j) => {
       if (!alternatives) return
@@ -47,7 +56,7 @@ export function gradePractice(id, answers, solutions) {
       const value = normalize(answers[qid] || '', strict)
       const ok = alternatives.some(answer => {
         const expected = normalize(answer, strict)
-        if (expected === value) return true
+        if (expected === value || (level === 'PET' && !strict && matches(answer, answers[qid] || ''))) return true
         // Where the prompt supplies letters, accept only the missing portion as well.
         if (outerLetters) return expected.slice(1, -1) === value
         if (initials?.includes(j) && expected.split(' ').map(word => word.slice(1)).join(' ') === value) return true

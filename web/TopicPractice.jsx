@@ -5,8 +5,6 @@ import { Flow, Turner, WorkFoot, useFlow, useNarrow } from './flow'
 import { WorkBrief, WorkNav } from './Bench'
 import { Bank, Blank, Choices, Gap, Lines, Pick, Q } from './fields'
 import { CheckButton, partState } from './Marking'
-import { topicArt } from './Booster'
-import { topics } from '../data/booster'
 import useMaterial from './useMaterial'
 
 const letter = i => String.fromCharCode(97 + i)
@@ -105,7 +103,7 @@ function Transcript({ script, part, target }) {
   return <article className="transcript" lang="en"><h2 lang="vi">Lời thoại · Track {part.track}</h2>{blocks}{script.text.slice(start)}</article>
 }
 
-function Sheet({ section, part, parts, index, attempt, material, answers, results, change, narrow, brief, list, busy,
+function Sheet({ section, part, parts, index, attempt, unit, material, answers, results, change, narrow, brief, list, busy,
   check, first, last, back, next }) {
   const main = useFlow(), aside = useFlow()
   const [side, setSide] = useState('main')
@@ -168,7 +166,7 @@ function Sheet({ section, part, parts, index, attempt, material, answers, result
             ))
           })()}</article> : section.questions.map((q, i) => field(q, i))}
           {list}
-          {sample && <aside className="sample"><strong>Gợi ý từ sách</strong><p lang="en">{sample}</p></aside>}
+          {sample && <aside className="sample"><strong>{unit.level === 'PET' ? 'Bài mẫu' : 'Gợi ý từ sách'}</strong><p lang="en">{sample}</p></aside>}
         </Flow>
       </main>
       <WorkFoot flow={flow} {...{ first, back, next, busy }} label={last ? (finished ? 'Hoàn tất' : 'Nộp bài') : 'Phần tiếp'}>
@@ -215,7 +213,7 @@ export default function TopicPractice(props) {
     <>
       <WorkNav {...{ groups, index, move, brief }} disabled={busy} />
       <div className="work-tools">{player}</div>
-      {!narrow && <WorkBrief watch={[index, finished]} art={topicArt[topics.indexOf(unit.topic)]}>{brief}</WorkBrief>}
+      {!narrow && <WorkBrief watch={[index, finished]} art={unit.topic.art}>{brief}</WorkBrief>}
       <Sheet key={index} {...props} {...{ section, part, material, narrow, brief }} list={beside && list} first={!index} last={last}
         back={() => move(index - 1)} next={() => (last ? finish() : move(index + 1))} />
     </>

@@ -18,12 +18,20 @@ import Admin from './Admin'
 import { LearnerDialog, displayName } from './Learner'
 import { learningProgress } from './learning'
 import { practices } from '../data/practice'
-import { topics } from '../data/booster'
+import { boosters, topics } from '../data/booster'
+import { levelOf } from '../data/levels'
 import './style.css'
 
 const Vocabulary = React.lazy(() => import('./Vocabulary'))
 const anyTopic = { skill: 'all', query: '', topic: 0 }
-const links = { '#vocabulary': 'vocabulary', '#booster': 'booster', '#progress': 'progress', '#collins': 'practice' }
+// Links open a place of a level: “#pet”, “#pet/booster”, “#vocabulary”.
+const places = {
+  grammar: 'grammar', booster: 'booster', vocabulary: 'vocabulary', collins: 'practice', tests: 'practice',
+  homework: 'homework', progress: 'progress',
+}
+const levelKey = (user) => 'ket-level:' + location.pathname + ':' + user
+// The teacher's own documents belong to both levels.
+const onLevel = (level) => (a) => levelOf(a) === level || (a.kind === 'lesson' && !a.lesson)
 
 function Auth({ mode, set, finish, name }) {
   const register = mode === 'register',
@@ -89,13 +97,21 @@ function Auth({ mode, set, finish, name }) {
 function App() {
   const [state, setState] = useState()
   const linked = useRef()
-  const [filters, setFilters] = useState(anyTopic)
+  const [kept, setFilters] = useState(anyTopic)
   const [page, setPage] = useState('grammar')
   const [modal, setModal] = useState('')
   const [choice, setChoice] = useState()
   const [exam, setExam] = useState()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  // The level chosen in this window, or the last one of this learner. Filters belong to one level.
+  const [chosen, setLevel] = useState()
+  const user = state?.user.id
+  const level = chosen || localStorage.getItem(levelKey(user)) || 'KET'
+  const filters = kept.level === level ? kept : { ...anyTopic, level }
+  useEffect(() => {
+    if (user && chosen) localStorage.setItem(levelKey(user), chosen)
+  }, [user, chosen])
   async function refresh() {
     const s = await api('state')
     setState({ ...s, linked: linked.current })
@@ -110,22 +126,26 @@ function App() {
       if (pages && location.hash.startsWith('#homework=')) {
         const hash = location.hash
         try {
-          linked.current = (await api('homework', { hash })).id
+          const task = await api('homework', { hash })
+          linked.current = task.id
           clear()
-          go('homework')
+          go('homework', levelOf(task))
         } catch (e) {
           fail(e)
         }
       }
-      if (links[location.hash]) {
-        go(links[location.hash])
+      const place = /^#(?:(ket|pet)\b\/?)?(\w+)?$/.exec(location.hash)
+      if (place && (places[place[2]] || (place[1] && !place[2]))) {
+        go(places[place[2]] || 'grammar', place[1]?.toUpperCase())
         clear()
       }
       const dashboard = await refresh()
-      const link = initial && pages && /^#grammar\/(\d+)\/ly-thuyet$/.exec(location.hash)
+      const link = initial && pages && /^#(?:(ket|pet)\/)?grammar\/(\d+)\/ly-thuyet$/.exec(location.hash)
       if (link) {
-        const lesson = dashboard.activities.find((a) => a.lesson === Number(link[1]))
+        const wanted = (link[1] || 'ket').toUpperCase()
+        const lesson = dashboard.activities.find((a) => a.lesson === Number(link[2]) && levelOf(a) === wanted)
         if (!lesson) return
+        setLevel(wanted)
         const recent = dashboard.attempts.find((a) => a.activity === lesson.id)
         const attempt = recent?.finished
           ? await api('attempt/' + recent.id)
@@ -146,7 +166,8 @@ function App() {
     const id = setInterval(() => refresh().catch(fail), 30000)
     return () => clearInterval(id)
   }, [!!state, !!exam])
-  function go(p) {
+  function go(p, at) {
+    if (at) setLevel(at)
     setPage(p)
     setChoice(null)
     setModal('')
@@ -157,6 +178,7 @@ function App() {
     try {
       const a = await api(path, body)
       setChoice(null)
+      setLevel(levelOf(a))
       setExam(listen ? { ...a, openListening: true } : a)
     } catch (e) {
       fail(e)
@@ -169,10 +191,8 @@ function App() {
   const start = (id, body = {}, listen) => open('start/' + id, body, listen)
   async function leave() {
     await refresh()
-    if (['booster', 'practice'].includes(exam.kind)) {
-      const sheet = practices[exam.activity]?.page || -exam.activity
-      setFilters((f) => ({ ...f, topic: topics.findIndex((t) => t.pages.includes(sheet)) }))
-    }
+    const unit = boosters[practices[exam.activity]?.booster || exam.activity]
+    if (unit) setFilters({ ...filters, topic: topics.filter((t) => t.level === level).indexOf(unit.topic) })
     setExam(null)
   }
   async function save(t) {
@@ -187,6 +207,7 @@ function App() {
     await api('learner', change)
     if (change.action !== 'rename') {
       linked.current = undefined
+      setLevel()
       setFilters(anyTopic)
       setChoice(null)
     }
@@ -194,6 +215,7 @@ function App() {
     setModal('')
   }
   const account = async () => {
+    setLevel()
     const s = await refresh()
     go(s.user.role === 'admin' ? 'admin' : page === 'admin' ? 'practice' : page)
   }
@@ -207,22 +229,29 @@ function App() {
     }
   }
   if (!state) return <div className="empty">{error || 'Đang tải KET Builder…'}</div>
-  const stats = learningProgress(state.attempts, state.activities, state.user.id, state.known?.length)
+  // The lists, the progress and the teacher's screen show one level at a time.
+  const mine = onLevel(level)
+  const here = {
+    ...state, activities: state.activities.filter(mine), attempts: state.attempts.filter(mine),
+    reports: state.reports?.filter(mine), known: state.known.filter((id) => id.startsWith('PET/') === (level === 'PET')),
+  }
+  const stats = learningProgress(here.attempts, here.activities, user, here.known.length, level)
+  const shared = { state: here, level, review }
   return (
     <>
       {exam ? (
         <Exam key={exam.id} start={start} initial={exam} {...{ state, leave, fail }} />
       ) : (
-        <Shell {...{ state, page, go, stats, logout, changeLearner }} account={setModal}>
-          {page === 'grammar' && <Grammar {...{ state, review, start }} />}
-          {page === 'booster' && <Booster {...{ state, review, filters, setFilters }} start={(id, listen) => start(id, {}, listen)} />}
+        <Shell {...{ state, level, setLevel, page, go, stats, logout, changeLearner }} account={setModal}>
+          {page === 'grammar' && <Grammar {...shared} start={start} />}
+          {page === 'booster' && <Booster {...shared} {...{ filters, setFilters }} start={(id, listen) => start(id, {}, listen)} />}
           {page === 'vocabulary' && (
-            <React.Suspense fallback={<p>Đang tải thẻ từ…</p>}><Vocabulary {...{ state, refresh }} /></React.Suspense>
+            <React.Suspense fallback={<p>Đang tải thẻ từ…</p>}><Vocabulary {...shared} refresh={refresh} /></React.Suspense>
           )}
-          {page === 'practice' && <Collins {...{ state, review, save }} choose={setChoice} />}
-          {page === 'homework' && <Homework {...{ state, review, refresh }} choose={setChoice} account={setModal} />}
-          {page === 'progress' && <Progress attempts={state.attempts} {...{ stats, review }} />}
-          {page === 'admin' && state.user.role === 'admin' && <Admin {...{ state, review, refresh, fail }} />}
+          {page === 'practice' && <Collins {...shared} save={save} choose={setChoice} />}
+          {page === 'homework' && <Homework {...shared} refresh={refresh} choose={setChoice} account={setModal} />}
+          {page === 'progress' && <Progress attempts={here.attempts} {...{ stats, level, review }} />}
+          {page === 'admin' && state.user.role === 'admin' && <Admin {...shared} {...{ refresh, fail }} />}
         </Shell>
       )}
       {modal === 'learner' ? (

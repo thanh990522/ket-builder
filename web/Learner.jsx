@@ -105,11 +105,11 @@ const metrics = [
   ['practice', 'Booster · Practice', '✏️'],
   ['exam', 'Booster · Exam task', '📝'],
   ['words', 'Thẻ từ đã nhớ', '🃏'],
-  ['tests', 'Đề Collins', '📚'],
+  ['tests', 'Luyện đề', '📚'],
   ['homework', 'Homework đã nộp', '🎒'],
   ['accuracy', 'Trả lời đúng', '✅'],
 ]
-export const metricNote = 'Một bài Booster hoàn thành khi nộp cả Practice và Exam task. Một đề Collins cần đủ 4 kỹ năng. ' +
+export const metricNote = 'Một bài Booster hoàn thành khi nộp cả Practice và Exam task. Một đề luyện cần đủ 4 kỹ năng. ' +
   'Tỉ lệ đúng tính trên câu tự chấm của mọi lượt nộp.'
 
 export function LearningSummary({ stats }) {

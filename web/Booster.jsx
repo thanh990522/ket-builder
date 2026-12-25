@@ -2,14 +2,19 @@ import React from 'react'
 import { Check, CircleCheck, Headphones, LockKeyhole, Search } from 'lucide-react'
 import { practices, practiceId } from '../data/practice'
 import { boosters, topics } from '../data/booster'
+import { levels } from '../data/levels'
 import { closed, date, icons, Empty, Modal, score } from './common'
 import { Head, Filter } from './Shell'
 import { Art } from './art'
 import { useFit, useMedia } from './flow'
 
-export const topicArt = ['⏰', '🏛️', '🛎️', '🌳', '🎒', '✈️', '💬', '😊', '🎸', '⚽', '🎬', '🚌', '💪', '🪪', '🍕', '👕', '⛅', '🛍️', '📅', '📱', '🏠']
 const simplify = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
-const source = 'https://www.cambridge.org/a2keybooster'
+const book = 'Cambridge University Press & Cambridge Assessment, 2020'
+const credits = {
+  KET: <a className="credit" href="https://www.cambridge.org/a2keybooster" target="_blank" rel="noreferrer">{book} · Nguồn audio</a>,
+  PET: <p className="credit">Bài tự soạn, giọng đọc tổng hợp. Chủ đề, dạng bài và số trang theo <a target="_blank" rel="noreferrer"
+    href="https://www.cambridge.org/b1preliminarybooster">Exam Booster for B1 Preliminary</a>, {book}, để học kèm sách.</p>,
+}
 
 function Unit({ unit, state, start, review, skill }) {
   const { id, page, skill: type, num, name, track } = unit
@@ -22,7 +27,7 @@ function Unit({ unit, state, start, review, skill }) {
       <small><Skill size={14} />{type} {num} · trang {page}–{page + 1}
         {track && <> · {type !== 'Listening' && <Headphones size={14} />}Track {track}</>}</small>
       <div>
-        {[practiceId(page), id].map(key => {
+        {[practiceId(-id), id].map(key => {
           const task = state.activities.find(a => a.id === key)
           if (!task) return null
           const recent = state.attempts.find(a => a.activity === key)
@@ -48,27 +53,27 @@ function Unit({ unit, state, start, review, skill }) {
   )
 }
 
-export default function Booster({ state, start, review, filters, setFilters }) {
+export default function Booster({ state, level, start, review, filters, setFilters }) {
   const { query, skill, topic: chosen, open } = filters
   const narrow = useMedia('(max-width: 900px), (max-height: 480px)')
   const finished = kind => new Set(state.attempts.filter(a => a.kind === kind && a.finished).map(a => a.activity))
   const completed = finished('booster'), practised = finished('practice')
-  const visible = topics.map((topic, index) => {
-    const all = topic.pages.map(p => boosters[-p])
+  const units = Object.values(boosters).filter(unit => unit.level === level)
+  const visible = topics.filter(topic => topic.level === level).map((topic, index) => {
+    const all = topic.pages.map(page => units.find(unit => unit.page === page))
     const items = all.filter(unit => {
       const match = skill === 'all' || unit.skill === skill || (skill === 'Listening' && unit.track)
       return match && simplify([topic.title, topic.vi, unit.name, unit.track && 'Track ' + unit.track].join(' '))
         .includes(simplify(query.trim()))
     })
-    const steps = all.flatMap(u => [practised.has(practiceId(u.page)), completed.has(u.id)])
+    const steps = all.flatMap(u => [practised.has(practiceId(-u.id)), completed.has(u.id)])
     return { ...topic, index, items, steps }
   }).filter(t => t.items.length)
   const topic = visible.find(t => t.index === chosen) || visible[0]
   const panel = useFit([topic?.index, skill, query, narrow, open], 11, 15)
-  const count = Object.keys(boosters).length
   const detail = topic && <>
     <div className="topic-head">
-      <Art of={topicArt[topic.index]} />
+      <Art of={topic.art} />
       <div><h2 lang="en">{topic.title}</h2><p>{topic.vi}</p></div>
     </div>
     <ul className="topic-words">{topic.words.map(([word, meaning]) => <li key={word}><b lang="en">{word}</b> {meaning}</li>)}</ul>
@@ -76,8 +81,9 @@ export default function Booster({ state, start, review, filters, setFilters }) {
   </>
   return (
     <>
-      <Head title="Exam Booster" meta={['A2 Key', topics.length + ' chủ đề', count + ' bài học', '17 bản nghe',
-        'Practice ' + practised.size + '/' + count, 'Exam task ' + completed.size + '/' + count]}>
+      <Head title="Exam Booster" meta={[levels[level].exam, new Set(units.map(u => u.topic)).size + ' chủ đề', units.length + ' bài học',
+        units.filter(u => u.track).length + ' bản nghe',
+        'Practice ' + practised.size + '/' + units.length, 'Exam task ' + completed.size + '/' + units.length]}>
         <label className="search"><Search size={17} /><input type="search" value={query} aria-label="Tìm chủ đề hoặc bài học"
           placeholder="Tìm bài học…" onChange={e => setFilters({ ...filters, query: e.target.value })} /></label>
         <Filter label="Kỹ năng" value={skill} change={x => setFilters({ ...filters, skill: x })}
@@ -86,13 +92,13 @@ export default function Booster({ state, start, review, filters, setFilters }) {
       {!topic ? <Empty>Không tìm thấy bài phù hợp. <button className="link"
         onClick={() => setFilters({ ...filters, skill: 'all', query: '' })}>Xóa bộ lọc</button></Empty> : (
         <div className="booster">
-          <div className="tiles topics">
-            {visible.map(({ title, vi, index, steps }) => {
+          <div className={'tiles topics' + (level === 'PET' ? ' many' : '')}>
+            {visible.map(({ art, title, vi, index, steps }) => {
               const done = steps.filter(Boolean).length
               return (
                 <button key={title} className="tile" aria-pressed={!narrow && index === topic.index}
                   onClick={() => setFilters({ ...filters, topic: index, open: true })}>
-                  <Art of={topicArt[index]} />
+                  <Art of={art} />
                   <span className="tile-text"><strong lang="en">{title}</strong><span>{vi}</span></span>
                   <span className="dots" title={'Đã xong ' + done + '/' + steps.length + ' phần'}>
                     {done === steps.length ? <Check size={15} /> : steps.map((x, i) => <i key={i} className={x ? 'on' : ''} />)}
@@ -101,10 +107,9 @@ export default function Booster({ state, start, review, filters, setFilters }) {
               )
             })}
           </div>
-          {!narrow && <aside className="panel topic" ref={panel}>{detail}
-            <a className="credit" href={source} target="_blank" rel="noreferrer">Cambridge University Press &amp; Cambridge Assessment, 2020 · Nguồn audio</a></aside>}
+          {!narrow && <aside className="panel topic" ref={panel}>{detail}{credits[level]}</aside>}
           {narrow && open && <Modal title={'Chủ đề ' + (topic.index + 1)} close={() => setFilters({ ...filters, open: false })}>
-            <div className="topic" ref={panel}>{detail}</div></Modal>}
+            <div className="topic" ref={panel}>{detail}{level === 'PET' && credits.PET}</div></Modal>}
         </div>
       )}
     </>

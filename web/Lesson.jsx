@@ -8,7 +8,7 @@ import { Flow, WorkFoot, useFit, useFlow, useNarrow } from './flow'
 import { WorkBrief, WorkNav } from './Bench'
 import Exercise, { Brief, columnWidth } from './Exercise'
 import { CheckButton, partState } from './Marking'
-import decks from '../data/decks.json'
+import { deckOf } from './decks'
 import useMaterial from './useMaterial'
 
 const bold = (text) => text.split('*').map((s, i) => (i % 2 ? <strong key={i}>{s}</strong> : s))
@@ -47,7 +47,7 @@ function slideBlocks(slide) {
       <article className="rule" key={title}>
         <h3>
           <Art of={slide.art[i]} /><span>{title}</span>
-          {slide.time && <TimeLine of={slide.time[i]} />}
+          {slide.time?.[i] && <TimeLine of={slide.time[i]} />}
           {slide.bars?.[i] && <Bars of={slide.bars[i]} />}
         </h3>
         <div className="formula"><Formula text={formula} draw={slide.places?.[i]} /></div>
@@ -66,7 +66,7 @@ function WideSlide({ slide, presenting, index }) {
 }
 
 function Slides({ attempt, item, parts, index, move, tabs, confirm }) {
-  const deck = decks[attempt.book.id]
+  const deck = deckOf(attempt.book)
   const total = deck.slides.length
   const { slide } = parts[index]
   const narrow = useNarrow()
@@ -176,7 +176,8 @@ function Practice(props) {
   const finished = !!attempt.finished
   const narrow = useNarrow()
   const [material, loading] = useMaterial(attempt, 'lessons', true)
-  const [solutions] = useMaterial(attempt, 'solutions', finished)
+  // Every PET exercise marks itself, so there are no model answers to load.
+  const [solutions] = useMaterial(attempt, 'solutions', finished && attempt.book.level !== 'PET')
   const task = material?.[part.num - 1]
   if (!task) return <main className="work-sheet">{loading}</main>
   const used = new Set(part.ids.map((id) => answers[id]))
@@ -188,7 +189,7 @@ function Practice(props) {
     <>
       <WorkNav groups={[{ items: tasks }]} lead={tabs} {...{ index, move, brief }} disabled={busy} />
       {!narrow && (
-        <WorkBrief watch={[index, material, finished]} art={decks[attempt.book.id].art}>
+        <WorkBrief watch={[index, material, finished]} art={deckOf(attempt.book).art}>
           <small className="eyebrow">Exercise {part.num} · {part.ids.filter(answered).length}/{part.ids.length} câu</small>
           {brief}
         </WorkBrief>

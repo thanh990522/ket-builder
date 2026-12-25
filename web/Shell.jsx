@@ -3,6 +3,7 @@ import {
   Bell, BookA, BookOpen, ChartNoAxesColumn, ClipboardCheck, GraduationCap, Layers3, LogIn, LogOut,
   NotebookPen, ShieldCheck, UserRound,
 } from 'lucide-react'
+import { levelOf, levels } from '../data/levels'
 import { closed, date, pages } from './common'
 import { LearnerCard, displayName } from './Learner'
 
@@ -15,17 +16,30 @@ const navigation = [
   ['progress', 'Tiến độ', ChartNoAxesColumn],
 ]
 
-export default function Shell({ page, go, state, stats, account, logout, changeLearner, children }) {
+function LevelSwitch({ level, change }) {
+  return (
+    <div className="levels" role="group" aria-label="Cấp độ">
+      {Object.entries(levels).map(([id, { cefr, exam }]) => (
+        <button key={id} title={exam + ' · ' + cefr} aria-pressed={id === level} onClick={() => change(id)}>
+          <b>{id}</b><small>{cefr}</small>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export default function Shell({ page, go, state, level, setLevel, stats, account, logout, changeLearner, children }) {
   const [menu, setMenu] = useState('')
   const area = useRef()
   const { user, activities, attempts } = state
   const admin = user.role === 'admin'
+  // News of both levels. A click opens the right one.
   const news = [
     ...activities
       .filter((a) => !admin && a.kind === 'homework' && !closed(a, state.now) &&
         !attempts.some((x) => x.activity === a.id && x.finished))
-      .map((a) => [a.title, 'homework', a.deadline ? 'Hạn nộp ' + date(a.deadline) : a.minutes + ' phút']),
-    ...attempts.filter((a) => a.feedback).map((a) => [a.title, 'progress', 'Có nhận xét của giáo viên']),
+      .map((a) => [a, 'homework', a.deadline ? 'Hạn nộp ' + date(a.deadline) : a.minutes + ' phút']),
+    ...attempts.filter((a) => a.feedback).map((a) => [a, 'progress', 'Có nhận xét của giáo viên']),
   ]
   useEffect(() => {
     const hide = (e) => {
@@ -42,9 +56,10 @@ export default function Shell({ page, go, state, stats, account, logout, changeL
   return (
     <div className="shell">
       <header className="side">
-        <button className="brand" onClick={() => go('grammar')} aria-label="KET Builder">
-          <BookOpen size={24} strokeWidth={2.6} /><span>KET <b>Builder</b></span>
+        <button className="brand" onClick={() => go('grammar')} aria-label={level + ' Builder'}>
+          <BookOpen size={24} strokeWidth={2.6} /><span>{level} <b>Builder</b></span>
         </button>
+        <LevelSwitch {...{ level }} change={setLevel} />
         <nav aria-label="Mục học">
           {navigation.map(([id, label, Icon, short]) => (
             <button key={id} aria-label={label} aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
@@ -79,15 +94,16 @@ export default function Shell({ page, go, state, stats, account, logout, changeL
             <div className="pop panel">
               <strong>Thông báo</strong>
               {!news.length && <p>Chưa có thông báo mới.</p>}
-              {news.slice(0, 5).map(([title, target, sub], i) => (
-                <button key={i} className="news" onClick={() => action(() => go(target))}>{title}<small>{sub}</small></button>
+              {news.slice(0, 5).map(([a, target, sub], i) => (
+                <button key={i} className="news" onClick={() => action(() => go(target, levelOf(a)))}>
+                  {a.title}<small>{levelOf(a)} · {sub}</small></button>
               ))}
               {news.length > 5 && <small>và {news.length - 5} thông báo khác</small>}
             </div>
           )}
         </div>
       </header>
-      <main className="screen" key={user.id + page}>{children}</main>
+      <main className="screen" key={user.id + level + page}>{children}</main>
     </div>
   )
 }

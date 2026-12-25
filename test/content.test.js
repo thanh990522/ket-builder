@@ -1,9 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { lessons, evaluateLesson } from '../data/grammar.js'
+import { lessons as allLessons, evaluateLesson } from '../data/grammar.js'
 import { grade, solutions } from '../data/keys.js'
 import { driveID, listTracks } from '../drive.js'
+
+const lessons = Object.fromEntries(Object.entries(allLessons).filter(([, l]) => l.level === 'KET'))
 
 test('book chapters cover all pages and exercises, every question has a corresponding response field', () => {
   assert.equal(Object.keys(lessons).length, 18)

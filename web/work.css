@@ -250,6 +250,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
+.work-sheet.wide {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+}
 .pane-text {
   min-height: 0;
   display: flex;
@@ -521,10 +524,10 @@ ins {
 }
 
 /* Reading texts, notes and pictures */
-.flow > :is(.reading, .transcript, .q-passage, .notes) {
+.flow > :is(.reading, .transcript, .q-passage, .notes, .mailbox) {
   break-inside: auto;
 }
-.notes > * {
+:is(.notes, .mailbox) > * {
   break-inside: avoid;
 }
 .reading,
@@ -586,6 +589,293 @@ ins {
   color: var(--ink);
   line-height: 1.42;
   white-space: pre-line;
+}
+/* The short texts of B1 Preliminary: a message, a note, a sign … */
+.paper {
+  display: grid;
+  gap: 0.35em;
+  padding: 0.6em 0.9em 0.75em;
+  border: 1px solid #cfe0ea;
+  border-radius: 12px;
+  background: #f4f9fc;
+  line-height: 1.42;
+}
+.paper small {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.8em;
+}
+.paper .art {
+  width: 1.9em;
+  height: 1.9em;
+}
+.paper p {
+  color: var(--ink);
+  white-space: pre-line;
+}
+.paper[data-kind='message'] {
+  border-radius: 16px 16px 16px 3px;
+  border-color: #b9e4d8;
+  background: #ebf9f4;
+}
+.paper:is([data-kind='note'], [data-kind='notice']) {
+  border-color: #f0d99b;
+  background: #fff9e8;
+}
+.paper[data-kind='note'] p {
+  font-style: italic;
+}
+.paper[data-kind='sign'] {
+  border: 2px solid #2c6a9f;
+  background: #eaf3fb;
+  text-align: center;
+}
+.paper[data-kind='sign'] small {
+  justify-content: center;
+}
+.q-lead {
+  display: block;
+  font-size: 0.93em;
+  line-height: 1.45;
+}
+.person .pick {
+  display: block;
+  margin-top: 0.25em;
+}
+.person strong {
+  display: block;
+}
+.sentences p {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.35em 0;
+  margin: 0;
+  line-height: 1.45;
+}
+.sentences b {
+  color: #00725f;
+}
+.sentences .used {
+  opacity: 0.45;
+}
+/* The email that the learner answers, with a note beside each underlined part. */
+.mailbox {
+  border: 1px solid #cfe0ea;
+  border-radius: 13px;
+  box-decoration-break: clone;
+  margin-bottom: 0.8em;
+  line-height: 1.45;
+}
+.mailbox header {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.5em 0.9em;
+  border-radius: 12px 12px 0 0;
+  background: #eef4f9;
+  font-size: 0.93em;
+}
+.mailbox header .art {
+  width: 2em;
+  height: 2em;
+}
+.mailbox > div {
+  padding: 0.3em 0.9em;
+}
+.mailbox > div:last-child {
+  padding-bottom: 0.7em;
+}
+.mailbox > div p {
+  color: var(--ink);
+}
+.mailbox u {
+  text-underline-offset: 0.2em;
+}
+.mailbox .noted {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5.5em, 0.42fr);
+  align-items: center;
+  gap: 0.8em;
+}
+.mailbox em {
+  padding: 0.25em 0.6em;
+  border-radius: 8px;
+  background: #fff1c4;
+  color: #5d4308;
+  font-size: 0.93em;
+  line-height: 1.3;
+}
+.choice {
+  margin-bottom: 0.9em;
+}
+.choice blockquote {
+  padding: 0.65em 0.95em;
+  border-radius: 12px;
+  border: 1px solid #cfe0ea;
+  background: #f4f9fc;
+}
+.choice blockquote p {
+  margin: 0;
+}
+/* Pictures of the listening questions that are drawn, not photographed */
+.drawn button {
+  align-items: stretch;
+}
+.pieces {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 5.6em;
+  padding: 0.5em 0.3em 0.3em;
+}
+.drawn .pieces .art {
+  width: auto;
+  height: 4.4em;
+}
+.drawn .pieces > * {
+  flex: none;
+  max-width: 100%;
+}
+.clock {
+  display: grid;
+  justify-items: center;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.clock svg {
+  width: 3.9em;
+  height: 3.9em;
+  fill: white;
+  stroke: currentcolor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.price {
+  padding: 0.35em 0.7em;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #46320a !important;
+  font-size: 1.45em;
+  font-weight: 700;
+}
+.day {
+  overflow: hidden;
+  display: grid;
+  min-width: 2.3em;
+  border: 2px solid #c93648;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink) !important;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+.day small {
+  background: #c93648;
+  color: white !important;
+  font-size: 0.55em;
+  line-height: 1.7;
+}
+.pieces .sign {
+  padding: 0.45em 0.6em;
+  border-radius: 8px;
+  background: #2c6a9f;
+  color: white !important;
+  font-size: 1.05em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Speaking: questions, photos and pictures to talk about */
+.prompts {
+  padding-bottom: 0.5em;
+  color: var(--ink);
+}
+.prompts ul {
+  padding-left: 1.3em;
+}
+.prompts p {
+  color: inherit;
+  margin-top: 0.2em;
+}
+.phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  padding: 0.4em 0 0.7em;
+}
+.phrases strong {
+  flex-basis: 100%;
+}
+.phrases span {
+  padding: 0.15em 0.7em;
+  border-radius: 10px;
+  background: #fff4d6;
+  color: #5d4308;
+  line-height: 1.4;
+}
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 0.6em;
+}
+.photos button {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.photos img {
+  display: block;
+  width: 100%;
+  height: min(40cqh, 270px);
+  object-fit: cover;
+}
+.photos :is(b, svg) {
+  position: absolute;
+  bottom: 6px;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: #ffffffe6;
+  color: var(--ink);
+}
+.photos b {
+  left: 6px;
+}
+.photos svg {
+  right: 6px;
+  width: 28px;
+  height: 26px;
+  padding: 6px;
+}
+.photos figcaption {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.discuss {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+  padding-bottom: 0.7em;
+}
+.discuss span {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  padding: 0.6em 0.3em 0.45em;
+  border-radius: 12px;
+  background: var(--soft);
+  line-height: 1.25;
+  text-align: center;
+}
+.discuss .art {
+  width: auto;
+  height: 3.4em;
 }
 .pictured {
   position: relative;
@@ -1449,6 +1739,14 @@ ins {
 }
 /* On their side the title and the choice of part share one row. */
 @media (max-height: 480px) {
+  /* A message stands beside its question. */
+  .work-sheet .flow:has(.paper) {
+    --col: 40em !important;
+  }
+  .notice:has(.paper) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: 0.9em;
+  }
   .work {
     height: max(100dvh, 300px);
     grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 44%);

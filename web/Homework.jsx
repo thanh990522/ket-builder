@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link2, Plus } from 'lucide-react'
+import { testName } from '../data/levels'
 import { pages, date, score, skills, closed } from './common'
 import { Head } from './Shell'
 import { Paged } from './flow'
@@ -48,7 +49,7 @@ export default function Homework({ state, choose, account, review, refresh }) {
                 <Art of="⏱️" />
                 <div>
                   <strong>{a.title}</strong>
-                  <small>Test {a.test} · {skills[a.skill]} · {a.minutes} phút{a.deadline && ' · Hạn ' + date(a.deadline)}</small>
+                  <small>{testName(a.test)} · {skills[a.skill]} · {a.minutes} phút{a.deadline && ' · Hạn ' + date(a.deadline)}</small>
                 </div>
                 {pages && <button className="icon" aria-label={'Lấy liên kết ' + a.title} title="Lấy liên kết"
                   onClick={() => setShare(a)}><Link2 size={18} /></button>}

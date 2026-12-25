@@ -1,19 +1,25 @@
 // Local, single-browser mode for GitHub Pages. No accounts or simulated server authority.
 import { mergeProgress, previousDatabase, readStored, learnerList, changeLearner, learningKey } from './progress'
 import { practices, gradePractice, practiceSolutions } from '../data/practice'
-import practiceAnswers from '../data/practice/answers.json'
-import { boosters, gradeBooster, boosterScore } from '../data/booster.js'
-import boosterAnswers from '../data/booster/answers.json'
+import ketPractice from '../data/practice/answers.json'
+import petPractice from '../data/pet/practice/answers.json'
+import { boosters, gradeBooster, boosterScore, petTests, testParts, gradeTest } from '../data/booster.js'
+import ketBooster from '../data/booster/answers.json'
+import petBooster from '../data/pet/booster/answers.json'
 import { grade } from '../data/keys.js'
 import { lessons, evaluateLesson } from '../data/grammar.js'
+import { levelOf } from '../data/levels.js'
 import { homeworkURL, parseHomework } from './sharing'
 
+const practiceAnswers = { ...ketPractice, ...petPractice }
+const boosterAnswers = { ...ketBooster, ...petBooster }
 const catalog = [
   ...Array.from({ length: 8 }, (_, i) => ({
     id: i + 1, test: i + 1, title: 'Practice Test ' + (i + 1), kind: 'test', open: true,
   })),
-  ...Object.values(lessons).map(({ id, title, book }) => ({
-    id: 100 + id, lesson: id, title, kind: 'lesson', skill: 'Grammar', open: true, exercises: book.parts.length,
+  ...petTests.map(({ id, test, title }) => ({ id, test, title, kind: 'test', open: true })),
+  ...Object.entries(lessons).map(([activity, { id, title, book }]) => ({
+    id: Number(activity), lesson: id, title, kind: 'lesson', skill: 'Grammar', open: true, exercises: book.parts.length,
   })),
   ...Object.values(practices).map(({ id, title, skill }) => ({
     id, title, skill, kind: 'practice', open: true,
@@ -100,7 +106,8 @@ async function access(update, voice = false, connectionOverride) {
 function mark(a) {
   if (a.kind === 'practice') return gradePractice(a.activity, a.answers, practiceAnswers)
   if (a.kind === 'booster') return gradeBooster(boosterAnswers[-a.activity], a.answers)
-  return a.kind === 'lesson' ? evaluateLesson(a.activity, a.answers) : grade(a.test, a.skill, a.answers)
+  if (a.kind === 'lesson') return evaluateLesson(a.activity, a.answers)
+  return a.test > 8 ? gradeTest(a.test, a.skill, a.answers, boosterAnswers) : grade(a.test, a.skill, a.answers)
 }
 
 function finish(a, when) {
@@ -136,10 +143,15 @@ function dashboard(data, learner, list) {
 function details(a) {
   const practice = practices[a.activity]
   const { script, sample } = a.finished && a.kind === 'booster' ? boosterAnswers[-a.activity] :
-    a.finished && practice?.track ? { script: boosterAnswers[practice.page].script } : {}
+    a.finished && practice?.track ? { script: boosterAnswers[-practice.booster].script } : {}
   const samples = a.finished && a.kind === 'practice' ? practiceSolutions(a.activity, practiceAnswers).map(s => s.sample) : undefined
   const result = a.finished ? mark(a) : undefined
-  return { ...a, ...boosterScore({ ...a, result }, mark), samples, script, sample, book: lessons[a.activity]?.book, now: Date.now(), result }
+  const more = { samples, script, sample }
+  if (a.finished && a.test > 8) {
+    const solutions = testParts(a.test, a.skill).map(({ unit }) => boosterAnswers[-unit.id])
+    Object.assign(more, { scripts: solutions.map(x => x.script), samples: solutions.map(x => x.sample) })
+  }
+  return { ...a, ...boosterScore({ ...a, result }, mark), ...more, book: lessons[a.activity]?.book, now: Date.now(), result }
 }
 
 function saveTask(data, task) {
@@ -196,7 +208,7 @@ function handle(path, body, data, voice, learner, list) {
   const a = data.attempts.find(t => t.id === key)
   check(a, 'Không tìm thấy bài làm trên trình duyệt này.')
   if (action === 'voice') {
-    check(!a.finished && ['S1', 'S2'].includes(part), 'Không thể lưu bản ghi.')
+    check(!a.finished && (levelOf(a) === 'PET' ? /^S[123]$/ : /^S[12]$/).test(part), 'Không thể lưu bản ghi.')
     check(body?.type.startsWith('audio/') && body.size <= 25 * 1024 * 1024, 'Chọn tệp âm thanh tối đa 25 MB.')
     voice.put(body, key + ':' + part)
     if (!a.recordings.includes(part)) a.recordings.push(part)
@@ -232,7 +244,7 @@ export async function request(path, body) {
     return previous && readStored(previous, 'voice', key)
   }
   const result = await access((...args) => handle(path, body, ...args), path.startsWith('voice/'))
-  if (result?.finished && result.test && ['all', 'Listening', 'Speaking'].includes(result.skill)) {
+  if (result?.finished && result.test && result.test <= 8 && ['all', 'Listening', 'Speaking'].includes(result.skill)) {
     const {default: scripts} = await import('../data/scripts.json')
     result.scripts = scripts.slice((result.test - 1) * 7, result.test * 7)
   }

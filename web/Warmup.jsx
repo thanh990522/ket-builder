@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Check, RotateCw, X } from 'lucide-react'
 import tips from '../data/booster/tips.json'
 import corrections from '../data/booster/corrections.json'
+import pet from '../data/pet/units.json' with { type: 'json' }
 import { Modal } from './common'
 import { Art } from './art'
 import { Paged, useNarrow } from './flow'
@@ -34,7 +35,8 @@ function QuickCheck({ prompt, choices, tip }) {
 }
 
 export function Warmup({ unit, close }) {
-  const [prompt, first, second, tip] = corrections[unit.group]
+  const source = unit.level === 'PET' ? pet : { tips, corrections }
+  const [prompt, first, second, tip] = source.corrections[unit.group]
   const narrow = useNarrow()
   const sections = <>
     <section>
@@ -48,7 +50,7 @@ export function Warmup({ unit, close }) {
     <section><h3><Art of="✏️" />Get it right! · Chọn cách viết đúng</h3>
       <QuickCheck prompt={prompt} choices={[first, second]} tip={tip} /></section>
     <section><h3><Art of="💡" />Exam tips · {unit.skill} {unit.num}</h3>
-      <ul lang="en">{tips[unit.group].map(tip => <li key={tip}>{tip}</li>)}</ul></section>
+      <ul lang="en">{source.tips[unit.group].map(tip => <li key={tip}>{tip}</li>)}</ul></section>
   </>
   return (
     <Modal wide title={'Khởi động · ' + unit.name} close={close}>

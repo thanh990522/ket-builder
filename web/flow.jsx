@@ -66,7 +66,7 @@ export function Flow({ flow, refit = '', sizes, className = '', children, ...pro
     const tall = () => el.scrollHeight > el.clientHeight + 2
     // A card or a question that runs on into the next column, although it should stay whole.
     const torn = () => [...el.children].filter((x) => x.getClientRects().length > 1 &&
-      !x.matches('.reading, .transcript, .q-passage, .notes')).length
+      !x.matches('.reading, .transcript, .q-passage, .notes, .mailbox')).length
     if (fit) {
       let best
       // A low window gets no very large text, even for a short exercise.

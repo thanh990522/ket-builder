@@ -1,3 +1,6 @@
+// Practice tests 1–8 are for KET, 9–11 for PET.
+const lastTest = 11
+
 // Only assignment settings go into the fragment. Answers and recordings stay on this device.
 export function homeworkURL(task, base) {
   const link = new URL(base)
@@ -18,7 +21,7 @@ export function parseHomework(hash) {
   const deadline = params.get('deadline') ? Number(params.get('deadline')) : null
   if (
     !/^[a-f0-9]{32}$/.test(id) || !title || title.length > 120 ||
-    !Number.isInteger(test) || test < 1 || test > 8 ||
+    !Number.isInteger(test) || test < 1 || test > lastTest ||
     !['Reading', 'Writing', 'Listening', 'Speaking', 'all'].includes(skill) ||
     !Number.isInteger(minutes) || minutes < 1 || minutes > 240 ||
     (deadline !== null && (!Number.isSafeInteger(deadline) || deadline <= 0 || deadline > 8640000000000000))

@@ -8,6 +8,8 @@ import { partState } from './Marking'
 import { Warmup } from './Warmup'
 import Recorder from './Recorder'
 import useMaterial from './useMaterial'
+import { composePet, petInstructions, petRange } from './petTasks'
+import { levelOf } from '../data/levels'
 
 const letters = 'ABCDEFGH'
 const instructions = {
@@ -21,6 +23,8 @@ const instructions = {
 const skillArt = { Reading: '📖', Writing: '✍️', Listening: '🎧', Speaking: '🎤', Practice: '🎧' }
 const skills = Object.keys(skillArt).slice(0, 4)
 const words = (text) => text.trim().split(/\s+/).filter(Boolean).length
+// “L7” is question 7 of the paper, “L2_1” question 1 of Part 2.
+const numberOf = (id) => id.split('_')[1] || id.slice(1)
 
 function Figures({ sources, label, zoom, story }) {
   return (
@@ -44,7 +48,7 @@ function Transcript({ script, part, target }) {
     blocks.push(
       script.text.slice(start, where),
       <mark key={i} id={'hint-' + id} className={target === id ? 'target' : ''}>
-        <b>{part.skill === 'Practice' ? i + 1 : id.slice(1)}</b> {hint}
+        <b>{part.skill === 'Practice' ? i + 1 : numberOf(id)}</b> {hint}
       </mark>,
     )
     start = where + hint.length
@@ -59,7 +63,8 @@ function Transcript({ script, part, target }) {
 }
 
 // Everything on the sheet for one part: a text to read beside the questions, or the questions alone.
-function compose({ paper, part, attempt, unit, narrow, answers, results, change, figure, zoom, showHint, fail, setRecording, saved }) {
+function compose(props) {
+  const { level, paper, part, attempt, unit, answers, results, change, figure, zoom, showHint, fail, setRecording, saved } = props
   const { ids, skill, num } = part
   const finished = !!attempt.finished
   const type = skill[0] + num
@@ -67,25 +72,39 @@ function compose({ paper, part, attempt, unit, narrow, answers, results, change,
     <button className="link" onClick={() => showHint(id)}><FileText size={14} />Lời thoại</button>
   )
   const field = (id) => ({ value: answers[id] || '', result: results[id], change: (x) => change(id, x), disabled: finished })
-  function ask(i, prompt, texts, options = part.options) {
+  function ask(i, prompt, texts, lead) {
     const id = ids[i]
     return (
-      <Q key={id} id={id} number={id.slice(1)} result={results[id]}>
+      <Q key={id} id={id} number={numberOf(id)} result={results[id]}>
+        {lead && <small className="q-lead" lang="en">{lead}</small>}
         {prompt && <span className="q-text" lang="en">{prompt}</span>}
-        <Choices options={options} texts={texts} label={'Câu ' + id.slice(1)} {...field(id)} />
+        <Choices options={part.options} texts={texts} label={'Câu ' + numberOf(id)} {...field(id)} />
         {more(id)}
       </Q>
     )
   }
   const gap = (id, choices, label) => {
-    const name = 'Câu ' + id.slice(1) + (label ? ' · ' + label : '')
+    const name = 'Câu ' + numberOf(id) + (label ? ' · ' + label : '')
     return (
-      <Gap id={id} number={id.slice(1)}>
+      <Gap id={id} number={numberOf(id)}>
         {choices ? <Pick options={choices.map((w, i) => [letters[i], letters[i] + ' · ' + w])} {...field(id)} aria-label={name} />
           : <Blank size={skill === 'Listening' ? 14 : 9} {...field(id)} aria-label={name} />}
       </Gap>
     )
   }
+  const [id] = ids
+  const answer = (
+    <div className="answer-sheet" key="answer">
+      {skill === 'Speaking' && <Recorder {...{ id, attempt, fail, setRecording, saved }} />}
+      <Lines rows={skill === 'Writing' ? 8 : 4} className={skill === 'Writing' ? 'essay' : ''} value={answers[id] || ''}
+        change={(x) => change(id, x)} disabled={finished} maxLength={4000} lang="en"
+        aria-label={skill === 'Writing' ? 'Bài viết' : 'Ghi chú'}
+        placeholder={skill === 'Writing' ? 'Write your answer here…' : 'Ghi chú (nếu có)'} />
+      <small>{skill === 'Writing' && <b>{words(answers[id] || '')}{level === 'PET' && '/100'} từ</b>}
+        {pages ? 'Phần tự luận không chấm tự động.' : 'Giáo viên nhận xét phần này.'}</small>
+    </div>
+  )
+  if (level === 'PET') return composePet({ ...props, ask, gap, more, field, answer })
   if (part.bonus) return { items: paper.bonus.map(({ prompt, choices }, i) => part.options
     ? ask(i, prompt, choices)
     : <Q key={ids[i]} id={ids[i]} number={i + 1} result={results[ids[i]]}>
@@ -178,19 +197,7 @@ function compose({ paper, part, attempt, unit, narrow, answers, results, change,
       </div>,
     ] }
   }
-  const [id] = ids
-  const answer = (
-    <div className="answer-sheet" key="answer">
-      {skill === 'Speaking' && <Recorder {...{ id, attempt, fail, setRecording, saved }} />}
-      <Lines rows={skill === 'Writing' ? 8 : 4} className={skill === 'Writing' ? 'essay' : ''} value={answers[id] || ''}
-        change={(x) => change(id, x)} disabled={finished} maxLength={4000} lang="en"
-        aria-label={skill === 'Writing' ? 'Câu ' + id.slice(1) : 'Ghi chú'}
-        placeholder={skill === 'Writing' ? 'Write your answer here…' : 'Ghi chú (nếu có)'} />
-      <small>{skill === 'Writing' && <b>{words(answers[id] || '')} từ</b>}
-        {pages ? 'Phần tự luận không chấm tự động.' : 'Giáo viên nhận xét phần này.'}</small>
-    </div>
-  )
-  const sample = attempt.sample && <aside className="sample" key="sample"><strong>Bài viết tham khảo</strong><p lang="en">{attempt.sample}</p></aside>
+  const sample = props.sample && <aside className="sample" key="sample"><strong>Bài viết tham khảo</strong><p lang="en">{props.sample}</p></aside>
   if (type === 'W7') return { col: 23, items: [
     <Figures key="pictures" sources={[1, 2, 3].map((i) => figure('w' + i))} label="Tranh" zoom={zoom} story />, sample, answer] }
   if (type === 'W6') return { col: 23, items: [
@@ -216,41 +223,46 @@ function Sheet({ content, script, part, narrow, brief, finished, first, last, ba
   const text = content.text || (script && <Transcript {...{ script, part, target }} />)
   const flow = narrow && text && side === 'text' ? aside : main
   const reading = !!content.text
+  // On a phone the text comes before the questions, except where the gaps are in the text itself.
+  const leads = narrow && reading && !content.wide
   React.useEffect(() => {
     if (target) aside.show(document.getElementById('hint-' + target))
   }, [target, side])
   const tab = (id, label, Icon) => <button aria-pressed={side === id} onClick={() => setSide(id)}><Icon size={16} />{label}</button>
   const pending = narrow && reading && side === 'text'
+  const [before, after] = content.labels || [reading ? 'Bài đọc' : 'Lời thoại', 'Câu hỏi']
   return (
     <>
-      <main className={'work-sheet' + (text ? ' split' : '')} data-side={text ? side : undefined}>
+      <main className={'work-sheet' + (text ? ' split' : '') + (content.wide ? ' wide' : '')} data-side={text ? side : undefined}>
         {narrow && text && (
           <div className="switch">
-            {tab('text', reading ? 'Bài đọc' : 'Lời thoại', BookOpenText)}{tab('main', 'Câu hỏi', ListChecks)}
+            {tab('text', before, BookOpenText)}{tab('main', after, ListChecks)}
           </div>
         )}
         {text && (
           <div className="pane-text">
-            <Flow flow={aside} style={{ '--col': '25em' }}>{narrow && reading && brief}{text}</Flow>
+            <Flow flow={aside} style={{ '--col': '25em' }}>{leads && brief}{text}</Flow>
             {!narrow && <Turner flow={aside} />}
           </div>
         )}
         <Flow flow={main} refit={String(finished)} style={{ '--col': (content.col || 22) + 'em' }}>
-          {narrow && !reading && brief}
+          {narrow && !leads && brief}
           {content.items}
         </Flow>
       </main>
-      <WorkFoot flow={flow} first={first && !(narrow && reading && side === 'main')} busy={busy}
-        back={() => (narrow && reading && side === 'main' ? setSide('text') : back())}
+      <WorkFoot flow={flow} first={first && !(leads && side === 'main')} busy={busy}
+        back={() => (leads && side === 'main' ? setSide('text') : back())}
         next={() => (pending ? setSide('main') : next())}
-        label={pending ? 'Câu hỏi' : last ? (finished ? 'Hoàn tất' : 'Nộp bài') : 'Phần tiếp'} />
+        label={pending ? after : last ? (finished ? 'Hoàn tất' : 'Nộp bài') : 'Phần tiếp'} />
     </>
   )
 }
 
 export default function CollinsPaper(props) {
   const { unit, attempt, parts, index, move, answered, results, busy, player, script, finish } = props
-  const [paper, loading] = useMaterial(attempt, unit ? 'booster' : 'collins', true)
+  const [material, loading] = useMaterial(attempt, unit ? 'booster' : 'collins', true)
+  const level = levelOf(attempt)
+  const pet = level === 'PET'
   const narrow = useNarrow()
   const [expanded, setExpanded] = useState(null)
   const [target, setTarget] = useState(null)
@@ -260,12 +272,14 @@ export default function CollinsPaper(props) {
   const finished = !!attempt.finished
   const reading = skill === 'Reading' && (num === 2 || num === 3)
   const [side, setSide] = useState(reading ? 'text' : 'main')
-  if (!paper) return <main className="work-sheet">{loading}</main>
+  if (!material) return <main className="work-sheet">{loading}</main>
+  // A PET test has a paper for each part.
+  const paper = attempt.test > 8 ? material[index] : material
   const base = pages
     ? (unit ? './data/booster/' + unit.page : './data/collins/' + attempt.test) + '/'
     : '/api/figure/' + attempt.id + '/'
   const content = compose({
-    ...props, paper, part, narrow,
+    ...props, level, paper, part,
     figure: (name) => base + name + '.webp',
     zoom: (sources, title, selected) => setExpanded({ sources, title, selected }),
     showHint: (id) => {
@@ -274,18 +288,21 @@ export default function CollinsPaper(props) {
     },
   })
   const type = skill[0] + num
-  const range = ids.length > 1 ? 'Questions ' + (part.bonus ? 1 : ids[0].slice(1)) + '–' + ids.at(-1).slice(1)
-    : skill === 'Writing' ? 'Question ' + ids[0].slice(1) : unit ? (num === 1 ? 'Interview' : 'Discussion') : 'Candidate B'
-  const name = part.bonus ? 'Listening · Track ' + part.track : skill + ' · Part ' + num
+  const range = ids.length > 1 ? 'Questions ' + (part.bonus ? 1 : numberOf(ids[0])) + '–' + numberOf(ids.at(-1))
+    : pet ? petRange[type] : skill === 'Writing' ? 'Question ' + ids[0].slice(1) : unit ? (num === 1 ? 'Interview' : 'Discussion') : 'Candidate B'
+  const partOf = (p) => (pet && p.skill === 'Speaking' && p.num === 3 ? '3–4' : p.num)
+  const nameOf = (p) => (p.bonus ? 'Listening · Track ' + p.track
+    : p.skill + (partOf(p) === p.num ? ' · Part ' : ' · Parts ') + partOf(p))
+  const name = nameOf(part)
   const groups = skills.map((label) => ({ label: parts.length > 2 ? label : '', items: parts.flatMap((p, at) => p.skill !== label ? [] : [{
-    at, title: p.bonus ? 'Listening · Track ' + p.track : label + ' · Part ' + p.num,
-    text: parts.length > 2 ? p.num : p.bonus ? 'Bài nghe' : label, state: partState(p, results, answered, finished),
+    at, title: nameOf(p), text: parts.length > 2 ? partOf(p) : p.bonus ? 'Bài nghe' : label, state: partState(p, results, answered, finished),
   }]) })).filter((g) => g.items.length)
   const brief = (
     <div className="brief">
       <small className="eyebrow">{!narrow && name + ' · '}{range}</small>
       <h2 lang="en">{part.bonus ? (part.options ? 'Listen to the conversations. Are the sentences true or false?'
         : 'Listen to the conversations and answer the questions.')
+        : pet ? petInstructions[type] || 'For each question, choose the correct answer.'
         : unit && skill === 'Speaking' ? (num === 1 ? 'Ask and answer the questions with a partner.' : 'Say what you think and give reasons for your answers.')
         : instructions[type] || 'For each question, choose the correct answer.'}</h2>
       {content.intro && <p lang="en">{content.intro}</p>}

@@ -1,4 +1,5 @@
 import { practiceId } from '../data/practice.js'
+import { levels } from '../data/levels.js'
 
 export const examSkills = ['Reading', 'Writing', 'Listening', 'Speaking']
 export function doneSkills(attempts) {
@@ -9,8 +10,9 @@ function fraction(count, total) {
   return { count, total, percent: total ? Math.round(1000 * count / total) / 10 : 0 }
 }
 
-// Count a lesson once across retakes. An unfinished retake cannot undo a submission.
-export function learningProgress(attempts, activities, studentId, wordCount = 0) {
+// Both lists hold one level only. Count a lesson once across retakes.
+// An unfinished retake cannot undo a submission.
+export function learningProgress(attempts, activities, studentId, wordCount = 0, level = 'KET') {
   const assignments = activities.filter(a => a.kind === 'homework' && (!a.student || a.student === studentId))
   const grammar = activities.filter(a => a.kind === 'lesson' && a.lesson)
   const units = activities.filter(a => a.kind === 'booster')
@@ -34,7 +36,7 @@ export function learningProgress(attempts, activities, studentId, wordCount = 0)
     practice: fraction(practiceDone, units.length),
     exam: fraction(completed(units), units.length),
     // Verified against the full deck in vocabulary.test.js, without loading it on the home page.
-    words: fraction(wordCount, 1100),
+    words: fraction(wordCount, levels[level].words),
     tests: fraction(fullTests.length, tests.length),
     homework: fraction(completed(assignments), assignments.length),
     accuracy: fraction(sum('correct'), sum('total')),
