@@ -1,9 +1,16 @@
-// Practice tests that the learner loaded from pack files. They stay in this browser, in a database of their own,
-// and all learners of the browser share them.
-import { readPack, packTests } from '../data/pack.js'
+// Published tests use ordinary image and audio URLs. Older browser-only tests stay available
+// for review and study without copying or deleting the learner's local files.
+import { readPack, packTests, packFiles } from '../data/pack.js'
 import { pages } from './common'
 
 export const packs = new Map()
+const published = new Map()
+export const isPublished = test => published.has(test)
+export function registerTest(pack) {
+  const { test } = packTests[pack.number - 1]
+  published.set(test, './data/pet/tests/' + pack.number + '/')
+  packs.set(test, pack)
+}
 const links = new Map()
 const whole = (test) => IDBKeyRange.bound(test + '/', test + '/\uffff')
 const answer = (request) => new Promise((resolve, reject) => {
@@ -43,14 +50,16 @@ function forget(test) {
 
 // Another tab may have loaded or removed a pack.
 export async function syncPacks() {
+  if (published.size === packTests.length) return
   const stored = () => database().then((db) => db.transaction('packs').objectStore('packs'))
   const tests = await answer((await stored()).getAllKeys())
-  for (const test of [...packs.keys()]) if (!tests.includes(test)) forget(test)
+  for (const test of [...packs.keys()]) if (!isPublished(test) && !tests.includes(test)) forget(test)
   for (const test of tests) if (!packs.has(test)) packs.set(test, await answer((await stored()).get(test)))
 }
 export async function addPack(file) {
   const { pack, files } = await readPack(file)
   const { test, title } = packTests[pack.number - 1]
+  if (isPublished(test)) throw new Error(title + ' đã có sẵn trên website.')
   await change((papers, store) => {
     store.delete(whole(test))
     for (const [name, blob] of files) store.put(blob, test + '/' + name)
@@ -63,6 +72,7 @@ export async function addPack(file) {
   return { title, test }
 }
 export async function removePack(test) {
+  if (isPublished(test)) throw new Error('Đề có sẵn trên website.')
   await change((papers, store) => {
     store.delete(whole(test))
     papers.delete(test)
@@ -70,12 +80,32 @@ export async function removePack(test) {
   forget(test)
 }
 
+// Recovery for devices which still have the files, but no longer have the source ZIP.
+// Only include material from the packs database, never learner profiles, answers or voice recordings.
+export async function backupPack(test) {
+  const pack = packs.get(test)
+  if (!pack || isPublished(test)) throw new Error('Không tìm thấy đề riêng trên thiết bị này.')
+  const { zipSync, strToU8 } = await import('fflate')
+  const files = { 'pack.json': strToU8(JSON.stringify(pack)) }
+  const store = (await database()).transaction('files').objectStore('files')
+  await Promise.all([...new Set(packFiles(pack))].map(async name => {
+    const blob = await answer(store.get(test + '/' + name))
+    if (!blob) throw new Error('Bản lưu thiếu ' + name)
+    files[name] = new Uint8Array(await blob.arrayBuffer())
+  }))
+  return new Blob([zipSync(files, { level: 0 })], { type: 'application/zip' })
+}
+
 // Pictures and recordings get their addresses before the paper is shown.
 export async function openPack(test) {
+  if (isPublished(test)) return
   if ([...links.keys()].some((name) => name.startsWith(test + '/'))) return
   const store = (await database()).transaction('files').objectStore('files')
   const [names, blobs] = await Promise.all([answer(store.getAllKeys(whole(test))), answer(store.getAll(whole(test)))])
   names.forEach((name, i) => links.set(name, URL.createObjectURL(blobs[i])))
 }
-export const packFile = (attempt, name) =>
-  pages ? links.get(attempt.test + '/' + name) : '/api/pack/' + attempt.id + '/' + name
+export function packFile(attempt, name) {
+  if (!pages) return '/api/pack/' + attempt.id + '/' + name
+  if (isPublished(attempt.test)) return published.get(attempt.test) + encodeURIComponent(name)
+  return links.get(attempt.test + '/' + name)
+}

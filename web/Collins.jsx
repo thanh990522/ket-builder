@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, Bookmark, Check, FolderInput, LockKeyhole, Timer } from 'lucide-react'
 import { testName } from '../data/levels'
+import { missingPack } from '../data/pack'
 import { pages, date, score, skills, icons, Empty, Modal, doneSkills, closed } from './common'
 import { examSkills } from './learning'
 import { Head, Filter } from './Shell'
@@ -30,7 +31,7 @@ export default function Collins({ state, level, choose, save, review, refresh })
   const [filter, setFilter] = useState(0)
   const [saved, setSaved] = useState(false)
   const [loading, setLoading] = useState(false)
-  // PET has the Booster tests, and the tests of two books that were loaded from pack files.
+  // Show the available books for this level, including tests previously saved in this browser.
   const all = state.activities.filter((a) => a.kind === 'test')
   const [source, setSource] = useState(opened)
   const open = (id) => setSource(opened = id)
@@ -59,7 +60,7 @@ export default function Collins({ state, level, choose, save, review, refresh })
           {sources.map((id) => <button key={id} aria-pressed={id === shown} onClick={() => open(id)}>
             {{ PET: 'Đề Collins', Extra: 'Đề Extra', Booster: 'Đề Booster' }[id]}</button>)}
         </div>}
-        {level === 'PET' && (pages || state.user.role === 'admin') && (
+        {level === 'PET' && state.user.role === 'admin' && (
           <button className="soft" aria-label="Nạp gói đề" onClick={() => setLoading(true)}>
             <FolderInput size={17} /><span>Nạp gói đề</span></button>
         )}
@@ -110,7 +111,7 @@ export default function Collins({ state, level, choose, save, review, refresh })
   )
 }
 
-export function Choose({ test, close, start, review, activities, refresh }) {
+export function Choose({ test, close, start, review, activities }) {
   const hw = test.kind === 'homework'
   const [skill, setSkill] = useState(
     hw ? test.skill : test.history.find((a) => !a.finished)?.skill || 'all',
@@ -118,9 +119,9 @@ export function Choose({ test, close, start, review, activities, refresh }) {
   const history = test.history.filter((a) => a.skill === skill)
   const current = history.find((a) => !a.finished)
   const previous = history.find((a) => a.finished)
-  // The link of a homework does not bring the pack with it.
+  // Do not start a timer for an unpublished test from an older link.
   if (pages && test.test > 11 && !activities.some((a) => a.kind === 'test' && a.test === test.test)) {
-    return <Packs {...{ activities, refresh, close }} wanted={test.test} />
+    return <Modal title={test.title} close={close}><p role="alert">{missingPack(test.test)}</p></Modal>
   }
   return (
     <Modal title={test.title} close={close}>

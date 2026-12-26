@@ -705,6 +705,8 @@ progress::-moz-progress-bar {
   padding: 4px 2px 4px 10px;
   border-style: dashed;
 }
+.packs > div:has(button) { flex-wrap: wrap; padding: 6px }
+.packs > div:has(button) > div { flex: 1 0 64px }
 .packs > div > div {
   display: grid;
   line-height: 1.35;

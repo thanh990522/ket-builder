@@ -1,6 +1,5 @@
 // A pack is a ZIP file with one PET practice test: papers, answers, pictures and recordings.
-// Teachers and learners load their own files, in the browser or into the classroom server.
-// No pack belongs to this repository.
+// The website and the classroom keep the same test numbers as earlier browser imports.
 import { testParts, gradeBooster } from './booster.js'
 
 // Packs 1–8 have today's exam, and packs 9–12 the exam before 2020.
@@ -8,7 +7,7 @@ export const packTests = Array.from({ length: 12 }, (_, i) => ({
   id: -5004 - i, test: 12 + i, title: i < 8 ? 'PET Practice Test ' + (i + 1) : 'PET Extra Test ' + (i - 7),
 }))
 export const missingPack = (test) =>
-  'Bài này dùng gói đề ' + packTests[test - 12].title + '. Vào Luyện đề của PET, chọn Nạp gói đề rồi mở lại bài.'
+  (packTests[test - 12]?.title || 'Đề này') + ' chưa có trên website. Vui lòng báo giáo viên để cập nhật đề.'
 
 // The parts have names as R1, W2, L4 and S3 in the pack. A part of Listening without its recording says so: audio: null.
 const partsOf = (pack, skill) => testParts(11 + pack.number, skill).map((part) => {
@@ -63,7 +62,7 @@ async function extract(zip, { deflated, size, at }, type) {
   return new Blob([await plain.arrayBuffer()], { type })
 }
 
-function complete(pack) {
+export function completePack(pack) {
   if (pack?.format !== 'ket-builder-pack' || pack.version !== 1) return false
   if (!Number.isInteger(pack.number) || !packTests[pack.number - 1] || !pack.parts) return false
   return partsOf(pack).every(({ paper, manual, sample, ids, keys, skill, script }) => paper && (manual ? sample
@@ -78,7 +77,7 @@ async function open(zip) {
   const main = [...files.keys()].find((name) => /(^|\/)pack\.json$/.test(name) && !name.startsWith('__MACOSX/'))
   if (!main) fail('Tệp này không phải gói đề hoặc chưa tải xong. Hãy chọn tệp .zip của gói đề, không giải nén.')
   const pack = await extract(zip, files.get(main)).then((blob) => blob.text()).then(JSON.parse).catch(() => null)
-  if (!complete(pack)) fail(unreadable)
+  if (!completePack(pack)) fail(unreadable)
   const found = []
   for (const name of new Set(packFiles(pack))) {
     const entry = files.get(main.slice(0, -9) + name)

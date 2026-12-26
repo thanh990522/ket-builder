@@ -7,7 +7,7 @@ import { once } from 'node:events'
 // A classroom server on a free port, with its data in a new folder or in the folder of an earlier server.
 export async function classroom(t, dir = mkdtempSync(tmpdir() + '/keyup-')) {
   const app = spawn(process.execPath, ['server.js'], {
-    env: { ...process.env, DATA_DIR: dir, ADMIN_PASSWORD: '', PORT: '0' },
+    env: { ...process.env, DATA_DIR: dir, PET_LIBRARY_DIR: dir + '/published', ADMIN_PASSWORD: '', PORT: '0' },
     stdio: ['ignore', 'pipe', 'inherit'],
   })
   t.after(() => app.kill())

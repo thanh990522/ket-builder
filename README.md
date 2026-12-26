@@ -11,7 +11,7 @@ Nút **KET A2 · PET B1** ở đầu trang đổi cả sáu mục sang cấp đ�
 | Ngữ pháp | 18 bài, 44 slide, 304 bài tập | 30 bài, 60 slide, 183 bài tập |
 | Exam Booster | 21 chủ đề, 42 bài | 24 chủ đề, 45 bài |
 | Từ vựng | 25 nhóm, 1.100 thẻ | 23 nhóm, 1.959 thẻ |
-| Luyện đề | 8 đề Collins | 3 đề ghép từ 45 Exam task của Booster và 12 đề [nạp từ gói đề](#gói-đề-pet) |
+| Luyện đề | 8 đề Collins | 3 đề ghép từ 45 Exam task của Booster và các [đề PET đã xuất bản](#gói-đề-pet) |
 | Tiến độ | Tính trên 60 bài | Tính trên 75 bài |
 
 - Điểm, tiến độ và thẻ đã nhớ của hai cấp độ tính riêng. Bài KET đã làm trước đây giữ nguyên. Chuông thông báo hiện tin của cả hai cấp độ và mở đúng cấp độ khi bấm vào.
@@ -33,7 +33,7 @@ Bản công khai chạy trong trình duyệt, không cần tài khoản. Học l
 
 - Nhập tên hoặc biệt danh rồi chọn **Lưu tên**. Hồ sơ đầu tiên giữ lại lịch sử đã có trên trình duyệt. Bấm vào ảnh đại diện rồi chọn **Thêm người học** nếu dùng chung máy. Đổi tên giữ lại dữ liệu, tạo hồ sơ mới bắt đầu từ 0. Mỗi tab tiếp tục dùng hồ sơ đang mở, khi tải lại sẽ dùng hồ sơ được chọn gần nhất. Hồ sơ trên máy không có mật khẩu, ai dùng chung trình duyệt cũng có thể xem.
 - [**Tiến độ**](https://thanh990522.github.io/ket-builder/#progress) hiển thị số bài đã hoàn thành của cấp độ đang mở và phần trăm tương ứng. KET có 60 bài, PET có 75 bài. Tính một lần cho mỗi bài Ngữ pháp đã nộp (18 hoặc 30 bài) hoặc mỗi bài Booster đã nộp cả Practice và Exam task (42 hoặc 45 bài). Bài đang học, từng phần Booster, đề thi đủ 4 kỹ năng, Homework và tỉ lệ trả lời đúng có thống kê riêng.
-- Chọn **Ngữ pháp** để học English Grammar for KET hoặc PET, hoặc [**Luyện đề**](https://thanh990522.github.io/ket-builder/#collins) để luyện 8 đề Collins của KET, 3 đề Booster của PET hoặc các đề PET đã nạp từ gói, không bấm giờ.
+- Chọn **Ngữ pháp** để học English Grammar for KET hoặc PET, hoặc **Luyện đề** để mở trực tiếp [đề KET](https://thanh990522.github.io/ket-builder/#ket/tests) và [đề PET](https://thanh990522.github.io/ket-builder/#pet/tests). Chỉ Homework có đồng hồ đếm ngược.
 - Chọn **Homework → Tạo bài** để đặt thời lượng và hạn nộp theo giờ Việt Nam. Bài lấy từ các đề của cấp độ đang mở. Sao chép liên kết gửi cho học sinh. Liên kết chứa thiết lập của bài, nên tránh dùng tên riêng hoặc thông tin cá nhân. Bấm giờ khi học sinh chọn **Bắt đầu tính giờ**. Mở cùng liên kết sẽ tìm lại lượt làm bài trong trình duyệt này.
 - **Tiến độ** và bản ghi Speaking lưu trong IndexedDB trên thiết bị hiện tại. Xóa dữ liệu trang web hoặc kết thúc phiên ẩn danh có thể làm mất bài. Sau khi nộp hoặc khi xem lại, chọn **Tải kết quả CSV** để gửi thủ công cho giáo viên. CSV gồm tên đã lưu, câu trả lời và điểm từng câu, không gồm bản ghi. Hãy dùng kênh riêng khi gửi kết quả.
 - Bản công khai không đồng bộ tài khoản, điểm hay thao tác quản trị giữa nhiều thiết bị. Dùng bản máy chủ bên dưới cho lớp học có quản lý tập trung.
@@ -60,13 +60,19 @@ Chọn **Exam Booster** rồi chọn một trong 21 chủ đề. Bạn có thể
 
 ### Gói đề PET
 
-**Luyện đề** của PET có thêm 12 chỗ: PET Practice Test 1–8 theo cấu trúc đề hiện nay và PET Extra Test 1–4 theo cấu trúc trước năm 2020. Nội dung của các đề này không có trong kho mã và không có trên trang công khai. Người đang giữ gói đề tự nạp vào thiết bị của mình.
+Học sinh mở **Luyện đề** và chọn đề hoặc kỹ năng để làm ngay. **Homework** dùng cùng danh sách đề. Trên trình duyệt mới, website có sẵn 8 đề KET Collins và 3 đề PET Booster. Để bổ sung PET Practice Test 1–8 (Collins) và PET Extra Test 1–4 (cấu trúc trước 2020), cần tệp gốc của từng đề. Liên kết Homework cũ trỏ tới đề còn thiếu sẽ báo tên đề và chưa bắt đầu tính giờ.
 
-- **Nạp gói.** Vào **PET → Luyện đề → Nạp gói đề**, chọn một hoặc nhiều tệp `.zip`, không giải nén. Khi đã có gói, các nút **Đề Collins**, **Đề Extra** và **Đề Booster** dùng để đổi nhóm đề.
-- **Nơi lưu.** Trên bản Pages, gói nằm trong IndexedDB của trình duyệt, mọi hồ sơ trên máy dùng chung và không có gì được gửi đi. Mỗi gói khoảng 22–33 MB. Mỗi thiết bị hoặc trình duyệt cần nạp riêng. Hãy giữ lại các tệp gói, vì trình duyệt có thể xóa dữ liệu của trang khi thiếu dung lượng. Safari cũng có thể xóa sau 7 ngày không mở lại trang.
-- **Gỡ gói.** Bấm biểu tượng thùng rác trong cửa sổ Nạp gói đề. Kết quả đã nộp được giữ, nạp lại gói để xem lại bài.
-- **Homework.** Liên kết chỉ chứa thiết lập của bài. Học sinh cũng cần gói đề, và trang web nhắc nạp gói trước khi tính giờ.
-- Chỉ nạp nội dung bạn được phép dùng, và chỉ gửi gói cho người thuộc phạm vi giấy phép đó.
+**Lấy lại tệp gốc.** Trên đúng trình duyệt và thiết bị từng lưu đề, mở [Đề PET trên thiết bị](https://thanh990522.github.io/ket-builder/#pet/packs). Dùng nút tải xuống cạnh từng đề riêng để sao lưu ZIP gồm đề, đáp án, hình và audio. Bản sao không chứa hồ sơ, bài làm hay ghi âm của học sinh. Đề lưu riêng vẫn dùng được trên thiết bị cũ. Với Homework gửi cho lớp, hãy dùng đề đã có trên web để mọi người đều mở được.
+
+**Đưa đề lên website.** Chỉ xuất bản học liệu được phép phân phối công khai. Từ thư mục dự án, chạy các lệnh sau với đường dẫn tới một hoặc nhiều tệp ZIP gốc.
+
+```sh
+npm run publish:tests -- /duong-dan/den-de/*.zip
+npm test
+npm run build:pages
+```
+
+Lệnh đầu kiểm tra số đề, các phần thi, đáp án và tệp đính kèm, rồi ghi mỗi đề vào `data/pet/tests/<số gói>/`. Lệnh dừng nếu số đề đã tồn tại. Đưa các thư mục vừa tạo cùng `index.html` và `site/` lên nhánh `main` để GitHub Pages phục vụ nội dung cho mọi thiết bị. Tệp ZIP gốc không cần đưa lên Git. Trên Pages, đáp án cũng là dữ liệu công khai. Máy chủ lớp học đọc cùng thư mục khi khởi động và ưu tiên các bản riêng do giáo viên thêm trên máy chủ.
 
 Mỗi gói là tệp ZIP gồm `pack.json`, các hình WebP và bốn bản nghe `L1.mp3` đến `L4.mp3`. `pack.json` có `format` là `ket-builder-pack`, `version` là 1, `level` là `PET`, `number` từ 1 đến 12, `source` ghi nguồn và `parts` chứa các phần của đề. Gói 1–8 có 15 phần `R1`–`R6`, `W1`, `W2`, `L1`–`L4`, `S1`–`S3`. Mỗi phần có `paper` (đề, với `instructions` là câu lệnh). Reading và Listening có thêm `keys`, mỗi câu là một danh sách cách trả lời đúng. Listening có `script` gồm `text` và `hints`, mỗi câu một đoạn chép đúng từ lời thoại để tô sáng, hoặc một danh sách đoạn. Writing và Speaking có `sample` là bài mẫu.
 
@@ -134,7 +140,7 @@ Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` 
 
 1. Chọn ảnh đại diện → **Quản trị giáo viên**. Trang quản trị hiện bài của cấp độ đang chọn ở đầu trang. Dùng tên đăng nhập `admin`. Khi tạo cơ sở dữ liệu mới, ứng dụng lấy mật khẩu từ `ADMIN_PASSWORD` nếu có, hoặc tạo mật khẩu ngẫu nhiên và lưu trong `.local/admin-password.txt` trên máy chủ. Thiết lập biến sau khi đã tạo tài khoản sẽ không thay mật khẩu hiện có.
 2. Trong mục **Bài học** và **Luyện đề** của trang quản trị, dùng nút **Đóng bài** hoặc **Mở bài**. Biểu tượng cài đặt dùng để đổi tên, đặt hạn theo giờ Việt Nam hoặc đính kèm tài liệu cho bài học. Giáo viên cũng có thể thêm PDF và ghi chú vào mục Tài liệu bổ sung.
-3. Để thêm đề PET từ [gói đề](#gói-đề-pet), mở **PET → Luyện đề → Nạp gói đề** bằng tài khoản giáo viên. Gói lưu trên máy chủ, học sinh không cần nạp. Học sinh chỉ tải được hình và audio của bài mình đang làm. Đáp án, lời thoại và bài mẫu chỉ gửi đến sau khi nộp. Nạp lại cùng số đề sẽ thay bản cũ, và bài đã nộp được chấm lại theo đáp án mới.
+3. Các [đề PET đã xuất bản](#gói-đề-pet) có sẵn khi máy chủ khởi động. Để thêm đề riêng cho lớp, mở **PET → Luyện đề → Nạp gói đề** bằng tài khoản giáo viên. Gói lưu trên máy chủ, học sinh không cần nạp. Học sinh chỉ tải được hình và audio của bài mình đang làm. Đáp án, lời thoại và bài mẫu chỉ gửi đến sau khi nộp. Nạp lại cùng số đề sẽ thay bản cũ, và bài đã nộp được chấm lại theo đáp án mới.
 4. **Homework** ban đầu trống. Nút **Giao bài** tạo đề tự luyện cho cả lớp hoặc một học sinh đã đăng ký. Chọn một đề của cấp độ đang mở hoặc một kỹ năng của đề đó, thời lượng từ 1 đến 240 phút và hạn nộp tùy chọn. Mỗi học sinh làm một lần. Khi bắt đầu, đồng hồ chạy cả khi đóng trình duyệt. Máy chủ tự nộp bản đã lưu khi hết thời gian hoặc đến hạn, tùy thời điểm nào sớm hơn. Đóng bài ngăn lưu và bắt đầu lượt mới. Thao tác này không tạm dừng đồng hồ. Hạn nộp ở Bài học và Luyện đề cũng tự chốt bài dở dang.
 5. **Học sinh** hiển thị số bài và phần trăm hoàn thành, số đề hoàn thành, Homework, tỉ lệ đúng và lịch sử. Chọn học sinh, lọc loại bài, bấm **Xem lại** để xem câu trả lời, nghe bản ghi và gửi nhận xét. Tỉ lệ đúng lấy tổng câu đúng chia tổng câu có chấm tự động ở các lượt nộp, tính cả câu bỏ trống. Bài viết, nói và câu cần diễn đạt tự do được giáo viên nhận xét riêng.
 6. Mục **Audio** dành cho các đề Collins của KET. Chọn đề và nghe từng phần. Để thay một đoạn riêng, chọn **Tải MP3 lên** hoặc **Chọn từ Drive**. Mỗi MP3 tối đa 60 MB. **Nhập nhiều MP3** cho phép xem và sửa đề xuất ghép theo số track hoặc tên đề, kỹ năng và số phần. Mỗi đề dùng 7 số track liên tiếp, gồm 5 Listening rồi 2 Speaking. Kiểm tra phần thi trước khi lưu. Bản thay được lưu trên máy chủ và sử dụng cho cả lần làm lẫn lần chữa bài.

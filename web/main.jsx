@@ -11,6 +11,7 @@ import Shell from './Shell'
 import Grammar from './Grammar'
 import Booster from './Booster'
 import Collins, { Choose } from './Collins'
+import Packs from './Packs'
 import Homework from './Homework'
 import Progress from './Progress'
 import Exam from './Exam'
@@ -137,6 +138,12 @@ function App() {
           fail(e)
         }
       }
+      // Keep the optional local library tool separate from student practice and homework.
+      if (pages && location.hash === '#pet/packs') {
+        go('practice', 'PET')
+        setModal('packs')
+        clear()
+      }
       const place = /^#(?:(ket|pet)\b\/?)?(\w+)?$/.exec(location.hash)
       if (place && (places[place[2]] || (place[1] && !place[2]))) {
         go(places[place[2]] || 'grammar', place[1]?.toUpperCase())
@@ -257,12 +264,14 @@ function App() {
           {page === 'admin' && state.user.role === 'admin' && <Admin {...shared} {...{ refresh, fail }} />}
         </Shell>
       )}
-      {modal === 'learner' ? (
+      {modal === 'packs' ? (
+        <Packs activities={state.activities} refresh={refresh} close={() => setModal('')} />
+      ) : modal === 'learner' ? (
         <LearnerDialog state={state} change={changeLearner} close={() => setModal('')} />
       ) : modal && <Auth key={modal} mode={modal} set={setModal} finish={account} name={displayName(state.user)} />}
       {choice && !exam && (
         <Choose test={choice} close={() => setChoice(null)} start={(id, skill) => start(id, { skill })}
-          {...{ review, refresh }} activities={state.activities} />
+          review={review} activities={state.activities} />
       )}
       {error && (
         <div role="alert" className="toast">

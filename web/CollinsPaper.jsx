@@ -343,7 +343,7 @@ export default function CollinsPaper(props) {
     <>
       <WorkNav {...{ groups, index, brief }} move={turn} disabled={busy} />
       <div className="work-tools">
-        {paper.aloud ? <div className="silent"><span>Gói đề chưa có audio cho phần này.</span>
+        {paper.aloud ? <div className="silent"><span>Phần này chưa có bản ghi âm.</span>
           <button className="soft" onClick={() => setAloud(true)}><FileText size={17} />Lời thoại để đọc</button></div>
           : player?.(() => turn(index + 1))}
         {content.tools}

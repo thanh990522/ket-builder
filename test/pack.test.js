@@ -1,6 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, mkdtempSync, rmSync, writeFileSync, renameSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { resolve } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { publishedTests } from '../scripts/pet-library.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { crc32, deflateRawSync } from 'node:zlib'
 import { once } from 'node:events'
@@ -289,4 +293,47 @@ test('a teacher loads packs into the classroom and learners take the tests', asy
   assert.deepEqual([-5001, -5002, -5004].map((n) => activities.find((a) => a.id === n).title), ['PET Booster Test 1', 'Bài thi thử', 'PET Practice Test 1'])
   assert.equal(attempts.find((a) => a.id === reading.id).correct, 3)
   assert.equal(await text(again, 'pack/' + speaking.id + '/s2a.webp'), media['s2a.webp'])
+})
+
+test('published PET papers open for a new student without an upload and retain their media and grading', async t => {
+  const dir = mkdtempSync(tmpdir() + '/ket-published-')
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const install = (...names) => execFileSync(process.execPath, [resolve('scripts/install-tests.mjs'), ...names],
+    { cwd: dir, stdio: 'pipe' })
+  const names = []
+  for (let number = 1; number <= 12; number++) {
+    const file = 'test' + number + '.zip'
+    const pack = sample(number)
+    const blob = zip({ ...content(pack), 'unrelated.txt': 'do not publish' }, { deflate: true })
+    writeFileSync(dir + '/' + file, new Uint8Array(await blob.arrayBuffer()))
+    names.push(file)
+  }
+  assert.throws(() => install(names[0], names[0]), /Trùng số/)
+  assert.equal(publishedTests(dir + '/data/pet/tests').size, 0)
+  install(...names)
+  assert.throws(() => install(names[0]), /Đã có/)
+  renameSync(dir + '/data/pet/tests', dir + '/published')
+  assert.equal(publishedTests(dir + '/published').size, 12)
+  assert.ok(!readdirSync(dir + '/published/1').includes('unrelated.txt'))
+  const { client } = await classroom(t, dir)
+  const learner = client()
+  const state = await learner('state')
+  const available = state.activities.filter(a => a.kind === 'test')
+  assert.equal(available.length, 23)
+  for (const { id, test } of packTests) {
+    const a = await learner('start/' + id, { skill: 'all' })
+    const paper = await learner('material/' + a.id + '/collins')
+    assert.equal(paper.length, test < 20 ? 15 : 14)
+    assert.equal(paper[0].instructions, 'Paper of R1')
+    assert.doesNotMatch(JSON.stringify(paper), /Script of|Model answer/)
+    for (const name of ['p1.webp', 'L4.mp3']) {
+      assert.equal(Buffer.from(await learner('pack/' + a.id + '/' + name)).toString(), media[name])
+    }
+    const result = await learner('attempt/' + a.id, { revision: 0, answers: { R1: 'A', L1: 'A' }, submit: true })
+    assert.equal(result.correct, 2)
+    assert.equal(result.total, test < 20 ? 57 : 65)
+    assert.deepEqual(result.scripts.filter(Boolean).map(s => s.text), [1, 2, 3, 4].map(i => 'Script of L' + i))
+  }
+  rmSync(dir + '/published/9/L2.mp3')
+  assert.throws(() => publishedTests(dir + '/published'), /thiếu L2.mp3/)
 })

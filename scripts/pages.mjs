@@ -1,6 +1,10 @@
 // GitHub Pages serves the root of main. Only the generated entry and site/ are replaced.
 import { build } from 'vite'
+import { publishedTests } from './pet-library.mjs'
 import { readFile, writeFile, unlink, copyFile } from 'node:fs/promises'
+
+const library = publishedTests()
+console.log('PET bổ sung trên web:', library.size, 'đề')
 
 await build({
   root: 'web',

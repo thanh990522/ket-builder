@@ -1,3 +1,4 @@
+import { publishedTests } from './scripts/pet-library.mjs'
 import { validWordChange } from './data/vocabulary.js'
 import { driveID, listFolder, downloadTrack } from './drive.js'
 import express from 'express'
@@ -77,13 +78,15 @@ function addTest({ id, title, test }) {
 petTests.forEach(addTest)
 // Their first name now belongs to the tests of the pack files.
 petTests.forEach(({ id, title }) => run('UPDATE activities SET title=? WHERE id=? AND title=?', title, id, title.replace('Booster', 'Practice')))
-// Tests that the teacher loaded, each with its pictures and recordings in a folder of its own.
+// Classroom overrides are private. Never write them into the public library.
+const published = publishedTests(process.env.PET_LIBRARY_DIR)
 const packs = new Map()
 const packFolder = (test) => root + '/pack-' + test
 for (const item of packTests) {
   const file = packFolder(item.test) + '/pack.json'
-  if (!existsSync(file)) continue
-  packs.set(item.test, JSON.parse(readFileSync(file)))
+  if (existsSync(file)) packs.set(item.test, JSON.parse(readFileSync(file)))
+  else if (published.has(item.test)) packs.set(item.test, published.get(item.test).pack)
+  else continue
   addTest(item)
 }
 for (const [id, l] of Object.entries(lessons)) {
@@ -354,6 +357,7 @@ app.post('/api/start/:id', (req, res) => {
   expire()
   const a = activity(req, req.params.id)
   available(a)
+  if (lacksPack(a)) return res.status(409).json({ error: missingPack(a.test) })
   const skill = a.kind === 'test' ? req.body.skill : a.skill
   check(
     lessons[a.id] || boosters[a.id] || practices[a.id] || (a.test && ['all', 'Reading', 'Listening', 'Writing', 'Speaking'].includes(skill)),
@@ -632,7 +636,9 @@ app.get('/api/pack/:id/:file', (req, res) => {
   const a = attempt(req)
   if (!a.finished) available(a)
   check(a.test > 11 && packFiles(packOf(a.test), a.skill).includes(req.params.file), 'Không tìm thấy nội dung.', 404)
-  res.sendFile(req.params.file, { root: packFolder(a.test), dotfiles: 'allow' })
+  const entry = published.get(a.test)
+  const folder = entry && packs.get(a.test) === entry.pack ? entry.directory : packFolder(a.test)
+  res.sendFile(req.params.file, { root: folder, dotfiles: 'allow' })
 })
 app.get('/api/material/:id/:name', (req, res) => {
   const a = attempt(req)

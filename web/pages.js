@@ -10,8 +10,12 @@ import { grade } from '../data/keys.js'
 import { lessons, evaluateLesson } from '../data/grammar.js'
 import { levelOf } from '../data/levels.js'
 import { packTests, missingPack, packSolutions, gradePack } from '../data/pack.js'
-import { packs, syncPacks, addPack, removePack } from './packs'
+import { packs, syncPacks, addPack, removePack, registerTest } from './packs'
 import { homeworkURL, parseHomework } from './sharing'
+
+// Only the Pages build contains answer keys. Leave MP3s and pictures on the web server.
+const library = import.meta.glob('../data/pet/tests/*/pack.json', { eager: true, import: 'default' })
+Object.values(library).forEach(registerTest)
 
 const practiceAnswers = { ...ketPractice, ...petPractice }
 const boosterAnswers = { ...ketBooster, ...petBooster }
@@ -30,7 +34,7 @@ const catalog = [
     id, title, skill, kind: 'booster', open: true,
   })),
 ]
-// A test from a pack is there as long as its pack is.
+// Only offer tests with complete material, whether published or saved on this device.
 const activities = () => [...examTests.filter(({ test }) => test < 12 || packs.has(test)), ...catalog]
 const lacksPack = ({ test }) => test > 11 && !packs.has(test)
 function needPack(a) {
