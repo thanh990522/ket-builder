@@ -158,6 +158,15 @@ test('tests of packs have numbers of their own, hide their solutions and are mar
   assert.deepEqual(count('Reading', { R27: ' WORD0 ', R28: '1 o\'clock', R29: 'word' }), [2, 32])
 })
 
+test('a pack only names files of its own folder and does not change the form of the exam', async () => {
+  const pack = sample()
+  for (const part of Object.values(pack.parts)) Object.assign(part, { audio: '../evil.mp3', ids: ['X1'], manual: true, skill: '../S', num: 9 })
+  assert.deepEqual(packFiles(pack).toSorted(), Object.keys(media).toSorted())
+  const { pack: opened, files } = await readPack(zip({ ...content(pack), '../evil.mp3': 'x' }))
+  assert.deepEqual(files.map(([name]) => name).sort(), Object.keys(media).sort())
+  assert.deepEqual(gradePack(opened, 'all', {}), gradePack(sample(), 'all', {}))
+})
+
 test('a teacher loads packs into the classroom and learners take the tests', async (t) => {
   const { dir, client, app } = await classroom(t)
   const teacher = client(), s = client(), other = client()

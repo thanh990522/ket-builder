@@ -10,8 +10,10 @@ export const missingPack = (test) =>
   'Bài này dùng gói đề ' + packTests[test - 12].title + '. Vào Luyện đề của PET, chọn Nạp gói đề rồi mở lại bài.'
 
 // The parts have the names R1–R6, W1, W2, L1–L4 and S1–S3 in the pack.
-const partsOf = (pack, skill) => testParts(11 + pack.number, skill)
-  .map((part) => ({ ...part, ...pack.parts[part.skill[0] + part.num] }))
+const partsOf = (pack, skill) => testParts(11 + pack.number, skill).map((part) => {
+  const { paper, keys, script, sample } = pack.parts[part.skill[0] + part.num] || {}
+  return { ...part, paper, keys, script, sample }
+})
 const pictures = (paper) => (JSON.stringify(paper).match(/"[a-z0-9]+\.webp"/g) || []).map((x) => x.slice(1, -1))
 
 export const packPapers = (pack, skill) => partsOf(pack, skill).map((part) => part.paper)
