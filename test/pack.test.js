@@ -337,3 +337,48 @@ test('published PET papers open for a new student without an upload and retain t
   rmSync(dir + '/published/9/L2.mp3')
   assert.throws(() => publishedTests(dir + '/published'), /thiếu L2.mp3/)
 })
+
+test('published book tests keep their question numbers, marking keys and transcript highlights', () => {
+  const library = publishedTests()
+  for (const number of [1, 3, 4, 5, 9, 10, 11, 12]) {
+    assert.ok(library.has(11 + number), 'Missing PET pack ' + number)
+  }
+  for (const [test, { pack }] of library) {
+    const correct = {}
+    const items = testParts(test)
+    for (const { skill, num, ids, options, manual } of items) {
+      const tag = skill[0] + num
+      const where = 'PET ' + pack.number + ' ' + tag
+      const { paper, keys, audio, script } = pack.parts[tag]
+      if (manual) continue
+      assert.equal(keys.length, ids.length, where)
+      ids.forEach((id, i) => {
+        assert.ok(!Object.hasOwn(correct, id), where + ' duplicates ' + id)
+        for (const key of keys[i]) {
+          assert.ok(key.trim() && (!options || options.includes(key)), where + ' invalid key ' + id)
+        }
+        correct[id] = keys[i][0]
+      })
+      if (skill !== 'Listening') continue
+      if (audio === null) assert.ok(paper.aloud?.trim(), where + ' needs a read-aloud fallback')
+      // The transcript renderer searches for each highlight after the preceding one.
+      let from = 0
+      for (const [i, hints] of script.hints.entries()) {
+        assert.ok(hints.length, where + ' needs a hint for ' + ids[i])
+        for (const text of [hints].flat()) {
+          const at = script.text.indexOf(text, from)
+          assert.ok(text.trim() && at >= from, where + ' misplaced highlight ' + ids[i])
+          from = at + text.length
+        }
+      }
+    }
+    assert.equal(Object.keys(correct).length, pack.number <= 8 ? 57 : 65)
+    for (const skill of ['all', 'Reading', 'Writing', 'Listening']) {
+      const marked = gradePack(pack, skill, correct)
+      const ids = testParts(test, skill).filter(p => !p.manual).flatMap(p => p.ids)
+      assert.deepEqual(Object.keys(marked), ids)
+      assert.ok(Object.values(marked).every(result => result.ok))
+      assert.ok(Object.values(gradePack(pack, skill, {})).every(result => !result.ok))
+    }
+  }
+})

@@ -11,7 +11,7 @@ Nút **KET A2 · PET B1** ở đầu trang đổi cả sáu mục sang cấp đ�
 | Ngữ pháp | 18 bài, 44 slide, 304 bài tập | 30 bài, 60 slide, 183 bài tập |
 | Exam Booster | 21 chủ đề, 42 bài | 24 chủ đề, 45 bài |
 | Từ vựng | 25 nhóm, 1.100 thẻ | 23 nhóm, 1.959 thẻ |
-| Luyện đề | 8 đề Collins | 3 đề ghép từ 45 Exam task của Booster và các [đề PET đã xuất bản](#gói-đề-pet) |
+| Luyện đề | 8 đề Collins | [11 đề](#gói-đề-pet) gồm 4 Collins, 4 Extra và 3 Booster |
 | Tiến độ | Tính trên 60 bài | Tính trên 75 bài |
 
 - Điểm, tiến độ và thẻ đã nhớ của hai cấp độ tính riêng. Bài KET đã làm trước đây giữ nguyên. Chuông thông báo hiện tin của cả hai cấp độ và mở đúng cấp độ khi bấm vào.
@@ -60,7 +60,17 @@ Chọn **Exam Booster** rồi chọn một trong 21 chủ đề. Bạn có thể
 
 ### Gói đề PET
 
-Học sinh mở **Luyện đề** và chọn đề hoặc kỹ năng để làm ngay. **Homework** dùng cùng danh sách đề. Trên trình duyệt mới, website có sẵn 8 đề KET Collins và 3 đề PET Booster. Để bổ sung PET Practice Test 1–8 (Collins) và PET Extra Test 1–4 (cấu trúc trước 2020), cần tệp gốc của từng đề. Liên kết Homework cũ trỏ tới đề còn thiếu sẽ báo tên đề và chưa bắt đầu tính giờ.
+Học sinh mở [**Luyện đề PET**](https://thanh990522.github.io/ket-builder/#pet/tests), chọn nhóm đề rồi làm cả bài hoặc luyện từng kỹ năng. [**Homework**](https://thanh990522.github.io/ket-builder/#pet/homework) có cùng danh sách đề. Trình duyệt mới mở được cả 11 đề PET và [8 đề KET](https://thanh990522.github.io/ket-builder/#ket/tests) mà không cần nạp ZIP.
+
+| Nhóm | Đề có sẵn | Câu tự chấm mỗi đề | Bản nghe |
+| --- | --- | ---: | ---: |
+| PET Collins, B1 Preliminary (2020) | Practice Test 1, 3, 4, 5 | 57 | 16/16 |
+| Cambridge Exams Extra, PET (2006) | Extra Test 1–4 | 65 | 15/16 |
+| PET Booster | Booster Test 1–3 | 57 | 12/12 |
+
+**Extra Test 4, Listening Part 4** có lời thoại và đáp án nhưng gói gốc thiếu bản thu. Dùng **Lời thoại để đọc** để giáo viên đọc cho học sinh. Để bổ sung bản thu gốc, thêm `data/pet/tests/12/L4.mp3`, bỏ `audio: null` cùng trường `paper.aloud` của `parts.L4` trong `pack.json` rồi xây dựng lại website.
+
+Số đề giữ nguyên theo sách. Hiện còn thiếu tệp Collins 2, 6, 7 và 8. Liên kết Homework cũ trỏ tới đề còn thiếu sẽ báo tên đề và chưa bắt đầu tính giờ.
 
 **Lấy lại tệp gốc.** Trên đúng trình duyệt và thiết bị từng lưu đề, mở [Đề PET trên thiết bị](https://thanh990522.github.io/ket-builder/#pet/packs). Dùng nút tải xuống cạnh từng đề riêng để sao lưu ZIP gồm đề, đáp án, hình và audio. Bản sao không chứa hồ sơ, bài làm hay ghi âm của học sinh. Đề lưu riêng vẫn dùng được trên thiết bị cũ. Với Homework gửi cho lớp, hãy dùng đề đã có trên web để mọi người đều mở được.
 
@@ -74,7 +84,7 @@ npm run build:pages
 
 Lệnh đầu kiểm tra số đề, các phần thi, đáp án và tệp đính kèm, rồi ghi mỗi đề vào `data/pet/tests/<số gói>/`. Lệnh dừng nếu số đề đã tồn tại. Đưa các thư mục vừa tạo cùng `index.html` và `site/` lên nhánh `main` để GitHub Pages phục vụ nội dung cho mọi thiết bị. Tệp ZIP gốc không cần đưa lên Git. Trên Pages, đáp án cũng là dữ liệu công khai. Máy chủ lớp học đọc cùng thư mục khi khởi động và ưu tiên các bản riêng do giáo viên thêm trên máy chủ.
 
-Mỗi gói là tệp ZIP gồm `pack.json`, các hình WebP và bốn bản nghe `L1.mp3` đến `L4.mp3`. `pack.json` có `format` là `ket-builder-pack`, `version` là 1, `level` là `PET`, `number` từ 1 đến 12, `source` ghi nguồn và `parts` chứa các phần của đề. Gói 1–8 có 15 phần `R1`–`R6`, `W1`, `W2`, `L1`–`L4`, `S1`–`S3`. Mỗi phần có `paper` (đề, với `instructions` là câu lệnh). Reading và Listening có thêm `keys`, mỗi câu là một danh sách cách trả lời đúng. Listening có `script` gồm `text` và `hints`, mỗi câu một đoạn chép đúng từ lời thoại để tô sáng, hoặc một danh sách đoạn. Writing và Speaking có `sample` là bài mẫu.
+Mỗi gói là tệp ZIP gồm `pack.json`, các hình WebP và tối đa bốn bản nghe `L1.mp3` đến `L4.mp3`. `pack.json` có `format` là `ket-builder-pack`, `version` là 1, `level` là `PET`, `number` từ 1 đến 12, `source` ghi nguồn và `parts` chứa các phần của đề. Gói 1–8 có 15 phần `R1`–`R6`, `W1`, `W2`, `L1`–`L4`, `S1`–`S3`. Mỗi phần có `paper` (đề, với `instructions` là câu lệnh). Reading và Listening có thêm `keys`, mỗi câu là một danh sách cách trả lời đúng. Listening có `script` gồm `text` và `hints`, mỗi câu một đoạn chép đúng từ lời thoại để tô sáng, hoặc một danh sách đoạn. Writing và Speaking có `sample` là bài mẫu.
 
 | Phần | Các trường trong `paper` |
 | --- | --- |
@@ -165,6 +175,7 @@ Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` 
 | --- | --- |
 | English Grammar for KET | Lesson 1–18, 304 bài tập |
 | Collins A2 Key for Schools | 8 đề, 440 câu Reading và Listening tự chấm, 200 đoạn đánh dấu trong lời thoại |
+| PET Collins và Cambridge Exams Extra | 8 đề, 488 câu tự chấm, 250 hình, 31 bản nghe và 200 câu có đáp án đánh dấu trong lời thoại |
 | Phần PET (B1 Preliminary), tự soạn | 30 bài ngữ pháp, 45 bài Booster, 3 đề, 12 bài nghe, 1.959 thẻ từ |
 
 Giáo trình ngữ pháp KET có 2.976 câu được chấm theo đáp án và 733 câu tự luận có gợi ý để đối chiếu sau khi nộp.
@@ -179,7 +190,7 @@ Thư mục Drive không có bản thu Speaking. Học sinh đọc câu hỏi dà
 
 ### Học liệu PET
 
-**Phần PET được soạn mới cho website.** Lời giải thích, câu hỏi, bài đọc, lời thoại, bài mẫu và bản ghi âm không chép từ sách. Tên người và địa điểm trong bài đọc là hư cấu. Sách chỉ dùng để chọn chủ điểm, dạng bài, thứ tự và số trang tham chiếu, nên học sinh có thể học kèm sách.
+**Ngữ pháp và Exam Booster PET được soạn mới cho website.** Lời giải thích, câu hỏi, bài đọc, lời thoại, bài mẫu và bản ghi âm không chép từ sách. Tên người và địa điểm trong bài đọc là hư cấu. Sách chỉ dùng để chọn chủ điểm, dạng bài, thứ tự và số trang tham chiếu, nên học sinh có thể học kèm sách.
 
 | Phần | Khung tham chiếu | Nội dung trên website |
 | --- | --- | --- |
@@ -188,7 +199,7 @@ Thư mục Drive không có bản thu Speaking. Học sinh đọc câu hỏi dà
 | Booster · Exam task | Cùng sách | 45 bài theo định dạng thi từ năm 2020, gồm 171 câu tự chấm, 6 bài Writing và 9 bài Speaking |
 | Từ vựng | *B1 Preliminary and Preliminary for Schools Vocabulary List*, CUPA, tháng 8 năm 2025, Appendix 2 | 1.959 thẻ, có phiên âm Anh–Anh, nghĩa và ví dụ tự soạn |
 
-- **Đề luyện.** Ba đề PET Booster Test 1–3 ghép từ 45 Exam task của Booster, mỗi bài dùng đúng một lần. Mỗi đề có 32 câu Reading, 25 câu Listening, 2 bài Writing và 3 phần ghi âm Speaking (Part 3 và 4 ghi chung). Học sinh đã làm Exam task sẽ gặp lại các câu đó trong đề. Đây không phải đề thi chính thức của Cambridge. PET Practice Test 1–8 và PET Extra Test 1–4 lấy nội dung từ [gói đề](#gói-đề-pet), không thuộc phần tự soạn này.
+- **Đề luyện.** Ba đề PET Booster Test 1–3 ghép từ 45 Exam task của Booster, mỗi bài dùng đúng một lần. Mỗi đề có 32 câu Reading, 25 câu Listening, 2 bài Writing và 3 phần ghi âm Speaking (Part 3 và 4 ghi chung). Học sinh đã làm Exam task sẽ gặp lại các câu đó trong đề. Đây không phải đề thi chính thức của Cambridge. Các đề Collins và Extra lấy nội dung từ [gói đề đã xuất bản](#gói-đề-pet).
 - **Bài nghe là giọng đọc tổng hợp**, không phải audio chính thức của sách. 12 bản ghi trong `data/pet/audio` dài tổng cộng khoảng 40 phút, đọc bằng các giọng Anh của [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0). Lời thoại được đối chiếu bằng [Whisper](https://github.com/openai/whisper) (MIT). Muốn dùng audio của sách, giáo viên cần tự mở bản được cấp phép.
 - **Ảnh Speaking Part 2** lấy từ bộ dữ liệu [Open Images](https://storage.googleapis.com/openimages/web/index.html), nơi ghi các ảnh có giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Open Images khuyên người dùng tự kiểm tra giấy phép của từng ảnh. Việc kiểm tra lại trên Flickr chưa thực hiện được từ môi trường soạn bài. Tên tác giả hiện dưới ảnh trong bài.
 
