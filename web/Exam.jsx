@@ -288,12 +288,12 @@ export default function Exam({ initial, state, leave, fail, start }) {
     : examTask ? { start: () => start(examTask.id), label: 'Làm Exam task' }
     : nextUnit && { start: () => start(nextUnit.id), label: nextUnit.skill + ' ' + boosters[nextUnit.id].num }
   const track = part.audio ? part.track : part.track ? (attempt.test - 1) * 7 + part.track : null
-  const boosterPlayer = (n, audio) => <Player title={'Track ' + n} key={n}
+  const boosterPlayer = (n, audio, disc) => <Player title={(disc ? 'CD' + disc + ' · ' : '') + 'Track ' + n} key={n}
     src={attempt.test > 11 ? packFile(attempt, audio) : pages ? './data/' + audio
       : '/api/booster/' + attempt.id + '/audio' + (attempt.test ? '/' + n : '')} />
   // Collins parts share one recording, so the player survives a move between them.
   function player(next) {
-    if (unit || level === 'PET') return track && boosterPlayer(track, part.audio)
+    if (unit || level === 'PET') return track && boosterPlayer(track, part.audio, part.disc)
     if (part.skill === 'Listening' && !state.tracks.includes(track)) return (
       <CollinsPlayer key={finished ? 'review' : 'practice'} test={attempt.test} part={part.num} review={!!finished}
         src={pages ? './data/listening/' + attempt.test + '.mp3' : '/api/media/' + attempt.id + '/listening/' + attempt.test}

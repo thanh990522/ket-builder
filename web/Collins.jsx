@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ArrowRight, Bookmark, Check, FolderInput, LockKeyhole, Timer } from 'lucide-react'
-import { levelOf, testName } from '../data/levels'
+import { testName } from '../data/levels'
 import { pages, date, score, skills, icons, Empty, Modal, doneSkills, closed } from './common'
 import { examSkills } from './learning'
 import { Head, Filter } from './Shell'
@@ -11,24 +11,33 @@ const statuses = ['Tất cả', 'Chưa làm', 'Đang làm', 'Hoàn thành']
 const headings = {
   KET: ['A2 Key for Schools', 'Collins English for Exams'],
   PET: ['B1 Preliminary', 'Collins English for Exams'],
+  Extra: ['B1 Preliminary', 'Cambridge Exams Extra', 'Cấu trúc trước 2020'],
   Booster: ['B1 Preliminary', 'Ghép từ các bài Exam task'],
 }
 const sizes = {
   KET: { all: '4 kỹ năng', Reading: '30 câu', Writing: '2 bài viết', Listening: '25 câu', Speaking: '2 phần' },
   PET: { all: '4 kỹ năng', Reading: '32 câu', Writing: '2 bài viết', Listening: '25 câu', Speaking: '4 phần' },
+  Extra: { all: '4 kỹ năng', Reading: '35 câu', Writing: '5 câu, 2 bài', Listening: '25 câu', Speaking: '3 phần' },
 }
+sizes.Booster = sizes.PET
+const sourceOf = ({ test }) => (test < 9 ? 'KET' : test < 12 ? 'Booster' : test < 20 ? 'PET' : 'Extra')
+// Few tests get large tiles, each with a picture of its own.
+const covers = { Booster: ['🧭', '🚀', '🏆'], Extra: ['🎯', '🧩', '🎓', '🏅'] }
+// The tab that was open before a test.
+let opened
 
 export default function Collins({ state, level, choose, save, review, refresh }) {
   const [filter, setFilter] = useState(0)
   const [saved, setSaved] = useState(false)
   const [loading, setLoading] = useState(false)
-  // PET has the Booster tests, and the tests that were loaded from pack files.
+  // PET has the Booster tests, and the tests of two books that were loaded from pack files.
   const all = state.activities.filter((a) => a.kind === 'test')
-  const loaded = all.filter((a) => a.test > 11)
-  const [source, setSource] = useState('PET')
-  const shown = level === 'KET' ? 'KET' : loaded.length ? source : 'Booster'
-  const few = shown === 'Booster'
-  const tests = (level === 'KET' ? all : few ? all.filter((a) => a.test < 12) : loaded)
+  const [source, setSource] = useState(opened)
+  const open = (id) => setSource(opened = id)
+  const sources = ['KET', 'PET', 'Extra', 'Booster'].filter((id) => all.some((a) => sourceOf(a) === id))
+  const shown = sources.includes(source) ? source : sources[0] || level
+  const cover = covers[shown]
+  const tests = all.filter((a) => sourceOf(a) === shown)
     .map((a) => {
       const history = state.attempts.filter((x) => x.activity === a.id)
       const done = doneSkills(history)
@@ -40,14 +49,15 @@ export default function Collins({ state, level, choose, save, review, refresh })
         saved: state.saved.includes(a.id),
       }
     })
-  const [title, ...meta] = [...headings[shown], tests.length + ' đề thi', '4 kỹ năng', 'Không giới hạn thời gian']
+  // The tabs leave less room for the line below the title.
+  const [title, ...meta] = [...headings[shown], tests.length + ' đề thi', ...(sources.length > 1 ? [] : ['4 kỹ năng', 'Không giới hạn thời gian'])]
   const list = tests.filter((t) => (!saved || t.saved) && (!filter || t.status === filter))
   return (
     <>
       <Head title={title} meta={meta}>
-        {!!loaded.length && <div className="switch">
-          {[['PET', 'Đề Collins'], ['Booster', 'Đề Booster']].map(([id, label]) => (
-            <button key={id} aria-pressed={id === shown} onClick={() => setSource(id)}>{label}</button>))}
+        {sources.length > 1 && <div className="switch">
+          {sources.map((id) => <button key={id} aria-pressed={id === shown} onClick={() => open(id)}>
+            {{ PET: 'Đề Collins', Extra: 'Đề Extra', Booster: 'Đề Booster' }[id]}</button>)}
         </div>}
         {level === 'PET' && (pages || state.user.role === 'admin') && (
           <button className="soft" aria-label="Nạp gói đề" onClick={() => setLoading(true)}>
@@ -60,7 +70,7 @@ export default function Collins({ state, level, choose, save, review, refresh })
       {!list.length ? (
         <Empty>{saved ? 'Chưa có đề đã lưu phù hợp. Dùng biểu tượng đánh dấu trên mỗi đề để lưu.' : 'Chưa có đề ở trạng thái này.'}</Empty>
       ) : (
-        <div className={'tiles tests' + (few ? ' few' : '')}>
+        <div className={'tiles tests' + (cover ? ' few' : '') + (cover?.length > 3 ? ' four' : '')} style={{ '--tests': cover?.length }}>
           {list.map((t) => {
             const locked = closed(t, state.now)
             const last = t.history.find((a) => a.finished)
@@ -68,7 +78,7 @@ export default function Collins({ state, level, choose, save, review, refresh })
               <article className="tile test" key={t.id}>
                 <button className="cover" disabled={!!locked && !last} aria-label={t.title}
                   onClick={() => (locked ? review(last.id) : choose(t))} />
-                {few ? <Art of={['🧭', '🚀', '🏆'][t.test - 9]} /> : <i className="object" style={{
+                {cover ? <Art of={cover[(t.test - 9) % 11]} /> : <i className="object" style={{
                   backgroundPosition: (((t.test - (level === 'PET' ? 12 : 1)) % 4) * 100) / 3 + '% ' + (t.test % 11 > 4 ? 100 : 0) + '%',
                 }} />}
                 <strong>{t.title.replace('PET ', '')}</strong>
@@ -78,7 +88,7 @@ export default function Collins({ state, level, choose, save, review, refresh })
                     return <span key={skill} className={t.done.has(skill) ? 'done' : ''}
                       title={skill + (t.done.has(skill) ? ' · Đã nộp' : '')}>
                       {t.done.has(skill) ? <Check size={14} /> : <Icon size={14} />}<small>{skill}</small>
-                      {few && <em>{sizes.PET[skill]}</em>}</span>
+                      {cover && <em>{sizes[shown][skill]}</em>}</span>
                   })}
                 </span>
                 {t.deadline && <small>Hạn nộp {date(t.deadline)}</small>}
@@ -95,7 +105,7 @@ export default function Collins({ state, level, choose, save, review, refresh })
           })}
         </div>
       )}
-      {loading && <Packs {...{ refresh }} activities={all} close={() => setLoading(false)} />}
+      {loading && <Packs {...{ refresh }} activities={all} added={(test) => open(sourceOf(test))} close={() => setLoading(false)} />}
     </>
   )
 }
@@ -128,7 +138,7 @@ export function Choose({ test, close, start, review, activities, refresh }) {
         </div>
       ) : (
         <>
-          <p>Chọn cả đề hoặc luyện riêng từng kỹ năng.</p>
+          <p>Chọn cả đề hoặc luyện riêng từng kỹ năng. Không giới hạn thời gian.</p>
           <div className="skill-choices">
             {Object.entries(skills).map(([id, label]) => {
               const Icon = icons[id],
@@ -142,7 +152,7 @@ export function Choose({ test, close, start, review, activities, refresh }) {
                       ? last.finished
                         ? score(last)
                         : 'Đang làm'
-                      : sizes[levelOf(test)][id]}
+                      : sizes[sourceOf(test)][id]}
                   </small>
                 </button>
               )

@@ -3,16 +3,17 @@
 // No pack belongs to this repository.
 import { testParts, gradeBooster } from './booster.js'
 
-export const packTests = Array.from({ length: 8 }, (_, i) => ({
-  id: -5004 - i, test: 12 + i, title: 'PET Practice Test ' + (i + 1),
+// Packs 1–8 have today's exam, and packs 9–12 the exam before 2020.
+export const packTests = Array.from({ length: 12 }, (_, i) => ({
+  id: -5004 - i, test: 12 + i, title: i < 8 ? 'PET Practice Test ' + (i + 1) : 'PET Extra Test ' + (i - 7),
 }))
 export const missingPack = (test) =>
   'Bài này dùng gói đề ' + packTests[test - 12].title + '. Vào Luyện đề của PET, chọn Nạp gói đề rồi mở lại bài.'
 
-// The parts have the names R1–R6, W1, W2, L1–L4 and S1–S3 in the pack.
+// The parts have names as R1, W2, L4 and S3 in the pack. A part of Listening without its recording says so: audio: null.
 const partsOf = (pack, skill) => testParts(11 + pack.number, skill).map((part) => {
-  const { paper, keys, script, sample } = pack.parts[part.skill[0] + part.num] || {}
-  return { ...part, paper, keys, script, sample }
+  const { paper, keys, script, sample, audio } = pack.parts[part.skill[0] + part.num] || {}
+  return { ...part, paper, keys, script, sample, audio: audio === null ? null : part.audio }
 })
 const pictures = (paper) => (JSON.stringify(paper).match(/"[a-z0-9]+\.webp"/g) || []).map((x) => x.slice(1, -1))
 

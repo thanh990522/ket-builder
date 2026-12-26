@@ -29,7 +29,8 @@ test('KET and PET keep separate numbers, and every activity knows its level', ()
   for (const [id, { level }] of [...Object.entries(lessons), ...Object.entries(boosters), ...Object.entries(practices)])
     assert.equal(levelOf({ id: Number(id) }), level)
   assert.deepEqual(petLessons.map(([id]) => Number(id)).sort((a, b) => b - a), Array.from({ length: 30 }, (_, i) => -2001 - i))
-  assert.deepEqual([3, 8, 9, 11, 12, 19].map(testName), ['Test 3', 'Test 8', 'PET Booster Test 1', 'PET Booster Test 3', 'PET Test 1', 'PET Test 8'])
+  assert.deepEqual([3, 8, 9, 11, 12, 19, 20, 23].map(testName), ['Test 3', 'Test 8', 'PET Booster Test 1', 'PET Booster Test 3',
+    'PET Test 1', 'PET Test 8', 'PET Extra Test 1', 'PET Extra Test 4'])
   // Homework has a positive id, so its test decides. An attempt carries the id of its activity.
   assert.equal(levelOf({ id: 240, test: 9 }), 'PET')
   assert.equal(levelOf({ id: 240, test: 8 }), 'KET')

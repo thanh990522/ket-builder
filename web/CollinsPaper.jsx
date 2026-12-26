@@ -8,7 +8,7 @@ import { partState } from './Marking'
 import { Warmup } from './Warmup'
 import Recorder from './Recorder'
 import useMaterial from './useMaterial'
-import { composePet, numberOf, petInstructions, petRange } from './petTasks'
+import { composePet, numberOf, petInstructions, petRange, rich, typeOf } from './petTasks'
 import { levelOf } from '../data/levels'
 
 const letters = 'ABCDEFGH'
@@ -23,12 +23,14 @@ const instructions = {
 const skillArt = { Reading: '📖', Writing: '✍️', Listening: '🎧', Speaking: '🎤', Practice: '🎧' }
 const skills = Object.keys(skillArt).slice(0, 4)
 const words = (text) => text.trim().split(/\s+/).filter(Boolean).length
+// The text of these parts comes before its questions.
+const textFirst = (part) => ['R2', 'R3'].includes(typeOf(part))
 
 function Figures({ sources, label, zoom, story }) {
   return (
     <div className={'figures n' + sources.length + (story ? ' story' : '')}>
       {sources.map((src, i) => (
-        <button key={src} onClick={() => zoom(sources, label, i)} aria-label={'Phóng to ' + label + ' ' + (i + 1)}>
+        <button key={src} onClick={() => zoom(sources, label, sources.map((_, k) => k + 1))} aria-label={'Phóng to ' + label + ' ' + (i + 1)}>
           <img src={src} alt={label + ' ' + (i + 1)} /><span><b>{i + 1}</b><Maximize2 size={14} /></span>
         </button>
       ))}
@@ -39,19 +41,20 @@ function Figures({ sources, label, zoom, story }) {
 function Transcript({ script, part, target }) {
   let start = 0
   const blocks = []
-  script.hints.forEach((hint, i) => {
+  // The answer to one question may stand in several places.
+  script.hints.forEach((list, i) => [list].flat().forEach((hint, k) => {
     const where = script.text.indexOf(hint, start)
     if (where < 0) return
     const id = part.ids[i]
     blocks.push(
-      script.text.slice(start, where),
-      <mark key={i} id={'hint-' + id} className={target === id ? 'target' : ''}>
-        <b>{part.skill === 'Practice' ? i + 1 : numberOf(id)}</b> {hint}
+      <span key={blocks.length}>{rich(script.text.slice(start, where))}</span>,
+      <mark key={blocks.length + 1} id={k ? undefined : 'hint-' + id} className={target === id ? 'target' : ''}>
+        <b>{part.skill === 'Practice' ? i + 1 : numberOf(id)}</b> {rich(hint)}
       </mark>,
     )
     start = where + hint.length
-  })
-  blocks.push(script.text.slice(start))
+  }))
+  blocks.push(<span key="end">{rich(script.text.slice(start))}</span>)
   return (
     <article className="transcript" lang="en">
       <h2 lang="vi">{part.skill === 'Speaking' ? 'Hội thoại mẫu' : 'Lời thoại'}</h2>
@@ -65,7 +68,7 @@ function compose(props) {
   const { level, paper, part, attempt, unit, answers, results, change, figure, zoom, showHint, fail, setRecording, saved } = props
   const { ids, skill, num } = part
   const finished = !!attempt.finished
-  const type = skill[0] + num
+  const type = typeOf(part)
   const more = (id) => results[id] && skill === 'Listening' && finished && (
     <button className="link" onClick={() => showHint(id)}><FileText size={14} />Lời thoại</button>
   )
@@ -99,7 +102,7 @@ function compose(props) {
         change={(x) => change(id, x)} disabled={finished} maxLength={4000} lang="en"
         aria-label={skill === 'Writing' ? 'Bài viết' : 'Ghi chú'}
         placeholder={skill === 'Writing' ? 'Write your answer here…' : 'Ghi chú (nếu có)'} />
-      <small>{skill === 'Writing' && <b>{words(answers[id] || '')}{level === 'PET' && '/100'} từ</b>}
+      <small>{skill === 'Writing' && <b>{words(answers[id] || '')}{level === 'PET' && '/' + (paper.limit || 100)} từ</b>}
         {pages ? 'Phần tự luận không chấm tự động.' : 'Giáo viên nhận xét phần này.'}</small>
     </div>
   )
@@ -285,11 +288,11 @@ export default function CollinsPaper(props) {
   const [target, setTarget] = useState(null)
   const [warm, setWarm] = useState(false)
   const [lookup, setLookup] = useState(false)
+  const [aloud, setAloud] = useState(false)
   const part = parts[index]
   const { ids, skill, num } = part
   const finished = !!attempt.finished
-  const reading = skill === 'Reading' && (num === 2 || num === 3)
-  const [side, setSide] = useState(reading ? 'text' : 'main')
+  const [side, setSide] = useState(textFirst(part) ? 'text' : 'main')
   if (!material) return <main className="work-sheet">{loading}</main>
   // A PET test has a paper for each part.
   const paper = attempt.test > 8 ? material[index] : material
@@ -299,15 +302,15 @@ export default function CollinsPaper(props) {
   const content = compose({
     ...props, level, paper, part,
     figure: (name) => base + name + '.webp',
-    zoom: (sources, title, selected) => setExpanded({ sources, title, selected }),
+    zoom: (sources, title, marks = [...letters]) => setExpanded({ sources, title, marks }),
     showHint: (id) => {
       setTarget(id)
       setSide('text')
     },
   })
-  const type = skill[0] + num
+  const type = typeOf(part)
   const range = ids.length > 1 ? 'Questions ' + (part.bonus ? 1 : numberOf(ids[0])) + '–' + numberOf(ids.at(-1))
-    : pet ? petRange[type] : skill === 'Writing' ? 'Question ' + ids[0].slice(1) : unit ? (num === 1 ? 'Interview' : 'Discussion') : 'Candidate B'
+    : pet ? paper.range || petRange[type] : skill === 'Writing' ? 'Question ' + ids[0].slice(1) : unit ? (num === 1 ? 'Interview' : 'Discussion') : 'Candidate B'
   const partOf = (p) => (pet && p.skill === 'Speaking' && p.num === 3 ? '3–4' : p.num)
   const nameOf = (p) => (p.bonus ? 'Listening · Track ' + p.track
     : p.skill + (partOf(p) === p.num ? ' · Part ' : ' · Parts ') + partOf(p))
@@ -320,10 +323,10 @@ export default function CollinsPaper(props) {
       <small className="eyebrow">{!narrow && name + ' · '}{range}</small>
       <h2 lang="en">{part.bonus ? (part.options ? 'Listen to the conversations. Are the sentences true or false?'
         : 'Listen to the conversations and answer the questions.')
-        : pet ? paper.instructions || petInstructions[type] || 'For each question, choose the correct answer.'
+        : pet ? rich(paper.instructions || petInstructions[type] || 'For each question, choose the correct answer.')
         : unit && skill === 'Speaking' ? (num === 1 ? 'Ask and answer the questions with a partner.' : 'Say what you think and give reasons for your answers.')
         : instructions[type] || 'For each question, choose the correct answer.'}</h2>
-      {content.intro && <p lang="en">{content.intro}</p>}
+      {content.intro && <p lang="en">{pet && typeof content.intro === 'string' ? rich(content.intro) : content.intro}</p>}
       {unit && <div className="actions">
         {!finished && <button className="soft" onClick={() => setWarm(true)}><Lightbulb size={17} />Khởi động</button>}
         <small>Trang {unit.page}–{unit.page + 1}</small>
@@ -332,15 +335,19 @@ export default function CollinsPaper(props) {
     </div>
   )
   function turn(at) {
-    const next = parts[at]
     setTarget(null)
-    setSide(next.skill === 'Reading' && (next.num === 2 || next.num === 3) ? 'text' : 'main')
+    setSide(textFirst(parts[at]) ? 'text' : 'main')
     move(at)
   }
   return (
     <>
       <WorkNav {...{ groups, index, brief }} move={turn} disabled={busy} />
-      <div className="work-tools">{player?.(() => turn(index + 1))}{content.tools}</div>
+      <div className="work-tools">
+        {paper.aloud ? <div className="silent"><span>Gói đề chưa có audio cho phần này.</span>
+          <button className="soft" onClick={() => setAloud(true)}><FileText size={17} />Lời thoại để đọc</button></div>
+          : player?.(() => turn(index + 1))}
+        {content.tools}
+      </div>
       {!narrow && <WorkBrief watch={[index, finished]} art={skillArt[skill]}>{brief}</WorkBrief>}
       <Sheet key={index} {...{ content, script, part, narrow, brief, finished, busy, target, side, setSide }}
         first={!index} last={index === parts.length - 1} back={() => turn(index - 1)}
@@ -350,13 +357,18 @@ export default function CollinsPaper(props) {
           <div className={'enlarged n' + expanded.sources.length}>
             {expanded.sources.map((src, i) => (
               <figure key={src}><img src={src} alt={'Hình ' + (i + 1)} />
-                {expanded.sources.length > 1 && <figcaption>{pet || skill === 'Listening' ? letters[i] : i + 1}</figcaption>}</figure>
+                {expanded.sources.length > 1 && <figcaption>{expanded.marks[i]}</figcaption>}</figure>
             ))}
           </div>
         </Modal>
       )}
       {warm && <Warmup unit={unit} close={() => setWarm(false)} />}
       {lookup && <Dictionary words={paper.words} close={() => setLookup(false)} />}
+      {aloud && (
+        <Modal wide title="Lời thoại" close={() => setAloud(false)}>
+          <Paged className="aloud" col={26}><article className="transcript" lang="en">{rich(paper.aloud)}</article></Paged>
+        </Modal>
+      )}
     </>
   )
 }

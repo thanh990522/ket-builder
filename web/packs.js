@@ -60,7 +60,7 @@ export async function addPack(file) {
   packs.set(test, pack)
   // Ask the browser not to clear the packs and the progress when space runs low.
   navigator.storage?.persist?.().catch(() => {})
-  return { title }
+  return { title, test }
 }
 export async function removePack(test) {
   await change((papers, store) => {

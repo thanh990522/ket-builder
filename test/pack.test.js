@@ -11,14 +11,15 @@ import {
 import { classroom } from './classroom.js'
 
 // An invented pack. Every text is made up, a picture is a word and a recording is a number.
-const manual = (part) => /^[WS]/.test(part)
-const sizes = { R1: 5, R2: 5, R3: 5, R4: 5, R5: 6, R6: 6, L1: 7, L2: 6, L3: 6, L4: 6 }
+// Parts without questions are for the teacher. Packs 9–12 have the parts of the older exam.
+const sizes = { R1: 5, R2: 5, R3: 5, R4: 5, R5: 6, R6: 6, W1: 0, W2: 0, L1: 7, L2: 6, L3: 6, L4: 6, S1: 0, S2: 0, S3: 0 }
+const older = { R1: 5, R2: 5, R3: 10, R4: 5, R5: 10, W1: 5, W2: 0, W3: 0, L1: 7, L2: 6, L3: 6, L4: 6, S2: 0, S3: 0 }
 function sample(number = 1) {
   const parts = {}
-  for (const name of ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'W1', 'W2', 'L1', 'L2', 'L3', 'L4', 'S1', 'S2', 'S3']) {
+  for (const [name, size] of Object.entries(number > 8 ? older : sizes)) {
     const part = parts[name] = { paper: { instructions: 'Paper of ' + name } }
-    if (manual(name)) part.sample = ['Model answer of ' + name]
-    else part.keys = Array.from({ length: sizes[name] }, (_, i) => (/R6|L3/.test(name) ? ['word' + i, i + ' o’clock'] : ['ABC'[i % 3]]))
+    if (!size) part.sample = ['Model answer of ' + name]
+    else part.keys = Array.from({ length: size }, (_, i) => (/R6|L3|W1/.test(name) ? ['word' + i, i + ' o’clock'] : ['ABC'[i % 3]]))
     if (name[0] === 'L') part.script = { text: 'Script of ' + name, hints: part.keys.map(() => 'Script') }
   }
   parts.R2.paper.people = [{ text: 'Ann', picture: 'p1.webp' }, { text: 'Bob', picture: 'p2.webp' }]
@@ -105,7 +106,8 @@ test('files that are not packs, broken packs and packs with missing files are re
     format: (p) => { p.format = 'other' },
     version: (p) => { p.version = 2 },
     'number 0': (p) => { p.number = 0 },
-    'number 9': (p) => { p.number = 9 },
+    'number 9 with the parts of today': (p) => { p.number = 9 },
+    'number 13': (p) => { p.number = 13 },
     'number 1.5': (p) => { p.number = 1.5 },
     parts: (p) => { delete p.parts },
     part: (p) => { delete p.parts.W2 },
@@ -129,10 +131,11 @@ test('files that are not packs, broken packs and packs with missing files are re
 })
 
 test('tests of packs have numbers of their own, hide their solutions and are marked by skill', () => {
-  assert.deepEqual(packTests.map((t) => t.test), [12, 13, 14, 15, 16, 17, 18, 19])
-  assert.equal(new Set(packTests.map((t) => t.id)).size, 8)
+  assert.deepEqual(packTests.map((t) => t.test), Array.from({ length: 12 }, (_, i) => 12 + i))
+  assert.equal(new Set(packTests.map((t) => t.id)).size, 12)
   assert.match(missingPack(19), /PET Practice Test 8/)
-  for (const { test } of packTests) assert.equal(new Set(testParts(test).flatMap((p) => p.ids)).size, 62)
+  assert.match(missingPack(20), /PET Extra Test 1/)
+  for (const { test } of packTests) assert.equal(new Set(testParts(test).flatMap((p) => p.ids)).size, test < 20 ? 62 : 69)
   const pack = sample()
   assert.equal(packPapers(pack, 'all').length, 15)
   assert.doesNotMatch(JSON.stringify(packPapers(pack, 'all')), /"(keys|script|hints|sample)"|Model answer|Script of/)
@@ -156,6 +159,41 @@ test('tests of packs have numbers of their own, hide their solutions and are mar
   assert.deepEqual(count('Writing', right), [0, 0])
   // Every spelling of the key counts.
   assert.deepEqual(count('Reading', { R27: ' WORD0 ', R28: '1 o\'clock', R29: 'word' }), [2, 32])
+})
+
+test('packs 9–12 have the parts of the older exam, and a recording may be missing', async () => {
+  const ids = (letter, count) => Array.from({ length: count }, (_, i) => letter + (i + 1))
+  for (const [i, test] of [20, 21, 22, 23].entries()) {
+    const parts = testParts(test)
+    assert.deepEqual(parts.map((p) => p.skill[0] + p.num), Object.keys(older))
+    assert.deepEqual(parts.flatMap((p) => p.ids), [...ids('R', 35), ...ids('W', 7), ...ids('L', 25), 'S2', 'S3'])
+    assert.deepEqual(parts.filter((p) => p.manual).map((p) => p.ids), [['W6'], ['W7'], ['S2'], ['S3']])
+    assert.deepEqual(parts.map((p) => p.type).filter(Boolean), ['R3', 'sentences', 'task', 'task', 'frame', 'frame'])
+    assert.deepEqual(parts.map((p) => p.options?.join('')).filter(Boolean), ['ABC', 'ABCDEFGH', 'AB', 'ABCD', 'ABCD', 'ABC', 'ABC', 'AB'])
+    // Two CDs with two tests each: tracks 1–4 and 5–8.
+    assert.deepEqual(testParts(test, 'Listening').map((p) => [p.disc, p.track, p.audio]),
+      [1, 2, 3, 4].map((n) => [i < 2 ? 1 : 2, (i % 2) * 4 + n, 'L' + n + '.mp3']))
+  }
+  const pack = sample(12)
+  // The answer to one question may stand in several places of the script.
+  pack.parts.L1.script.hints[2] = ['Script', 'of']
+  pack.parts.L4.audio = null
+  pack.parts.L4.paper.aloud = 'Words to read aloud'
+  const { ['L4.mp3']: gone, ...rest } = content(pack)
+  const opened = await readPack(zip(rest))
+  assert.deepEqual(opened.pack, pack)
+  assert.deepEqual(opened.files.map(([name]) => name).sort(), Object.keys(media).filter((name) => name !== 'L4.mp3').sort())
+  assert.deepEqual(packFiles(pack, 'Listening').filter((name) => name.endsWith('.mp3')), ['L1.mp3', 'L2.mp3', 'L3.mp3'])
+  await assert.rejects(readPack(zip(Object.fromEntries(Object.entries(rest).filter(([name]) => name !== 'L3.mp3')))), /thiếu tệp L3\.mp3/)
+  const right = Object.fromEntries(testParts(23).filter((p) => !p.manual)
+    .flatMap((p) => p.ids.map((id, i) => [id, pack.parts[p.skill[0] + p.num].keys[i][0]])))
+  const count = (skill, answers) => {
+    const results = Object.values(gradePack(pack, skill, answers))
+    return [results.filter((r) => r.ok).length, results.length]
+  }
+  assert.deepEqual(['all', 'Reading', 'Writing', 'Listening', 'Speaking'].map((skill) => count(skill, right)),
+    [[65, 65], [35, 35], [5, 5], [25, 25], [0, 0]])
+  assert.deepEqual(count('Writing', { W2: 'Word1.', W3: '3 o\'clock', W6: 'word1' }), [1, 5])
 })
 
 test('a pack only names files of its own folder and does not change the form of the exam', async () => {
@@ -183,7 +221,7 @@ test('a teacher loads packs into the classroom and learners take the tests', asy
   await teacher('admin/activity', homework, 400)
   await teacher('admin/pack', new Blob(['no pack'], { type: 'application/zip' }), 400)
   assert.equal((await s('state')).activities.length, 233)
-  assert.deepEqual(await teacher('admin/pack', zip(content(pack), { deflate: true })), { title: 'PET Practice Test 1' })
+  assert.deepEqual(await teacher('admin/pack', zip(content(pack), { deflate: true })), { title: 'PET Practice Test 1', test: 12 })
   assert.equal((await s('state')).activities.length, 234)
   assert.deepEqual(readdirSync(dir + '/pack-12').sort(), ['pack.json', ...Object.keys(media)].sort())
 
@@ -223,6 +261,19 @@ test('a teacher loads packs into the classroom and learners take the tests', asy
   await teacher('admin/pack', zip(content(pack)))
   assert.equal((await s('attempt/' + reading.id)).correct, 3)
 
+  // A test of the older exam: some of its writing is marked, and Listening Part 4 has no recording.
+  const old = sample(9)
+  old.parts.L4.audio = null
+  const { ['L4.mp3']: gone, ...rest } = content(old)
+  assert.deepEqual(await teacher('admin/pack', zip(rest)), { title: 'PET Extra Test 1', test: 20 })
+  assert.deepEqual(readdirSync(dir + '/pack-20').sort(), ['pack.json', ...Object.keys(media)].filter((name) => name !== 'L4.mp3').sort())
+  const full = await s('start/-5012', { skill: 'all' })
+  assert.equal((await s('material/' + full.id + '/collins')).length, 14)
+  assert.equal(await text(s, 'pack/' + full.id + '/L3.mp3'), media['L3.mp3'])
+  await s('pack/' + full.id + '/L4.mp3', undefined, 404)
+  const seen = await s('attempt/' + full.id, { revision: 0, answers: { W1: 'word0', W6: 'Dear Ann', L25: 'C' }, submit: true })
+  assert.deepEqual([seen.correct, seen.total, seen.scripts.length, seen.samples[6][0]], [2, 65, 14, 'Model answer of W2'])
+
   // The packs are still there after a restart. Older databases know the Booster tests by another name.
   app.kill()
   await once(app, 'exit')
@@ -234,7 +285,7 @@ test('a teacher loads packs into the classroom and learners take the tests', asy
   await again('state')
   await again('account', { login: 'an.pack', password: 'an-password' })
   const { activities, attempts } = await again('state')
-  assert.equal(activities.length, 235)
+  assert.equal(activities.length, 236)
   assert.deepEqual([-5001, -5002, -5004].map((n) => activities.find((a) => a.id === n).title), ['PET Booster Test 1', 'Bài thi thử', 'PET Practice Test 1'])
   assert.equal(attempts.find((a) => a.id === reading.id).correct, 3)
   assert.equal(await text(again, 'pack/' + speaking.id + '/s2a.webp'), media['s2a.webp'])

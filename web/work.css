@@ -473,6 +473,9 @@ ins {
 .lettered b {
   color: #00725f;
 }
+.lettered span {
+  white-space: pre-line;
+}
 .mark {
   display: inline;
   position: relative;
@@ -542,6 +545,16 @@ ins {
   font-size: 0.85em;
 }
 
+/* The italics of a book. The site's font has none, so the browser slants the letters. */
+:is(.brief, .q, .paper, .reading, .transcript, .sample) i {
+  font-style: italic;
+  font-synthesis: style;
+}
+.transcript i,
+.talk i {
+  color: var(--muted);
+}
+
 /* Reading texts, notes and pictures */
 .flow > :is(.reading, .transcript, .q-passage, .notes, .mailbox) {
   break-inside: auto;
@@ -586,6 +599,20 @@ ins {
 }
 .cloze {
   line-height: 1.95;
+}
+.reading .lead {
+  margin-bottom: 0.15em;
+  break-after: avoid;
+}
+.point {
+  position: relative;
+  padding-left: 1.1em;
+}
+.point::before {
+  content: '•';
+  position: absolute;
+  left: 0.2em;
+  color: #00725f;
 }
 .example {
   font-style: normal;
@@ -657,6 +684,35 @@ ins {
   display: block;
   font-size: 0.93em;
   line-height: 1.45;
+}
+/* The example that a part starts with: its answer is given. */
+.worked .q-n {
+  color: var(--muted);
+}
+.worked .choices button {
+  color: var(--muted);
+  background: none;
+}
+.worked .choices [aria-pressed='true'],
+.pair-up .example {
+  background: var(--mint);
+  border-color: var(--teal);
+}
+.worked .choices [aria-pressed='true'] * {
+  color: #00725f;
+}
+/* A sentence, and the start and end of another one that means the same */
+.pair-up .q-text {
+  display: block;
+}
+.pair-up .q-text:last-child {
+  font-weight: 600;
+  line-height: 1.95;
+}
+.pair-up .example {
+  padding: 0.1em 0.6em;
+  border-radius: 7px;
+  color: #00725f;
 }
 .person .pick {
   display: block;
@@ -742,16 +798,17 @@ ins {
 .choice {
   margin-bottom: 0.9em;
 }
-.choice blockquote {
+.task blockquote {
+  margin-bottom: 0.6em;
   padding: 0.65em 0.95em;
   border-radius: 12px;
   border: 1px solid #cfe0ea;
   background: #f4f9fc;
 }
-.choice blockquote p {
+.task blockquote p {
   margin: 0;
 }
-.choice blockquote small {
+.task blockquote small {
   display: block;
 }
 /* Pictures of the listening questions that are drawn, not photographed. Prices and signs become smaller on a narrow button. */
@@ -892,6 +949,13 @@ ins {
   font-size: 0.85em;
   font-weight: 600;
 }
+/* Three photos of different shapes, all of one height */
+.photos.trio {
+  display: flex;
+}
+.trio figure {
+  flex: var(--shape, 1) 1 0;
+}
 .photos :is(b, svg),
 .shot svg {
   position: absolute;
@@ -932,6 +996,10 @@ ins {
   width: 100%;
   max-height: 58cqh;
   object-fit: contain;
+}
+/* It leaves room for the task and the answer on the same page. */
+.shot.small img {
+  max-height: 30cqh;
 }
 .cloze .shot button {
   width: auto;
@@ -1192,6 +1260,21 @@ ins {
 .sample p {
   color: var(--ink);
 }
+/* What a learner wrote, with the comments of an examiner */
+.reading.sample {
+  line-height: 1.5;
+}
+.reading.sample strong {
+  display: block;
+  break-after: avoid;
+}
+.reading.sample strong:last-child {
+  break-before: avoid;
+  break-after: auto;
+}
+.reading.sample i {
+  color: #00725f;
+}
 .price-table {
   width: 100%;
   margin-bottom: 0.7em;
@@ -1270,6 +1353,16 @@ ins {
 }
 
 /* Audio */
+.silent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 9px 11px;
+  border: 1px dashed #c5d5de;
+  border-radius: 13px;
+  font-size: 13px;
+}
 .player {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -1772,6 +1865,10 @@ ins {
   .answer-sheet .essay {
     min-height: calc(var(--rows) * 1.5em);
   }
+  /* A photo above the questions shares its page with the instructions. */
+  .shot:has(+ .q) img {
+    max-height: 40cqh;
+  }
   .figures.story {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1822,14 +1919,6 @@ ins {
   }
   .presenting .deck-title h1 {
     font-size: 17px;
-  }
-  .enlarged {
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .enlarged.n5 {
-    grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
   }
   .deck-title {
     padding: 5px 11px 0;
@@ -1884,6 +1973,17 @@ ins {
     margin-inline: auto;
   }
 }
+/* On an upright phone enlarged pictures stand one above the other. */
+@media (max-width: 760px) and (min-height: 481px) {
+  .enlarged {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .enlarged.n5 {
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 860px) {
   .wide > .dictionary {
     flex-basis: calc(var(--words) * 10.5em);
@@ -1891,6 +1991,10 @@ ins {
 }
 /* On their side the title and the choice of part share one row. */
 @media (max-height: 480px) {
+  /* The first question has its place below the photo. */
+  .shot:has(+ .q) img {
+    max-height: 30cqh;
+  }
   /* A message stands beside its question. */
   .work-sheet .flow:has(.paper) {
     --col: 40em !important;

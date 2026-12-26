@@ -11,7 +11,7 @@ Nút **KET A2 · PET B1** ở đầu trang đổi cả sáu mục sang cấp đ�
 | Ngữ pháp | 18 bài, 44 slide, 304 bài tập | 30 bài, 60 slide, 183 bài tập |
 | Exam Booster | 21 chủ đề, 42 bài | 24 chủ đề, 45 bài |
 | Từ vựng | 25 nhóm, 1.100 thẻ | 23 nhóm, 1.959 thẻ |
-| Luyện đề | 8 đề Collins | 3 đề ghép từ 45 Exam task của Booster và 8 đề [nạp từ gói đề](#gói-đề-pet) |
+| Luyện đề | 8 đề Collins | 3 đề ghép từ 45 Exam task của Booster và 12 đề [nạp từ gói đề](#gói-đề-pet) |
 | Tiến độ | Tính trên 60 bài | Tính trên 75 bài |
 
 - Điểm, tiến độ và thẻ đã nhớ của hai cấp độ tính riêng. Bài KET đã làm trước đây giữ nguyên. Chuông thông báo hiện tin của cả hai cấp độ và mở đúng cấp độ khi bấm vào.
@@ -60,15 +60,15 @@ Chọn **Exam Booster** rồi chọn một trong 21 chủ đề. Bạn có thể
 
 ### Gói đề PET
 
-**Luyện đề** của PET có thêm 8 chỗ cho PET Practice Test 1–8. Nội dung của các đề này không có trong kho mã và không có trên trang công khai. Người đang giữ gói đề tự nạp vào thiết bị của mình.
+**Luyện đề** của PET có thêm 12 chỗ: PET Practice Test 1–8 theo cấu trúc đề hiện nay và PET Extra Test 1–4 theo cấu trúc trước năm 2020. Nội dung của các đề này không có trong kho mã và không có trên trang công khai. Người đang giữ gói đề tự nạp vào thiết bị của mình.
 
-- **Nạp gói.** Vào **PET → Luyện đề → Nạp gói đề**, chọn một hoặc nhiều tệp `.zip`, không giải nén. Hai nút **Đề Collins** và **Đề Booster** hiện ra khi có ít nhất một gói.
-- **Nơi lưu.** Trên bản Pages, gói nằm trong IndexedDB của trình duyệt, mọi hồ sơ trên máy dùng chung và không có gì được gửi đi. Mỗi gói khoảng 22 MB. Mỗi thiết bị hoặc trình duyệt cần nạp riêng. Hãy giữ lại các tệp gói, vì trình duyệt có thể xóa dữ liệu của trang khi thiếu dung lượng. Safari cũng có thể xóa sau 7 ngày không mở lại trang.
+- **Nạp gói.** Vào **PET → Luyện đề → Nạp gói đề**, chọn một hoặc nhiều tệp `.zip`, không giải nén. Khi đã có gói, các nút **Đề Collins**, **Đề Extra** và **Đề Booster** dùng để đổi nhóm đề.
+- **Nơi lưu.** Trên bản Pages, gói nằm trong IndexedDB của trình duyệt, mọi hồ sơ trên máy dùng chung và không có gì được gửi đi. Mỗi gói khoảng 22–33 MB. Mỗi thiết bị hoặc trình duyệt cần nạp riêng. Hãy giữ lại các tệp gói, vì trình duyệt có thể xóa dữ liệu của trang khi thiếu dung lượng. Safari cũng có thể xóa sau 7 ngày không mở lại trang.
 - **Gỡ gói.** Bấm biểu tượng thùng rác trong cửa sổ Nạp gói đề. Kết quả đã nộp được giữ, nạp lại gói để xem lại bài.
 - **Homework.** Liên kết chỉ chứa thiết lập của bài. Học sinh cũng cần gói đề, và trang web nhắc nạp gói trước khi tính giờ.
 - Chỉ nạp nội dung bạn được phép dùng, và chỉ gửi gói cho người thuộc phạm vi giấy phép đó.
 
-Mỗi gói là tệp ZIP gồm `pack.json`, các hình WebP và bốn bản nghe `L1.mp3` đến `L4.mp3`. `pack.json` có `format` là `ket-builder-pack`, `version` là 1, `level` là `PET`, `number` từ 1 đến 8, `source` ghi nguồn và `parts` chứa 15 phần `R1`–`R6`, `W1`, `W2`, `L1`–`L4`, `S1`–`S3`. Mỗi phần có `paper` (đề, với `instructions` là câu lệnh). Reading và Listening có thêm `keys`, mỗi câu là một danh sách cách trả lời đúng. Listening có `script` gồm `text` và `hints`, mỗi câu một đoạn chép đúng từ lời thoại để tô sáng. Writing và Speaking có `sample` là bài mẫu.
+Mỗi gói là tệp ZIP gồm `pack.json`, các hình WebP và bốn bản nghe `L1.mp3` đến `L4.mp3`. `pack.json` có `format` là `ket-builder-pack`, `version` là 1, `level` là `PET`, `number` từ 1 đến 12, `source` ghi nguồn và `parts` chứa các phần của đề. Gói 1–8 có 15 phần `R1`–`R6`, `W1`, `W2`, `L1`–`L4`, `S1`–`S3`. Mỗi phần có `paper` (đề, với `instructions` là câu lệnh). Reading và Listening có thêm `keys`, mỗi câu là một danh sách cách trả lời đúng. Listening có `script` gồm `text` và `hints`, mỗi câu một đoạn chép đúng từ lời thoại để tô sáng, hoặc một danh sách đoạn. Writing và Speaking có `sample` là bài mẫu.
 
 | Phần | Các trường trong `paper` |
 | --- | --- |
@@ -87,7 +87,23 @@ Mỗi gói là tệp ZIP gồm `pack.json`, các hình WebP và bốn bản nghe
 | S2 | `photos`, `talks` |
 | S3 | `title`, `picture`, `talks` cho Part 3 và Part 4 |
 
-Trong bài đọc, `#` là một ô trả lời và `**từ**` là chữ đậm. Trong `extra`, `_câu_` là câu ví dụ. Trường `words` của phần bất kỳ là từ điển nhỏ, gồm `word`, `ipa`, `pos`, `forms`, `meaning` và `example`. `data/pack.js` đọc và kiểm tra gói, `test/pack.test.js` có một gói mẫu tự bịa.
+Gói 9–12 có 14 phần của đề trước năm 2020: Reading 5 phần, 35 câu; Writing 5 câu tự chấm và 2 bài viết; Listening 4 phần, 25 câu; Speaking Part 2 và Part 3–4. Các phần khác với bảng trên:
+
+| Phần | Các trường trong `paper` |
+| --- | --- |
+| R1, L1 | Thêm `intro` và câu ví dụ `example`, có `answer` |
+| R3 | 10 câu, hai lựa chọn: `intro`, `title`, `paragraphs`, `questions`, có thể thêm `picture` |
+| R4 | Như R3 của gói 1–8 |
+| R5 | 10 câu: `intro`, `title`, `paragraphs`, `choices` và `example`: `choices`, `answer`. Ký tự `§` là chỗ của câu ví dụ |
+| W1 | `intro`, `items`: `first`, `second`, và `example` có thêm `answer`. Có `keys` như Reading |
+| W2, W3 | `intro`, `range`, `limit` là số từ, `tasks`: `title`, `lines`, có thể thêm `picture`. `sample` gồm `scheme` và `answers`: `question`, `title`, `text`, `comments`, `band` |
+| L4 | 6 câu, hai lựa chọn |
+| S2 | `range`, `title`, `picture`, `talks`: `title`, `lines` |
+| S3 | `range`, `photos`, `numbers` là số in trên ảnh, `talks`: `title`, `lines` |
+
+Khi thiếu bản nghe của một phần, phần đó có `audio` là `null` và `paper.aloud` là lời thoại để giáo viên đọc.
+
+Trong bài đọc, `#` là một ô trả lời, `**từ**` là chữ đậm, `*từ*` là gạch chân và `_từ_` là chữ nghiêng. Dòng bắt đầu bằng `## ` là tiêu đề, `• ` là một ý và `> ` là câu cho sẵn. Trường `words` của phần bất kỳ là từ điển nhỏ, gồm `word`, `ipa`, `pos`, `forms`, `meaning` và `example`. `data/pack.js` đọc và kiểm tra gói, `test/pack.test.js` có gói mẫu tự bịa của cả hai cấu trúc.
 
 ### Liên kết sau khi đổi tên
 
@@ -166,7 +182,7 @@ Thư mục Drive không có bản thu Speaking. Học sinh đọc câu hỏi dà
 | Booster · Exam task | Cùng sách | 45 bài theo định dạng thi từ năm 2020, gồm 171 câu tự chấm, 6 bài Writing và 9 bài Speaking |
 | Từ vựng | *B1 Preliminary and Preliminary for Schools Vocabulary List*, CUPA, tháng 8 năm 2025, Appendix 2 | 1.959 thẻ, có phiên âm Anh–Anh, nghĩa và ví dụ tự soạn |
 
-- **Đề luyện.** Ba đề PET Booster Test 1–3 ghép từ 45 Exam task của Booster, mỗi bài dùng đúng một lần. Mỗi đề có 32 câu Reading, 25 câu Listening, 2 bài Writing và 3 phần ghi âm Speaking (Part 3 và 4 ghi chung). Học sinh đã làm Exam task sẽ gặp lại các câu đó trong đề. Đây không phải đề thi chính thức của Cambridge. PET Practice Test 1–8 lấy nội dung từ [gói đề](#gói-đề-pet), không thuộc phần tự soạn này.
+- **Đề luyện.** Ba đề PET Booster Test 1–3 ghép từ 45 Exam task của Booster, mỗi bài dùng đúng một lần. Mỗi đề có 32 câu Reading, 25 câu Listening, 2 bài Writing và 3 phần ghi âm Speaking (Part 3 và 4 ghi chung). Học sinh đã làm Exam task sẽ gặp lại các câu đó trong đề. Đây không phải đề thi chính thức của Cambridge. PET Practice Test 1–8 và PET Extra Test 1–4 lấy nội dung từ [gói đề](#gói-đề-pet), không thuộc phần tự soạn này.
 - **Bài nghe là giọng đọc tổng hợp**, không phải audio chính thức của sách. 12 bản ghi trong `data/pet/audio` dài tổng cộng khoảng 40 phút, đọc bằng các giọng Anh của [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0). Lời thoại được đối chiếu bằng [Whisper](https://github.com/openai/whisper) (MIT). Muốn dùng audio của sách, giáo viên cần tự mở bản được cấp phép.
 - **Ảnh Speaking Part 2** lấy từ bộ dữ liệu [Open Images](https://storage.googleapis.com/openimages/web/index.html), nơi ghi các ảnh có giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Open Images khuyên người dùng tự kiểm tra giấy phép của từng ảnh. Việc kiểm tra lại trên Flickr chưa thực hiện được từ môi trường soạn bài. Tên tác giả hiện dưới ảnh trong bài.
 
@@ -180,10 +196,10 @@ Thư mục Drive không có bản thu Speaking. Học sinh đọc câu hỏi dà
 | 94b | Sunset Removals, “Movers lifting display cabinet through house image.” | [flickr.com](https://www.flickr.com/photos/128772241@N07/15392742707) |
 
 - **Tệp dữ liệu.** `data/pet/units.json` chứa chủ đề, thẻ khởi động và mẹo làm bài. `data/pet/practice` và `data/pet/booster` chứa đề theo số trang, đáp án nằm riêng trong `answers.json` của mỗi thư mục. Chạy `npm test` sau khi sửa. Bộ kiểm thử xem lại độ dài bài đọc, số lựa chọn, đáp án và đoạn đánh dấu trong lời thoại.
-- **Mã bài.** Bài của PET dùng mã âm dưới −2000 (ngữ pháp −2001 đến −2030, Booster −3000 trừ số trang, Practice −4000 trừ số trang, đề Booster −5001 đến −5003, đề từ gói −5004 đến −5011), nên không trùng bài KET hoặc bài giáo viên tự thêm.
+- **Mã bài.** Bài của PET dùng mã âm dưới −2000 (ngữ pháp −2001 đến −2030, Booster −3000 trừ số trang, Practice −4000 trừ số trang, đề Booster −5001 đến −5003, đề từ gói −5004 đến −5015), nên không trùng bài KET hoặc bài giáo viên tự thêm.
 
 ## Vận hành
 
-- Lưu trữ bền vững và bảo mật thư mục `DATA_DIR` (mặc định `.local`). Thư mục chứa SQLite, mật khẩu khởi tạo nếu có, tệp bổ sung, bản ghi của học sinh và các gói đề đã nạp (`pack-12` đến `pack-19`). Dừng máy chủ trước khi sao chép cả thư mục để sao lưu. Không đưa dữ liệu này vào Git.
+- Lưu trữ bền vững và bảo mật thư mục `DATA_DIR` (mặc định `.local`). Thư mục chứa SQLite, mật khẩu khởi tạo nếu có, tệp bổ sung, bản ghi của học sinh và các gói đề đã nạp (`pack-12` đến `pack-23`). Dừng máy chủ trước khi sao chép cả thư mục để sao lưu. Không đưa dữ liệu này vào Git.
 - `npm test` chạy trên dữ liệu tạm. Nếu kiểm tra thủ công, có thể chạy `DATA_DIR=/tmp/ket-builder-demo PORT=3100 npm start` cho lớp thử riêng.
 - Mã nguồn và học liệu trong thư mục dự án là phần riêng với cấu hình Cloud. Bản nháp cấu hình không tự sao lưu mã nguồn. Trước khi dùng với lớp thật, bố trí máy chủ HTTPS có lưu trữ lâu dài và giới hạn truy cập cho lớp. Bản này cho phép khách dùng bài đang mở và tự đăng ký học sinh. Chỉ phân phối học liệu trong phạm vi được phép.

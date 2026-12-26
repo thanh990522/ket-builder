@@ -1,5 +1,5 @@
 // The last practice test that comes from a pack file.
-const lastTest = 19
+const lastTest = 23
 
 // Only assignment settings go into the fragment. Answers and recordings stay on this device.
 export function homeworkURL(task, base) {

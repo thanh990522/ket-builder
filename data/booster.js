@@ -141,13 +141,23 @@ const sequence = (letter, count) => Array.from({ length: count }, (_, i) => lett
 // The parts of B1 Preliminary: how many questions, and the letters to choose from.
 const petParts = {
   Reading: [[5, 'ABC'], [5, 'ABCDEFGH'], [5, 'ABCD'], [5, 'ABCDEFGH'], [6, 'ABCD'], [6]],
+  Writing: [[], []],
   Listening: [[7, 'ABC'], [6, 'ABC'], [6], [6, 'ABC']],
+  Speaking: [[], [], []],
 }
-function petPart({ skill, num, track, audio }) {
-  const [count, options] = petParts[skill]?.[num - 1] || []
+// The exam before 2020. A part that has another place or form than today also names its layout (petTasks.jsx).
+const olderParts = {
+  Reading: [[5, 'ABC'], [5, 'ABCDEFGH'], [10, 'AB'], [5, 'ABCD', 'R3'], [10, 'ABCD']],
+  Writing: [[5, null, 'sentences'], [0, null, 'task'], [0, null, 'task']],
+  Listening: [[7, 'ABC'], [6, 'ABC'], [6], [6, 'AB']],
+  // Its tests leave out Part 1, the questions about oneself.
+  Speaking: [null, [0, null, 'frame'], [0, null, 'frame']],
+}
+function petPart({ skill, num, track, audio }, frame = petParts) {
+  const [count, options, type] = frame[skill][num - 1]
   return {
     skill, num, track, audio, options: options ? [...options] : null, manual: !count,
-    ids: count ? sequence(skill[0], count) : [skill[0] + num],
+    ids: count ? sequence(skill[0], count) : [skill[0] + num], ...(type && { type }),
   }
 }
 
@@ -185,16 +195,19 @@ function boosterTest({ units }) {
     return { ...part, unit, ids: manual ? ids : ids.map(id => id[0] + num + '_' + id.slice(1)) }
   })
 }
-// A practice test from a pack file (pack.js) counts through its papers, R1–R32 and L1–L25.
-// The book gives each of its tests eight tracks, four of them for Listening.
+// A practice test from a pack file (pack.js) counts through its papers, as R1–R32 and L1–L25 of today's exam.
+// The book of packs 1–8 gives each test eight tracks, four of them for Listening. Packs 9–12 have the older exam,
+// with four tracks for each test and two tests on each CD.
 function packTest(number) {
-  const next = { R: 1, L: 1 }
-  return Object.entries({ Reading: 6, Writing: 2, Listening: 4, Speaking: 3 }).flatMap(([skill, count]) =>
-    sequence(skill[0], count).map((name, i) => {
-      const heard = skill === 'Listening'
-      const part = petPart({ skill, num: i + 1, track: heard ? 8 * number - 7 + i : null, audio: heard ? name + '.mp3' : null })
-      return part.manual ? part : { ...part, ids: part.ids.map(() => skill[0] + next[skill[0]]++) }
-    }))
+  const older = number > 8
+  const next = { R: 1, W: 1, L: 1 }
+  return Object.entries(older ? olderParts : petParts).flatMap(([skill, parts]) => parts.flatMap((has, i) => {
+    if (!has) return []
+    const track = skill !== 'Listening' ? null : (older ? (number - 9) % 2 * 4 : 8 * (number - 1)) + i + 1
+    const part = petPart({ skill, num: i + 1, track, audio: track && 'L' + (i + 1) + '.mp3' }, older ? olderParts : petParts)
+    if (skill !== 'Speaking') part.ids = part.ids.map(() => skill[0] + next[skill[0]]++)
+    return older && track ? { ...part, disc: number < 11 ? 1 : 2 } : part
+  }))
 }
 export function testParts(test, skill = 'all') {
   const parts = test > 11 ? packTest(test - 11) : boosterTest(petTests[test - 9])

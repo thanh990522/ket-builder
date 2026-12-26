@@ -4,8 +4,11 @@ import { packTests } from '../data/pack'
 import { api, pages, Modal } from './common'
 import { Art } from './art'
 
+// The tabs of Luyện đề and the names of the files use the same words.
+const label = ({ test }) => (test < 20 ? 'Collins ' + (test - 11) : 'Extra ' + (test - 19))
+
 // Loads practice tests from pack files: into this browser, or by the teacher into the classroom server.
-export default function Packs({ activities, wanted, refresh, close }) {
+export default function Packs({ activities, wanted, refresh, added, close }) {
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
   const needed = packTests.find(({ test }) => test === wanted)
@@ -22,9 +25,10 @@ export default function Packs({ activities, wanted, refresh, close }) {
   const add = (files) => run(async () => {
     for (const [i, file] of files.entries()) {
       setStatus('Đang nạp tệp ' + (i + 1) + '/' + files.length + '…')
-      await api('admin/pack', file).catch((e) => {
+      const pack = await api('admin/pack', file).catch((e) => {
         throw new Error(file.name + ': ' + e.message)
       })
+      added?.(pack)
     }
   })
   function remove({ test, title }) {
@@ -49,11 +53,11 @@ export default function Packs({ activities, wanted, refresh, close }) {
       </label>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="packs">
-        {packTests.map((pack, i) => {
+        {packTests.map((pack) => {
           const loaded = activities.some((a) => a.kind === 'test' && a.test === pack.test)
           return (
             <div key={pack.test} className={'panel' + (loaded ? ' loaded' : '')}>
-              <div><b>Test {i + 1}</b><small>{loaded ? 'Đã nạp' : 'Chưa nạp'}</small></div>
+              <div><b>{label(pack)}</b><small>{loaded ? 'Đã nạp' : 'Chưa nạp'}</small></div>
               {loaded && pages && <button className="icon" aria-label={'Xóa ' + pack.title} title="Xóa khỏi trình duyệt này"
                 disabled={!!status} onClick={() => remove(pack)}><Trash2 size={16} /></button>}
             </div>

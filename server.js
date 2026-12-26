@@ -626,7 +626,7 @@ app.post('/api/admin/pack', express.raw({ type: () => true, limit: '60mb' }), as
   renameSync(folder, packFolder(item.test))
   packs.set(item.test, pack)
   addTest(item)
-  res.json({ title: item.title })
+  res.json({ title: item.title, test: item.test })
 })
 app.get('/api/pack/:id/:file', (req, res) => {
   const a = attempt(req)
