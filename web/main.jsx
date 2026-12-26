@@ -12,6 +12,7 @@ import Grammar from './Grammar'
 import Booster from './Booster'
 import Collins, { Choose } from './Collins'
 import Packs from './Packs'
+import { allPublished } from './packs'
 import Homework from './Homework'
 import Progress from './Progress'
 import Exam from './Exam'
@@ -138,10 +139,11 @@ function App() {
           fail(e)
         }
       }
-      // Keep the optional local library tool separate from student practice and homework.
-      if (pages && location.hash === '#pet/packs') {
+      // An old pack link opens practice directly when the website has every paper.
+      // The Pages module registers the published tests during the first refresh.
+      const packLink = pages && location.hash === '#pet/packs'
+      if (packLink) {
         go('practice', 'PET')
-        setModal('packs')
         clear()
       }
       const place = /^#(?:(ket|pet)\b\/?)?(\w+)?$/.exec(location.hash)
@@ -150,6 +152,7 @@ function App() {
         clear()
       }
       const dashboard = await refresh()
+      if (packLink && !allPublished()) setModal('packs')
       const link = initial && pages && /^#(?:(ket|pet)\/)?grammar\/(\d+)\/ly-thuyet$/.exec(location.hash)
       if (link) {
         const wanted = (link[1] || 'ket').toUpperCase()

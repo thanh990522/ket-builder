@@ -340,9 +340,8 @@ test('published PET papers open for a new student without an upload and retain t
 
 test('published book tests keep their question numbers, marking keys and transcript highlights', () => {
   const library = publishedTests()
-  for (const number of [1, 3, 4, 5, 9, 10, 11, 12]) {
-    assert.ok(library.has(11 + number), 'Missing PET pack ' + number)
-  }
+  assert.equal(library.size, 12)
+  for (const { test, title } of packTests) assert.ok(library.has(test), 'Missing ' + title)
   for (const [test, { pack }] of library) {
     const correct = {}
     const items = testParts(test)
@@ -360,7 +359,10 @@ test('published book tests keep their question numbers, marking keys and transcr
         correct[id] = keys[i][0]
       })
       if (skill !== 'Listening') continue
-      if (audio === null) assert.ok(paper.aloud?.trim(), where + ' needs a read-aloud fallback')
+      if (audio === null) {
+        assert.equal(where, 'PET 12 L4', where + ' should have its original recording')
+        assert.ok(paper.aloud?.trim(), where + ' needs a read-aloud fallback')
+      }
       // The transcript renderer searches for each highlight after the preceding one.
       let from = 0
       for (const [i, hints] of script.hints.entries()) {

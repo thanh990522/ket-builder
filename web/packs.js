@@ -6,6 +6,7 @@ import { pages } from './common'
 export const packs = new Map()
 const published = new Map()
 export const isPublished = test => published.has(test)
+export const allPublished = () => published.size === packTests.length
 export function registerTest(pack) {
   const { test } = packTests[pack.number - 1]
   published.set(test, './data/pet/tests/' + pack.number + '/')
@@ -50,7 +51,7 @@ function forget(test) {
 
 // Another tab may have loaded or removed a pack.
 export async function syncPacks() {
-  if (published.size === packTests.length) return
+  if (allPublished()) return
   const stored = () => database().then((db) => db.transaction('packs').objectStore('packs'))
   const tests = await answer((await stored()).getAllKeys())
   for (const test of [...packs.keys()]) if (!isPublished(test) && !tests.includes(test)) forget(test)

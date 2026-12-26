@@ -11,7 +11,7 @@ Nút **KET A2 · PET B1** ở đầu trang đổi cả sáu mục sang cấp đ�
 | Ngữ pháp | 18 bài, 44 slide, 304 bài tập | 30 bài, 60 slide, 183 bài tập |
 | Exam Booster | 21 chủ đề, 42 bài | 24 chủ đề, 45 bài |
 | Từ vựng | 25 nhóm, 1.100 thẻ | 23 nhóm, 1.959 thẻ |
-| Luyện đề | 8 đề Collins | [11 đề](#gói-đề-pet) gồm 4 Collins, 4 Extra và 3 Booster |
+| Luyện đề | 8 đề Collins | [15 đề](#gói-đề-pet) gồm 8 Collins, 4 Extra và 3 Booster |
 | Tiến độ | Tính trên 60 bài | Tính trên 75 bài |
 
 - Điểm, tiến độ và thẻ đã nhớ của hai cấp độ tính riêng. Bài KET đã làm trước đây giữ nguyên. Chuông thông báo hiện tin của cả hai cấp độ và mở đúng cấp độ khi bấm vào.
@@ -60,19 +60,17 @@ Chọn **Exam Booster** rồi chọn một trong 21 chủ đề. Bạn có thể
 
 ### Gói đề PET
 
-Học sinh mở [**Luyện đề PET**](https://thanh990522.github.io/ket-builder/#pet/tests), chọn nhóm đề rồi làm cả bài hoặc luyện từng kỹ năng. [**Homework**](https://thanh990522.github.io/ket-builder/#pet/homework) có cùng danh sách đề. Trình duyệt mới mở được cả 11 đề PET và [8 đề KET](https://thanh990522.github.io/ket-builder/#ket/tests) mà không cần nạp ZIP.
+Học sinh mở [**Luyện đề PET**](https://thanh990522.github.io/ket-builder/#pet/tests), chọn nhóm đề rồi làm cả bài hoặc luyện từng kỹ năng. [**Homework**](https://thanh990522.github.io/ket-builder/#pet/homework) có cùng danh sách đề. Trình duyệt mới mở được cả 15 đề PET và [8 đề KET](https://thanh990522.github.io/ket-builder/#ket/tests) mà không cần nạp ZIP.
 
 | Nhóm | Đề có sẵn | Câu tự chấm mỗi đề | Bản nghe |
 | --- | --- | ---: | ---: |
-| PET Collins, B1 Preliminary (2020) | Practice Test 1, 3, 4, 5 | 57 | 16/16 |
+| PET Collins, B1 Preliminary (2020) | Practice Test 1–8 | 57 | 32/32 |
 | Cambridge Exams Extra, PET (2006) | Extra Test 1–4 | 65 | 15/16 |
 | PET Booster | Booster Test 1–3 | 57 | 12/12 |
 
 **Extra Test 4, Listening Part 4** có lời thoại và đáp án nhưng gói gốc thiếu bản thu. Dùng **Lời thoại để đọc** để giáo viên đọc cho học sinh. Để bổ sung bản thu gốc, thêm `data/pet/tests/12/L4.mp3`, bỏ `audio: null` cùng trường `paper.aloud` của `parts.L4` trong `pack.json` rồi xây dựng lại website.
 
-Số đề giữ nguyên theo sách. Hiện còn thiếu tệp Collins 2, 6, 7 và 8. Liên kết Homework cũ trỏ tới đề còn thiếu sẽ báo tên đề và chưa bắt đầu tính giờ.
-
-**Lấy lại tệp gốc.** Trên đúng trình duyệt và thiết bị từng lưu đề, mở [Đề PET trên thiết bị](https://thanh990522.github.io/ket-builder/#pet/packs). Dùng nút tải xuống cạnh từng đề riêng để sao lưu ZIP gồm đề, đáp án, hình và audio. Bản sao không chứa hồ sơ, bài làm hay ghi âm của học sinh. Đề lưu riêng vẫn dùng được trên thiết bị cũ. Với Homework gửi cho lớp, hãy dùng đề đã có trên web để mọi người đều mở được.
+Số đề giữ nguyên theo sách. Các đề đã lưu trên trình duyệt trước đây vẫn dùng cùng mã bài để giữ kết quả và tiến độ. Khi đã xuất bản đủ 12 đề Collins và Extra, liên kết cũ `#pet/packs` mở thẳng mục Luyện đề PET.
 
 **Đưa đề lên website.** Chỉ xuất bản học liệu được phép phân phối công khai. Từ thư mục dự án, chạy các lệnh sau với đường dẫn tới một hoặc nhiều tệp ZIP gốc.
 
@@ -175,7 +173,7 @@ Truy cập http://localhost:3000 trên máy chủ. Biến môi trường `PORT` 
 | --- | --- |
 | English Grammar for KET | Lesson 1–18, 304 bài tập |
 | Collins A2 Key for Schools | 8 đề, 440 câu Reading và Listening tự chấm, 200 đoạn đánh dấu trong lời thoại |
-| PET Collins và Cambridge Exams Extra | 8 đề, 488 câu tự chấm, 250 hình, 31 bản nghe và 200 câu có đáp án đánh dấu trong lời thoại |
+| PET Collins và Cambridge Exams Extra | 12 đề, 716 câu tự chấm, 366 hình, 47 bản nghe và 300 câu có đáp án đánh dấu trong lời thoại |
 | Phần PET (B1 Preliminary), tự soạn | 30 bài ngữ pháp, 45 bài Booster, 3 đề, 12 bài nghe, 1.959 thẻ từ |
 
 Giáo trình ngữ pháp KET có 2.976 câu được chấm theo đáp án và 733 câu tự luận có gợi ý để đối chiếu sau khi nộp.
